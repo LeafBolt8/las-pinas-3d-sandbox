@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "regionId": "fixture-dev",
+  "name": "Las Piñas Dev Fixture (1 Chunk)",
+  "version": 1,
+  "origin": {
+    "originLat": 14.4328,
+    "originLon": 121.0085,
+    "baseElevationMeters": 12
+  },
+  "bounds": {
+    "minLat": 14.430554,
+    "maxLat": 14.435046,
+    "minLon": 121.006181,
+    "maxLon": 121.010819
+  },
+  "chunkSizeMeters": 500,
+  "gridCols": 1,
+  "gridRows": 1,
+  "chunks": [
+    {
+      "id": "c_0_0",
+      "gx": 0,
+      "gz": 0,
+      "minX": -250,
+      "maxX": 250,
+      "minZ": -250,
+      "maxZ": 250,
+      "files": {
+        "satellite": "chunks/c_0_0/satellite.jpg",
+        "elevation": "chunks/c_0_0/elevation.json",
+        "buildings": "chunks/c_0_0/buildings.json",
+        "vegetation": "chunks/c_0_0/vegetation.json",
+        "water": "chunks/c_0_0/water.json"
+      }
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "fixture-center",
+      "name": "Las Piñas Dev Fixture Center",
+      "lat": 14.4328,
+      "lon": 121.0085,
+      "altitudeMeters": 520,
+      "headingDeg": 0,
+      "pitchDeg": 55
+    }
+  ],
+  "generatedFrom": [
+    "scripts/generate-fixture.mjs"
+  ]
+}

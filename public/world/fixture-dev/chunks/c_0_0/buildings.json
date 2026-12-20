@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0.0",
+  "chunkId": "c_0_0",
+  "buildings": [
+    {
+      "id": "b_0001",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          -130,
+          -70
+        ],
+        [
+          -108,
+          -70
+        ],
+        [
+          -108,
+          -92
+        ],
+        [
+          -84,
+          -92
+        ],
+        [
+          -84,
+          -40
+        ],
+        [
+          -130,
+          -40
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6,
+      "baseElevationMeters": 5.2,
+      "roofRgb": [
+        178,
+        94,
+        74
+      ],
+      "wallRgb": [
+        232,
+        224,
+        206
+      ],
+      "wallRgbIndex": 0,
+      "roofPitchDeg": 28,
+      "source": "overture"
+    },
+    {
+      "id": "b_0002",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          -40,
+          62
+        ],
+        [
+          46,
+          62
+        ],
+        [
+          46,
+          86
+        ],
+        [
+          -40,
+          86
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 8.6,
+      "roofRgb": [
+        128,
+        126,
+        118
+      ],
+      "wallRgb": [
+        186,
+        122,
+        96
+      ],
+      "wallRgbIndex": 7,
+      "roofPitchDeg": 0,
+      "source": "osm"
+    }
+  ]
+}

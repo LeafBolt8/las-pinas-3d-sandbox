@@ -126,3 +126,14 @@ Only one pass port is active at a time. Start a server only on the port of the c
 - Gates 1–6 passed: zero app scaffold, Sections A–E present, zero placeholder markers, LF endings verified, 14 skills unchanged with zero `.tmp-*` artifacts, port `127.0.0.1:3001` returned `http=000`.
 - Baseline commit created on `main`: `chore(pass-0): lock architecture docs, schemas, and verified skill inventory`. Baseline commit SHA `d3cf748` recorded in `STATUS.md`.
 - Next pass: Pass 1 on `127.0.0.1:3001`, not started.
+
+### Pass 1 — COMPLETE (2026-12-20)
+
+- Scope: Vite + Three.js `r186+` scaffold, reversible projection, deterministic 1-chunk dev fixture, baseline terrain viewer and Manila Glass HUD. Server port `127.0.0.1:3001`, torn down after checks.
+- Installed with `npm`: `three@0.186.1`, Vite `8.4.4`, TypeScript, Vitest `5.1.2`, ESLint flat config, Playwright + Chromium. `npx playwright install chromium` installed Chrome for Testing 161 (chromium v1260) and headless shell.
+- Created root configs (`package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts`, `vitest.config.ts`, `eslint.config.js`, `playwright.config.ts`, `index.html`), `src/**`, `scripts/generate-fixture.mjs`, `public/favicon.ico`, `public/world/fixture-dev/**`, `tests/unit/**` and `tests/e2e/smoke.spec.ts`.
+- Fixture generator renders `satellite.jpg` in headless Chromium canvas and writes deterministic JSON for elevation (33 x 33, 0.5 m to 14.0 m), 2 buildings, 4 trees and 1 creek polygon, plus a valid 32 x 32 ICO favicon. All names under `public/` are lowercase.
+- First verification round had four failures: missing `vite/client` type reference for the CSS import, `document` global lint error in the fixture script, and two projection test failures (an over-tight check against the approximated doc value `107,807.4` and `-0` vs `+0` on the z axis). Fixed by adding `src/vite-env.d.ts`, a `/* global document */` comment, canonical zero normalization in `latLonToLocal`, and a formula-based assertion. No test was weakened or skipped.
+- Final gates: `tsc --noEmit` exit 0; `npm run lint` exit 0; `npm test` 25/25 passed; `npm run build` exit 0; `npm run test:e2e` 1/1 passed with telemetry `drawCalls=1`, `triangles=2048`, `activeChunks=["c_0_0"]`, `threeRevision="186"`, zero console and page errors; screenshot `test-results/pass1-fixture-terrain.png` visually reviewed and confirmed rendered; hex sweep clean; public lowercase clean; no temp artifacts; port `3001` returned `http=000`.
+- Commit message: `feat(pass-1): scaffold vite threejs viewer, geo projection, and fixture terrain`. No amend after commit.
+- Next pass: Pass 2 on `127.0.0.1:3002`, not started.

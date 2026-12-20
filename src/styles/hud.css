@@ -1,0 +1,127 @@
+/* Manila Glass HUD. All colors come from --hud-* tokens set by applyHudTheme(). */
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--hud-bg-surface);
+  color: var(--hud-text-primary);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.viewport-canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.hud-root {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hud-panel {
+  position: absolute;
+  padding: 14px 16px;
+  border: 1px solid var(--hud-border-subtle);
+  border-radius: 12px;
+  background: var(--hud-bg-surface);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--hud-bg-surface) 72%, transparent);
+}
+
+.hud-card {
+  top: 16px;
+  left: 16px;
+  max-width: 340px;
+  border-left: 3px solid var(--hud-accent-primary);
+}
+
+.hud-card__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--hud-text-primary);
+}
+
+.hud-world {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--hud-text-secondary);
+}
+
+.hud-status {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px;
+  padding: 3px 10px;
+  border: 1px solid var(--hud-border-subtle);
+  border-radius: 999px;
+  background: var(--hud-bg-control);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hud-text-secondary);
+}
+
+.hud-status[data-state="loading"] {
+  border-color: var(--hud-status-warn);
+  color: var(--hud-status-warn);
+}
+
+.hud-status[data-state="ready"] {
+  border-color: var(--hud-status-ok);
+  color: var(--hud-status-ok);
+}
+
+.hud-status[data-state="error"] {
+  border-color: var(--hud-status-error);
+  color: var(--hud-status-error);
+}
+
+.hud-telemetry {
+  left: 16px;
+  bottom: 16px;
+  min-width: 248px;
+  background: var(--hud-bg-elevated);
+}
+
+.hud-telemetry__title {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hud-text-muted);
+}
+
+.hud-telemetry__grid {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 4px 18px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.hud-telemetry__label {
+  color: var(--hud-text-muted);
+}
+
+.hud-telemetry__value {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--hud-text-primary);
+}

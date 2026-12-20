@@ -6,7 +6,7 @@
 | Repo | `C:\Projects\las-pinas-3d-sandbox` |
 | Platform | Windows 11, Git Bash, Node.js v24.22.0, npm 11.19.1, Git 2.56.0.windows.2, Python 3.14.8 |
 | Package managers | `npm` locked for the frontend viewer; `.venv` + `pip` for the Python baker |
-| Document status | Pass 0 complete |
+| Document status | Pass 1 complete |
 
 This document is the cold-start brain for Xavi, the architect. Read it fully before any pass. It defines the roadmap, the immutable invariants, the theme tokens, the schemas and the coordinate contract.
 
@@ -466,9 +466,37 @@ These tuples live in `baker/constants.py` and `src/lib/constants/theme.ts` as ty
 
 ---
 
-## Section E — Pass 0 Checkpoint Snapshot & Pass 1 Entry Conditions
+## Section E — Pass 1 Checkpoint Snapshot & Pass 2 Entry Conditions
 
-**Pass 0 status: COMPLETE.** Zero application code is on disk. Only `.gitattributes`, `.gitignore`, `ARCHITECTHANDOFF.md`, `HANDOFF.md`, `STATUS.md`, `PRD.md` and the Pre-Pass 0 skill files exist.
+**Pass 1 status: COMPLETE.** The Vite + Three.js `r186+` viewer scaffold, reversible projection, deterministic 1-chunk dev fixture and baseline terrain viewer are on disk and verified.
+
+**Pass 1 verified facts**
+
+- Three.js installed version: `0.186.1` (r186). Package manager: `npm` only, `package-lock.json` present, no pnpm/yarn/bun lockfile.
+- Tooling: Vite `8.4.4`, Vitest `5.1.2`, TypeScript strict (`strict`, `forceConsistentCasingInFileNames`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`), ESLint flat config with `@typescript-eslint/no-explicit-any: error`, Playwright Chromium on `127.0.0.1:3001`.
+- `src/lib/geo/projection.ts`: `metersPerDegLon`, `latLonToLocal`, `localToLatLon`, `chunkGridToLocalBounds`, `localToChunkGrid`. `+X = East`, `-Z = North`. Round-trip error on 10 Las Piñas points is below `1e-6` degrees.
+- `src/lib/constants/theme.ts` holds all 13 Manila Glass HUD tokens plus `SCENE_COLORS`; `applyHudTheme()` writes `--hud-*` custom properties onto `document.documentElement`. No raw hex color exists in `src/` outside `theme.ts`.
+- `src/lib/constants/world.ts` holds the locked constants (`METERS_PER_DEG_LAT = 111_320`, `PILOT_ORIGIN`, `CHUNK_SIZE_METERS = 500`, `PILOT_GRID_COLS = 3`, `PILOT_GRID_ROWS = 3`, `DEFAULT_WORLD_ID = "fixture-dev"`, `WORLD_ID_PATTERN`, `MAX_RENDERER_PIXEL_RATIO = 2`, `CAMERA_DEFAULTS`, `FIXTURE_DRAW_CALL_BUDGET = 10`, `PILOT_DRAW_CALL_BUDGET = 65`).
+- `src/types/world.ts` implements every locked Pass 0 interface plus `SandboxDebugHandle`.
+- Fixture under `public/world/fixture-dev/`: `manifest.json` and `chunks/c_0_0/{satellite.jpg,elevation.json,buildings.json,vegetation.json,water.json}` plus `public/favicon.ico`. All lowercase. Elevation is a `33 x 33` grid from `0.5 m` creek channel (north-west) to `14.0 m` ridge (south-east). Satellite is a deterministic `512 x 512` calibration tile with road, creek and N/E/S/W ticks.
+- Verification gates: `tsc --noEmit` exit 0; `eslint --max-warnings=0` exit 0; `vitest run` 25/25 passed; `npm run build` exit 0; Playwright smoke 1/1 passed with zero console errors, zero page errors, `drawCalls = 1`, `triangles = 2048`, `activeChunks = ["c_0_0"]`, `threeRevision = "186"`; screenshot `test-results/pass1-fixture-terrain.png` confirmed non-uniform rendered pixels (unique colors above 64).
+- Port `127.0.0.1:3001` returned `http=000` after the E2E run.
+
+**Pass 2 entry checklist (`127.0.0.1:3002`)**
+
+1. Xavi sign-off on Pass 1 in `STATUS.md`.
+2. Port `3002` verified free: `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3002` returns `http=000`.
+3. Read all 4 `.md` files and load the Pass 2 skills: `spec-driven-development`, `incremental-implementation`, `debugging-and-error-recovery`, `threejs-spatial-data`, `3dviz-pro-max`.
+4. Create the project-local `.venv/` with the Windows-friendly wheels: `Pillow`, `numpy`, `shapely`, `requests`, optional `duckdb`.
+5. Create `baker/` with `baker/constants.py`, the CLI `python -m baker.bake` per Section D.3, an injectable offline HTTP adapter and the atomic `.tmp.<pid>.<counter>` write with bounded Windows retry (`ATOMIC_RENAME_MAX_RETRIES = 5`).
+6. Write the offline `pytest` suite and pass it with zero network access.
+7. Live bake the `1.5 km x 1.5 km` pilot slice (`c_0_0`..`c_2_2`) into `/public/world/pilot/` with manifest, satellite, elevation, buildings, vegetation and water files per chunk.
+8. Confirm the viewer loads the pilot world with `?world=pilot` and keep Pass 1 checks green.
+9. Port `3002` torn down (`http=000`), Pass 2 committed on `main`.
+
+### Pass 0 snapshot (history)
+
+**Pass 0 status: COMPLETE.** Zero application code was on disk at Pass 0 sign-off. Only `.gitattributes`, `.gitignore`, `ARCHITECTHANDOFF.md`, `HANDOFF.md`, `STATUS.md`, `PRD.md` and the Pre-Pass 0 skill files existed.
 
 **Pass 0 verified facts**
 

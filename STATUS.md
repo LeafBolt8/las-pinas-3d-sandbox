@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Current pass | Pass 0 COMPLETE |
-| Next pass | Pass 1 NOT STARTED (`127.0.0.1:3001`) |
+| Current pass | Pass 1 COMPLETE |
+| Next pass | Pass 2 NOT STARTED (`127.0.0.1:3002`) |
 | Package manager | `npm` (viewer) + `.venv` pip (baker) |
 | Repository root | `C:\Projects\las-pinas-3d-sandbox` |
 | Last updated | 2026-12-20 |
@@ -26,8 +26,8 @@
 |---|---|---|---|---|
 | Pre-Pass 0 | COMPLETE | 2026-12-20 | — | Workspace created, Git `main` with LF, 14 skills installed and verified in both `.agents/skills` and `.claude/skills` |
 | Pass 0 | COMPLETE | 2026-12-20 | — | Six docs/config files created; Gates 1–6 passed; baseline commit on `main` |
-| Pass 1 | NOT STARTED | — | `3001` | Pending Xavi sign-off on Pass 0 |
-| Pass 2 | NOT STARTED | — | `3002` | Pending Pass 1 sign-off |
+| Pass 1 | COMPLETE | 2026-12-20 | `3001` | Vite + Three.js 0.186.1 scaffold, projection, fixture chunk, baseline terrain + HUD; all gates green; port torn down |
+| Pass 2 | NOT STARTED | — | `3002` | Pending Xavi sign-off on Pass 1 |
 | Pass 3 | NOT STARTED | — | `3003` | Pending Pass 2 sign-off |
 | Pass 4 | NOT STARTED | — | `3004` | Pending Pass 3 sign-off |
 | Pass 5 | NOT STARTED | — | `3005` | Pending Pass 4 sign-off |
@@ -49,3 +49,30 @@ Recorded from verifier runs on 2026-12-20 in `/c/Projects/las-pinas-3d-sandbox`.
 | Scope | `.agents/**`, `.claude/**`, `skills-lock.json` untouched by Pass 0 edits | Confirmed |
 
 Pass 0 is signed off for commit. Pass 1 is locked until Xavi signs off.
+
+## Section 4 — Pass 1 Verification Evidence
+
+Recorded from verifier runs on 2026-12-20 in `/c/Projects/las-pinas-3d-sandbox`.
+
+| Gate | Check | Result |
+|---|---|---|
+| Gate 1 | Three.js version `>= 0.186.0`; npm lockfile hygiene | `0.186.1`; `package-lock.json` present; `LOCKFILE_HYGIENE_OK` |
+| Gate 2 | `npx tsc --noEmit` | exit 0 |
+| Gate 2 | `npm run lint` (`eslint --max-warnings=0`) | exit 0 |
+| Gate 2 | `npm test` (`vitest run`) | 3 files, 25/25 tests passed, exit 0 |
+| Gate 2 | `npm run build` (`tsc --noEmit && vite build`) | exit 0; `dist/index.html` + CSS + JS emitted (Vite 8.4.4) |
+| Gate 3 | `npm run test:e2e` (Playwright Chromium, `127.0.0.1:3001`) | 1/1 passed, exit 0; zero console errors; zero page errors; `drawCalls=1`, `triangles=2048`, `activeChunks=["c_0_0"]`, `threeRevision="186"`; screenshot `test-results/pass1-fixture-terrain.png` decoded and confirmed non-uniform rendered pixels |
+| Gate 4 | Raw hex sweep in `src/` outside `theme.ts` | `HEX_SWEEP_CLEAN` |
+| Gate 4 | Lowercase `public/**` | `BAD_PUBLIC_CASE: []`, exit 0 |
+| Gate 4 | Temp artifacts `.tmp-*` / `*.tmp.*` | none found |
+| Gate 5 | Port `127.0.0.1:3001` teardown | `http=000` |
+| Commit | Baseline commit on `main`, message `feat(pass-1): scaffold vite threejs viewer, geo projection, and fixture terrain` | Created; see `git log -n 2 --oneline` |
+
+Pass 1 is complete and ready for Xavi sign-off. Pass 2 is locked until sign-off.
+
+### Pass 1 fixes during verification
+
+- Added `src/vite-env.d.ts` (`vite/client` reference) so the CSS side-effect import typechecks.
+- Added `/* global document */` to `scripts/generate-fixture.mjs` because `drawSatelliteTile` runs inside the browser page.
+- Normalized `-0` to `+0` in `latLonToLocal` for canonical on-axis results.
+- Projection scale test now checks the `cos(lat)` formula (`107,806.81 m/deg`) and stays within 1 m of the approximated document value.

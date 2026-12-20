@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "chunkId": "c_0_0",
+  "trees": [
+    {
+      "id": "t_0001",
+      "kind": "tropical_broadleaf",
+      "x": 64,
+      "z": -84,
+      "elevationMeters": 6.4,
+      "heightMeters": 9.5,
+      "canopyRadiusMeters": 4.2,
+      "rotationDeg": 15,
+      "rgb": [
+        64,
+        112,
+        56
+      ]
+    },
+    {
+      "id": "t_0002",
+      "kind": "palm",
+      "x": -32,
+      "z": 38,
+      "elevationMeters": 5.1,
+      "heightMeters": 8.2,
+      "canopyRadiusMeters": 2.8,
+      "rotationDeg": 80,
+      "rgb": [
+        88,
+        128,
+        62
+      ]
+    },
+    {
+      "id": "t_0003",
+      "kind": "mangrove_cluster",
+      "x": 22,
+      "z": 148,
+      "elevationMeters": 1.6,
+      "heightMeters": 5.5,
+      "canopyRadiusMeters": 3.6,
+      "rotationDeg": 200,
+      "rgb": [
+        52,
+        98,
+        68
+      ]
+    },
+    {
+      "id": "t_0004",
+      "kind": "tropical_broadleaf",
+      "x": -150,
+      "z": -140,
+      "elevationMeters": 3.9,
+      "heightMeters": 10.4,
+      "canopyRadiusMeters": 4.8,
+      "rotationDeg": 305,
+      "rgb": [
+        70,
+        116,
+        52
+      ]
+    }
+  ]
+}
