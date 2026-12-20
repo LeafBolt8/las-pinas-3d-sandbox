@@ -1,0 +1,33 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Python baker environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Bake cache, test output and coverage
+.bake-cache/
+playwright-report/
+test-results/
+coverage/
+
+# Temporary and atomic-write artifacts
+.tmp-*
+*.tmp.*
+
+# Local secrets and environment files
+.env
+.env.local
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Baker download cache inside public world data.
+# /public/world/ itself and baked pilot chunks stay tracked.
+/public/world/.cache/
+
+# Explicitly NOT ignored: .agents/, .claude/, skills-lock.json
