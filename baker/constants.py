@@ -69,7 +69,20 @@ OVERPASS_TIMEOUT_SECONDS = 60
 
 # Optional Overture Maps GeoParquet path through duckdb.
 OVERTURE_STAC_CATALOG_URL = "https://stac.overturemaps.org/catalog.json"
+OVERTURE_S3_BUILDING_TEMPLATE = (
+    "s3://overturemaps-us-west-2/release/{release}/theme=buildings/type=building/*.parquet"
+)
+OVERTURE_AZURE_BUILDING_TEMPLATE = (
+    "https://overturemapswestus2.blob.core.windows.net/release/{release}/"
+    "theme=buildings/type=building/*.parquet"
+)
+OVERTURE_S3_REGION = "us-west-2"
+OVERTURE_BBOX_CACHE_DECIMALS = 6
 OVERTURE_IOU_THRESHOLD = 0.25
+OVERTURE_ROOF_SHAPE_MAP = {
+    "gabled": "gabled",
+    "hipped": "hipped",
+}
 
 # ---------------------------------------------------------------------------
 # Elevation

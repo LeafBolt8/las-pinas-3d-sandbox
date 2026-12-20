@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Current pass | Pass 2 COMPLETE |
-| Next pass | Pass 3 NOT STARTED (`127.0.0.1:3003`) |
+| Current pass | Pass 2.1 COMPLETE |
+| Next pass | Pass 3 NOT STARTED (`127.0.0.1:3004`) |
 | Package manager | `npm` (viewer) + `.venv` pip (baker) |
 | Repository root | `C:\Projects\las-pinas-3d-sandbox` |
 | Last updated | 2026-12-20 |
@@ -15,10 +15,11 @@
 | Pass 0 | — | Documentation, coordinate contract, schemas, roadmap | `.gitattributes`, `.gitignore`, `ARCHITECTHANDOFF.md`, `HANDOFF.md`, `STATUS.md`, `PRD.md` | Zero app scaffold; Sections A–E present; zero placeholders; LF endings; 14 skills unchanged; port `3001` `http=000`; baseline commit |
 | Pass 1 | `3001` | Scaffold, reversible projection, baseline viewer | Vite + strict TS + Three.js `r186+` + Vitest + Playwright + ESLint; `projection.ts`; `theme.ts`; `world.ts`; `src/types/world.ts`; `/public/world/fixture-dev/`; baseline terrain mesh + corner HUD | `tsc`, `vitest`, `eslint --max-warnings=0`, `build`, Playwright smoke green; zero console errors; port teardown `http=000` |
 | Pass 2 | `3002` | Local Python Geospatial Baker | `baker/` in `.venv`; injectable offline HTTP adapter; offline `pytest`; live bake of `3 × 3` Las Piñas pilot slice into `/public/world/pilot/` | Offline `pytest` green; pilot bake green; manifest + 9 chunk folders present; port teardown `http=000` |
-| Pass 3 | `3003` | Procedural building engine & facade atlas | Chunk-merged `BufferGeometry` (`<= 3` draws/chunk); concave polygons with holes; 4 archetypes; pitched + flat satellite roofs; facade atlas; AO; foundation skirts | All 4 archetypes render; building draw calls within budget; `tsc`/`vitest`/`eslint`/`build` green; port teardown `http=000` |
-| Pass 4 | `3004` | Vegetation instancing, water & atmosphere | 3 tree `InstancedMesh` kinds; animated water shader; sky dome; sun + shadows; Time-of-Day slider and presets; `FogExp2`; `ACESFilmicToneMapping` | Trees instanced; water animates; presets change lighting; total draw calls `<= 65`; checks green; port teardown `http=000` |
-| Pass 5 | `3005` | Dual camera controls, complete HUD & visual alignment | Orbit `MapControls` + `FreeFlyController`; 4 landmark presets; layer toggles; telemetry drawer; `start-las-pinas-sandbox.bat`; Playwright top-down + 45° screenshots | Visual alignment confirmed by Xavi; zero console errors; telemetry live; `.bat` works; all checks green; port teardown `http=000` |
-| Pass 6 | `3006` | Full Las Piñas City streaming (unlocked after Pass 5 sign-off) | ~33 km² dynamic chunk streamer with LRU GPU disposal; CAVITEX/river bridges; streetlamps; rooftop HVAC/water tanks; night glowing windows | Draw calls and GPU memory bounded; LRU disposal verified; checks green; port teardown `http=000` |
+| Pass 2.1 | `3003` | Decimal patch: direct Overture Maps GeoParquet S3/Azure fetch via DuckDB + pilot re-bake | Direct anonymous S3/Azure GeoParquet fetch through DuckDB `httpfs`/`spatial` with `bbox` pushdown and `.bake-cache/` per-bbox cache; WKB concave/hole footprint parsing; OSM-primary IoU merge; re-baked pilot world | Red-before-green offline test; offline `pytest` green; pilot re-bake merged Overture + OSM with `maxSeamDiffM = 0.0` and compact size; all viewer checks green; port teardown `http=000` |
+| Pass 3 | `3004` | Procedural building engine & facade atlas | Chunk-merged `BufferGeometry` (`<= 3` draws/chunk); concave polygons with holes; 4 archetypes; pitched + flat satellite roofs; facade atlas; AO; foundation skirts | All 4 archetypes render; building draw calls within budget; `tsc`/`vitest`/`eslint`/`build` green; port teardown `http=000` |
+| Pass 4 | `3005` | Vegetation instancing, water & atmosphere | 3 tree `InstancedMesh` kinds; animated water shader; sky dome; sun + shadows; Time-of-Day slider and presets; `FogExp2`; `ACESFilmicToneMapping` | Trees instanced; water animates; presets change lighting; total draw calls `<= 65`; checks green; port teardown `http=000` |
+| Pass 5 | `3006` | Dual camera controls, complete HUD & visual alignment | Orbit `MapControls` + `FreeFlyController`; 4 landmark presets; layer toggles; telemetry drawer; `start-las-pinas-sandbox.bat`; Playwright top-down + 45° screenshots | Visual alignment confirmed by Xavi; zero console errors; telemetry live; `.bat` works; all checks green; port teardown `http=000` |
+| Pass 6 | `3007` | Full Las Piñas City streaming (unlocked after Pass 5 sign-off) | ~33 km² dynamic chunk streamer with LRU GPU disposal; CAVITEX/river bridges; streetlamps; rooftop HVAC/water tanks; night glowing windows | Draw calls and GPU memory bounded; LRU disposal verified; checks green; port teardown `http=000` |
 
 ## Section 2 — Pass Log
 
@@ -28,10 +29,11 @@
 | Pass 0 | COMPLETE | 2026-12-20 | — | Six docs/config files created; Gates 1–6 passed; baseline commit on `main` |
 | Pass 1 | COMPLETE | 2026-12-20 | `3001` | Vite + Three.js 0.186.1 scaffold, projection, fixture chunk, baseline terrain + HUD; all gates green; port torn down |
 | Pass 2 | COMPLETE | 2026-12-20 | `3002` | Python baker in `.venv`, offline pytest 35/35, live 9-chunk pilot bake, multi-chunk viewer; all gates green; port torn down |
-| Pass 3 | NOT STARTED | — | `3003` | Pending Xavi sign-off on Pass 2 |
-| Pass 4 | NOT STARTED | — | `3004` | Pending Pass 3 sign-off |
-| Pass 5 | NOT STARTED | — | `3005` | Pending Pass 4 sign-off |
-| Pass 6 | NOT STARTED | — | `3006` | Pending Pass 5 sign-off |
+| Pass 2.1 | COMPLETE | 2026-12-20 | `3003` | Decimal patch: direct Overture GeoParquet S3 fetch via DuckDB; offline pytest 40/40; pilot re-bake `1687 -> 5342` buildings (`overture(2026-12-16.0)+osm-overpass`, `7.26 MB`, `maxSeamDiffM = 0.0`); port torn down |
+| Pass 3 | NOT STARTED | — | `3004` | Pending Xavi sign-off on Pass 2.1 |
+| Pass 4 | NOT STARTED | — | `3005` | Pending Pass 3 sign-off |
+| Pass 5 | NOT STARTED | — | `3006` | Pending Pass 4 sign-off |
+| Pass 6 | NOT STARTED | — | `3007` | Pending Pass 5 sign-off |
 
 ## Section 3 — Pass 0 Verification Evidence
 
@@ -107,3 +109,33 @@ Pass 2 is complete and ready for Xavi sign-off. Pass 3 is locked until sign-off.
 - `detect_canopy_from_raster` returned every cell of a flat plateau; now keeps only the first cell of each equal-value plateau.
 - Offline fixture and test expectations: centroid-on-boundary building moved inside its chunk, geo axis tolerance relaxed to `rel_tol=1e-9`, seam test lower bound aligned with the 5th-percentile datum, fixture strip building resized to stay `commercial_strip`, lowercase check applied to relative paths, tree-cap checkerboard enlarged to 1024 px.
 - `HTTP_TIMEOUT_SECONDS` raised to `90` and `HTTP_MAX_RETRIES` set to `2` after a live Overpass probe with the polite `User-Agent` confirmed reachability.
+
+## Section 6 — Pass 2.1 Verification Evidence
+
+Recorded from verifier runs on 2026-12-20 in `/c/Projects/las-pinas-3d-sandbox`. The Pass 2 COMPLETE row above is unchanged and remains complete.
+
+| Gate | Check | Result |
+|---|---|---|
+| Red-before-green | `./.venv/Scripts/python.exe -m pytest baker/tests/test_overture_stac.py -v` before any baker change | `ImportError: cannot import name 'parse_overture_rows'`, 1 error, exit 2 |
+| Gate 1 | `./.venv/Scripts/python.exe -m pytest baker/tests -v` (offline) | 40/40 passed, exit 0 (35 existing + 5 new Overture STAC tests) |
+| Gate 2 | Pilot audit (`public/world/pilot/` manifest, chunk files, size, elevation, seam, counts) | 9 chunks, `7.26 MB`, elevation `-7.23..23.75 m`, `maxSeamDiffM = 0.0`, `5342` buildings (`residential_house 4791`, `commercial_strip 527`, `commercial_large 14`, `midrise_condo 10`), `2572` trees (`tropical_broadleaf 1968`, `palm 480`, `mangrove_cluster 124`), `20` water polygons |
+| Gate 2 | Pilot bake CLI (`--force`) exit code and building source | exit `0`; `buildingSource = "overture(2026-12-16.0)+osm-overpass"`; `overtureParsed = 5463`, `osmParsed = 1747`, `merged = 5465`; cache `.bake-cache/overture_2026-12-16.0_3c3db0a246ed7db2.json` |
+| Gate 3 | `npx tsc --noEmit` | exit 0 |
+| Gate 3 | `npm run lint` (`eslint --max-warnings=0`) | exit 0 |
+| Gate 3 | `npm test` (`vitest run`) | 3 files, 26/26 tests passed, exit 0 |
+| Gate 3 | `npm run build` (`tsc --noEmit && vite build`) | exit 0; `dist/index.html` + CSS + JS emitted |
+| Gate 4 | `npm run test:e2e` (Playwright Chromium, `127.0.0.1:3003`) | 2/2 passed, exit 0; fixture: `drawCalls=1`, `triangles=2048`, `activeChunks=["c_0_0"]`; pilot: `drawCalls=9`, `triangles=18432`, all 9 chunks active, `1002` unique screenshot colors, zero console/page errors |
+| Gate 5 | Raw hex sweep in `src/` outside `theme.ts` | `HEX_SWEEP_CLEAN` |
+| Gate 5 | Lowercase `public/**` | `BAD_PUBLIC_CASE: []`, exit 0; 46 pilot files, all lowercase |
+| Gate 5 | Temp artifacts `.tmp-*` / `*.tmp.*` | none found |
+| Gate 5 | Lockfile hygiene | `LOCKFILE_HYGIENE_OK` (`package-lock.json` only) |
+| Gate 6 | Ports `127.0.0.1:3001`, `3002`, `3003` teardown | `http=000` / `http=000` / `http=000` |
+| Commit | Commit on `main`, message `feat(pass-2.1): add direct overture geoparquet s3 fetch via duckdb and rebake las pinas pilot` | Created; see `git log -n 4 --oneline` |
+
+Pass 2.1 is complete and ready for Xavi sign-off. Pass 3 is locked until sign-off and moves to `127.0.0.1:3004`.
+
+### Pass 2.1 notes during verification
+
+- The Gate 2 audit snippet in the pass prompt read `el["heights"]`; the locked elevation schema key is `heightsMeters`, so the audit was run with `el["heightsMeters"]`.
+- The first Overture fetch returned `5467` rows from S3 in about 71 seconds; parsing dropped 4 rows that failed WKB polygon parsing, giving `overtureParsed = 5463`.
+- `parse_overture_rows` sorts features by `source_id` for deterministic output; the new test selects features by `source_id` prefix instead of list index.

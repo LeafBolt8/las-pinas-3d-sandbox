@@ -205,12 +205,12 @@
     "esri-world-imagery",
     "aws-terrarium",
     "osm-overpass",
-    "buildings-source:osm-overpass(skipped:overture-parquet-not-found)",
+    "buildings-source:overture(2026-12-16.0)+osm-overpass",
     "baker/bake.py"
   ],
   "metadata": {
-    "buildingSource": "osm-overpass(skipped:overture-parquet-not-found)",
-    "overtureStatus": "osm-overpass(skipped:overture-parquet-not-found)",
+    "buildingSource": "overture(2026-12-16.0)+osm-overpass",
+    "overtureStatus": "overture(2026-12-16.0)+osm-overpass",
     "imagerySource": "esri-world-imagery",
     "elevationSource": "aws-terrarium",
     "vegetationSource": "satellite-excess-green",

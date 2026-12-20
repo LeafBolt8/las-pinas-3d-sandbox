@@ -109,6 +109,36 @@
     },
     {
       "id": "t_0008",
+      "kind": "tropical_broadleaf",
+      "x": -142.33,
+      "z": 256.79,
+      "elevationMeters": 3.84,
+      "heightMeters": 14.45,
+      "canopyRadiusMeters": 5.67,
+      "rotationDeg": 296.0,
+      "rgb": [
+        134,
+        149,
+        128
+      ]
+    },
+    {
+      "id": "t_0009",
+      "kind": "tropical_broadleaf",
+      "x": -164.22,
+      "z": 257.58,
+      "elevationMeters": 3.49,
+      "heightMeters": 6.48,
+      "canopyRadiusMeters": 2.53,
+      "rotationDeg": 329.0,
+      "rgb": [
+        43,
+        89,
+        49
+      ]
+    },
+    {
+      "id": "t_0010",
       "kind": "palm",
       "x": 105.57,
       "z": 257.58,
@@ -123,7 +153,22 @@
       ]
     },
     {
-      "id": "t_0009",
+      "id": "t_0011",
+      "kind": "tropical_broadleaf",
+      "x": -82.76,
+      "z": 258.23,
+      "elevationMeters": 7.3,
+      "heightMeters": 15.37,
+      "canopyRadiusMeters": 6.21,
+      "rotationDeg": 297.0,
+      "rgb": [
+        35,
+        83,
+        35
+      ]
+    },
+    {
+      "id": "t_0012",
       "kind": "palm",
       "x": 230.69,
       "z": 263.44,
@@ -138,7 +183,7 @@
       ]
     },
     {
-      "id": "t_0010",
+      "id": "t_0013",
       "kind": "tropical_broadleaf",
       "x": -2.35,
       "z": 264.61,
@@ -153,7 +198,7 @@
       ]
     },
     {
-      "id": "t_0011",
+      "id": "t_0014",
       "kind": "tropical_broadleaf",
       "x": -35.19,
       "z": 265.4,
@@ -168,37 +213,37 @@
       ]
     },
     {
-      "id": "t_0012",
-      "kind": "tropical_broadleaf",
-      "x": -97.3,
-      "z": 267.7,
-      "elevationMeters": 6.19,
-      "heightMeters": 15.85,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 6.0,
+      "id": "t_0015",
+      "kind": "palm",
+      "x": -132.94,
+      "z": 269.31,
+      "elevationMeters": 5.3,
+      "heightMeters": 10.25,
+      "canopyRadiusMeters": 1.8,
+      "rotationDeg": 313.0,
       "rgb": [
-        60,
-        93,
+        69,
+        78,
+        63
+      ]
+    },
+    {
+      "id": "t_0016",
+      "kind": "tropical_broadleaf",
+      "x": 115.35,
+      "z": 269.31,
+      "elevationMeters": 7.7,
+      "heightMeters": 11.98,
+      "canopyRadiusMeters": 5.07,
+      "rotationDeg": 306.0,
+      "rgb": [
+        81,
+        97,
         75
       ]
     },
     {
-      "id": "t_0013",
-      "kind": "tropical_broadleaf",
-      "x": -39.1,
-      "z": 269.31,
-      "elevationMeters": 8.58,
-      "heightMeters": 6.46,
-      "canopyRadiusMeters": 2.53,
-      "rotationDeg": 189.0,
-      "rgb": [
-        44,
-        67,
-        36
-      ]
-    },
-    {
-      "id": "t_0014",
+      "id": "t_0017",
       "kind": "palm",
       "x": 241.77,
       "z": 269.31,
@@ -213,67 +258,67 @@
       ]
     },
     {
-      "id": "t_0015",
-      "kind": "tropical_broadleaf",
-      "x": 114.96,
-      "z": 270.09,
-      "elevationMeters": 7.73,
-      "heightMeters": 15.11,
-      "canopyRadiusMeters": 5.67,
-      "rotationDeg": 349.0,
-      "rgb": [
-        63,
-        86,
-        57
-      ]
-    },
-    {
-      "id": "t_0016",
-      "kind": "palm",
-      "x": 93.41,
-      "z": 273.65,
-      "elevationMeters": 7.61,
-      "heightMeters": 9.29,
-      "canopyRadiusMeters": 3.2,
-      "rotationDeg": 8.0,
-      "rgb": [
-        48,
-        74,
-        40
-      ]
-    },
-    {
-      "id": "t_0017",
-      "kind": "tropical_broadleaf",
-      "x": -78.2,
-      "z": 275.17,
-      "elevationMeters": 7.24,
-      "heightMeters": 9.78,
-      "canopyRadiusMeters": 3.58,
-      "rotationDeg": 210.0,
-      "rgb": [
-        60,
-        66,
-        56
-      ]
-    },
-    {
       "id": "t_0018",
-      "kind": "palm",
-      "x": 62.56,
-      "z": 281.04,
-      "elevationMeters": 8.5,
-      "heightMeters": 10.64,
-      "canopyRadiusMeters": 1.8,
-      "rotationDeg": 158.0,
+      "kind": "tropical_broadleaf",
+      "x": -103.96,
+      "z": 271.84,
+      "elevationMeters": 6.27,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 132.0,
       "rgb": [
-        83,
-        91,
-        84
+        38,
+        71,
+        65
       ]
     },
     {
       "id": "t_0019",
+      "kind": "tropical_broadleaf",
+      "x": 93.84,
+      "z": 273.22,
+      "elevationMeters": 7.59,
+      "heightMeters": 15.89,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 173.0,
+      "rgb": [
+        49,
+        74,
+        41
+      ]
+    },
+    {
+      "id": "t_0020",
+      "kind": "tropical_broadleaf",
+      "x": -162.92,
+      "z": 275.82,
+      "elevationMeters": 4.73,
+      "heightMeters": 15.47,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 333.0,
+      "rgb": [
+        45,
+        102,
+        44
+      ]
+    },
+    {
+      "id": "t_0021",
+      "kind": "tropical_broadleaf",
+      "x": 172.15,
+      "z": 278.26,
+      "elevationMeters": 10.0,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 24.0,
+      "rgb": [
+        54,
+        86,
+        47
+      ]
+    },
+    {
+      "id": "t_0022",
       "kind": "palm",
       "x": 234.6,
       "z": 281.04,
@@ -288,7 +333,22 @@
       ]
     },
     {
-      "id": "t_0020",
+      "id": "t_0023",
+      "kind": "palm",
+      "x": -136.85,
+      "z": 282.84,
+      "elevationMeters": 5.84,
+      "heightMeters": 8.6,
+      "canopyRadiusMeters": 3.2,
+      "rotationDeg": 189.0,
+      "rgb": [
+        42,
+        86,
+        31
+      ]
+    },
+    {
+      "id": "t_0024",
       "kind": "palm",
       "x": 220.92,
       "z": 284.95,
@@ -303,7 +363,7 @@
       ]
     },
     {
-      "id": "t_0021",
+      "id": "t_0025",
       "kind": "tropical_broadleaf",
       "x": -175.95,
       "z": 286.9,
@@ -318,37 +378,7 @@
       ]
     },
     {
-      "id": "t_0022",
-      "kind": "tropical_broadleaf",
-      "x": -145.91,
-      "z": 288.24,
-      "elevationMeters": 5.64,
-      "heightMeters": 16.0,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 31.0,
-      "rgb": [
-        43,
-        80,
-        49
-      ]
-    },
-    {
-      "id": "t_0023",
-      "kind": "tropical_broadleaf",
-      "x": -86.02,
-      "z": 288.86,
-      "elevationMeters": 7.43,
-      "heightMeters": 7.78,
-      "canopyRadiusMeters": 2.53,
-      "rotationDeg": 107.0,
-      "rgb": [
-        130,
-        140,
-        121
-      ]
-    },
-    {
-      "id": "t_0024",
+      "id": "t_0026",
       "kind": "tropical_broadleaf",
       "x": 62.56,
       "z": 288.86,
@@ -363,7 +393,37 @@
       ]
     },
     {
-      "id": "t_0025",
+      "id": "t_0027",
+      "kind": "tropical_broadleaf",
+      "x": 140.16,
+      "z": 290.36,
+      "elevationMeters": 9.84,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 149.0,
+      "rgb": [
+        114,
+        122,
+        104
+      ]
+    },
+    {
+      "id": "t_0028",
+      "kind": "tropical_broadleaf",
+      "x": -7.43,
+      "z": 291.59,
+      "elevationMeters": 7.42,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 159.0,
+      "rgb": [
+        44,
+        81,
+        36
+      ]
+    },
+    {
+      "id": "t_0029",
       "kind": "tropical_broadleaf",
       "x": -82.11,
       "z": 292.77,
@@ -378,37 +438,37 @@
       ]
     },
     {
-      "id": "t_0026",
+      "id": "t_0030",
       "kind": "tropical_broadleaf",
-      "x": -29.33,
+      "x": -31.28,
       "z": 292.77,
       "elevationMeters": 7.36,
-      "heightMeters": 10.19,
-      "canopyRadiusMeters": 3.58,
-      "rotationDeg": 139.0,
+      "heightMeters": 7.87,
+      "canopyRadiusMeters": 2.53,
+      "rotationDeg": 138.0,
       "rgb": [
-        59,
-        77,
-        47
+        44,
+        51,
+        41
       ]
     },
     {
-      "id": "t_0027",
+      "id": "t_0031",
       "kind": "tropical_broadleaf",
-      "x": -5.03,
+      "x": 35.19,
       "z": 292.77,
-      "elevationMeters": 7.36,
-      "heightMeters": 16.0,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 321.0,
+      "elevationMeters": 8.95,
+      "heightMeters": 7.06,
+      "canopyRadiusMeters": 2.53,
+      "rotationDeg": 7.0,
       "rgb": [
-        43,
-        76,
-        43
+        50,
+        72,
+        29
       ]
     },
     {
-      "id": "t_0028",
+      "id": "t_0032",
       "kind": "tropical_broadleaf",
       "x": 103.83,
       "z": 293.2,
@@ -423,7 +483,22 @@
       ]
     },
     {
-      "id": "t_0029",
+      "id": "t_0033",
+      "kind": "tropical_broadleaf",
+      "x": -162.66,
+      "z": 293.55,
+      "elevationMeters": 5.23,
+      "heightMeters": 13.6,
+      "canopyRadiusMeters": 5.67,
+      "rotationDeg": 289.0,
+      "rgb": [
+        38,
+        100,
+        33
+      ]
+    },
+    {
+      "id": "t_0034",
       "kind": "tropical_broadleaf",
       "x": 233.74,
       "z": 293.64,
@@ -438,22 +513,7 @@
       ]
     },
     {
-      "id": "t_0030",
-      "kind": "palm",
-      "x": -175.98,
-      "z": 294.75,
-      "elevationMeters": 5.09,
-      "heightMeters": 10.09,
-      "canopyRadiusMeters": 3.2,
-      "rotationDeg": 152.0,
-      "rgb": [
-        169,
-        89,
-        71
-      ]
-    },
-    {
-      "id": "t_0031",
+      "id": "t_0035",
       "kind": "tropical_broadleaf",
       "x": 248.29,
       "z": 295.37,
@@ -468,7 +528,7 @@
       ]
     },
     {
-      "id": "t_0032",
+      "id": "t_0036",
       "kind": "palm",
       "x": -56.7,
       "z": 296.68,
@@ -483,7 +543,37 @@
       ]
     },
     {
-      "id": "t_0033",
+      "id": "t_0037",
+      "kind": "tropical_broadleaf",
+      "x": 3.91,
+      "z": 296.68,
+      "elevationMeters": 7.15,
+      "heightMeters": 7.16,
+      "canopyRadiusMeters": 2.53,
+      "rotationDeg": 323.0,
+      "rgb": [
+        86,
+        101,
+        90
+      ]
+    },
+    {
+      "id": "t_0038",
+      "kind": "tropical_broadleaf",
+      "x": 39.1,
+      "z": 296.68,
+      "elevationMeters": 9.19,
+      "heightMeters": 6.77,
+      "canopyRadiusMeters": 2.53,
+      "rotationDeg": 25.0,
+      "rgb": [
+        59,
+        84,
+        56
+      ]
+    },
+    {
+      "id": "t_0039",
       "kind": "mangrove_cluster",
       "x": -232.04,
       "z": 297.2,
@@ -498,22 +588,7 @@
       ]
     },
     {
-      "id": "t_0034",
-      "kind": "tropical_broadleaf",
-      "x": 170.63,
-      "z": 297.77,
-      "elevationMeters": 9.38,
-      "heightMeters": 16.0,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 42.0,
-      "rgb": [
-        90,
-        82,
-        65
-      ]
-    },
-    {
-      "id": "t_0035",
+      "id": "t_0040",
       "kind": "tropical_broadleaf",
       "x": 117.95,
       "z": 299.93,
@@ -528,7 +603,7 @@
       ]
     },
     {
-      "id": "t_0036",
+      "id": "t_0041",
       "kind": "tropical_broadleaf",
       "x": -99.71,
       "z": 300.59,
@@ -543,7 +618,7 @@
       ]
     },
     {
-      "id": "t_0037",
+      "id": "t_0042",
       "kind": "tropical_broadleaf",
       "x": -74.29,
       "z": 300.59,
@@ -558,7 +633,7 @@
       ]
     },
     {
-      "id": "t_0038",
+      "id": "t_0043",
       "kind": "tropical_broadleaf",
       "x": -66.47,
       "z": 300.59,
@@ -573,22 +648,22 @@
       ]
     },
     {
-      "id": "t_0039",
+      "id": "t_0044",
       "kind": "tropical_broadleaf",
-      "x": 27.82,
-      "z": 301.64,
-      "elevationMeters": 8.15,
-      "heightMeters": 15.56,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 304.0,
+      "x": 11.73,
+      "z": 300.59,
+      "elevationMeters": 7.03,
+      "heightMeters": 11.12,
+      "canopyRadiusMeters": 4.39,
+      "rotationDeg": 214.0,
       "rgb": [
-        33,
-        57,
-        30
+        77,
+        87,
+        71
       ]
     },
     {
-      "id": "t_0040",
+      "id": "t_0045",
       "kind": "mangrove_cluster",
       "x": -199.41,
       "z": 302.54,
@@ -603,7 +678,37 @@
       ]
     },
     {
-      "id": "t_0041",
+      "id": "t_0046",
+      "kind": "tropical_broadleaf",
+      "x": 157.71,
+      "z": 303.19,
+      "elevationMeters": 9.31,
+      "heightMeters": 10.8,
+      "canopyRadiusMeters": 4.39,
+      "rotationDeg": 50.0,
+      "rgb": [
+        68,
+        86,
+        75
+      ]
+    },
+    {
+      "id": "t_0047",
+      "kind": "palm",
+      "x": -156.4,
+      "z": 304.5,
+      "elevationMeters": 5.68,
+      "heightMeters": 8.13,
+      "canopyRadiusMeters": 1.8,
+      "rotationDeg": 193.0,
+      "rgb": [
+        91,
+        67,
+        58
+      ]
+    },
+    {
+      "id": "t_0048",
       "kind": "tropical_broadleaf",
       "x": 105.57,
       "z": 304.5,
@@ -618,22 +723,22 @@
       ]
     },
     {
-      "id": "t_0042",
-      "kind": "palm",
-      "x": 207.23,
-      "z": 304.5,
-      "elevationMeters": 10.48,
-      "heightMeters": 9.07,
-      "canopyRadiusMeters": 1.8,
-      "rotationDeg": 171.0,
+      "id": "t_0049",
+      "kind": "tropical_broadleaf",
+      "x": -130.6,
+      "z": 305.8,
+      "elevationMeters": 7.07,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 77.0,
       "rgb": [
-        35,
-        64,
-        28
+        42,
+        54,
+        29
       ]
     },
     {
-      "id": "t_0043",
+      "id": "t_0050",
       "kind": "tropical_broadleaf",
       "x": 83.55,
       "z": 305.94,
@@ -648,7 +753,7 @@
       ]
     },
     {
-      "id": "t_0044",
+      "id": "t_0051",
       "kind": "mangrove_cluster",
       "x": -203.32,
       "z": 308.41,
@@ -663,7 +768,22 @@
       ]
     },
     {
-      "id": "t_0045",
+      "id": "t_0052",
+      "kind": "tropical_broadleaf",
+      "x": -19.55,
+      "z": 308.41,
+      "elevationMeters": 7.0,
+      "heightMeters": 10.91,
+      "canopyRadiusMeters": 4.39,
+      "rotationDeg": 85.0,
+      "rgb": [
+        38,
+        68,
+        45
+      ]
+    },
+    {
+      "id": "t_0053",
       "kind": "tropical_broadleaf",
       "x": 211.14,
       "z": 308.41,
@@ -678,7 +798,22 @@
       ]
     },
     {
-      "id": "t_0046",
+      "id": "t_0054",
+      "kind": "tropical_broadleaf",
+      "x": -187.87,
+      "z": 309.3,
+      "elevationMeters": 5.03,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 177.0,
+      "rgb": [
+        38,
+        61,
+        35
+      ]
+    },
+    {
+      "id": "t_0055",
       "kind": "tropical_broadleaf",
       "x": 56.7,
       "z": 312.32,
@@ -693,37 +828,37 @@
       ]
     },
     {
-      "id": "t_0047",
+      "id": "t_0056",
       "kind": "tropical_broadleaf",
-      "x": 215.05,
-      "z": 312.32,
-      "elevationMeters": 10.91,
-      "heightMeters": 7.09,
-      "canopyRadiusMeters": 2.53,
-      "rotationDeg": 265.0,
+      "x": -148.58,
+      "z": 318.18,
+      "elevationMeters": 6.17,
+      "heightMeters": 15.86,
+      "canopyRadiusMeters": 6.21,
+      "rotationDeg": 23.0,
       "rgb": [
-        34,
-        51,
-        36
+        104,
+        128,
+        97
       ]
     },
     {
-      "id": "t_0048",
+      "id": "t_0057",
       "kind": "tropical_broadleaf",
-      "x": -151.19,
-      "z": 316.23,
-      "elevationMeters": 5.97,
-      "heightMeters": 15.49,
+      "x": -41.06,
+      "z": 318.18,
+      "elevationMeters": 7.07,
+      "heightMeters": 16.0,
       "canopyRadiusMeters": 6.5,
-      "rotationDeg": 65.0,
+      "rotationDeg": 314.0,
       "rgb": [
-        116,
-        149,
-        108
+        43,
+        83,
+        71
       ]
     },
     {
-      "id": "t_0049",
+      "id": "t_0058",
       "kind": "tropical_broadleaf",
       "x": 152.49,
       "z": 318.18,
@@ -738,7 +873,22 @@
       ]
     },
     {
-      "id": "t_0050",
+      "id": "t_0059",
+      "kind": "tropical_broadleaf",
+      "x": 164.22,
+      "z": 318.51,
+      "elevationMeters": 9.12,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 145.0,
+      "rgb": [
+        36,
+        72,
+        41
+      ]
+    },
+    {
+      "id": "t_0060",
       "kind": "tropical_broadleaf",
       "x": 19.55,
       "z": 320.14,
@@ -753,7 +903,7 @@
       ]
     },
     {
-      "id": "t_0051",
+      "id": "t_0061",
       "kind": "palm",
       "x": 35.19,
       "z": 320.14,
@@ -768,37 +918,7 @@
       ]
     },
     {
-      "id": "t_0052",
-      "kind": "tropical_broadleaf",
-      "x": 226.78,
-      "z": 320.14,
-      "elevationMeters": 11.08,
-      "heightMeters": 7.88,
-      "canopyRadiusMeters": 2.53,
-      "rotationDeg": 206.0,
-      "rgb": [
-        80,
-        63,
-        49
-      ]
-    },
-    {
-      "id": "t_0053",
-      "kind": "tropical_broadleaf",
-      "x": -127.08,
-      "z": 322.87,
-      "elevationMeters": 7.53,
-      "heightMeters": 16.0,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 289.0,
-      "rgb": [
-        46,
-        71,
-        35
-      ]
-    },
-    {
-      "id": "t_0054",
+      "id": "t_0062",
       "kind": "tropical_broadleaf",
       "x": -97.75,
       "z": 324.05,
@@ -813,22 +933,52 @@
       ]
     },
     {
-      "id": "t_0055",
+      "id": "t_0063",
       "kind": "tropical_broadleaf",
-      "x": 222.87,
+      "x": -15.64,
       "z": 324.05,
-      "elevationMeters": 11.29,
-      "heightMeters": 7.55,
+      "elevationMeters": 7.33,
+      "heightMeters": 6.53,
       "canopyRadiusMeters": 2.53,
-      "rotationDeg": 46.0,
+      "rotationDeg": 12.0,
       "rgb": [
-        85,
-        74,
-        51
+        39,
+        65,
+        30
       ]
     },
     {
-      "id": "t_0056",
+      "id": "t_0064",
+      "kind": "tropical_broadleaf",
+      "x": 68.04,
+      "z": 324.05,
+      "elevationMeters": 9.93,
+      "heightMeters": 13.61,
+      "canopyRadiusMeters": 5.67,
+      "rotationDeg": 206.0,
+      "rgb": [
+        27,
+        83,
+        31
+      ]
+    },
+    {
+      "id": "t_0065",
+      "kind": "tropical_broadleaf",
+      "x": 189.11,
+      "z": 325.11,
+      "elevationMeters": 10.3,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 46.0,
+      "rgb": [
+        22,
+        55,
+        44
+      ]
+    },
+    {
+      "id": "t_0066",
       "kind": "tropical_broadleaf",
       "x": 104.01,
       "z": 325.61,
@@ -843,7 +993,82 @@
       ]
     },
     {
-      "id": "t_0057",
+      "id": "t_0067",
+      "kind": "tropical_broadleaf",
+      "x": 199.41,
+      "z": 326.0,
+      "elevationMeters": 10.86,
+      "heightMeters": 10.27,
+      "canopyRadiusMeters": 3.58,
+      "rotationDeg": 245.0,
+      "rgb": [
+        50,
+        80,
+        48
+      ]
+    },
+    {
+      "id": "t_0068",
+      "kind": "tropical_broadleaf",
+      "x": -66.47,
+      "z": 326.98,
+      "elevationMeters": 7.73,
+      "heightMeters": 12.55,
+      "canopyRadiusMeters": 5.07,
+      "rotationDeg": 112.0,
+      "rgb": [
+        55,
+        82,
+        50
+      ]
+    },
+    {
+      "id": "t_0069",
+      "kind": "tropical_broadleaf",
+      "x": -132.94,
+      "z": 327.96,
+      "elevationMeters": 7.48,
+      "heightMeters": 6.69,
+      "canopyRadiusMeters": 2.53,
+      "rotationDeg": 183.0,
+      "rgb": [
+        40,
+        67,
+        31
+      ]
+    },
+    {
+      "id": "t_0070",
+      "kind": "tropical_broadleaf",
+      "x": -35.19,
+      "z": 327.96,
+      "elevationMeters": 7.54,
+      "heightMeters": 6.15,
+      "canopyRadiusMeters": 2.53,
+      "rotationDeg": 59.0,
+      "rgb": [
+        36,
+        60,
+        27
+      ]
+    },
+    {
+      "id": "t_0071",
+      "kind": "tropical_broadleaf",
+      "x": -9.78,
+      "z": 331.87,
+      "elevationMeters": 7.75,
+      "heightMeters": 12.01,
+      "canopyRadiusMeters": 5.07,
+      "rotationDeg": 241.0,
+      "rgb": [
+        48,
+        81,
+        39
+      ]
+    },
+    {
+      "id": "t_0072",
       "kind": "palm",
       "x": 93.84,
       "z": 331.87,
@@ -858,7 +1083,7 @@
       ]
     },
     {
-      "id": "t_0058",
+      "id": "t_0073",
       "kind": "tropical_broadleaf",
       "x": 144.67,
       "z": 331.87,
@@ -873,37 +1098,7 @@
       ]
     },
     {
-      "id": "t_0059",
-      "kind": "tropical_broadleaf",
-      "x": -22.68,
-      "z": 333.3,
-      "elevationMeters": 7.83,
-      "heightMeters": 16.0,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 232.0,
-      "rgb": [
-        124,
-        147,
-        116
-      ]
-    },
-    {
-      "id": "t_0060",
-      "kind": "tropical_broadleaf",
-      "x": -66.69,
-      "z": 336.43,
-      "elevationMeters": 8.03,
-      "heightMeters": 16.0,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 26.0,
-      "rgb": [
-        133,
-        166,
-        125
-      ]
-    },
-    {
-      "id": "t_0061",
+      "id": "t_0074",
       "kind": "tropical_broadleaf",
       "x": 141.15,
       "z": 338.71,
@@ -918,7 +1113,7 @@
       ]
     },
     {
-      "id": "t_0062",
+      "id": "t_0075",
       "kind": "tropical_broadleaf",
       "x": -147.61,
       "z": 339.2,
@@ -933,7 +1128,22 @@
       ]
     },
     {
-      "id": "t_0063",
+      "id": "t_0076",
+      "kind": "palm",
+      "x": -123.17,
+      "z": 339.97,
+      "elevationMeters": 8.57,
+      "heightMeters": 10.36,
+      "canopyRadiusMeters": 3.2,
+      "rotationDeg": 97.0,
+      "rgb": [
+        75,
+        96,
+        60
+      ]
+    },
+    {
+      "id": "t_0077",
       "kind": "tropical_broadleaf",
       "x": 3.91,
       "z": 343.6,
@@ -948,7 +1158,7 @@
       ]
     },
     {
-      "id": "t_0064",
+      "id": "t_0078",
       "kind": "tropical_broadleaf",
       "x": 33.24,
       "z": 343.6,
@@ -963,7 +1173,7 @@
       ]
     },
     {
-      "id": "t_0065",
+      "id": "t_0079",
       "kind": "tropical_broadleaf",
       "x": 180.25,
       "z": 345.16,
@@ -978,7 +1188,7 @@
       ]
     },
     {
-      "id": "t_0066",
+      "id": "t_0080",
       "kind": "palm",
       "x": -97.75,
       "z": 345.55,
@@ -993,37 +1203,37 @@
       ]
     },
     {
-      "id": "t_0067",
+      "id": "t_0081",
       "kind": "tropical_broadleaf",
-      "x": 78.2,
-      "z": 347.51,
-      "elevationMeters": 10.0,
-      "heightMeters": 7.6,
-      "canopyRadiusMeters": 2.53,
-      "rotationDeg": 34.0,
+      "x": -68.43,
+      "z": 345.55,
+      "elevationMeters": 8.49,
+      "heightMeters": 12.28,
+      "canopyRadiusMeters": 5.07,
+      "rotationDeg": 81.0,
       "rgb": [
-        28,
-        53,
-        23
+        78,
+        96,
+        76
       ]
     },
     {
-      "id": "t_0068",
+      "id": "t_0082",
       "kind": "tropical_broadleaf",
-      "x": 216.28,
-      "z": 349.71,
-      "elevationMeters": 11.93,
+      "x": 214.18,
+      "z": 350.55,
+      "elevationMeters": 11.92,
       "heightMeters": 16.0,
       "canopyRadiusMeters": 6.5,
-      "rotationDeg": 299.0,
+      "rotationDeg": 139.0,
       "rgb": [
-        43,
-        78,
-        31
+        42,
+        76,
+        33
       ]
     },
     {
-      "id": "t_0069",
+      "id": "t_0083",
       "kind": "tropical_broadleaf",
       "x": -84.07,
       "z": 351.42,
@@ -1038,7 +1248,7 @@
       ]
     },
     {
-      "id": "t_0070",
+      "id": "t_0084",
       "kind": "palm",
       "x": -60.61,
       "z": 351.42,
@@ -1053,22 +1263,22 @@
       ]
     },
     {
-      "id": "t_0071",
-      "kind": "tropical_broadleaf",
-      "x": 61.7,
-      "z": 352.62,
-      "elevationMeters": 9.93,
-      "heightMeters": 15.35,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 283.0,
+      "id": "t_0085",
+      "kind": "palm",
+      "x": 98.04,
+      "z": 352.0,
+      "elevationMeters": 9.67,
+      "heightMeters": 9.89,
+      "canopyRadiusMeters": 3.2,
+      "rotationDeg": 174.0,
       "rgb": [
-        60,
-        71,
-        46
+        29,
+        61,
+        44
       ]
     },
     {
-      "id": "t_0072",
+      "id": "t_0086",
       "kind": "tropical_broadleaf",
       "x": -136.85,
       "z": 353.37,
@@ -1083,7 +1293,37 @@
       ]
     },
     {
-      "id": "t_0073",
+      "id": "t_0087",
+      "kind": "tropical_broadleaf",
+      "x": 13.49,
+      "z": 353.76,
+      "elevationMeters": 8.0,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 189.0,
+      "rgb": [
+        86,
+        99,
+        81
+      ]
+    },
+    {
+      "id": "t_0088",
+      "kind": "tropical_broadleaf",
+      "x": -15.35,
+      "z": 355.04,
+      "elevationMeters": 8.73,
+      "heightMeters": 15.7,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 316.0,
+      "rgb": [
+        47,
+        96,
+        43
+      ]
+    },
+    {
+      "id": "t_0089",
       "kind": "mangrove_cluster",
       "x": -209.19,
       "z": 355.33,
@@ -1098,7 +1338,7 @@
       ]
     },
     {
-      "id": "t_0074",
+      "id": "t_0090",
       "kind": "tropical_broadleaf",
       "x": 189.64,
       "z": 355.33,
@@ -1113,22 +1353,22 @@
       ]
     },
     {
-      "id": "t_0075",
+      "id": "t_0091",
       "kind": "tropical_broadleaf",
-      "x": 240.65,
-      "z": 356.57,
-      "elevationMeters": 10.83,
+      "x": 235.0,
+      "z": 356.5,
+      "elevationMeters": 11.22,
       "heightMeters": 16.0,
       "canopyRadiusMeters": 6.5,
-      "rotationDeg": 65.0,
+      "rotationDeg": 24.0,
       "rgb": [
-        46,
-        83,
-        53
+        37,
+        74,
+        28
       ]
     },
     {
-      "id": "t_0076",
+      "id": "t_0092",
       "kind": "mangrove_cluster",
       "x": -175.95,
       "z": 359.24,
@@ -1143,22 +1383,37 @@
       ]
     },
     {
-      "id": "t_0077",
-      "kind": "tropical_broadleaf",
-      "x": 99.29,
-      "z": 361.5,
-      "elevationMeters": 9.38,
-      "heightMeters": 16.0,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 77.0,
+      "id": "t_0093",
+      "kind": "palm",
+      "x": 59.25,
+      "z": 363.35,
+      "elevationMeters": 10.45,
+      "heightMeters": 8.18,
+      "canopyRadiusMeters": 3.2,
+      "rotationDeg": 179.0,
       "rgb": [
-        32,
-        73,
-        66
+        159,
+        158,
+        137
       ]
     },
     {
-      "id": "t_0078",
+      "id": "t_0094",
+      "kind": "palm",
+      "x": -47.7,
+      "z": 366.28,
+      "elevationMeters": 10.21,
+      "heightMeters": 10.4,
+      "canopyRadiusMeters": 3.2,
+      "rotationDeg": 110.0,
+      "rgb": [
+        122,
+        133,
+        78
+      ]
+    },
+    {
+      "id": "t_0095",
       "kind": "mangrove_cluster",
       "x": -168.13,
       "z": 367.06,
@@ -1173,7 +1428,7 @@
       ]
     },
     {
-      "id": "t_0079",
+      "id": "t_0096",
       "kind": "tropical_broadleaf",
       "x": -140.76,
       "z": 367.06,
@@ -1188,22 +1443,22 @@
       ]
     },
     {
-      "id": "t_0080",
+      "id": "t_0097",
       "kind": "palm",
-      "x": -53.82,
-      "z": 369.36,
-      "elevationMeters": 10.54,
-      "heightMeters": 7.47,
-      "canopyRadiusMeters": 3.2,
-      "rotationDeg": 50.0,
+      "x": 75.59,
+      "z": 368.36,
+      "elevationMeters": 10.58,
+      "heightMeters": 9.48,
+      "canopyRadiusMeters": 2.63,
+      "rotationDeg": 79.0,
       "rgb": [
-        38,
-        64,
-        43
+        98,
+        111,
+        93
       ]
     },
     {
-      "id": "t_0081",
+      "id": "t_0098",
       "kind": "tropical_broadleaf",
       "x": -87.98,
       "z": 370.97,
@@ -1218,7 +1473,67 @@
       ]
     },
     {
-      "id": "t_0082",
+      "id": "t_0099",
+      "kind": "tropical_broadleaf",
+      "x": -70.38,
+      "z": 372.92,
+      "elevationMeters": 10.25,
+      "heightMeters": 10.0,
+      "canopyRadiusMeters": 3.58,
+      "rotationDeg": 288.0,
+      "rgb": [
+        47,
+        82,
+        47
+      ]
+    },
+    {
+      "id": "t_0100",
+      "kind": "tropical_broadleaf",
+      "x": 93.84,
+      "z": 372.92,
+      "elevationMeters": 9.67,
+      "heightMeters": 9.93,
+      "canopyRadiusMeters": 3.58,
+      "rotationDeg": 34.0,
+      "rgb": [
+        51,
+        89,
+        44
+      ]
+    },
+    {
+      "id": "t_0101",
+      "kind": "palm",
+      "x": 111.16,
+      "z": 375.99,
+      "elevationMeters": 7.78,
+      "heightMeters": 8.11,
+      "canopyRadiusMeters": 3.2,
+      "rotationDeg": 280.0,
+      "rgb": [
+        53,
+        95,
+        48
+      ]
+    },
+    {
+      "id": "t_0102",
+      "kind": "mangrove_cluster",
+      "x": -188.33,
+      "z": 376.83,
+      "elevationMeters": 5.89,
+      "heightMeters": 4.89,
+      "canopyRadiusMeters": 4.97,
+      "rotationDeg": 156.0,
+      "rgb": [
+        104,
+        130,
+        114
+      ]
+    },
+    {
+      "id": "t_0103",
       "kind": "palm",
       "x": -107.92,
       "z": 378.01,
@@ -1233,37 +1548,7 @@
       ]
     },
     {
-      "id": "t_0083",
-      "kind": "mangrove_cluster",
-      "x": -190.03,
-      "z": 378.4,
-      "elevationMeters": 5.77,
-      "heightMeters": 6.4,
-      "canopyRadiusMeters": 5.2,
-      "rotationDeg": 42.0,
-      "rgb": [
-        73,
-        142,
-        127
-      ]
-    },
-    {
-      "id": "t_0084",
-      "kind": "tropical_broadleaf",
-      "x": -211.14,
-      "z": 378.79,
-      "elevationMeters": 4.01,
-      "heightMeters": 6.96,
-      "canopyRadiusMeters": 2.53,
-      "rotationDeg": 55.0,
-      "rgb": [
-        117,
-        143,
-        124
-      ]
-    },
-    {
-      "id": "t_0085",
+      "id": "t_0104",
       "kind": "tropical_broadleaf",
       "x": 148.58,
       "z": 378.79,
@@ -1278,7 +1563,7 @@
       ]
     },
     {
-      "id": "t_0086",
+      "id": "t_0105",
       "kind": "palm",
       "x": 250.24,
       "z": 378.79,
@@ -1293,37 +1578,22 @@
       ]
     },
     {
-      "id": "t_0087",
+      "id": "t_0106",
       "kind": "tropical_broadleaf",
-      "x": -207.23,
-      "z": 382.7,
-      "elevationMeters": 4.44,
-      "heightMeters": 6.18,
-      "canopyRadiusMeters": 2.53,
-      "rotationDeg": 309.0,
+      "x": 21.51,
+      "z": 380.74,
+      "elevationMeters": 8.65,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 17.0,
       "rgb": [
-        148,
-        113,
-        75
+        96,
+        97,
+        72
       ]
     },
     {
-      "id": "t_0088",
-      "kind": "tropical_broadleaf",
-      "x": 156.4,
-      "z": 382.7,
-      "elevationMeters": 8.09,
-      "heightMeters": 6.41,
-      "canopyRadiusMeters": 2.53,
-      "rotationDeg": 71.0,
-      "rgb": [
-        132,
-        147,
-        127
-      ]
-    },
-    {
-      "id": "t_0089",
+      "id": "t_0107",
       "kind": "palm",
       "x": -8.47,
       "z": 384.0,
@@ -1338,7 +1608,7 @@
       ]
     },
     {
-      "id": "t_0090",
+      "id": "t_0108",
       "kind": "tropical_broadleaf",
       "x": 183.77,
       "z": 386.61,
@@ -1353,7 +1623,7 @@
       ]
     },
     {
-      "id": "t_0091",
+      "id": "t_0109",
       "kind": "tropical_broadleaf",
       "x": 222.87,
       "z": 386.61,
@@ -1368,22 +1638,7 @@
       ]
     },
     {
-      "id": "t_0092",
-      "kind": "palm",
-      "x": 45.25,
-      "z": 388.63,
-      "elevationMeters": 10.46,
-      "heightMeters": 8.03,
-      "canopyRadiusMeters": 3.2,
-      "rotationDeg": 113.0,
-      "rgb": [
-        65,
-        90,
-        77
-      ]
-    },
-    {
-      "id": "t_0093",
+      "id": "t_0110",
       "kind": "palm",
       "x": 194.2,
       "z": 389.21,
@@ -1398,7 +1653,7 @@
       ]
     },
     {
-      "id": "t_0094",
+      "id": "t_0111",
       "kind": "palm",
       "x": -114.37,
       "z": 393.45,
@@ -1413,37 +1668,7 @@
       ]
     },
     {
-      "id": "t_0095",
-      "kind": "palm",
-      "x": 152.49,
-      "z": 394.43,
-      "elevationMeters": 7.62,
-      "heightMeters": 8.83,
-      "canopyRadiusMeters": 1.8,
-      "rotationDeg": 150.0,
-      "rgb": [
-        145,
-        164,
-        155
-      ]
-    },
-    {
-      "id": "t_0096",
-      "kind": "tropical_broadleaf",
-      "x": 226.78,
-      "z": 394.43,
-      "elevationMeters": 12.04,
-      "heightMeters": 6.9,
-      "canopyRadiusMeters": 2.53,
-      "rotationDeg": 53.0,
-      "rgb": [
-        119,
-        120,
-        103
-      ]
-    },
-    {
-      "id": "t_0097",
+      "id": "t_0112",
       "kind": "palm",
       "x": -87.32,
       "z": 397.03,
@@ -1458,7 +1683,7 @@
       ]
     },
     {
-      "id": "t_0098",
+      "id": "t_0113",
       "kind": "tropical_broadleaf",
       "x": -46.92,
       "z": 398.34,
@@ -1473,7 +1698,7 @@
       ]
     },
     {
-      "id": "t_0099",
+      "id": "t_0114",
       "kind": "tropical_broadleaf",
       "x": -10.5,
       "z": 401.12,
@@ -1488,22 +1713,37 @@
       ]
     },
     {
-      "id": "t_0100",
-      "kind": "palm",
-      "x": 126.49,
-      "z": 401.79,
+      "id": "t_0115",
+      "kind": "tropical_broadleaf",
+      "x": 127.0,
+      "z": 401.12,
       "elevationMeters": 6.13,
-      "heightMeters": 9.74,
-      "canopyRadiusMeters": 3.2,
-      "rotationDeg": 211.0,
+      "heightMeters": 15.55,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 265.0,
       "rgb": [
-        44,
+        42,
         69,
         39
       ]
     },
     {
-      "id": "t_0101",
+      "id": "t_0116",
+      "kind": "mangrove_cluster",
+      "x": -170.09,
+      "z": 402.25,
+      "elevationMeters": 6.41,
+      "heightMeters": 6.63,
+      "canopyRadiusMeters": 5.2,
+      "rotationDeg": 267.0,
+      "rgb": [
+        38,
+        87,
+        36
+      ]
+    },
+    {
+      "id": "t_0117",
       "kind": "tropical_broadleaf",
       "x": 54.74,
       "z": 402.25,
@@ -1518,37 +1758,37 @@
       ]
     },
     {
-      "id": "t_0102",
-      "kind": "mangrove_cluster",
-      "x": -168.52,
-      "z": 403.81,
-      "elevationMeters": 6.31,
-      "heightMeters": 6.74,
-      "canopyRadiusMeters": 5.2,
-      "rotationDeg": 35.0,
-      "rgb": [
-        48,
-        93,
-        44
-      ]
-    },
-    {
-      "id": "t_0103",
+      "id": "t_0118",
       "kind": "tropical_broadleaf",
-      "x": -211.7,
-      "z": 405.6,
-      "elevationMeters": 5.42,
+      "x": 61.89,
+      "z": 407.0,
+      "elevationMeters": 11.0,
       "heightMeters": 16.0,
       "canopyRadiusMeters": 6.5,
-      "rotationDeg": 194.0,
+      "rotationDeg": 154.0,
       "rgb": [
-        35,
-        66,
-        53
+        30,
+        51,
+        46
       ]
     },
     {
-      "id": "t_0104",
+      "id": "t_0119",
+      "kind": "tropical_broadleaf",
+      "x": 147.28,
+      "z": 407.46,
+      "elevationMeters": 7.06,
+      "heightMeters": 11.38,
+      "canopyRadiusMeters": 4.39,
+      "rotationDeg": 83.0,
+      "rgb": [
+        33,
+        79,
+        35
+      ]
+    },
+    {
+      "id": "t_0120",
       "kind": "tropical_broadleaf",
       "x": -33.89,
       "z": 408.77,
@@ -1563,7 +1803,7 @@
       ]
     },
     {
-      "id": "t_0105",
+      "id": "t_0121",
       "kind": "palm",
       "x": 22.16,
       "z": 411.37,
@@ -1578,22 +1818,7 @@
       ]
     },
     {
-      "id": "t_0106",
-      "kind": "palm",
-      "x": 205.28,
-      "z": 412.02,
-      "elevationMeters": 12.02,
-      "heightMeters": 7.3,
-      "canopyRadiusMeters": 3.04,
-      "rotationDeg": 345.0,
-      "rgb": [
-        52,
-        90,
-        44
-      ]
-    },
-    {
-      "id": "t_0107",
+      "id": "t_0122",
       "kind": "tropical_broadleaf",
       "x": 244.77,
       "z": 413.2,
@@ -1608,7 +1833,22 @@
       ]
     },
     {
-      "id": "t_0108",
+      "id": "t_0123",
+      "kind": "tropical_broadleaf",
+      "x": 207.23,
+      "z": 413.98,
+      "elevationMeters": 12.05,
+      "heightMeters": 6.41,
+      "canopyRadiusMeters": 2.53,
+      "rotationDeg": 286.0,
+      "rgb": [
+        43,
+        60,
+        47
+      ]
+    },
+    {
+      "id": "t_0124",
       "kind": "tropical_broadleaf",
       "x": -97.75,
       "z": 417.89,
@@ -1623,7 +1863,7 @@
       ]
     },
     {
-      "id": "t_0109",
+      "id": "t_0125",
       "kind": "tropical_broadleaf",
       "x": 46.92,
       "z": 417.89,
@@ -1638,22 +1878,22 @@
       ]
     },
     {
-      "id": "t_0110",
-      "kind": "mangrove_cluster",
-      "x": -133.18,
-      "z": 421.53,
-      "elevationMeters": 4.39,
-      "heightMeters": 7.09,
-      "canopyRadiusMeters": 5.2,
-      "rotationDeg": 202.0,
+      "id": "t_0126",
+      "kind": "tropical_broadleaf",
+      "x": 101.66,
+      "z": 417.89,
+      "elevationMeters": 8.04,
+      "heightMeters": 7.53,
+      "canopyRadiusMeters": 2.53,
+      "rotationDeg": 317.0,
       "rgb": [
-        106,
-        112,
-        101
+        101,
+        114,
+        95
       ]
     },
     {
-      "id": "t_0111",
+      "id": "t_0127",
       "kind": "tropical_broadleaf",
       "x": -191.59,
       "z": 421.8,
@@ -1668,37 +1908,52 @@
       ]
     },
     {
-      "id": "t_0112",
+      "id": "t_0128",
       "kind": "mangrove_cluster",
-      "x": -168.87,
-      "z": 428.15,
-      "elevationMeters": 4.22,
-      "heightMeters": 7.77,
+      "x": -132.09,
+      "z": 422.47,
+      "elevationMeters": 4.4,
+      "heightMeters": 5.43,
       "canopyRadiusMeters": 5.2,
-      "rotationDeg": 181.0,
+      "rotationDeg": 278.0,
       "rgb": [
-        34,
-        71,
-        31
+        87,
+        95,
+        83
       ]
     },
     {
-      "id": "t_0113",
+      "id": "t_0129",
       "kind": "tropical_broadleaf",
-      "x": -226.78,
-      "z": 428.32,
-      "elevationMeters": 5.82,
-      "heightMeters": 15.08,
-      "canopyRadiusMeters": 6.21,
-      "rotationDeg": 304.0,
+      "x": 141.74,
+      "z": 422.78,
+      "elevationMeters": 6.91,
+      "heightMeters": 12.7,
+      "canopyRadiusMeters": 5.07,
+      "rotationDeg": 288.0,
       "rgb": [
-        53,
-        82,
-        72
+        59,
+        75,
+        58
       ]
     },
     {
-      "id": "t_0114",
+      "id": "t_0130",
+      "kind": "mangrove_cluster",
+      "x": -168.13,
+      "z": 426.36,
+      "elevationMeters": 4.3,
+      "heightMeters": 4.6,
+      "canopyRadiusMeters": 5.2,
+      "rotationDeg": 279.0,
+      "rgb": [
+        48,
+        88,
+        46
+      ]
+    },
+    {
+      "id": "t_0131",
       "kind": "tropical_broadleaf",
       "x": 117.3,
       "z": 429.62,
@@ -1713,22 +1968,22 @@
       ]
     },
     {
-      "id": "t_0115",
+      "id": "t_0132",
       "kind": "tropical_broadleaf",
-      "x": 201.15,
-      "z": 431.79,
-      "elevationMeters": 11.86,
-      "heightMeters": 16.0,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 145.0,
+      "x": 129.03,
+      "z": 429.62,
+      "elevationMeters": 6.98,
+      "heightMeters": 7.06,
+      "canopyRadiusMeters": 2.53,
+      "rotationDeg": 235.0,
       "rgb": [
-        46,
-        70,
-        46
+        45,
+        56,
+        39
       ]
     },
     {
-      "id": "t_0116",
+      "id": "t_0133",
       "kind": "tropical_broadleaf",
       "x": 240.75,
       "z": 431.85,
@@ -1743,22 +1998,22 @@
       ]
     },
     {
-      "id": "t_0117",
+      "id": "t_0134",
       "kind": "tropical_broadleaf",
-      "x": 156.09,
-      "z": 431.96,
-      "elevationMeters": 7.6,
+      "x": 200.39,
+      "z": 432.06,
+      "elevationMeters": 11.8,
       "heightMeters": 16.0,
       "canopyRadiusMeters": 6.5,
-      "rotationDeg": 137.0,
+      "rotationDeg": 266.0,
       "rgb": [
-        45,
-        97,
-        45
+        77,
+        93,
+        67
       ]
     },
     {
-      "id": "t_0118",
+      "id": "t_0135",
       "kind": "tropical_broadleaf",
       "x": -13.69,
       "z": 433.53,
@@ -1773,7 +2028,22 @@
       ]
     },
     {
-      "id": "t_0119",
+      "id": "t_0136",
+      "kind": "tropical_broadleaf",
+      "x": 165.7,
+      "z": 434.9,
+      "elevationMeters": 8.39,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 184.0,
+      "rgb": [
+        43,
+        90,
+        40
+      ]
+    },
+    {
+      "id": "t_0137",
       "kind": "tropical_broadleaf",
       "x": -200.72,
       "z": 438.74,
@@ -1788,7 +2058,7 @@
       ]
     },
     {
-      "id": "t_0120",
+      "id": "t_0138",
       "kind": "tropical_broadleaf",
       "x": 117.3,
       "z": 441.35,
@@ -1803,7 +2073,7 @@
       ]
     },
     {
-      "id": "t_0121",
+      "id": "t_0139",
       "kind": "tropical_broadleaf",
       "x": 209.19,
       "z": 441.35,
@@ -1818,37 +2088,22 @@
       ]
     },
     {
-      "id": "t_0122",
+      "id": "t_0140",
       "kind": "tropical_broadleaf",
-      "x": 20.85,
-      "z": 442.65,
-      "elevationMeters": 10.21,
-      "heightMeters": 11.3,
+      "x": -226.78,
+      "z": 445.26,
+      "elevationMeters": 6.75,
+      "heightMeters": 11.28,
       "canopyRadiusMeters": 4.39,
-      "rotationDeg": 266.0,
+      "rotationDeg": 354.0,
       "rgb": [
-        71,
-        76,
-        57
+        74,
+        118,
+        133
       ]
     },
     {
-      "id": "t_0123",
-      "kind": "tropical_broadleaf",
-      "x": -220.08,
-      "z": 444.14,
-      "elevationMeters": 6.6,
-      "heightMeters": 16.0,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 6.0,
-      "rgb": [
-        60,
-        70,
-        51
-      ]
-    },
-    {
-      "id": "t_0124",
+      "id": "t_0141",
       "kind": "tropical_broadleaf",
       "x": -74.29,
       "z": 445.26,
@@ -1863,7 +2118,7 @@
       ]
     },
     {
-      "id": "t_0125",
+      "id": "t_0142",
       "kind": "tropical_broadleaf",
       "x": 72.34,
       "z": 445.26,
@@ -1878,7 +2133,7 @@
       ]
     },
     {
-      "id": "t_0126",
+      "id": "t_0143",
       "kind": "palm",
       "x": -37.15,
       "z": 449.17,
@@ -1893,22 +2148,22 @@
       ]
     },
     {
-      "id": "t_0127",
+      "id": "t_0144",
       "kind": "tropical_broadleaf",
-      "x": 222.87,
-      "z": 449.17,
-      "elevationMeters": 11.71,
-      "heightMeters": 7.61,
-      "canopyRadiusMeters": 2.53,
-      "rotationDeg": 118.0,
+      "x": 145.98,
+      "z": 450.47,
+      "elevationMeters": 7.23,
+      "heightMeters": 11.95,
+      "canopyRadiusMeters": 4.39,
+      "rotationDeg": 292.0,
       "rgb": [
-        120,
-        126,
-        114
+        82,
+        122,
+        99
       ]
     },
     {
-      "id": "t_0128",
+      "id": "t_0145",
       "kind": "tropical_broadleaf",
       "x": 121.21,
       "z": 451.12,
@@ -1923,22 +2178,7 @@
       ]
     },
     {
-      "id": "t_0129",
-      "kind": "palm",
-      "x": 129.03,
-      "z": 451.12,
-      "elevationMeters": 7.02,
-      "heightMeters": 7.08,
-      "canopyRadiusMeters": 2.15,
-      "rotationDeg": 313.0,
-      "rgb": [
-        67,
-        80,
-        48
-      ]
-    },
-    {
-      "id": "t_0130",
+      "id": "t_0146",
       "kind": "tropical_broadleaf",
       "x": -66.47,
       "z": 453.08,
@@ -1953,7 +2193,7 @@
       ]
     },
     {
-      "id": "t_0131",
+      "id": "t_0147",
       "kind": "tropical_broadleaf",
       "x": -29.33,
       "z": 453.08,
@@ -1968,22 +2208,7 @@
       ]
     },
     {
-      "id": "t_0132",
-      "kind": "tropical_broadleaf",
-      "x": -198.85,
-      "z": 455.87,
-      "elevationMeters": 5.61,
-      "heightMeters": 16.0,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 115.0,
-      "rgb": [
-        40,
-        67,
-        36
-      ]
-    },
-    {
-      "id": "t_0133",
+      "id": "t_0148",
       "kind": "mangrove_cluster",
       "x": -179.86,
       "z": 456.99,
@@ -1998,22 +2223,22 @@
       ]
     },
     {
-      "id": "t_0134",
-      "kind": "palm",
-      "x": 89.93,
+      "id": "t_0149",
+      "kind": "mangrove_cluster",
+      "x": -164.22,
       "z": 456.99,
-      "elevationMeters": 7.57,
-      "heightMeters": 10.44,
-      "canopyRadiusMeters": 1.8,
-      "rotationDeg": 337.0,
+      "elevationMeters": 3.74,
+      "heightMeters": 6.99,
+      "canopyRadiusMeters": 2.03,
+      "rotationDeg": 68.0,
       "rgb": [
-        118,
-        131,
-        111
+        40,
+        113,
+        32
       ]
     },
     {
-      "id": "t_0135",
+      "id": "t_0150",
       "kind": "palm",
       "x": 250.24,
       "z": 456.99,
@@ -2028,22 +2253,7 @@
       ]
     },
     {
-      "id": "t_0136",
-      "kind": "mangrove_cluster",
-      "x": -165.53,
-      "z": 458.29,
-      "elevationMeters": 3.81,
-      "heightMeters": 7.65,
-      "canopyRadiusMeters": 3.51,
-      "rotationDeg": 209.0,
-      "rgb": [
-        35,
-        103,
-        29
-      ]
-    },
-    {
-      "id": "t_0137",
+      "id": "t_0151",
       "kind": "tropical_broadleaf",
       "x": -10.43,
       "z": 458.81,
@@ -2058,7 +2268,37 @@
       ]
     },
     {
-      "id": "t_0138",
+      "id": "t_0152",
+      "kind": "tropical_broadleaf",
+      "x": -199.41,
+      "z": 458.94,
+      "elevationMeters": 5.64,
+      "heightMeters": 12.91,
+      "canopyRadiusMeters": 5.07,
+      "rotationDeg": 15.0,
+      "rgb": [
+        49,
+        69,
+        40
+      ]
+    },
+    {
+      "id": "t_0153",
+      "kind": "tropical_broadleaf",
+      "x": 164.22,
+      "z": 458.94,
+      "elevationMeters": 8.96,
+      "heightMeters": 9.67,
+      "canopyRadiusMeters": 3.58,
+      "rotationDeg": 195.0,
+      "rgb": [
+        65,
+        84,
+        74
+      ]
+    },
+    {
+      "id": "t_0154",
       "kind": "tropical_broadleaf",
       "x": 24.28,
       "z": 460.69,
@@ -2073,7 +2313,7 @@
       ]
     },
     {
-      "id": "t_0139",
+      "id": "t_0155",
       "kind": "tropical_broadleaf",
       "x": -213.1,
       "z": 460.9,
@@ -2088,52 +2328,52 @@
       ]
     },
     {
-      "id": "t_0140",
+      "id": "t_0156",
       "kind": "tropical_broadleaf",
-      "x": -226.78,
-      "z": 461.88,
-      "elevationMeters": 6.97,
+      "x": 60.46,
+      "z": 462.4,
+      "elevationMeters": 8.84,
+      "heightMeters": 15.95,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 158.0,
+      "rgb": [
+        86,
+        110,
+        74
+      ]
+    },
+    {
+      "id": "t_0157",
+      "kind": "tropical_broadleaf",
+      "x": -230.69,
+      "z": 462.85,
+      "elevationMeters": 6.94,
+      "heightMeters": 9.44,
+      "canopyRadiusMeters": 3.58,
+      "rotationDeg": 171.0,
+      "rgb": [
+        25,
+        66,
+        32
+      ]
+    },
+    {
+      "id": "t_0158",
+      "kind": "tropical_broadleaf",
+      "x": -81.55,
+      "z": 464.81,
+      "elevationMeters": 4.62,
       "heightMeters": 16.0,
       "canopyRadiusMeters": 6.5,
-      "rotationDeg": 125.0,
+      "rotationDeg": 206.0,
       "rgb": [
-        35,
-        81,
-        88
+        136,
+        188,
+        166
       ]
     },
     {
-      "id": "t_0141",
-      "kind": "palm",
-      "x": 160.96,
-      "z": 462.2,
-      "elevationMeters": 8.74,
-      "heightMeters": 9.88,
-      "canopyRadiusMeters": 3.2,
-      "rotationDeg": 223.0,
-      "rgb": [
-        77,
-        93,
-        86
-      ]
-    },
-    {
-      "id": "t_0142",
-      "kind": "tropical_broadleaf",
-      "x": 75.93,
-      "z": 465.19,
-      "elevationMeters": 7.9,
-      "heightMeters": 16.0,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 358.0,
-      "rgb": [
-        45,
-        60,
-        52
-      ]
-    },
-    {
-      "id": "t_0143",
+      "id": "t_0159",
       "kind": "tropical_broadleaf",
       "x": 122.78,
       "z": 469.5,
@@ -2148,22 +2388,52 @@
       ]
     },
     {
-      "id": "t_0144",
-      "kind": "mangrove_cluster",
-      "x": -175.95,
-      "z": 471.51,
-      "elevationMeters": 4.48,
-      "heightMeters": 7.93,
-      "canopyRadiusMeters": 5.2,
-      "rotationDeg": 150.0,
+      "id": "t_0160",
+      "kind": "tropical_broadleaf",
+      "x": 89.93,
+      "z": 470.67,
+      "elevationMeters": 7.29,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 151.0,
       "rgb": [
-        30,
-        64,
-        32
+        50,
+        81,
+        62
       ]
     },
     {
-      "id": "t_0145",
+      "id": "t_0161",
+      "kind": "mangrove_cluster",
+      "x": -174.39,
+      "z": 471.85,
+      "elevationMeters": 4.38,
+      "heightMeters": 5.42,
+      "canopyRadiusMeters": 4.53,
+      "rotationDeg": 257.0,
+      "rgb": [
+        35,
+        76,
+        30
+      ]
+    },
+    {
+      "id": "t_0162",
+      "kind": "palm",
+      "x": 232.26,
+      "z": 471.85,
+      "elevationMeters": 9.0,
+      "heightMeters": 8.71,
+      "canopyRadiusMeters": 3.2,
+      "rotationDeg": 359.0,
+      "rgb": [
+        110,
+        115,
+        86
+      ]
+    },
+    {
+      "id": "t_0163",
       "kind": "tropical_broadleaf",
       "x": 247.45,
       "z": 472.63,
@@ -2178,22 +2448,7 @@
       ]
     },
     {
-      "id": "t_0146",
-      "kind": "palm",
-      "x": -70.83,
-      "z": 474.14,
-      "elevationMeters": 5.17,
-      "heightMeters": 9.91,
-      "canopyRadiusMeters": 3.2,
-      "rotationDeg": 135.0,
-      "rgb": [
-        43,
-        77,
-        60
-      ]
-    },
-    {
-      "id": "t_0147",
+      "id": "t_0164",
       "kind": "palm",
       "x": 70.38,
       "z": 474.58,
@@ -2208,67 +2463,52 @@
       ]
     },
     {
-      "id": "t_0148",
+      "id": "t_0165",
       "kind": "tropical_broadleaf",
-      "x": -201.76,
-      "z": 478.89,
-      "elevationMeters": 6.44,
-      "heightMeters": 14.62,
-      "canopyRadiusMeters": 5.67,
-      "rotationDeg": 317.0,
+      "x": -54.18,
+      "z": 475.98,
+      "elevationMeters": 6.86,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 48.0,
       "rgb": [
-        95,
-        108,
-        80
+        52,
+        67,
+        60
       ]
     },
     {
-      "id": "t_0149",
-      "kind": "tropical_broadleaf",
-      "x": -238.51,
-      "z": 480.45,
-      "elevationMeters": 7.57,
-      "heightMeters": 10.43,
-      "canopyRadiusMeters": 4.39,
-      "rotationDeg": 337.0,
-      "rgb": [
-        100,
-        121,
-        100
-      ]
-    },
-    {
-      "id": "t_0150",
-      "kind": "palm",
-      "x": -183.77,
-      "z": 480.45,
-      "elevationMeters": 5.4,
-      "heightMeters": 9.43,
-      "canopyRadiusMeters": 1.8,
-      "rotationDeg": 77.0,
-      "rgb": [
-        60,
-        81,
-        51
-      ]
-    },
-    {
-      "id": "t_0151",
+      "id": "t_0166",
       "kind": "mangrove_cluster",
-      "x": -167.7,
-      "z": 480.45,
+      "x": -167.64,
+      "z": 479.47,
       "elevationMeters": 3.95,
-      "heightMeters": 5.3,
+      "heightMeters": 5.94,
       "canopyRadiusMeters": 5.2,
-      "rotationDeg": 231.0,
+      "rotationDeg": 206.0,
       "rgb": [
-        37,
-        83,
-        32
+        43,
+        91,
+        36
       ]
     },
     {
-      "id": "t_0152",
+      "id": "t_0167",
+      "kind": "tropical_broadleaf",
+      "x": -234.6,
+      "z": 480.45,
+      "elevationMeters": 7.41,
+      "heightMeters": 7.11,
+      "canopyRadiusMeters": 2.53,
+      "rotationDeg": 113.0,
+      "rgb": [
+        126,
+        141,
+        123
+      ]
+    },
+    {
+      "id": "t_0168",
       "kind": "tropical_broadleaf",
       "x": -7.82,
       "z": 480.45,
@@ -2283,7 +2523,7 @@
       ]
     },
     {
-      "id": "t_0153",
+      "id": "t_0169",
       "kind": "palm",
       "x": 97.75,
       "z": 480.45,
@@ -2298,7 +2538,7 @@
       ]
     },
     {
-      "id": "t_0154",
+      "id": "t_0170",
       "kind": "tropical_broadleaf",
       "x": -26.07,
       "z": 483.06,
@@ -2313,22 +2553,7 @@
       ]
     },
     {
-      "id": "t_0155",
-      "kind": "tropical_broadleaf",
-      "x": -187.68,
-      "z": 484.36,
-      "elevationMeters": 5.88,
-      "heightMeters": 6.61,
-      "canopyRadiusMeters": 2.53,
-      "rotationDeg": 315.0,
-      "rgb": [
-        117,
-        132,
-        117
-      ]
-    },
-    {
-      "id": "t_0156",
+      "id": "t_0171",
       "kind": "tropical_broadleaf",
       "x": 3.91,
       "z": 484.36,
@@ -2343,7 +2568,7 @@
       ]
     },
     {
-      "id": "t_0157",
+      "id": "t_0172",
       "kind": "tropical_broadleaf",
       "x": 125.12,
       "z": 484.36,
@@ -2358,7 +2583,52 @@
       ]
     },
     {
-      "id": "t_0158",
+      "id": "t_0173",
+      "kind": "tropical_broadleaf",
+      "x": 172.04,
+      "z": 486.31,
+      "elevationMeters": 9.77,
+      "heightMeters": 13.17,
+      "canopyRadiusMeters": 5.07,
+      "rotationDeg": 128.0,
+      "rgb": [
+        109,
+        117,
+        87
+      ]
+    },
+    {
+      "id": "t_0174",
+      "kind": "tropical_broadleaf",
+      "x": -224.61,
+      "z": 486.53,
+      "elevationMeters": 7.15,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 332.0,
+      "rgb": [
+        47,
+        64,
+        38
+      ]
+    },
+    {
+      "id": "t_0175",
+      "kind": "tropical_broadleaf",
+      "x": -73.39,
+      "z": 488.27,
+      "elevationMeters": 4.31,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 40.0,
+      "rgb": [
+        58,
+        87,
+        69
+      ]
+    },
+    {
+      "id": "t_0176",
       "kind": "tropical_broadleaf",
       "x": 37.15,
       "z": 488.27,
@@ -2373,37 +2643,37 @@
       ]
     },
     {
-      "id": "t_0159",
+      "id": "t_0177",
       "kind": "tropical_broadleaf",
-      "x": 170.37,
+      "x": 93.84,
       "z": 488.27,
-      "elevationMeters": 9.59,
-      "heightMeters": 16.0,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 150.0,
+      "elevationMeters": 7.86,
+      "heightMeters": 6.62,
+      "canopyRadiusMeters": 2.53,
+      "rotationDeg": 256.0,
       "rgb": [
-        73,
-        89,
-        55
+        57,
+        100,
+        84
       ]
     },
     {
-      "id": "t_0160",
+      "id": "t_0178",
       "kind": "tropical_broadleaf",
-      "x": -221.94,
-      "z": 490.69,
-      "elevationMeters": 7.27,
-      "heightMeters": 16.0,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 211.0,
+      "x": -207.23,
+      "z": 490.22,
+      "elevationMeters": 7.0,
+      "heightMeters": 13.83,
+      "canopyRadiusMeters": 5.07,
+      "rotationDeg": 130.0,
       "rgb": [
-        142,
-        125,
-        104
+        81,
+        93,
+        73
       ]
     },
     {
-      "id": "t_0161",
+      "id": "t_0179",
       "kind": "tropical_broadleaf",
       "x": -109.48,
       "z": 492.18,
@@ -2418,7 +2688,7 @@
       ]
     },
     {
-      "id": "t_0162",
+      "id": "t_0180",
       "kind": "tropical_broadleaf",
       "x": 152.49,
       "z": 492.18,
@@ -2433,7 +2703,7 @@
       ]
     },
     {
-      "id": "t_0163",
+      "id": "t_0181",
       "kind": "tropical_broadleaf",
       "x": 123.82,
       "z": 494.79,
@@ -2448,7 +2718,7 @@
       ]
     },
     {
-      "id": "t_0164",
+      "id": "t_0182",
       "kind": "mangrove_cluster",
       "x": -148.58,
       "z": 500.0,
@@ -2463,7 +2733,22 @@
       ]
     },
     {
-      "id": "t_0165",
+      "id": "t_0183",
+      "kind": "tropical_broadleaf",
+      "x": -230.69,
+      "z": 503.91,
+      "elevationMeters": 8.35,
+      "heightMeters": 6.25,
+      "canopyRadiusMeters": 2.53,
+      "rotationDeg": 226.0,
+      "rgb": [
+        33,
+        58,
+        29
+      ]
+    },
+    {
+      "id": "t_0184",
       "kind": "tropical_broadleaf",
       "x": -29.33,
       "z": 503.91,
@@ -2478,7 +2763,7 @@
       ]
     },
     {
-      "id": "t_0166",
+      "id": "t_0185",
       "kind": "tropical_broadleaf",
       "x": 97.75,
       "z": 503.91,
@@ -2493,22 +2778,7 @@
       ]
     },
     {
-      "id": "t_0167",
-      "kind": "tropical_broadleaf",
-      "x": 222.66,
-      "z": 505.42,
-      "elevationMeters": 9.78,
-      "heightMeters": 16.0,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 192.0,
-      "rgb": [
-        59,
-        74,
-        31
-      ]
-    },
-    {
-      "id": "t_0168",
+      "id": "t_0186",
       "kind": "tropical_broadleaf",
       "x": -41.89,
       "z": 506.14,
@@ -2523,7 +2793,7 @@
       ]
     },
     {
-      "id": "t_0169",
+      "id": "t_0187",
       "kind": "tropical_broadleaf",
       "x": -56.04,
       "z": 506.52,
@@ -2538,7 +2808,7 @@
       ]
     },
     {
-      "id": "t_0170",
+      "id": "t_0188",
       "kind": "mangrove_cluster",
       "x": -172.04,
       "z": 507.82,
@@ -2553,7 +2823,7 @@
       ]
     },
     {
-      "id": "t_0171",
+      "id": "t_0189",
       "kind": "tropical_broadleaf",
       "x": 15.64,
       "z": 507.82,
@@ -2568,7 +2838,7 @@
       ]
     },
     {
-      "id": "t_0172",
+      "id": "t_0190",
       "kind": "mangrove_cluster",
       "x": -129.03,
       "z": 508.58,
@@ -2583,7 +2853,7 @@
       ]
     },
     {
-      "id": "t_0173",
+      "id": "t_0191",
       "kind": "tropical_broadleaf",
       "x": 172.04,
       "z": 509.78,
@@ -2598,7 +2868,7 @@
       ]
     },
     {
-      "id": "t_0174",
+      "id": "t_0192",
       "kind": "tropical_broadleaf",
       "x": -7.82,
       "z": 511.73,
@@ -2613,22 +2883,22 @@
       ]
     },
     {
-      "id": "t_0175",
+      "id": "t_0193",
       "kind": "tropical_broadleaf",
-      "x": 79.08,
-      "z": 513.8,
-      "elevationMeters": 8.56,
-      "heightMeters": 16.0,
+      "x": 70.82,
+      "z": 515.28,
+      "elevationMeters": 8.64,
+      "heightMeters": 15.49,
       "canopyRadiusMeters": 6.5,
-      "rotationDeg": 356.0,
+      "rotationDeg": 233.0,
       "rgb": [
-        47,
-        91,
-        37
+        82,
+        95,
+        82
       ]
     },
     {
-      "id": "t_0176",
+      "id": "t_0194",
       "kind": "tropical_broadleaf",
       "x": 25.42,
       "z": 515.64,
@@ -2643,7 +2913,7 @@
       ]
     },
     {
-      "id": "t_0177",
+      "id": "t_0195",
       "kind": "tropical_broadleaf",
       "x": 10.43,
       "z": 516.94,
@@ -2658,7 +2928,7 @@
       ]
     },
     {
-      "id": "t_0178",
+      "id": "t_0196",
       "kind": "tropical_broadleaf",
       "x": 157.71,
       "z": 522.16,
@@ -2673,7 +2943,7 @@
       ]
     },
     {
-      "id": "t_0179",
+      "id": "t_0197",
       "kind": "palm",
       "x": 121.21,
       "z": 522.29,
@@ -2688,7 +2958,7 @@
       ]
     },
     {
-      "id": "t_0180",
+      "id": "t_0198",
       "kind": "tropical_broadleaf",
       "x": -95.8,
       "z": 523.46,
@@ -2703,7 +2973,22 @@
       ]
     },
     {
-      "id": "t_0181",
+      "id": "t_0199",
+      "kind": "tropical_broadleaf",
+      "x": 104.27,
+      "z": 523.89,
+      "elevationMeters": 9.0,
+      "heightMeters": 15.52,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 115.0,
+      "rgb": [
+        42,
+        91,
+        36
+      ]
+    },
+    {
+      "id": "t_0200",
       "kind": "tropical_broadleaf",
       "x": -87.98,
       "z": 527.37,
@@ -2718,7 +3003,22 @@
       ]
     },
     {
-      "id": "t_0182",
+      "id": "t_0201",
+      "kind": "mangrove_cluster",
+      "x": -165.22,
+      "z": 531.28,
+      "elevationMeters": 4.8,
+      "heightMeters": 5.69,
+      "canopyRadiusMeters": 5.2,
+      "rotationDeg": 180.0,
+      "rgb": [
+        22,
+        81,
+        26
+      ]
+    },
+    {
+      "id": "t_0202",
       "kind": "palm",
       "x": 7.82,
       "z": 531.28,
@@ -2733,7 +3033,67 @@
       ]
     },
     {
-      "id": "t_0183",
+      "id": "t_0203",
+      "kind": "tropical_broadleaf",
+      "x": 179.86,
+      "z": 531.28,
+      "elevationMeters": 10.9,
+      "heightMeters": 7.47,
+      "canopyRadiusMeters": 2.53,
+      "rotationDeg": 197.0,
+      "rgb": [
+        54,
+        94,
+        40
+      ]
+    },
+    {
+      "id": "t_0204",
+      "kind": "tropical_broadleaf",
+      "x": 175.95,
+      "z": 535.19,
+      "elevationMeters": 10.88,
+      "heightMeters": 7.19,
+      "canopyRadiusMeters": 2.53,
+      "rotationDeg": 261.0,
+      "rgb": [
+        136,
+        143,
+        120
+      ]
+    },
+    {
+      "id": "t_0205",
+      "kind": "tropical_broadleaf",
+      "x": -222.85,
+      "z": 535.96,
+      "elevationMeters": 8.69,
+      "heightMeters": 15.58,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 313.0,
+      "rgb": [
+        36,
+        67,
+        32
+      ]
+    },
+    {
+      "id": "t_0206",
+      "kind": "tropical_broadleaf",
+      "x": -49.16,
+      "z": 537.98,
+      "elevationMeters": 6.14,
+      "heightMeters": 15.87,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 252.0,
+      "rgb": [
+        23,
+        61,
+        36
+      ]
+    },
+    {
+      "id": "t_0207",
       "kind": "tropical_broadleaf",
       "x": 46.92,
       "z": 539.1,
@@ -2748,37 +3108,22 @@
       ]
     },
     {
-      "id": "t_0184",
+      "id": "t_0208",
       "kind": "tropical_broadleaf",
-      "x": 141.19,
-      "z": 540.05,
-      "elevationMeters": 10.01,
+      "x": 140.65,
+      "z": 539.66,
+      "elevationMeters": 9.98,
       "heightMeters": 16.0,
       "canopyRadiusMeters": 6.5,
-      "rotationDeg": 338.0,
+      "rotationDeg": 355.0,
       "rgb": [
         39,
-        67,
-        56
+        65,
+        52
       ]
     },
     {
-      "id": "t_0185",
-      "kind": "tropical_broadleaf",
-      "x": -201.39,
-      "z": 541.43,
-      "elevationMeters": 5.76,
-      "heightMeters": 16.0,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 102.0,
-      "rgb": [
-        40,
-        93,
-        75
-      ]
-    },
-    {
-      "id": "t_0186",
+      "id": "t_0209",
       "kind": "tropical_broadleaf",
       "x": -105.57,
       "z": 544.97,
@@ -2793,7 +3138,7 @@
       ]
     },
     {
-      "id": "t_0187",
+      "id": "t_0210",
       "kind": "palm",
       "x": 123.82,
       "z": 545.62,
@@ -2808,7 +3153,7 @@
       ]
     },
     {
-      "id": "t_0188",
+      "id": "t_0211",
       "kind": "tropical_broadleaf",
       "x": -79.5,
       "z": 546.27,
@@ -2823,7 +3168,7 @@
       ]
     },
     {
-      "id": "t_0189",
+      "id": "t_0212",
       "kind": "mangrove_cluster",
       "x": -118.67,
       "z": 548.68,
@@ -2838,22 +3183,22 @@
       ]
     },
     {
-      "id": "t_0190",
+      "id": "t_0213",
       "kind": "tropical_broadleaf",
-      "x": 168.91,
-      "z": 549.27,
-      "elevationMeters": 11.37,
-      "heightMeters": 13.89,
-      "canopyRadiusMeters": 5.67,
-      "rotationDeg": 80.0,
+      "x": 170.74,
+      "z": 549.53,
+      "elevationMeters": 11.33,
+      "heightMeters": 10.41,
+      "canopyRadiusMeters": 4.39,
+      "rotationDeg": 295.0,
       "rgb": [
-        66,
-        90,
-        50
+        87,
+        106,
+        65
       ]
     },
     {
-      "id": "t_0191",
+      "id": "t_0214",
       "kind": "tropical_broadleaf",
       "x": 179.86,
       "z": 550.83,
@@ -2868,7 +3213,22 @@
       ]
     },
     {
-      "id": "t_0192",
+      "id": "t_0215",
+      "kind": "tropical_broadleaf",
+      "x": -23.46,
+      "z": 552.79,
+      "elevationMeters": 5.34,
+      "heightMeters": 10.0,
+      "canopyRadiusMeters": 3.58,
+      "rotationDeg": 92.0,
+      "rgb": [
+        122,
+        130,
+        103
+      ]
+    },
+    {
+      "id": "t_0216",
       "kind": "tropical_broadleaf",
       "x": 78.2,
       "z": 552.79,
@@ -2883,22 +3243,7 @@
       ]
     },
     {
-      "id": "t_0193",
-      "kind": "tropical_broadleaf",
-      "x": -16.51,
-      "z": 553.0,
-      "elevationMeters": 5.55,
-      "heightMeters": 16.0,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 126.0,
-      "rgb": [
-        98,
-        104,
-        80
-      ]
-    },
-    {
-      "id": "t_0194",
+      "id": "t_0217",
       "kind": "tropical_broadleaf",
       "x": 61.78,
       "z": 553.18,
@@ -2913,7 +3258,37 @@
       ]
     },
     {
-      "id": "t_0195",
+      "id": "t_0218",
+      "kind": "mangrove_cluster",
+      "x": -146.63,
+      "z": 554.74,
+      "elevationMeters": 4.0,
+      "heightMeters": 4.57,
+      "canopyRadiusMeters": 4.97,
+      "rotationDeg": 48.0,
+      "rgb": [
+        41,
+        81,
+        38
+      ]
+    },
+    {
+      "id": "t_0219",
+      "kind": "tropical_broadleaf",
+      "x": -9.78,
+      "z": 554.74,
+      "elevationMeters": 5.82,
+      "heightMeters": 10.18,
+      "canopyRadiusMeters": 3.58,
+      "rotationDeg": 331.0,
+      "rgb": [
+        139,
+        149,
+        121
+      ]
+    },
+    {
+      "id": "t_0220",
       "kind": "palm",
       "x": -0.65,
       "z": 559.3,
@@ -2928,22 +3303,7 @@
       ]
     },
     {
-      "id": "t_0196",
-      "kind": "tropical_broadleaf",
-      "x": -61.05,
-      "z": 560.5,
-      "elevationMeters": 4.92,
-      "heightMeters": 15.72,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 189.0,
-      "rgb": [
-        38,
-        81,
-        30
-      ]
-    },
-    {
-      "id": "t_0197",
+      "id": "t_0221",
       "kind": "tropical_broadleaf",
       "x": -17.6,
       "z": 562.56,
@@ -2958,7 +3318,7 @@
       ]
     },
     {
-      "id": "t_0198",
+      "id": "t_0222",
       "kind": "tropical_broadleaf",
       "x": 62.56,
       "z": 562.56,
@@ -2973,7 +3333,37 @@
       ]
     },
     {
-      "id": "t_0199",
+      "id": "t_0223",
+      "kind": "tropical_broadleaf",
+      "x": -62.27,
+      "z": 563.8,
+      "elevationMeters": 4.75,
+      "heightMeters": 15.42,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 128.0,
+      "rgb": [
+        78,
+        71,
+        45
+      ]
+    },
+    {
+      "id": "t_0224",
+      "kind": "tropical_broadleaf",
+      "x": -177.26,
+      "z": 563.86,
+      "elevationMeters": 4.0,
+      "heightMeters": 10.96,
+      "canopyRadiusMeters": 4.39,
+      "rotationDeg": 296.0,
+      "rgb": [
+        41,
+        73,
+        38
+      ]
+    },
+    {
+      "id": "t_0225",
       "kind": "palm",
       "x": 121.86,
       "z": 563.86,
@@ -2988,7 +3378,7 @@
       ]
     },
     {
-      "id": "t_0200",
+      "id": "t_0226",
       "kind": "mangrove_cluster",
       "x": -101.66,
       "z": 564.52,
@@ -3003,7 +3393,7 @@
       ]
     },
     {
-      "id": "t_0201",
+      "id": "t_0227",
       "kind": "tropical_broadleaf",
       "x": 3.91,
       "z": 566.47,
@@ -3018,22 +3408,22 @@
       ]
     },
     {
-      "id": "t_0202",
+      "id": "t_0228",
       "kind": "tropical_broadleaf",
-      "x": 201.76,
-      "z": 569.6,
-      "elevationMeters": 10.6,
-      "heightMeters": 14.79,
-      "canopyRadiusMeters": 5.67,
-      "rotationDeg": 51.0,
+      "x": 201.37,
+      "z": 568.43,
+      "elevationMeters": 10.56,
+      "heightMeters": 13.78,
+      "canopyRadiusMeters": 5.07,
+      "rotationDeg": 43.0,
       "rgb": [
-        73,
-        83,
-        43
+        70,
+        81,
+        47
       ]
     },
     {
-      "id": "t_0203",
+      "id": "t_0229",
       "kind": "tropical_broadleaf",
       "x": 39.1,
       "z": 570.38,
@@ -3048,7 +3438,7 @@
       ]
     },
     {
-      "id": "t_0204",
+      "id": "t_0230",
       "kind": "tropical_broadleaf",
       "x": 183.77,
       "z": 570.38,
@@ -3063,7 +3453,22 @@
       ]
     },
     {
-      "id": "t_0205",
+      "id": "t_0231",
+      "kind": "tropical_broadleaf",
+      "x": -211.14,
+      "z": 574.29,
+      "elevationMeters": 6.0,
+      "heightMeters": 6.89,
+      "canopyRadiusMeters": 2.53,
+      "rotationDeg": 48.0,
+      "rgb": [
+        106,
+        110,
+        96
+      ]
+    },
+    {
+      "id": "t_0232",
       "kind": "tropical_broadleaf",
       "x": 74.29,
       "z": 574.29,
@@ -3078,37 +3483,52 @@
       ]
     },
     {
-      "id": "t_0206",
-      "kind": "tropical_broadleaf",
-      "x": 101.66,
-      "z": 578.85,
-      "elevationMeters": 10.0,
-      "heightMeters": 15.06,
-      "canopyRadiusMeters": 6.21,
-      "rotationDeg": 152.0,
+      "id": "t_0233",
+      "kind": "palm",
+      "x": 173.72,
+      "z": 577.08,
+      "elevationMeters": 12.45,
+      "heightMeters": 7.1,
+      "canopyRadiusMeters": 3.2,
+      "rotationDeg": 159.0,
       "rgb": [
-        65,
-        74,
-        55
+        118,
+        121,
+        79
       ]
     },
     {
-      "id": "t_0207",
+      "id": "t_0234",
       "kind": "tropical_broadleaf",
-      "x": 163.02,
-      "z": 580.01,
-      "elevationMeters": 12.98,
-      "heightMeters": 16.0,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 2.0,
+      "x": -179.21,
+      "z": 577.55,
+      "elevationMeters": 4.03,
+      "heightMeters": 15.54,
+      "canopyRadiusMeters": 6.21,
+      "rotationDeg": 216.0,
       "rgb": [
-        64,
-        63,
+        76,
+        87,
+        78
+      ]
+    },
+    {
+      "id": "t_0235",
+      "kind": "palm",
+      "x": 99.06,
+      "z": 579.5,
+      "elevationMeters": 10.0,
+      "heightMeters": 7.7,
+      "canopyRadiusMeters": 2.63,
+      "rotationDeg": 283.0,
+      "rgb": [
+        54,
+        90,
         47
       ]
     },
     {
-      "id": "t_0208",
+      "id": "t_0236",
       "kind": "tropical_broadleaf",
       "x": -9.78,
       "z": 582.11,
@@ -3123,7 +3543,7 @@
       ]
     },
     {
-      "id": "t_0209",
+      "id": "t_0237",
       "kind": "palm",
       "x": 246.33,
       "z": 582.11,
@@ -3138,7 +3558,7 @@
       ]
     },
     {
-      "id": "t_0210",
+      "id": "t_0238",
       "kind": "tropical_broadleaf",
       "x": 79.77,
       "z": 583.68,
@@ -3153,7 +3573,7 @@
       ]
     },
     {
-      "id": "t_0211",
+      "id": "t_0239",
       "kind": "palm",
       "x": -35.97,
       "z": 584.46,
@@ -3168,22 +3588,52 @@
       ]
     },
     {
-      "id": "t_0212",
-      "kind": "mangrove_cluster",
-      "x": -87.59,
-      "z": 585.24,
-      "elevationMeters": 4.0,
-      "heightMeters": 5.99,
-      "canopyRadiusMeters": 4.53,
-      "rotationDeg": 359.0,
+      "id": "t_0240",
+      "kind": "tropical_broadleaf",
+      "x": -220.92,
+      "z": 586.02,
+      "elevationMeters": 7.49,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.21,
+      "rotationDeg": 11.0,
       "rgb": [
-        60,
-        92,
-        86
+        105,
+        167,
+        135
       ]
     },
     {
-      "id": "t_0213",
+      "id": "t_0241",
+      "kind": "tropical_broadleaf",
+      "x": 153.61,
+      "z": 586.02,
+      "elevationMeters": 13.0,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 176.0,
+      "rgb": [
+        46,
+        73,
+        42
+      ]
+    },
+    {
+      "id": "t_0242",
+      "kind": "mangrove_cluster",
+      "x": -86.02,
+      "z": 589.93,
+      "elevationMeters": 4.0,
+      "heightMeters": 5.44,
+      "canopyRadiusMeters": 2.03,
+      "rotationDeg": 295.0,
+      "rgb": [
+        57,
+        92,
+        81
+      ]
+    },
+    {
+      "id": "t_0243",
       "kind": "tropical_broadleaf",
       "x": -183.77,
       "z": 591.89,
@@ -3198,22 +3648,22 @@
       ]
     },
     {
-      "id": "t_0214",
+      "id": "t_0244",
       "kind": "tropical_broadleaf",
-      "x": 174.65,
-      "z": 592.54,
-      "elevationMeters": 12.47,
-      "heightMeters": 10.43,
-      "canopyRadiusMeters": 4.39,
-      "rotationDeg": 199.0,
+      "x": 175.95,
+      "z": 591.89,
+      "elevationMeters": 12.4,
+      "heightMeters": 10.3,
+      "canopyRadiusMeters": 3.58,
+      "rotationDeg": 329.0,
       "rgb": [
-        86,
-        112,
-        76
+        111,
+        130,
+        101
       ]
     },
     {
-      "id": "t_0215",
+      "id": "t_0245",
       "kind": "tropical_broadleaf",
       "x": 249.46,
       "z": 593.06,
@@ -3228,37 +3678,22 @@
       ]
     },
     {
-      "id": "t_0216",
+      "id": "t_0246",
       "kind": "tropical_broadleaf",
-      "x": 37.15,
+      "x": 35.19,
       "z": 593.84,
-      "elevationMeters": 7.35,
-      "heightMeters": 9.64,
-      "canopyRadiusMeters": 3.58,
-      "rotationDeg": 350.0,
+      "elevationMeters": 7.15,
+      "heightMeters": 7.75,
+      "canopyRadiusMeters": 2.53,
+      "rotationDeg": 231.0,
       "rgb": [
-        41,
-        62,
-        39
+        83,
+        102,
+        77
       ]
     },
     {
-      "id": "t_0217",
-      "kind": "tropical_broadleaf",
-      "x": 112.18,
-      "z": 593.84,
-      "elevationMeters": 10.3,
-      "heightMeters": 16.0,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 81.0,
-      "rgb": [
-        236,
-        237,
-        217
-      ]
-    },
-    {
-      "id": "t_0218",
+      "id": "t_0247",
       "kind": "tropical_broadleaf",
       "x": 230.69,
       "z": 593.84,
@@ -3273,7 +3708,7 @@
       ]
     },
     {
-      "id": "t_0219",
+      "id": "t_0248",
       "kind": "palm",
       "x": -187.68,
       "z": 597.75,
@@ -3288,7 +3723,7 @@
       ]
     },
     {
-      "id": "t_0220",
+      "id": "t_0249",
       "kind": "tropical_broadleaf",
       "x": 58.65,
       "z": 597.75,
@@ -3303,22 +3738,22 @@
       ]
     },
     {
-      "id": "t_0221",
+      "id": "t_0250",
       "kind": "tropical_broadleaf",
-      "x": 71.25,
-      "z": 600.36,
+      "x": 71.85,
+      "z": 600.2,
       "elevationMeters": 10.14,
       "heightMeters": 16.0,
       "canopyRadiusMeters": 6.5,
-      "rotationDeg": 187.0,
+      "rotationDeg": 61.0,
       "rgb": [
-        33,
-        62,
-        40
+        38,
+        63,
+        43
       ]
     },
     {
-      "id": "t_0222",
+      "id": "t_0251",
       "kind": "palm",
       "x": -168.13,
       "z": 601.66,
@@ -3333,7 +3768,7 @@
       ]
     },
     {
-      "id": "t_0223",
+      "id": "t_0252",
       "kind": "tropical_broadleaf",
       "x": 236.56,
       "z": 601.66,
@@ -3348,7 +3783,22 @@
       ]
     },
     {
-      "id": "t_0224",
+      "id": "t_0253",
+      "kind": "tropical_broadleaf",
+      "x": -193.55,
+      "z": 605.57,
+      "elevationMeters": 5.83,
+      "heightMeters": 9.32,
+      "canopyRadiusMeters": 3.58,
+      "rotationDeg": 145.0,
+      "rgb": [
+        52,
+        83,
+        45
+      ]
+    },
+    {
+      "id": "t_0254",
       "kind": "mangrove_cluster",
       "x": -78.2,
       "z": 605.57,
@@ -3363,22 +3813,7 @@
       ]
     },
     {
-      "id": "t_0225",
-      "kind": "tropical_broadleaf",
-      "x": 23.46,
-      "z": 605.57,
-      "elevationMeters": 6.25,
-      "heightMeters": 6.26,
-      "canopyRadiusMeters": 2.53,
-      "rotationDeg": 43.0,
-      "rgb": [
-        99,
-        133,
-        113
-      ]
-    },
-    {
-      "id": "t_0226",
+      "id": "t_0255",
       "kind": "palm",
       "x": 242.42,
       "z": 605.57,
@@ -3393,7 +3828,7 @@
       ]
     },
     {
-      "id": "t_0227",
+      "id": "t_0256",
       "kind": "tropical_broadleaf",
       "x": 129.03,
       "z": 607.53,
@@ -3408,22 +3843,22 @@
       ]
     },
     {
-      "id": "t_0228",
-      "kind": "tropical_broadleaf",
-      "x": -49.79,
-      "z": 610.26,
-      "elevationMeters": 4.76,
-      "heightMeters": 15.63,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 166.0,
+      "id": "t_0257",
+      "kind": "palm",
+      "x": -46.21,
+      "z": 608.77,
+      "elevationMeters": 4.68,
+      "heightMeters": 9.93,
+      "canopyRadiusMeters": 3.2,
+      "rotationDeg": 234.0,
       "rgb": [
-        45,
-        86,
-        35
+        47,
+        98,
+        37
       ]
     },
     {
-      "id": "t_0229",
+      "id": "t_0258",
       "kind": "palm",
       "x": 1.86,
       "z": 611.9,
@@ -3438,7 +3873,37 @@
       ]
     },
     {
-      "id": "t_0230",
+      "id": "t_0259",
+      "kind": "tropical_broadleaf",
+      "x": -201.37,
+      "z": 613.39,
+      "elevationMeters": 6.65,
+      "heightMeters": 9.77,
+      "canopyRadiusMeters": 3.58,
+      "rotationDeg": 86.0,
+      "rgb": [
+        57,
+        88,
+        52
+      ]
+    },
+    {
+      "id": "t_0260",
+      "kind": "tropical_broadleaf",
+      "x": -62.56,
+      "z": 613.39,
+      "elevationMeters": 5.15,
+      "heightMeters": 7.55,
+      "canopyRadiusMeters": 2.53,
+      "rotationDeg": 359.0,
+      "rgb": [
+        43,
+        72,
+        37
+      ]
+    },
+    {
+      "id": "t_0261",
       "kind": "tropical_broadleaf",
       "x": 35.19,
       "z": 613.39,
@@ -3453,22 +3918,22 @@
       ]
     },
     {
-      "id": "t_0231",
+      "id": "t_0262",
       "kind": "palm",
-      "x": 185.24,
-      "z": 614.86,
-      "elevationMeters": 11.8,
-      "heightMeters": 8.68,
+      "x": 183.77,
+      "z": 613.39,
+      "elevationMeters": 11.91,
+      "heightMeters": 10.75,
       "canopyRadiusMeters": 3.2,
-      "rotationDeg": 168.0,
+      "rotationDeg": 334.0,
       "rgb": [
-        66,
-        94,
-        61
+        61,
+        88,
+        59
       ]
     },
     {
-      "id": "t_0232",
+      "id": "t_0263",
       "kind": "tropical_broadleaf",
       "x": 51.61,
       "z": 615.74,
@@ -3483,7 +3948,7 @@
       ]
     },
     {
-      "id": "t_0233",
+      "id": "t_0264",
       "kind": "tropical_broadleaf",
       "x": -221.57,
       "z": 616.0,
@@ -3498,22 +3963,52 @@
       ]
     },
     {
-      "id": "t_0234",
+      "id": "t_0265",
       "kind": "tropical_broadleaf",
-      "x": 75.44,
-      "z": 620.52,
-      "elevationMeters": 11.0,
-      "heightMeters": 15.3,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 154.0,
+      "x": 152.49,
+      "z": 617.3,
+      "elevationMeters": 13.0,
+      "heightMeters": 10.32,
+      "canopyRadiusMeters": 4.39,
+      "rotationDeg": 100.0,
       "rgb": [
-        51,
-        62,
-        49
+        76,
+        88,
+        58
       ]
     },
     {
-      "id": "t_0235",
+      "id": "t_0266",
+      "kind": "tropical_broadleaf",
+      "x": 173.72,
+      "z": 620.65,
+      "elevationMeters": 12.52,
+      "heightMeters": 15.34,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 85.0,
+      "rgb": [
+        105,
+        115,
+        89
+      ]
+    },
+    {
+      "id": "t_0267",
+      "kind": "palm",
+      "x": 75.27,
+      "z": 620.97,
+      "elevationMeters": 11.0,
+      "heightMeters": 8.21,
+      "canopyRadiusMeters": 3.2,
+      "rotationDeg": 136.0,
+      "rgb": [
+        54,
+        66,
+        53
+      ]
+    },
+    {
+      "id": "t_0268",
       "kind": "tropical_broadleaf",
       "x": 39.1,
       "z": 621.21,
@@ -3528,7 +4023,22 @@
       ]
     },
     {
-      "id": "t_0236",
+      "id": "t_0269",
+      "kind": "tropical_broadleaf",
+      "x": 116.0,
+      "z": 630.99,
+      "elevationMeters": 12.28,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 150.0,
+      "rgb": [
+        56,
+        92,
+        48
+      ]
+    },
+    {
+      "id": "t_0270",
       "kind": "mangrove_cluster",
       "x": -74.29,
       "z": 631.64,
@@ -3543,22 +4053,7 @@
       ]
     },
     {
-      "id": "t_0237",
-      "kind": "tropical_broadleaf",
-      "x": 151.56,
-      "z": 632.88,
-      "elevationMeters": 13.0,
-      "heightMeters": 15.98,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 66.0,
-      "rgb": [
-        143,
-        142,
-        116
-      ]
-    },
-    {
-      "id": "t_0238",
+      "id": "t_0271",
       "kind": "tropical_broadleaf",
       "x": -21.51,
       "z": 632.94,
@@ -3573,22 +4068,37 @@
       ]
     },
     {
-      "id": "t_0239",
-      "kind": "palm",
-      "x": 109.74,
-      "z": 634.25,
-      "elevationMeters": 12.0,
-      "heightMeters": 8.45,
-      "canopyRadiusMeters": 3.2,
-      "rotationDeg": 284.0,
+      "id": "t_0272",
+      "kind": "tropical_broadleaf",
+      "x": 142.72,
+      "z": 632.94,
+      "elevationMeters": 13.0,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 200.0,
       "rgb": [
-        45,
-        81,
-        39
+        40,
+        62,
+        43
       ]
     },
     {
-      "id": "t_0240",
+      "id": "t_0273",
+      "kind": "tropical_broadleaf",
+      "x": 175.95,
+      "z": 632.94,
+      "elevationMeters": 12.4,
+      "heightMeters": 6.4,
+      "canopyRadiusMeters": 2.53,
+      "rotationDeg": 267.0,
+      "rgb": [
+        64,
+        69,
+        48
+      ]
+    },
+    {
+      "id": "t_0274",
       "kind": "palm",
       "x": 21.11,
       "z": 639.2,
@@ -3603,7 +4113,52 @@
       ]
     },
     {
-      "id": "t_0241",
+      "id": "t_0275",
+      "kind": "tropical_broadleaf",
+      "x": 92.54,
+      "z": 639.46,
+      "elevationMeters": 11.1,
+      "heightMeters": 15.5,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 69.0,
+      "rgb": [
+        49,
+        62,
+        56
+      ]
+    },
+    {
+      "id": "t_0276",
+      "kind": "palm",
+      "x": 168.13,
+      "z": 640.76,
+      "elevationMeters": 12.83,
+      "heightMeters": 10.99,
+      "canopyRadiusMeters": 1.8,
+      "rotationDeg": 269.0,
+      "rgb": [
+        32,
+        68,
+        30
+      ]
+    },
+    {
+      "id": "t_0277",
+      "kind": "tropical_broadleaf",
+      "x": -195.5,
+      "z": 642.72,
+      "elevationMeters": 7.0,
+      "heightMeters": 9.37,
+      "canopyRadiusMeters": 3.58,
+      "rotationDeg": 58.0,
+      "rgb": [
+        34,
+        69,
+        32
+      ]
+    },
+    {
+      "id": "t_0278",
       "kind": "palm",
       "x": 62.56,
       "z": 642.72,
@@ -3618,37 +4173,22 @@
       ]
     },
     {
-      "id": "t_0242",
+      "id": "t_0279",
       "kind": "tropical_broadleaf",
-      "x": 220.76,
-      "z": 644.93,
-      "elevationMeters": 10.27,
+      "x": 223.24,
+      "z": 643.09,
+      "elevationMeters": 10.05,
       "heightMeters": 16.0,
       "canopyRadiusMeters": 6.5,
-      "rotationDeg": 337.0,
+      "rotationDeg": 206.0,
       "rgb": [
-        96,
-        94,
-        46
+        91,
+        93,
+        44
       ]
     },
     {
-      "id": "t_0243",
-      "kind": "tropical_broadleaf",
-      "x": 172.88,
-      "z": 646.35,
-      "elevationMeters": 12.57,
-      "heightMeters": 16.0,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 304.0,
-      "rgb": [
-        40,
-        96,
-        38
-      ]
-    },
-    {
-      "id": "t_0244",
+      "id": "t_0280",
       "kind": "tropical_broadleaf",
       "x": 164.22,
       "z": 646.63,
@@ -3663,7 +4203,37 @@
       ]
     },
     {
-      "id": "t_0245",
+      "id": "t_0281",
+      "kind": "tropical_broadleaf",
+      "x": 141.41,
+      "z": 652.49,
+      "elevationMeters": 12.95,
+      "heightMeters": 14.9,
+      "canopyRadiusMeters": 6.21,
+      "rotationDeg": 272.0,
+      "rgb": [
+        37,
+        74,
+        27
+      ]
+    },
+    {
+      "id": "t_0282",
+      "kind": "tropical_broadleaf",
+      "x": 172.04,
+      "z": 652.49,
+      "elevationMeters": 12.48,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 72.0,
+      "rgb": [
+        49,
+        87,
+        48
+      ]
+    },
+    {
+      "id": "t_0283",
       "kind": "tropical_broadleaf",
       "x": -78.13,
       "z": 654.03,
@@ -3678,7 +4248,22 @@
       ]
     },
     {
-      "id": "t_0246",
+      "id": "t_0284",
+      "kind": "tropical_broadleaf",
+      "x": 152.49,
+      "z": 655.43,
+      "elevationMeters": 12.74,
+      "heightMeters": 13.23,
+      "canopyRadiusMeters": 5.07,
+      "rotationDeg": 60.0,
+      "rgb": [
+        41,
+        65,
+        25
+      ]
+    },
+    {
+      "id": "t_0285",
       "kind": "tropical_broadleaf",
       "x": -23.46,
       "z": 656.4,
@@ -3693,7 +4278,7 @@
       ]
     },
     {
-      "id": "t_0247",
+      "id": "t_0286",
       "kind": "palm",
       "x": 111.44,
       "z": 658.36,
@@ -3708,7 +4293,7 @@
       ]
     },
     {
-      "id": "t_0248",
+      "id": "t_0287",
       "kind": "tropical_broadleaf",
       "x": 23.46,
       "z": 662.27,
@@ -3723,37 +4308,52 @@
       ]
     },
     {
-      "id": "t_0249",
+      "id": "t_0288",
       "kind": "tropical_broadleaf",
-      "x": -176.88,
-      "z": 663.46,
-      "elevationMeters": 6.43,
-      "heightMeters": 15.81,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 351.0,
+      "x": 176.93,
+      "z": 663.25,
+      "elevationMeters": 11.12,
+      "heightMeters": 13.23,
+      "canopyRadiusMeters": 5.07,
+      "rotationDeg": 356.0,
       "rgb": [
-        99,
-        109,
-        62
+        48,
+        90,
+        39
       ]
     },
     {
-      "id": "t_0250",
+      "id": "t_0289",
       "kind": "tropical_broadleaf",
-      "x": 35.19,
+      "x": 33.24,
       "z": 664.22,
-      "elevationMeters": 8.31,
-      "heightMeters": 11.08,
-      "canopyRadiusMeters": 4.39,
-      "rotationDeg": 80.0,
+      "elevationMeters": 8.3,
+      "heightMeters": 9.79,
+      "canopyRadiusMeters": 3.58,
+      "rotationDeg": 82.0,
       "rgb": [
+        70,
         89,
-        103,
-        79
+        63
       ]
     },
     {
-      "id": "t_0251",
+      "id": "t_0290",
+      "kind": "palm",
+      "x": -175.78,
+      "z": 664.93,
+      "elevationMeters": 6.37,
+      "heightMeters": 7.08,
+      "canopyRadiusMeters": 3.2,
+      "rotationDeg": 37.0,
+      "rgb": [
+        111,
+        110,
+        61
+      ]
+    },
+    {
+      "id": "t_0291",
       "kind": "tropical_broadleaf",
       "x": 117.3,
       "z": 668.13,
@@ -3768,7 +4368,7 @@
       ]
     },
     {
-      "id": "t_0252",
+      "id": "t_0292",
       "kind": "tropical_broadleaf",
       "x": 71.36,
       "z": 669.11,
@@ -3783,7 +4383,7 @@
       ]
     },
     {
-      "id": "t_0253",
+      "id": "t_0293",
       "kind": "tropical_broadleaf",
       "x": -2.61,
       "z": 670.74,
@@ -3798,22 +4398,7 @@
       ]
     },
     {
-      "id": "t_0254",
-      "kind": "tropical_broadleaf",
-      "x": -144.67,
-      "z": 683.77,
-      "elevationMeters": 4.69,
-      "heightMeters": 6.3,
-      "canopyRadiusMeters": 2.53,
-      "rotationDeg": 332.0,
-      "rgb": [
-        76,
-        86,
-        77
-      ]
-    },
-    {
-      "id": "t_0255",
+      "id": "t_0294",
       "kind": "tropical_broadleaf",
       "x": -189.64,
       "z": 687.68,
@@ -3828,7 +4413,7 @@
       ]
     },
     {
-      "id": "t_0256",
+      "id": "t_0295",
       "kind": "tropical_broadleaf",
       "x": -172.04,
       "z": 687.68,
@@ -3843,7 +4428,7 @@
       ]
     },
     {
-      "id": "t_0257",
+      "id": "t_0296",
       "kind": "palm",
       "x": -132.94,
       "z": 687.68,
@@ -3858,7 +4443,7 @@
       ]
     },
     {
-      "id": "t_0258",
+      "id": "t_0297",
       "kind": "mangrove_cluster",
       "x": -78.2,
       "z": 695.5,
@@ -3873,7 +4458,7 @@
       ]
     },
     {
-      "id": "t_0259",
+      "id": "t_0298",
       "kind": "palm",
       "x": 31.28,
       "z": 695.5,
@@ -3888,7 +4473,7 @@
       ]
     },
     {
-      "id": "t_0260",
+      "id": "t_0299",
       "kind": "tropical_broadleaf",
       "x": 156.4,
       "z": 695.5,
@@ -3903,7 +4488,7 @@
       ]
     },
     {
-      "id": "t_0261",
+      "id": "t_0300",
       "kind": "palm",
       "x": 211.14,
       "z": 699.41,
@@ -3918,7 +4503,7 @@
       ]
     },
     {
-      "id": "t_0262",
+      "id": "t_0301",
       "kind": "tropical_broadleaf",
       "x": -3.13,
       "z": 700.2,
@@ -3933,14 +4518,14 @@
       ]
     },
     {
-      "id": "t_0263",
+      "id": "t_0302",
       "kind": "tropical_broadleaf",
-      "x": 40.4,
-      "z": 702.02,
-      "elevationMeters": 6.21,
-      "heightMeters": 15.08,
-      "canopyRadiusMeters": 6.21,
-      "rotationDeg": 157.0,
+      "x": 40.66,
+      "z": 701.76,
+      "elevationMeters": 6.22,
+      "heightMeters": 14.38,
+      "canopyRadiusMeters": 5.67,
+      "rotationDeg": 198.0,
       "rgb": [
         64,
         67,
@@ -3948,7 +4533,22 @@
       ]
     },
     {
-      "id": "t_0264",
+      "id": "t_0303",
+      "kind": "tropical_broadleaf",
+      "x": -56.72,
+      "z": 706.62,
+      "elevationMeters": 5.01,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 71.0,
+      "rgb": [
+        66,
+        83,
+        45
+      ]
+    },
+    {
+      "id": "t_0304",
       "kind": "mangrove_cluster",
       "x": -99.71,
       "z": 707.23,
@@ -3963,7 +4563,7 @@
       ]
     },
     {
-      "id": "t_0265",
+      "id": "t_0305",
       "kind": "mangrove_cluster",
       "x": -93.84,
       "z": 711.14,
@@ -3978,7 +4578,7 @@
       ]
     },
     {
-      "id": "t_0266",
+      "id": "t_0306",
       "kind": "palm",
       "x": -246.33,
       "z": 718.96,
@@ -3993,7 +4593,7 @@
       ]
     },
     {
-      "id": "t_0267",
+      "id": "t_0307",
       "kind": "palm",
       "x": 48.88,
       "z": 720.27,
@@ -4008,22 +4608,7 @@
       ]
     },
     {
-      "id": "t_0268",
-      "kind": "tropical_broadleaf",
-      "x": -54.0,
-      "z": 721.54,
-      "elevationMeters": 4.24,
-      "heightMeters": 16.0,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 130.0,
-      "rgb": [
-        82,
-        101,
-        72
-      ]
-    },
-    {
-      "id": "t_0269",
+      "id": "t_0308",
       "kind": "tropical_broadleaf",
       "x": 11.11,
       "z": 721.84,
@@ -4038,22 +4623,7 @@
       ]
     },
     {
-      "id": "t_0270",
-      "kind": "tropical_broadleaf",
-      "x": 98.65,
-      "z": 722.57,
-      "elevationMeters": 8.51,
-      "heightMeters": 16.0,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 74.0,
-      "rgb": [
-        208,
-        214,
-        208
-      ]
-    },
-    {
-      "id": "t_0271",
+      "id": "t_0309",
       "kind": "mangrove_cluster",
       "x": -100.16,
       "z": 725.58,
@@ -4068,7 +4638,37 @@
       ]
     },
     {
-      "id": "t_0272",
+      "id": "t_0310",
+      "kind": "tropical_broadleaf",
+      "x": -140.76,
+      "z": 728.74,
+      "elevationMeters": 3.93,
+      "heightMeters": 10.38,
+      "canopyRadiusMeters": 3.58,
+      "rotationDeg": 158.0,
+      "rgb": [
+        40,
+        65,
+        31
+      ]
+    },
+    {
+      "id": "t_0311",
+      "kind": "palm",
+      "x": 98.73,
+      "z": 731.67,
+      "elevationMeters": 8.3,
+      "heightMeters": 9.07,
+      "canopyRadiusMeters": 3.04,
+      "rotationDeg": 108.0,
+      "rgb": [
+        67,
+        86,
+        66
+      ]
+    },
+    {
+      "id": "t_0312",
       "kind": "tropical_broadleaf",
       "x": 152.49,
       "z": 734.6,
@@ -4083,7 +4683,22 @@
       ]
     },
     {
-      "id": "t_0273",
+      "id": "t_0313",
+      "kind": "tropical_broadleaf",
+      "x": -43.01,
+      "z": 738.51,
+      "elevationMeters": 4.0,
+      "heightMeters": 7.57,
+      "canopyRadiusMeters": 2.53,
+      "rotationDeg": 270.0,
+      "rgb": [
+        108,
+        117,
+        94
+      ]
+    },
+    {
+      "id": "t_0314",
       "kind": "tropical_broadleaf",
       "x": -195.5,
       "z": 742.42,
@@ -4098,22 +4713,37 @@
       ]
     },
     {
-      "id": "t_0274",
+      "id": "t_0315",
       "kind": "palm",
-      "x": -9.78,
+      "x": -11.73,
       "z": 742.42,
-      "elevationMeters": 5.5,
-      "heightMeters": 7.17,
-      "canopyRadiusMeters": 2.15,
-      "rotationDeg": 240.0,
+      "elevationMeters": 5.41,
+      "heightMeters": 9.3,
+      "canopyRadiusMeters": 1.8,
+      "rotationDeg": 359.0,
       "rgb": [
-        36,
-        69,
-        34
+        46,
+        93,
+        42
       ]
     },
     {
-      "id": "t_0275",
+      "id": "t_0316",
+      "kind": "tropical_broadleaf",
+      "x": -63.37,
+      "z": 743.0,
+      "elevationMeters": 4.29,
+      "heightMeters": 15.68,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 334.0,
+      "rgb": [
+        40,
+        71,
+        31
+      ]
+    },
+    {
+      "id": "t_0317",
       "kind": "mangrove_cluster",
       "x": -112.83,
       "z": 744.1,
@@ -4128,7 +4758,7 @@
       ]
     },
     {
-      "id": "t_0276",
+      "id": "t_0318",
       "kind": "tropical_broadleaf",
       "x": 165.44,
       "z": 745.36,
@@ -4143,52 +4773,67 @@
       ]
     },
     {
-      "id": "t_0277",
+      "id": "t_0319",
+      "kind": "tropical_broadleaf",
+      "x": -32.84,
+      "z": 745.94,
+      "elevationMeters": 4.39,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 188.0,
+      "rgb": [
+        44,
+        105,
+        72
+      ]
+    },
+    {
+      "id": "t_0320",
+      "kind": "tropical_broadleaf",
+      "x": 20.01,
+      "z": 748.86,
+      "elevationMeters": 6.42,
+      "heightMeters": 16.0,
+      "canopyRadiusMeters": 6.5,
+      "rotationDeg": 143.0,
+      "rgb": [
+        37,
+        84,
+        40
+      ]
+    },
+    {
+      "id": "t_0321",
       "kind": "tropical_broadleaf",
       "x": -164.22,
-      "z": 748.29,
-      "elevationMeters": 3.25,
-      "heightMeters": 9.75,
-      "canopyRadiusMeters": 3.58,
-      "rotationDeg": 123.0,
-      "rgb": [
-        114,
-        98,
-        58
-      ]
-    },
-    {
-      "id": "t_0278",
-      "kind": "tropical_broadleaf",
-      "x": 17.4,
-      "z": 748.29,
-      "elevationMeters": 6.28,
-      "heightMeters": 15.88,
-      "canopyRadiusMeters": 6.5,
-      "rotationDeg": 41.0,
-      "rgb": [
-        41,
-        87,
-        44
-      ]
-    },
-    {
-      "id": "t_0279",
-      "kind": "tropical_broadleaf",
-      "x": 124.47,
-      "z": 748.94,
-      "elevationMeters": 7.81,
-      "heightMeters": 15.28,
-      "canopyRadiusMeters": 6.21,
+      "z": 750.24,
+      "elevationMeters": 3.38,
+      "heightMeters": 6.7,
+      "canopyRadiusMeters": 2.53,
       "rotationDeg": 240.0,
       "rgb": [
-        42,
-        66,
-        33
+        107,
+        91,
+        52
       ]
     },
     {
-      "id": "t_0280",
+      "id": "t_0322",
+      "kind": "tropical_broadleaf",
+      "x": 117.3,
+      "z": 750.24,
+      "elevationMeters": 7.87,
+      "heightMeters": 7.03,
+      "canopyRadiusMeters": 2.53,
+      "rotationDeg": 229.0,
+      "rgb": [
+        46,
+        75,
+        38
+      ]
+    },
+    {
+      "id": "t_0323",
       "kind": "tropical_broadleaf",
       "x": 199.41,
       "z": 750.24,
@@ -4203,7 +4848,7 @@
       ]
     },
     {
-      "id": "t_0281",
+      "id": "t_0324",
       "kind": "palm",
       "x": 217.01,
       "z": 750.24,

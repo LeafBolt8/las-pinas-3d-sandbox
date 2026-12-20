@@ -73,7 +73,7 @@ The 14 verified folders under `.agents/skills/` (identical set under `.claude/sk
 
 Anti-collision lock: `cesartevisual/threejs-skills` contributed ONLY `threejs-spatial-data`. Never install any other skill from that repo.
 
-## 4. Sequential Dev Port Table (Passes 1–6)
+## 4. Sequential Dev Port Table (Passes 1–6, with Pass 2.1)
 
 Only one pass port is active at a time. Start a server only on the port of the current pass. Before closing the pass, stop the server and run the teardown command.
 
@@ -81,10 +81,11 @@ Only one pass port is active at a time. Start a server only on the port of the c
 |---|---|---|---|
 | Pass 1 | `127.0.0.1:3001` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3001` | `http=000` |
 | Pass 2 | `127.0.0.1:3002` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3002` | `http=000` |
-| Pass 3 | `127.0.0.1:3003` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3003` | `http=000` |
-| Pass 4 | `127.0.0.1:3004` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3004` | `http=000` |
-| Pass 5 | `127.0.0.1:3005` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3005` | `http=000` |
-| Pass 6 | `127.0.0.1:3006` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3006` | `http=000` |
+| Pass 3 | `127.0.0.1:3004` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3004` | `http=000` |
+| Pass 2.1 | `127.0.0.1:3003` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3003` | `http=000` |
+| Pass 4 | `127.0.0.1:3005` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3005` | `http=000` |
+| Pass 5 | `127.0.0.1:3006` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3006` | `http=000` |
+| Pass 6 | `127.0.0.1:3007` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3007` | `http=000` |
 
 - Pass 0 has no port.
 - A pass cannot be signed off while its teardown check returns anything other than `http=000`.
@@ -151,3 +152,17 @@ Only one pass port is active at a time. Start a server only on the port of the c
 - Gate evidence: `pytest baker/tests -v` 35/35 exit `0`; pilot audit `maxSeamDiffM = 0.0`; `npx tsc --noEmit` exit `0`; `npm run lint` exit `0`; `npm test` 26/26 exit `0`; `npm run build` exit `0`; `npm run test:e2e` 2/2 exit `0` with fixture telemetry `drawCalls=1`, `triangles=2048`, `activeChunks=["c_0_0"]` and pilot telemetry `drawCalls=9`, `triangles=18432`, all 9 chunks active, zero console/page errors, screenshot `test-results/pass2-pilot-terrain.png` reviewed and confirmed; hex sweep clean; `public/**` lowercase clean; no temp files; lockfile hygiene OK; ports `3001` and `3002` both `http=000`.
 - Commit message: `feat(pass-2): add python geospatial baker, bake las pinas pilot slice, and render multi-chunk terrain`. No amend after commit.
 - Next pass: Pass 3 on `127.0.0.1:3003`, not started.
+
+### Pass 2.1 — COMPLETE (2026-12-20)
+
+- Scope: decimal patch to the Python baker only — direct Overture Maps GeoParquet fetch from anonymous AWS S3 with an Azure HTTPS fallback through DuckDB, WKB parsing into canonical building records, a per-bbox cache, and a live re-bake of the Las Piñas pilot slice. Port moved to `127.0.0.1:3003`; no `src/**` or `tests/**` files changed.
+- Red-before-green: created `baker/tests/test_overture_stac.py` first. Before any baker edit, `./.venv/Scripts/python.exe -m pytest baker/tests/test_overture_stac.py -v` failed at collection with `ImportError: cannot import name 'parse_overture_rows' from 'baker.buildings'` (1 error, exit 2).
+- `baker/constants.py`: added `OVERTURE_S3_BUILDING_TEMPLATE`, `OVERTURE_AZURE_BUILDING_TEMPLATE`, `OVERTURE_S3_REGION = "us-west-2"`, `OVERTURE_BBOX_CACHE_DECIMALS = 6`, `OVERTURE_ROOF_SHAPE_MAP`.
+- `baker/fetchers.py`: added `resolve_overture_release(catalog_payload)` (reads top-level `latest`, else a link flagged `latest` and extracts the release folder name), `build_overture_parquet_urls(release)` returning `(s3_url, azure_url)`, `_run_overture_query(parquet_urls, bounds)` using DuckDB `INSTALL/LOAD httpfs` and `spatial`, anonymous S3 settings, `read_parquet(?, filename=false, hive_partitioning=1)` with `bbox` predicate pushdown (S3 first, Azure fallback), and `HttpCachedFetcher.fetch_overture_buildings(bounds)` with `.bake-cache/overture_<release>_<bbox_hash>.json` atomic cache. The query tries `ST_AsWKB(geometry) AS wkb` first and falls back to `geometry AS wkb`; DuckDB 2.0.1 returns the WKB bytes directly.
+- `baker/buildings.py`: added `parse_overture_rows(rows, origin_lat, origin_lon)` (WKB hex or bytes via `shapely.from_wkb`, exact outer rings and holes, multi-polygons split, Overture `height`, `num_floors`, `roof_shape`, `subtype`, `class` mapped into tags and existing classification/height pipeline; `gabled`/`hipped` roof shapes honored for residential houses), added `BuildingFeature.explicit_roof_style`, and replaced the old STAC catalog probe with fetcher delegation plus graceful OSM-only fallback. `merge_overture_and_osm` stays OSM-primary with `IoU >= 0.25`.
+- Offline pytest: 40/40 passed (35 existing + 5 new). First implementation round had 3 test failures: an Azure URL constant typo (`type/building` instead of `type=building`), a missing `OVERTURE_BBOX_CACHE_DECIMALS` import in `fetchers.py`, and a test index assumption that broke because `parse_overture_rows` sorts by `source_id`; all fixed without weakening assertions.
+- Live re-bake command: `.venv/Scripts/python.exe -m baker.bake --region pilot --min-lat 14.42606 --min-lon 121.00154 --max-lat 14.43954 --max-lon 121.01546 --out public/world/pilot --zoom 18 --cache-dir .bake-cache --force`. Exit `0`; `buildingSource = "overture(2026-12-16.0)+osm-overpass"`; `buildingCounts = {osmParsed 1747, overtureParsed 5463, merged 5465}`; `buildingsTotal = 5342` (up from Pass 2's `1687`): `residential_house 4791`, `commercial_strip 527`, `commercial_large 14`, `midrise_condo 10`; trees `2572` (`tropical_broadleaf 1968`, `palm 480`, `mangrove_cluster 124`); `20` water polygons; `baseElevationMeters = 25.0`; elevation `-7.23..23.75 m`; `maxSeamDiffM = 0.0`; `7.26 MB` total; 9 chunks and 46 lowercase files. Cache file `.bake-cache/overture_2026-12-16.0_3c3db0a246ed7db2.json` lets repeat bakes skip DuckDB.
+- Port bump: `package.json`, `vite.config.ts` and `playwright.config.ts` moved from `3002` to `127.0.0.1:3003` (`strictPort: true`).
+- Gate evidence: red test failed first; `pytest baker/tests -v` 40/40 exit `0`; pilot audit `maxSeamDiffM = 0.0`, `7.26 MB`; `npx tsc --noEmit` exit `0`; `npm run lint` exit `0`; `npm test` 26/26 exit `0`; `npm run build` exit `0`; `npm run test:e2e` 2/2 exit `0` on `127.0.0.1:3003` with pilot telemetry `drawCalls=9`, `triangles=18432`, 9 chunks active, zero console/page errors; hex sweep clean; `public/**` lowercase clean; no temp files; lockfile hygiene OK; ports `3001`, `3002`, `3003` all `http=000`.
+- Commit message: `feat(pass-2.1): add direct overture geoparquet s3 fetch via duckdb and rebake las pinas pilot`. No amend after commit. Pass 2's COMPLETE row in `STATUS.md` is unchanged.
+- Next pass: Pass 3 on `127.0.0.1:3004`, not started.

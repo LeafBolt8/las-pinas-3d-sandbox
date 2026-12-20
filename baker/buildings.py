@@ -10,6 +10,7 @@ from typing import Any, Iterable
 
 import numpy as np
 from PIL import Image
+from shapely import from_wkb
 from shapely.geometry import MultiPolygon, Polygon
 from shapely.ops import unary_union
 from shapely.prepared import prep
@@ -39,7 +40,7 @@ from .constants import (
     NEAR_PRIMARY_ROAD_METERS,
     OVERPASS_TIMEOUT_SECONDS,
     OVERTURE_IOU_THRESHOLD,
-    OVERTURE_STAC_CATALOG_URL,
+    OVERTURE_ROOF_SHAPE_MAP,
     POLYGON_SIMPLIFY_TOLERANCE_M,
     RESIDENTIAL_BUILDING_TAGS,
     ROAD_CLASSES_FOR_PROXIMITY,
@@ -70,6 +71,7 @@ class BuildingFeature:
     tags: dict[str, Any] = field(default_factory=dict)
     explicit_height_m: float | None = None
     explicit_levels: int | None = None
+    explicit_roof_style: str | None = None
 
 
 def _tag_str(tags: dict[str, Any], key: str) -> str | None:
@@ -288,123 +290,122 @@ def merge_overture_and_osm(
     return merged
 
 
+def _overture_building_tag(row: dict[str, Any]) -> str:
+    """Maps Overture subtype/class fields onto the OSM building tag vocabulary."""
+    known = (
+        RESIDENTIAL_BUILDING_TAGS
+        | MIDRISE_BUILDING_TAGS
+        | COMMERCIAL_BUILDING_TAGS
+        | INDUSTRIAL_BUILDING_TAGS
+    )
+    for key in ("subtype", "class"):
+        value = _tag_str(row, key)
+        if value is None:
+            continue
+        if value in known:
+            return value
+        if value in {"condo", "condominium"}:
+            return "apartments"
+        if value in {"shop", "store"}:
+            return "retail"
+        if value in {"outbuilding"}:
+            return "shed"
+    return "yes"
+
+
+def parse_overture_rows(
+    rows: list[dict[str, Any]], origin_lat: float, origin_lon: float
+) -> list[BuildingFeature]:
+    """Parses cached Overture WKB rows into local-meter features, keeping concave rings and holes."""
+    features: list[BuildingFeature] = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        identifier = row.get("id")
+        wkb_value = row.get("wkb")
+        if identifier is None or not isinstance(wkb_value, (str, bytes, bytearray, memoryview)):
+            continue
+        try:
+            wkb_bytes = (
+                bytes.fromhex(wkb_value) if isinstance(wkb_value, str) else bytes(wkb_value)
+            )
+            geometry = from_wkb(wkb_bytes)
+        except Exception:  # noqa: BLE001 - untrusted WKB bytes
+            continue
+        if geometry is None or geometry.is_empty:
+            continue
+        if isinstance(geometry, Polygon):
+            polygons = [geometry]
+        elif isinstance(geometry, MultiPolygon):
+            polygons = list(geometry.geoms)
+        else:
+            continue
+        tags: dict[str, Any] = {"building": _overture_building_tag(row)}
+        for key in ("subtype", "class", "roof_shape"):
+            value = row.get(key)
+            if value is not None:
+                tags[f"overture:{key}"] = str(value)
+        roof_shape = _tag_str(row, "roof_shape")
+        if roof_shape is not None:
+            tags["roof:shape"] = roof_shape
+        explicit_height, explicit_levels = parse_height_tags(
+            {"height": row.get("height"), "building:levels": row.get("num_floors")}
+        )
+        explicit_roof_style = OVERTURE_ROOF_SHAPE_MAP.get(roof_shape or "")
+        for polygon_index, polygon in enumerate(polygons):
+            outer = [
+                _local_xz(lon, lat, origin_lat, origin_lon)
+                for lon, lat in polygon.exterior.coords
+            ]
+            holes = [
+                [_local_xz(lon, lat, origin_lat, origin_lon) for lon, lat in interior.coords]
+                for interior in polygon.interiors
+            ]
+            if len(outer) < 3:
+                continue
+            try:
+                raw = Polygon(outer, holes)
+            except Exception:  # noqa: BLE001 - untrusted geometry
+                continue
+            for part_index, part in enumerate(_clean_polygon_parts(raw)):
+                features.append(
+                    BuildingFeature(
+                        source_id=f"overture/{identifier}#{polygon_index}_{part_index}",
+                        source="overture",
+                        polygon=part,
+                        tags=dict(tags),
+                        explicit_height_m=explicit_height,
+                        explicit_levels=explicit_levels,
+                        explicit_roof_style=explicit_roof_style,
+                    )
+                )
+    features.sort(key=lambda feature: feature.source_id)
+    return features
+
+
+def _local_xz(lon: float, lat: float, origin_lat: float, origin_lon: float) -> tuple[float, float]:
+    local = lat_lon_to_local(float(lat), float(lon), origin_lat, origin_lon)
+    return (local.x, local.z)
+
+
 def fetch_overture_buildings(
     fetcher: DataFetcher, bounds: Bounds, origin_lat: float, origin_lon: float
 ) -> tuple[list[BuildingFeature], str]:
-    """Optional Overture Maps GeoParquet path via duckdb. Returns (features, status)."""
+    """Fetches Overture building rows through the fetcher, with graceful OSM-only fallback."""
+    fetch_method = getattr(fetcher, "fetch_overture_buildings", None)
+    if fetch_method is None:
+        return [], "skipped:overture-fetcher-unavailable"
     try:
-        import duckdb  # type: ignore[import-not-found]
-    except Exception:  # noqa: BLE001 - optional dependency
-        return [], "skipped:duckdb-unavailable"
-
-    try:
-        catalog_text = fetcher.fetch_text(OVERTURE_STAC_CATALOG_URL)
-        catalog = json.loads(catalog_text)
-        parquet_url = _find_overture_parquet_url(catalog)
-        if parquet_url is None:
-            return [], "skipped:overture-parquet-not-found"
-        connection = duckdb.connect()
-        try:
-            connection.execute("INSTALL httpfs")
-            connection.execute("LOAD httpfs")
-            query = (
-                "SELECT id, ST_AsGeoJSON(geometry) AS geojson, height, num_floors, subtype "
-                f"FROM read_parquet('{parquet_url}') "
-                "WHERE bbox.xmin <= ? AND bbox.xmax >= ? AND bbox.ymin <= ? AND bbox.ymax >= ?"
-            )
-            rows = connection.execute(
-                query,
-                [bounds.max_lon, bounds.min_lon, bounds.min_lat, bounds.max_lat],
-            ).fetchall()
-        finally:
-            connection.close()
+        rows, release = fetch_method(bounds)
+    except FetchError as error:
+        reason = str(error) or "unreachable"
+        return [], f"skipped:overture-{reason}"
     except Exception as error:  # noqa: BLE001 - optional path must never crash the bake
         return [], f"skipped:overture-unreachable:{type(error).__name__}"
-
-    features: list[BuildingFeature] = []
-    for row in rows:
-        try:
-            identifier, geojson_text, height, num_floors, subtype = row[0], row[1], row[2], row[3], row[4]
-            geometry = json.loads(geojson_text)
-            polygons = (
-                [geometry["coordinates"]]
-                if geometry.get("type") == "Polygon"
-                else geometry.get("coordinates", [])
-                if geometry.get("type") == "MultiPolygon"
-                else []
-            )
-            for polygon_index, rings in enumerate(polygons):
-                if not rings:
-                    continue
-                outer_ring = _local_ring(
-                    [{"lat": lat, "lon": lon} for lon, lat in rings[0]],
-                    origin_lat,
-                    origin_lon,
-                )
-                inner_rings = [
-                    _local_ring(
-                        [{"lat": lat, "lon": lon} for lon, lat in hole],
-                        origin_lat,
-                        origin_lon,
-                    )
-                    for hole in rings[1:]
-                ]
-                raw = Polygon(outer_ring, inner_rings)
-                tags: dict[str, Any] = {"building": str(subtype) if subtype else "yes"}
-                explicit_height, explicit_levels = parse_height_tags(
-                    {"height": height, "building:levels": num_floors}
-                )
-                for part_index, part in enumerate(_clean_polygon_parts(raw)):
-                    features.append(
-                        BuildingFeature(
-                            source_id=f"overture/{identifier}#{polygon_index}_{part_index}",
-                            source="overture",
-                            polygon=part,
-                            tags=tags,
-                            explicit_height_m=explicit_height,
-                            explicit_levels=explicit_levels,
-                        )
-                    )
-        except Exception:  # noqa: BLE001 - untrusted row
-            continue
-    return features, "used:overture-overturemaps"
-
-
-def _find_overture_parquet_url(catalog: Any) -> str | None:
-    """Searches a STAC catalog for a buildings parquet asset href."""
-    stack: list[Any] = [catalog]
-    visited = 0
-    while stack and visited < 200:
-        visited += 1
-        node = stack.pop()
-        if isinstance(node, dict):
-            node_type = str(node.get("type", "")).lower()
-            node_id = str(node.get("id", "")).lower()
-            if "buildings" in node_id:
-                assets = node.get("assets")
-                if isinstance(assets, dict):
-                    for asset in assets.values():
-                        href = asset.get("href") if isinstance(asset, dict) else None
-                        if isinstance(href, str) and href.endswith(".parquet"):
-                            return href
-            for key in ("links", "children", "assets"):
-                child = node.get(key)
-                if isinstance(child, dict):
-                    stack.extend(child.values())
-                elif isinstance(child, list):
-                    stack.extend(child)
-            for key in ("href",):
-                href = node.get(key)
-                if (
-                    isinstance(href, str)
-                    and href.endswith(".parquet")
-                    and "building" in href.lower()
-                    and node_type != "application/json"
-                ):
-                    return href
-        elif isinstance(node, list):
-            stack.extend(node)
-    return None
+    features = parse_overture_rows(rows, origin_lat, origin_lon)
+    if not features:
+        return [], f"empty:overture({release})"
+    return features, f"overture({release})"
 
 
 def _hash_unit(key: str, salt: str = "") -> float:
@@ -498,6 +499,8 @@ def choose_roof_style(
     archetype: str, feature: BuildingFeature, near_primary_road: bool
 ) -> str:
     if archetype == ARCHETYPE_RESIDENTIAL_HOUSE:
+        if feature.explicit_roof_style in ("gabled", "hipped"):
+            return str(feature.explicit_roof_style)
         corner_lot = near_primary_road and (
             _hash_int(feature.source_id, "hip") % HIPPED_ROOF_HASH_MODULUS == 0
         )
@@ -708,7 +711,7 @@ def load_buildings(
     )
     if overture_buildings:
         merged = merge_overture_and_osm(osm_buildings, overture_buildings)
-        status = f"merged:osm+overture({overture_status})"
+        status = f"{overture_status}+osm-overpass"
     else:
         merged = osm_buildings
         status = f"osm-overpass({overture_status})"
