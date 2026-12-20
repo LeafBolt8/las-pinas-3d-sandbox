@@ -3,13 +3,14 @@ import { MapControls } from "three/examples/jsm/controls/MapControls.js";
 import { SCENE_COLORS } from "../constants/theme";
 import {
   CAMERA_DEFAULTS,
+  CAMERA_FRAMING,
   FPS_SAMPLE_WINDOW_MS,
   LIGHTING_DEFAULTS,
   MAX_RENDERER_PIXEL_RATIO,
   RENDERER_DEFAULTS,
   TELEMETRY_INTERVAL_MS,
 } from "../constants/world";
-import { localToLatLon } from "../geo/projection";
+import { chunkGridToLocalBounds, localToLatLon } from "../geo/projection";
 import {
   chunkFileUrl,
   loadChunkElevation,
@@ -18,6 +19,7 @@ import {
 } from "../world/loader";
 import { createTerrainMesh } from "./terrain";
 import type {
+  ChunkElevationData,
   ChunkManifestEntry,
   SandboxDebugHandle,
   WorldManifest,
@@ -31,6 +33,7 @@ export interface SandboxTelemetry {
   readonly cameraLon: number;
   readonly cameraAltitudeMeters: number;
   readonly activeChunks: readonly string[];
+  readonly totalChunks: number;
 }
 
 export interface SandboxAppOptions {
@@ -47,11 +50,39 @@ function publishDebug(state: SandboxDebugHandle): void {
   window.__SANDBOX_DEBUG__ = state;
 }
 
-function chunkCenter(entry: ChunkManifestEntry): { centerX: number; centerZ: number } {
-  return {
-    centerX: (entry.minX + entry.maxX) / 2,
-    centerZ: (entry.minZ + entry.maxZ) / 2,
-  };
+function defaultFetcher(url: string): Promise<Response> {
+  return fetch(url);
+}
+
+interface LoadedChunk {
+  readonly entry: ChunkManifestEntry;
+  readonly elevation: ChunkElevationData;
+  readonly satelliteTexture: THREE.Texture;
+}
+
+function frameCameraForWorld(
+  camera: THREE.PerspectiveCamera,
+  controls: MapControls,
+  manifest: WorldManifest,
+): void {
+  const worldSpanMeters =
+    Math.max(manifest.gridCols, manifest.gridRows) * manifest.chunkSizeMeters;
+  const scale = worldSpanMeters / CAMERA_FRAMING.referenceSpanMeters;
+  camera.position.set(
+    CAMERA_DEFAULTS.position.x * scale,
+    CAMERA_DEFAULTS.position.y * scale,
+    CAMERA_DEFAULTS.position.z * scale,
+  );
+  const referenceDistance = Math.hypot(
+    CAMERA_DEFAULTS.position.x,
+    CAMERA_DEFAULTS.position.y,
+    CAMERA_DEFAULTS.position.z,
+  );
+  controls.maxDistance = Math.max(
+    CAMERA_DEFAULTS.maxDistance,
+    referenceDistance * scale * CAMERA_FRAMING.maxDistanceHeadroom,
+  );
+  controls.update();
 }
 
 export async function mountSandboxApp(
@@ -130,6 +161,10 @@ export async function mountSandboxApp(
   );
   scene.add(hemisphere, sun);
 
+  const terrainGroup = new THREE.Group();
+  terrainGroup.name = "terrain-group";
+  scene.add(terrainGroup);
+
   const geometries: THREE.BufferGeometry[] = [];
   const materials: THREE.Material[] = [];
   const textures: THREE.Texture[] = [];
@@ -169,23 +204,41 @@ export async function mountSandboxApp(
   try {
     const manifest: WorldManifest = await loadWorldManifest(worldId);
     options.onWorldName?.(manifest.name);
+    frameCameraForWorld(camera, controls, manifest);
 
     const textureLoader = new THREE.TextureLoader();
-    const activeChunks: string[] = [];
-    for (const entry of manifest.chunks) {
-      const elevation = await loadChunkElevation(worldId, entry.id);
-      const satelliteTexture = await textureLoader.loadAsync(
-        chunkFileUrl(worldId, entry.files.satellite),
-      );
-      satelliteTexture.colorSpace = THREE.SRGBColorSpace;
-      textures.push(satelliteTexture);
+    const loadedChunks: LoadedChunk[] = await Promise.all(
+      manifest.chunks.map(async (entry) => {
+        const [elevation, satelliteTexture] = await Promise.all([
+          loadChunkElevation(worldId, entry.id, defaultFetcher),
+          textureLoader.loadAsync(chunkFileUrl(worldId, entry.files.satellite)),
+        ]);
+        satelliteTexture.colorSpace = THREE.SRGBColorSpace;
+        satelliteTexture.wrapS = THREE.ClampToEdgeWrapping;
+        satelliteTexture.wrapT = THREE.ClampToEdgeWrapping;
+        satelliteTexture.needsUpdate = true;
+        return { entry, elevation, satelliteTexture };
+      }),
+    );
 
-      const { centerX, centerZ } = chunkCenter(entry);
-      const mesh = createTerrainMesh(elevation, satelliteTexture, centerX, centerZ);
+    const activeChunks: string[] = [];
+    for (const chunk of loadedChunks) {
+      textures.push(chunk.satelliteTexture);
+      const bounds = chunkGridToLocalBounds(
+        chunk.entry.gx,
+        chunk.entry.gz,
+        manifest,
+      );
+      const mesh = createTerrainMesh(
+        chunk.elevation,
+        chunk.satelliteTexture,
+        bounds.centerX,
+        bounds.centerZ,
+      );
       geometries.push(mesh.geometry);
       materials.push(mesh.material);
-      scene.add(mesh);
-      activeChunks.push(entry.id);
+      terrainGroup.add(mesh);
+      activeChunks.push(chunk.entry.id);
     }
 
     let frameCount = 0;
@@ -219,6 +272,7 @@ export async function mountSandboxApp(
         cameraLon: latLon.lon,
         cameraAltitudeMeters: camera.position.y,
         activeChunks: [...activeChunks],
+        totalChunks: manifest.chunks.length,
       });
     };
 

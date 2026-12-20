@@ -9,6 +9,8 @@ export interface HudTelemetry {
   readonly cameraLat: number;
   readonly cameraLon: number;
   readonly cameraAltitudeMeters: number;
+  readonly activeChunks: readonly string[];
+  readonly totalChunks: number;
 }
 
 export interface HudController {
@@ -58,12 +60,14 @@ export function createHud(root: HTMLElement): HudController {
   const values = {
     cameraLatLon: el("dd", "hud-telemetry__value", EMPTY_VALUE),
     cameraAltitude: el("dd", "hud-telemetry__value", EMPTY_VALUE),
+    activeChunks: el("dd", "hud-telemetry__value", EMPTY_VALUE),
     fps: el("dd", "hud-telemetry__value", EMPTY_VALUE),
     drawCalls: el("dd", "hud-telemetry__value", EMPTY_VALUE),
     triangles: el("dd", "hud-telemetry__value", EMPTY_VALUE),
   };
   values.cameraLatLon.dataset["field"] = "camera-latlon";
   values.cameraAltitude.dataset["field"] = "camera-altitude";
+  values.activeChunks.dataset["field"] = "active-chunks";
   values.fps.dataset["field"] = "fps";
   values.drawCalls.dataset["field"] = "draw-calls";
   values.triangles.dataset["field"] = "triangles";
@@ -71,6 +75,7 @@ export function createHud(root: HTMLElement): HudController {
   const rows: readonly (readonly [string, HTMLElement])[] = [
     ["Camera Lat/Lon", values.cameraLatLon],
     ["Altitude", values.cameraAltitude],
+    ["Active Chunks", values.activeChunks],
     ["FPS", values.fps],
     ["Draw Calls", values.drawCalls],
     ["Triangles", values.triangles],
@@ -93,6 +98,7 @@ export function createHud(root: HTMLElement): HudController {
     updateTelemetry(telemetrySnapshot: HudTelemetry): void {
       values.cameraLatLon.textContent = `${formatLatitude(telemetrySnapshot.cameraLat)}, ${formatLongitude(telemetrySnapshot.cameraLon)}`;
       values.cameraAltitude.textContent = `${telemetrySnapshot.cameraAltitudeMeters.toFixed(HUD_ALTITUDE_DECIMALS)} m`;
+      values.activeChunks.textContent = `${telemetrySnapshot.activeChunks.length} / ${telemetrySnapshot.totalChunks} chunks`;
       values.fps.textContent = String(Math.round(telemetrySnapshot.fps));
       values.drawCalls.textContent = String(telemetrySnapshot.drawCalls);
       values.triangles.textContent = String(telemetrySnapshot.triangles);

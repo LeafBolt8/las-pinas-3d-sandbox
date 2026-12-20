@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "1.0.0",
+  "regionId": "pilot",
+  "name": "Las Piñas Pilot Slice (3 × 3 Chunks)",
+  "version": 1,
+  "origin": {
+    "originLat": 14.4328,
+    "originLon": 121.0085,
+    "baseElevationMeters": 25.0
+  },
+  "bounds": {
+    "minLat": 14.42606,
+    "maxLat": 14.43954,
+    "minLon": 121.00154,
+    "maxLon": 121.01546
+  },
+  "chunkSizeMeters": 500,
+  "gridCols": 3,
+  "gridRows": 3,
+  "chunks": [
+    {
+      "id": "c_0_0",
+      "gx": 0,
+      "gz": 0,
+      "minX": -750,
+      "maxX": -250,
+      "minZ": -750,
+      "maxZ": -250,
+      "files": {
+        "satellite": "chunks/c_0_0/satellite.jpg",
+        "elevation": "chunks/c_0_0/elevation.json",
+        "buildings": "chunks/c_0_0/buildings.json",
+        "vegetation": "chunks/c_0_0/vegetation.json",
+        "water": "chunks/c_0_0/water.json"
+      }
+    },
+    {
+      "id": "c_1_0",
+      "gx": 1,
+      "gz": 0,
+      "minX": -250,
+      "maxX": 250,
+      "minZ": -750,
+      "maxZ": -250,
+      "files": {
+        "satellite": "chunks/c_1_0/satellite.jpg",
+        "elevation": "chunks/c_1_0/elevation.json",
+        "buildings": "chunks/c_1_0/buildings.json",
+        "vegetation": "chunks/c_1_0/vegetation.json",
+        "water": "chunks/c_1_0/water.json"
+      }
+    },
+    {
+      "id": "c_2_0",
+      "gx": 2,
+      "gz": 0,
+      "minX": 250,
+      "maxX": 750,
+      "minZ": -750,
+      "maxZ": -250,
+      "files": {
+        "satellite": "chunks/c_2_0/satellite.jpg",
+        "elevation": "chunks/c_2_0/elevation.json",
+        "buildings": "chunks/c_2_0/buildings.json",
+        "vegetation": "chunks/c_2_0/vegetation.json",
+        "water": "chunks/c_2_0/water.json"
+      }
+    },
+    {
+      "id": "c_0_1",
+      "gx": 0,
+      "gz": 1,
+      "minX": -750,
+      "maxX": -250,
+      "minZ": -250,
+      "maxZ": 250,
+      "files": {
+        "satellite": "chunks/c_0_1/satellite.jpg",
+        "elevation": "chunks/c_0_1/elevation.json",
+        "buildings": "chunks/c_0_1/buildings.json",
+        "vegetation": "chunks/c_0_1/vegetation.json",
+        "water": "chunks/c_0_1/water.json"
+      }
+    },
+    {
+      "id": "c_1_1",
+      "gx": 1,
+      "gz": 1,
+      "minX": -250,
+      "maxX": 250,
+      "minZ": -250,
+      "maxZ": 250,
+      "files": {
+        "satellite": "chunks/c_1_1/satellite.jpg",
+        "elevation": "chunks/c_1_1/elevation.json",
+        "buildings": "chunks/c_1_1/buildings.json",
+        "vegetation": "chunks/c_1_1/vegetation.json",
+        "water": "chunks/c_1_1/water.json"
+      }
+    },
+    {
+      "id": "c_2_1",
+      "gx": 2,
+      "gz": 1,
+      "minX": 250,
+      "maxX": 750,
+      "minZ": -250,
+      "maxZ": 250,
+      "files": {
+        "satellite": "chunks/c_2_1/satellite.jpg",
+        "elevation": "chunks/c_2_1/elevation.json",
+        "buildings": "chunks/c_2_1/buildings.json",
+        "vegetation": "chunks/c_2_1/vegetation.json",
+        "water": "chunks/c_2_1/water.json"
+      }
+    },
+    {
+      "id": "c_0_2",
+      "gx": 0,
+      "gz": 2,
+      "minX": -750,
+      "maxX": -250,
+      "minZ": 250,
+      "maxZ": 750,
+      "files": {
+        "satellite": "chunks/c_0_2/satellite.jpg",
+        "elevation": "chunks/c_0_2/elevation.json",
+        "buildings": "chunks/c_0_2/buildings.json",
+        "vegetation": "chunks/c_0_2/vegetation.json",
+        "water": "chunks/c_0_2/water.json"
+      }
+    },
+    {
+      "id": "c_1_2",
+      "gx": 1,
+      "gz": 2,
+      "minX": -250,
+      "maxX": 250,
+      "minZ": 250,
+      "maxZ": 750,
+      "files": {
+        "satellite": "chunks/c_1_2/satellite.jpg",
+        "elevation": "chunks/c_1_2/elevation.json",
+        "buildings": "chunks/c_1_2/buildings.json",
+        "vegetation": "chunks/c_1_2/vegetation.json",
+        "water": "chunks/c_1_2/water.json"
+      }
+    },
+    {
+      "id": "c_2_2",
+      "gx": 2,
+      "gz": 2,
+      "minX": 250,
+      "maxX": 750,
+      "minZ": 250,
+      "maxZ": 750,
+      "files": {
+        "satellite": "chunks/c_2_2/satellite.jpg",
+        "elevation": "chunks/c_2_2/elevation.json",
+        "buildings": "chunks/c_2_2/buildings.json",
+        "vegetation": "chunks/c_2_2/vegetation.json",
+        "water": "chunks/c_2_2/water.json"
+      }
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "sm-southmall",
+      "name": "SM Southmall",
+      "lat": 14.4352,
+      "lon": 121.0106,
+      "altitudeMeters": 420,
+      "headingDeg": 25,
+      "pitchDeg": 42
+    },
+    {
+      "id": "alabang-zapote-strip",
+      "name": "Alabang-Zapote Commercial Strip",
+      "lat": 14.4328,
+      "lon": 121.0085,
+      "altitudeMeters": 360,
+      "headingDeg": 0,
+      "pitchDeg": 50
+    },
+    {
+      "id": "bf-resort",
+      "name": "BF Resort Subdivision",
+      "lat": 14.429,
+      "lon": 121.003,
+      "altitudeMeters": 380,
+      "headingDeg": 315,
+      "pitchDeg": 45
+    },
+    {
+      "id": "talon-creek",
+      "name": "Talon Creek",
+      "lat": 14.4306,
+      "lon": 121.0068,
+      "altitudeMeters": 240,
+      "headingDeg": 70,
+      "pitchDeg": 38
+    }
+  ],
+  "generatedFrom": [
+    "esri-world-imagery",
+    "aws-terrarium",
+    "osm-overpass",
+    "buildings-source:osm-overpass(skipped:overture-parquet-not-found)",
+    "baker/bake.py"
+  ],
+  "metadata": {
+    "buildingSource": "osm-overpass(skipped:overture-parquet-not-found)",
+    "overtureStatus": "osm-overpass(skipped:overture-parquet-not-found)",
+    "imagerySource": "esri-world-imagery",
+    "elevationSource": "aws-terrarium",
+    "vegetationSource": "satellite-excess-green",
+    "waterSource": "osm-overpass",
+    "offlineFixture": false,
+    "satelliteZoom": 18
+  }
+}

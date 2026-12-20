@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Current pass | Pass 1 COMPLETE |
-| Next pass | Pass 2 NOT STARTED (`127.0.0.1:3002`) |
+| Current pass | Pass 2 COMPLETE |
+| Next pass | Pass 3 NOT STARTED (`127.0.0.1:3003`) |
 | Package manager | `npm` (viewer) + `.venv` pip (baker) |
 | Repository root | `C:\Projects\las-pinas-3d-sandbox` |
 | Last updated | 2026-12-20 |
@@ -27,8 +27,8 @@
 | Pre-Pass 0 | COMPLETE | 2026-12-20 | — | Workspace created, Git `main` with LF, 14 skills installed and verified in both `.agents/skills` and `.claude/skills` |
 | Pass 0 | COMPLETE | 2026-12-20 | — | Six docs/config files created; Gates 1–6 passed; baseline commit on `main` |
 | Pass 1 | COMPLETE | 2026-12-20 | `3001` | Vite + Three.js 0.186.1 scaffold, projection, fixture chunk, baseline terrain + HUD; all gates green; port torn down |
-| Pass 2 | NOT STARTED | — | `3002` | Pending Xavi sign-off on Pass 1 |
-| Pass 3 | NOT STARTED | — | `3003` | Pending Pass 2 sign-off |
+| Pass 2 | COMPLETE | 2026-12-20 | `3002` | Python baker in `.venv`, offline pytest 35/35, live 9-chunk pilot bake, multi-chunk viewer; all gates green; port torn down |
+| Pass 3 | NOT STARTED | — | `3003` | Pending Xavi sign-off on Pass 2 |
 | Pass 4 | NOT STARTED | — | `3004` | Pending Pass 3 sign-off |
 | Pass 5 | NOT STARTED | — | `3005` | Pending Pass 4 sign-off |
 | Pass 6 | NOT STARTED | — | `3006` | Pending Pass 5 sign-off |
@@ -76,3 +76,34 @@ Pass 1 is complete and ready for Xavi sign-off. Pass 2 is locked until sign-off.
 - Added `/* global document */` to `scripts/generate-fixture.mjs` because `drawSatelliteTile` runs inside the browser page.
 - Normalized `-0` to `+0` in `latLonToLocal` for canonical on-axis results.
 - Projection scale test now checks the `cos(lat)` formula (`107,806.81 m/deg`) and stays within 1 m of the approximated document value.
+
+## Section 5 — Pass 2 Verification Evidence
+
+Recorded from verifier runs on 2026-12-20 in `/c/Projects/las-pinas-3d-sandbox`.
+
+| Gate | Check | Result |
+|---|---|---|
+| Gate 1 | `./.venv/Scripts/python.exe -m pytest baker/tests -v` (100% offline, injected fixtures) | 35/35 passed, exit 0 |
+| Gate 2 | Pilot audit (`public/world/pilot/` manifest, chunk files, size, elevation range, seam diff, counts) | 9 chunks, `4.88 MB`, elevation `-7.23..23.75 m`, `maxSeamDiffM = 0.0`, `1687` buildings (`residential_house 1291`, `commercial_strip 372`, `commercial_large 14`, `midrise_condo 10`), `2484` trees (`tropical_broadleaf 1905`, `palm 439`, `mangrove_cluster 140`), `20` water polygons |
+| Gate 2 | Pilot bake CLI exit code and building source mode | exit `0`; `osm-overpass(skipped:overture-parquet-not-found)` (duckdb `2.0.1` installed, STAC probe found no direct buildings GeoParquet link; clean OSM fallback recorded in `manifest.json` `metadata.buildingSource`) |
+| Gate 3 | `npx tsc --noEmit` | exit 0 |
+| Gate 3 | `npm run lint` (`eslint --max-warnings=0`) | exit 0 |
+| Gate 3 | `npm test` (`vitest run`) | 3 files, 26/26 tests passed, exit 0 |
+| Gate 3 | `npm run build` (`tsc --noEmit && vite build`) | exit 0; `dist/index.html` + CSS + JS emitted |
+| Gate 4 | `npm run test:e2e` (Playwright Chromium, `127.0.0.1:3002`) | 2/2 passed, exit 0; fixture: zero errors, `drawCalls=1`, `triangles=2048`, `activeChunks=["c_0_0"]`; pilot: zero errors, `drawCalls=9`, `triangles=18432`, all 9 chunks `c_0_0`..`c_2_2` active, `1002` unique screenshot colors; screenshots `test-results/pass2-fixture-terrain.png` and `test-results/pass2-pilot-terrain.png` reviewed |
+| Gate 5 | Raw hex sweep in `src/` outside `theme.ts` | `HEX_SWEEP_CLEAN` |
+| Gate 5 | Lowercase `public/**` | `BAD_PUBLIC_CASE: []`, exit 0 |
+| Gate 5 | Temp artifacts `.tmp-*` / `*.tmp.*` | none found |
+| Gate 5 | Lockfile hygiene | `LOCKFILE_HYGIENE_OK` (`package-lock.json` only) |
+| Gate 6 | Ports `127.0.0.1:3001` and `127.0.0.1:3002` teardown | `http=000` / `http=000` |
+| Commit | Commit on `main`, message `feat(pass-2): add python geospatial baker, bake las pinas pilot slice, and render multi-chunk terrain` | Created; see `git log -n 3 --oneline` |
+
+Pass 2 is complete and ready for Xavi sign-off. Pass 3 is locked until sign-off.
+
+### Pass 2 fixes during verification
+
+- `encode_terrarium_png` clipped values to 256 m instead of 65,536 m; fixed the upper clip bound (test helper for fixtures).
+- `vegetation.extract_trees_for_chunk` prepared an empty union (`prep(None)`); now guards on empty building/water unions.
+- `detect_canopy_from_raster` returned every cell of a flat plateau; now keeps only the first cell of each equal-value plateau.
+- Offline fixture and test expectations: centroid-on-boundary building moved inside its chunk, geo axis tolerance relaxed to `rel_tol=1e-9`, seam test lower bound aligned with the 5th-percentile datum, fixture strip building resized to stay `commercial_strip`, lowercase check applied to relative paths, tree-cap checkerboard enlarged to 1024 px.
+- `HTTP_TIMEOUT_SECONDS` raised to `90` and `HTTP_MAX_RETRIES` set to `2` after a live Overpass probe with the polite `User-Agent` confirmed reachability.

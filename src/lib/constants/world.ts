@@ -13,7 +13,7 @@ export const PILOT_GRID_ROWS = 3;
 export const PILOT_GRID_COUNT = PILOT_GRID_COLS * PILOT_GRID_ROWS;
 
 /** World data plumbing. */
-export const DEFAULT_WORLD_ID = "fixture-dev";
+export const DEFAULT_WORLD_ID = "pilot";
 export const WORLD_ID_PATTERN = /^[a-z0-9-]+$/;
 export const CHUNK_ID_PATTERN = /^c_\d+_\d+$/;
 export const MANIFEST_SCHEMA_VERSION = "1.0.0";
@@ -44,6 +44,12 @@ export const CAMERA_DEFAULTS = {
   dampingFactor: 0.08,
 } as const;
 
+/** Camera framing for multi-chunk worlds relative to the 500 m reference chunk span. */
+export const CAMERA_FRAMING = {
+  referenceSpanMeters: CHUNK_SIZE_METERS,
+  maxDistanceHeadroom: 1.25,
+} as const;
+
 /** Baseline lighting. Pass 4 tunes the sun and adds shadows and sky. */
 export const LIGHTING_DEFAULTS = {
   hemisphereIntensity: 0.9,
@@ -59,6 +65,7 @@ export const TERRAIN_MATERIAL_DEFAULTS = {
 
 /** Performance budgets (WebGL draw calls per frame). */
 export const FIXTURE_DRAW_CALL_BUDGET = 10;
+export const PILOT_TERRAIN_DRAW_CALL_BUDGET = 15;
 export const PILOT_DRAW_CALL_BUDGET = 65;
 
 /** HUD telemetry cadence and formatting. */

@@ -73,7 +73,7 @@ function requireFiniteNumberArray(value: unknown, label: string): number[] {
   return value as number[];
 }
 
-/** Reads ?world=<id>, validates it and falls back to the dev fixture world. */
+/** Reads ?world=<id>, validates it and falls back to the default pilot world. */
 export function resolveWorldId(search: string): string {
   const requested = new URLSearchParams(search).get("world");
   if (requested !== null && WORLD_ID_PATTERN.test(requested)) {

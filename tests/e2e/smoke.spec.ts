@@ -2,14 +2,30 @@ import { expect, test } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 
-const SCREENSHOT_PATH = "test-results/pass1-fixture-terrain.png";
+const FIXTURE_SCREENSHOT_PATH = "test-results/pass2-fixture-terrain.png";
+const PILOT_SCREENSHOT_PATH = "test-results/pass2-pilot-terrain.png";
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const MIN_CANVAS_WIDTH = 800;
 const MIN_CANVAS_HEIGHT = 500;
 const MIN_TWELVE = 2048;
 const THREE_MIN_REVISION = 186;
 const MIN_UNIQUE_COLORS = 64;
+const MIN_PILOT_UNIQUE_COLORS = 128;
 const COLOR_SAMPLE_STEP = 13;
+const PILOT_CHUNK_IDS = [
+  "c_0_0",
+  "c_1_0",
+  "c_2_0",
+  "c_0_1",
+  "c_1_1",
+  "c_2_1",
+  "c_0_2",
+  "c_1_2",
+  "c_2_2",
+] as const;
+const PILOT_MIN_DRAW_CALLS = 9;
+const PILOT_MAX_DRAW_CALLS = 15;
+const PILOT_MIN_TRIANGLES = 18_432;
 
 interface DecodedPng {
   readonly width: number;
@@ -130,7 +146,7 @@ test("fixture terrain renders with WebGL, clean console and live HUD", async ({ 
     pageErrors.push(error.message);
   });
 
-  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.goto("/?world=fixture-dev", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.__SANDBOX_DEBUG__?.ready === true, undefined, {
     timeout: 30_000,
   });
@@ -181,14 +197,91 @@ test("fixture terrain renders with WebGL, clean console and live HUD", async ({ 
   await expect(page.locator('[data-field="camera-latlon"]')).toHaveText(/14\.4[23]\d/);
   await expect(page.locator('[data-field="draw-calls"]')).toHaveText(/^[1-9]\d*$/);
   await expect(page.locator('[data-field="triangles"]')).toHaveText(/^2048$/);
+  await expect(page.locator('[data-field="active-chunks"]')).toHaveText("1 / 1 chunks");
 
   mkdirSync("test-results", { recursive: true });
-  const screenshot = await page.screenshot({ path: SCREENSHOT_PATH, fullPage: false });
+  const screenshot = await page.screenshot({ path: FIXTURE_SCREENSHOT_PATH, fullPage: false });
   const decoded = decodePng(screenshot);
   expect(decoded.width).toBeGreaterThanOrEqual(MIN_CANVAS_WIDTH);
   expect(decoded.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
   const uniqueColors = countUniqueColors(decoded);
   expect(uniqueColors).toBeGreaterThan(MIN_UNIQUE_COLORS);
+
+  expect(consoleErrors).toEqual([]);
+  expect(pageErrors).toEqual([]);
+});
+
+test("real Las Piñas pilot world renders all nine chunks with satellite and elevation", async ({
+  page,
+}) => {
+  const consoleErrors: string[] = [];
+  const pageErrors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") {
+      consoleErrors.push(message.text());
+    }
+  });
+  page.on("pageerror", (error) => {
+    pageErrors.push(error.message);
+  });
+
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => window.__SANDBOX_DEBUG__?.ready === true, undefined, {
+    timeout: 30_000,
+  });
+
+  const debug = await page.evaluate(() => window.__SANDBOX_DEBUG__ ?? null);
+  expect(debug).not.toBeNull();
+  if (debug === null) {
+    return;
+  }
+
+  console.log(
+    "PILOT_TELEMETRY",
+    JSON.stringify({
+      drawCalls: debug.drawCalls,
+      triangles: debug.triangles,
+      activeChunks: debug.activeChunks,
+      threeRevision: debug.threeRevision,
+      cameraLatLon: debug.cameraLatLon,
+    }),
+  );
+
+  expect(debug.error).toBeNull();
+  expect(debug.worldId).toBe("pilot");
+  expect(consoleErrors).toEqual([]);
+  expect(pageErrors).toEqual([]);
+  expect(debug.activeChunks).toHaveLength(9);
+  expect([...debug.activeChunks].sort()).toEqual([...PILOT_CHUNK_IDS].sort());
+  expect(debug.drawCalls).toBeGreaterThanOrEqual(PILOT_MIN_DRAW_CALLS);
+  expect(debug.drawCalls).toBeLessThanOrEqual(PILOT_MAX_DRAW_CALLS);
+  expect(debug.triangles).toBeGreaterThanOrEqual(PILOT_MIN_TRIANGLES);
+  expect(Number(debug.threeRevision)).toBeGreaterThanOrEqual(THREE_MIN_REVISION);
+
+  const hud = page.locator(".hud-root");
+  await expect(hud).toContainText("Las Piñas Pilot Slice");
+  await expect.poll(async () => hud.innerText()).toContain("READY");
+  await expect(page.locator('[data-field="active-chunks"]')).toHaveText("9 / 9 chunks");
+  await expect(page.locator('[data-field="draw-calls"]')).toHaveText(/^9$/);
+  await expect(page.locator('[data-field="triangles"]')).toHaveText(/^18432$/);
+
+  const canvas = page.locator("canvas");
+  await expect(canvas).toHaveCount(1);
+  const canvasSize = await canvas.evaluate((node) => {
+    const element = node as HTMLCanvasElement;
+    return { width: element.width, height: element.height };
+  });
+  expect(canvasSize.width).toBeGreaterThanOrEqual(MIN_CANVAS_WIDTH);
+  expect(canvasSize.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
+
+  mkdirSync("test-results", { recursive: true });
+  const screenshot = await page.screenshot({ path: PILOT_SCREENSHOT_PATH, fullPage: false });
+  const decoded = decodePng(screenshot);
+  expect(decoded.width).toBeGreaterThanOrEqual(MIN_CANVAS_WIDTH);
+  expect(decoded.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
+  const uniqueColors = countUniqueColors(decoded);
+  console.log("PILOT_SCREENSHOT_UNIQUE_COLORS", String(uniqueColors));
+  expect(uniqueColors).toBeGreaterThan(MIN_PILOT_UNIQUE_COLORS);
 
   expect(consoleErrors).toEqual([]);
   expect(pageErrors).toEqual([]);

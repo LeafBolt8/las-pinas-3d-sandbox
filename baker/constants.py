@@ -1,0 +1,302 @@
+"""Named constants for the Las Piñas geospatial baker. No magic numbers elsewhere."""
+
+from __future__ import annotations
+
+import math
+
+# ---------------------------------------------------------------------------
+# Schema and exit codes
+# ---------------------------------------------------------------------------
+SCHEMA_VERSION = "1.0.0"
+MANIFEST_VERSION = 1
+EXIT_OK = 0
+EXIT_DATA_ERROR = 1
+EXIT_CLI_ERROR = 2
+
+REGION_ID_PATTERN = r"^[a-z0-9-]+$"
+CHUNK_ID_TEMPLATE = "c_{gx}_{gz}"
+
+# ---------------------------------------------------------------------------
+# Coordinate contract (mirrors src/lib/geo/projection.ts)
+# ---------------------------------------------------------------------------
+METERS_PER_DEG_LAT = 111_320.0
+PILOT_ORIGIN_LAT = 14.4328
+PILOT_ORIGIN_LON = 121.0085
+DEFAULT_CHUNK_SIZE_METERS = 500.0
+ELEVATION_GRID_SIZE = 33
+CHUNK_IMAGE_SIZE_PX = 1024
+SATELLITE_ZOOM = 18
+TERRARIUM_ZOOM = 15
+SATELLITE_JPEG_QUALITY = 82
+MAX_MERCATOR_LAT = 85.05112878
+WEB_MERCATOR_TILE_PX = 256.0
+
+# Pilot bounding box (1.5 km x 1.5 km centered on the origin).
+PILOT_BOUNDS = {
+    "min_lat": 14.42606,
+    "max_lat": 14.43954,
+    "min_lon": 121.00154,
+    "max_lon": 121.01546,
+}
+
+# ---------------------------------------------------------------------------
+# Atomic persistence
+# ---------------------------------------------------------------------------
+ATOMIC_RENAME_MAX_RETRIES = 5
+ATOMIC_RENAME_BACKOFF_SECONDS = 0.05
+
+# ---------------------------------------------------------------------------
+# Network (free public endpoints only)
+# ---------------------------------------------------------------------------
+HTTP_TIMEOUT_SECONDS = 90
+HTTP_MAX_RETRIES = 2
+HTTP_BACKOFF_SECONDS = 1.5
+HTTP_USER_AGENT = (
+    "las-pinas-3d-sandbox-baker/1.0 (offline local bake; polite cached client)"
+)
+ESRI_TILE_URL_TEMPLATE = (
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+)
+TERRARIUM_TILE_URL_TEMPLATE = (
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
+)
+OVERPASS_ENDPOINTS = (
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+)
+OVERPASS_TIMEOUT_SECONDS = 60
+
+# Optional Overture Maps GeoParquet path through duckdb.
+OVERTURE_STAC_CATALOG_URL = "https://stac.overturemaps.org/catalog.json"
+OVERTURE_IOU_THRESHOLD = 0.25
+
+# ---------------------------------------------------------------------------
+# Elevation
+# ---------------------------------------------------------------------------
+TERRARIUM_OFFSET = 32768.0
+ELEVATION_DATUM_PERCENTILE = 5.0
+ELEVATION_DECIMALS = 2
+ELEVATION_DATUM_DECIMALS = 1
+TILE_FETCH_MARGIN = 1
+
+# ---------------------------------------------------------------------------
+# Imagery
+# ---------------------------------------------------------------------------
+SATELLITE_RESAMPLE = "LANCZOS"
+ROOF_SAMPLE_INSET_METERS = 1.2
+ROOF_SAMPLE_MAX_POINTS = 512
+ROOF_SAMPLE_TARGET_POINTS = 24
+ROOF_SHADOW_MIN_LUMA = 35.0
+ROOF_SHADOW_MAX_LUMA = 235.0
+ROOF_SHADOW_MIN_SUM = 95.0
+DEFAULT_ROOF_RGB = (168, 98, 82)
+
+# ---------------------------------------------------------------------------
+# Las Piñas 8-color stucco/concrete wall palette
+# ---------------------------------------------------------------------------
+WALL_PALETTE_NAMES = (
+    "stucco_cream",
+    "stucco_white",
+    "stucco_beige",
+    "stucco_peach",
+    "stucco_mint",
+    "concrete_grey",
+    "concrete_warm",
+    "commercial_terracotta",
+)
+WALL_PALETTE = (
+    (232, 224, 206),
+    (238, 238, 232),
+    (214, 198, 172),
+    (226, 196, 168),
+    (198, 214, 202),
+    (176, 178, 176),
+    (190, 182, 170),
+    (186, 122, 96),
+)
+
+# ---------------------------------------------------------------------------
+# Building archetypes, height fallbacks and classification
+# ---------------------------------------------------------------------------
+ARCHETYPE_RESIDENTIAL_HOUSE = "residential_house"
+ARCHETYPE_COMMERCIAL_STRIP = "commercial_strip"
+ARCHETYPE_COMMERCIAL_LARGE = "commercial_large"
+ARCHETYPE_MIDRISE_CONDO = "midrise_condo"
+
+# Each tuple is (area upper bound in m2, exclusive, height in meters).
+HEIGHT_FALLBACKS = {
+    ARCHETYPE_RESIDENTIAL_HOUSE: ((80.0, 4.5), (200.0, 6.0), (math.inf, 7.5)),
+    ARCHETYPE_COMMERCIAL_STRIP: ((150.0, 4.5), (400.0, 6.5), (math.inf, 9.0)),
+    ARCHETYPE_COMMERCIAL_LARGE: ((1500.0, 9.0), (5000.0, 12.0), (math.inf, 18.0)),
+    ARCHETYPE_MIDRISE_CONDO: ((600.0, 21.0), (1200.0, 30.0), (math.inf, 42.0)),
+}
+
+DEFAULT_ROOF_STYLES = {
+    ARCHETYPE_RESIDENTIAL_HOUSE: "gabled",
+    ARCHETYPE_COMMERCIAL_STRIP: "flat_satellite",
+    ARCHETYPE_COMMERCIAL_LARGE: "flat_satellite",
+    ARCHETYPE_MIDRISE_CONDO: "flat_parapet",
+}
+
+ROOF_PITCH_DEGREES = {
+    "gabled": 28.0,
+    "hipped": 22.0,
+    "flat_parapet": 0.0,
+    "flat_satellite": 0.0,
+}
+
+STORY_HEIGHT_METERS = 3.1
+MIN_BUILDING_AREA_M2 = 8.0
+POLYGON_SIMPLIFY_TOLERANCE_M = 0.15
+HEIGHT_VARIATION_MIN = 0.92
+HEIGHT_VARIATION_MAX = 1.08
+HEIGHT_ROUNDING_METERS = 0.5
+
+NEAR_PRIMARY_ROAD_METERS = 45.0
+MIDRISE_MIN_HEIGHT_METERS = 18.0
+MIDRISE_MIN_LEVELS = 5
+COMMERCIAL_LARGE_MIN_AREA_M2 = 900.0
+COMMERCIAL_LARGE_MALL_MIN_AREA_M2 = 5000.0
+COMMERCIAL_STRIP_MIN_AREA_M2 = 45.0
+HIPPED_ROOF_HASH_MODULUS = 5
+
+RESIDENTIAL_BUILDING_TAGS = frozenset(
+    {
+        "house",
+        "detached",
+        "semidetached_house",
+        "terrace",
+        "bungalow",
+        "residential",
+        "hut",
+        "shed",
+        "garage",
+        "garages",
+        "roof",
+        "kiosk",
+        "yes",
+    }
+)
+MIDRISE_BUILDING_TAGS = frozenset(
+    {"apartments", "condominium", "dormitory", "hotel", "residential"}
+)
+COMMERCIAL_BUILDING_TAGS = frozenset(
+    {
+        "commercial",
+        "retail",
+        "office",
+        "shop",
+        "supermarket",
+        "mall",
+        "department_store",
+        "wholesale",
+        "mixed_use",
+    }
+)
+INDUSTRIAL_BUILDING_TAGS = frozenset({"industrial", "warehouse", "factory", "hangar"})
+ROAD_CLASSES_FOR_PROXIMITY = frozenset({"trunk", "primary", "secondary", "tertiary"})
+
+# ---------------------------------------------------------------------------
+# Water
+# ---------------------------------------------------------------------------
+WATERWAY_BUFFER_WIDTHS = {
+    "river": 14.0,
+    "canal": 8.0,
+    "stream": 5.0,
+    "drain": 3.0,
+}
+WATER_LEVEL_BELOW_BANK_METERS = 0.35
+MIN_WATER_POLYGON_AREA_M2 = 2.0
+
+# ---------------------------------------------------------------------------
+# Vegetation
+# ---------------------------------------------------------------------------
+MAX_TREES_PER_CHUNK = 2500
+EXG_MIN = 18.0
+GREEN_RATIO_MIN = 0.36
+CANOPY_LUMA_MIN = 25.0
+CANOPY_LUMA_MAX = 200.0
+CANOPY_BLOCK_PX = 8
+CANOPY_BLOCK_FRACTION_MIN = 0.5
+CANOPY_DOWNSAMPLE_TARGET_PX = 256
+ROAD_EXCLUSION_BUFFER_METERS = 7.0
+BUILDING_EXCLUSION_BUFFER_METERS = 1.0
+WATER_EXCLUSION_BUFFER_METERS = 1.5
+TREE_RADIUS_MIN_METERS = 1.6
+TREE_RADIUS_MAX_METERS = 6.5
+TREE_RADIUS_AREA_FACTOR = 1.15
+BROADLEAF_HEIGHT_FACTOR = 2.35
+BROADLEAF_HEIGHT_JITTER_METERS = 2.0
+BROADLEAF_HEIGHT_MIN_METERS = 5.5
+BROADLEAF_HEIGHT_MAX_METERS = 16.0
+PALM_HASH_MODULUS = 5
+PALM_RADIUS_SCALE = 0.6
+PALM_RADIUS_MIN_METERS = 1.8
+PALM_RADIUS_MAX_METERS = 3.2
+PALM_HEIGHT_BASE_METERS = 7.0
+PALM_HEIGHT_JITTER_METERS = 4.0
+MANGROVE_WATER_DISTANCE_METERS = 18.0
+MANGROVE_RADIUS_SCALE = 0.8
+MANGROVE_HEIGHT_BASE_METERS = 4.5
+MANGROVE_HEIGHT_JITTER_METERS = 3.5
+CANOPY_RASTER_MIN_HEIGHT_METERS = 2.0
+CANOPY_RASTER_METERS_PER_LEVEL = 0.85
+CANOPY_RASTER_RADIUS_MIN_METERS = 2.0
+CANOPY_RASTER_RADIUS_MAX_METERS = 6.0
+
+# ---------------------------------------------------------------------------
+# Landmark presets (lat/lon inside the pilot bbox)
+# ---------------------------------------------------------------------------
+LANDMARK_PRESETS = (
+    {
+        "id": "sm-southmall",
+        "name": "SM Southmall",
+        "lat": 14.4352,
+        "lon": 121.0106,
+        "altitudeMeters": 420,
+        "headingDeg": 25,
+        "pitchDeg": 42,
+    },
+    {
+        "id": "alabang-zapote-strip",
+        "name": "Alabang-Zapote Commercial Strip",
+        "lat": 14.4328,
+        "lon": 121.0085,
+        "altitudeMeters": 360,
+        "headingDeg": 0,
+        "pitchDeg": 50,
+    },
+    {
+        "id": "bf-resort",
+        "name": "BF Resort Subdivision",
+        "lat": 14.4290,
+        "lon": 121.0030,
+        "altitudeMeters": 380,
+        "headingDeg": 315,
+        "pitchDeg": 45,
+    },
+    {
+        "id": "talon-creek",
+        "name": "Talon Creek",
+        "lat": 14.4306,
+        "lon": 121.0068,
+        "altitudeMeters": 240,
+        "headingDeg": 70,
+        "pitchDeg": 38,
+    },
+)
+
+# ---------------------------------------------------------------------------
+# Structured output formatting
+# ---------------------------------------------------------------------------
+COORDINATE_DECIMALS = 2
+
+
+def fallback_height_meters(archetype: str, area_m2: float) -> float:
+    """Returns the table fallback height for an archetype and footprint area."""
+    bands = HEIGHT_FALLBACKS[archetype]
+    for upper_bound, height in bands:
+        if area_m2 < upper_bound:
+            return height
+    return bands[-1][1]

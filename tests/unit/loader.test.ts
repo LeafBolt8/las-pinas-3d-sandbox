@@ -57,6 +57,41 @@ function validManifest(): Record<string, unknown> {
   };
 }
 
+function multiChunkPilotManifest(): Record<string, unknown> {
+  const manifest = validManifest();
+  const chunks: Record<string, unknown>[] = [];
+  for (let gz = 0; gz < 3; gz += 1) {
+    for (let gx = 0; gx < 3; gx += 1) {
+      const id = `c_${gx}_${gz}`;
+      chunks.push({
+        id,
+        gx,
+        gz,
+        minX: gx * 500 - 750,
+        maxX: gx * 500 - 250,
+        minZ: gz * 500 - 750,
+        maxZ: gz * 500 - 250,
+        files: {
+          satellite: `chunks/${id}/satellite.jpg`,
+          elevation: `chunks/${id}/elevation.json`,
+          buildings: `chunks/${id}/buildings.json`,
+          vegetation: `chunks/${id}/vegetation.json`,
+          water: `chunks/${id}/water.json`,
+        },
+      });
+    }
+  }
+  return {
+    ...manifest,
+    regionId: "pilot",
+    name: "Las Piñas Pilot Slice (3 × 3 Chunks)",
+    bounds: { minLat: 14.42606, maxLat: 14.43954, minLon: 121.00154, maxLon: 121.01546 },
+    gridCols: 3,
+    gridRows: 3,
+    chunks,
+  };
+}
+
 function validElevation(): Record<string, unknown> {
   const gridSize = 3;
   return {
@@ -79,12 +114,12 @@ describe("resolveWorldId", () => {
     expect(resolveWorldId("?foo=1&world=fixture-dev")).toBe("fixture-dev");
   });
 
-  it("falls back to the default fixture for missing or invalid ids", () => {
-    expect(resolveWorldId("")).toBe("fixture-dev");
-    expect(resolveWorldId("?world=")).toBe("fixture-dev");
-    expect(resolveWorldId("?world=../etc")).toBe("fixture-dev");
-    expect(resolveWorldId("?world=FIXTURE")).toBe("fixture-dev");
-    expect(resolveWorldId("?world=bad_id")).toBe("fixture-dev");
+  it("defaults to the pilot world and falls back to it for missing or invalid ids", () => {
+    expect(resolveWorldId("")).toBe("pilot");
+    expect(resolveWorldId("?world=")).toBe("pilot");
+    expect(resolveWorldId("?world=../etc")).toBe("pilot");
+    expect(resolveWorldId("?world=FIXTURE")).toBe("pilot");
+    expect(resolveWorldId("?world=bad_id")).toBe("pilot");
   });
 });
 
@@ -103,6 +138,40 @@ describe("loadWorldManifest", () => {
     expect(manifest.chunks[0]?.id).toBe("c_0_0");
     expect(manifest.origin.originLat).toBe(14.4328);
     expect(manifest.landmarks[0]?.name).toContain("Las Piñas");
+  });
+
+  it("loads a 3 x 3 multi-chunk pilot manifest with nine chunks", async () => {
+    const requested: string[] = [];
+    const fetcher: FetchLike = async (url) => {
+      requested.push(url);
+      return jsonResponse(multiChunkPilotManifest());
+    };
+    const manifest = await loadWorldManifest("pilot", fetcher);
+    expect(requested).toEqual(["/world/pilot/manifest.json"]);
+    expect(manifest.regionId).toBe("pilot");
+    expect(manifest.gridCols).toBe(3);
+    expect(manifest.gridRows).toBe(3);
+    expect(manifest.chunks).toHaveLength(9);
+    expect(manifest.chunks.map((chunk) => chunk.id)).toEqual([
+      "c_0_0",
+      "c_1_0",
+      "c_2_0",
+      "c_0_1",
+      "c_1_1",
+      "c_2_1",
+      "c_0_2",
+      "c_1_2",
+      "c_2_2",
+    ]);
+    expect(manifest.chunks[8]?.files.satellite).toBe("chunks/c_2_2/satellite.jpg");
+    const nonEmptyTileFields = manifest.chunks.filter(
+      (chunk) =>
+        chunk.files.elevation.length > 0 &&
+        chunk.files.buildings.length > 0 &&
+        chunk.files.vegetation.length > 0 &&
+        chunk.files.water.length > 0,
+    );
+    expect(nonEmptyTileFields).toHaveLength(9);
   });
 
   it("rejects an invalid world id without calling the fetcher", async () => {

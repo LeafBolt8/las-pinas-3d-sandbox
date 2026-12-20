@@ -1,0 +1,7428 @@
+{
+  "schemaVersion": "1.0.0",
+  "chunkId": "c_2_2",
+  "buildings": [
+    {
+      "id": "b_0001",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          257.58,
+          256.55
+        ],
+        [
+          256.6,
+          247.02
+        ],
+        [
+          266.07,
+          246.04
+        ],
+        [
+          267.05,
+          255.58
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 10.04,
+      "roofRgb": [
+        76,
+        83,
+        68
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0002",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          245.63,
+          246.67
+        ],
+        [
+          255.21,
+          245.93
+        ],
+        [
+          256.05,
+          256.88
+        ],
+        [
+          246.47,
+          257.63
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 10.35,
+      "roofRgb": [
+        157,
+        70,
+        62
+      ],
+      "wallRgb": [
+        232,
+        224,
+        206
+      ],
+      "wallRgbIndex": 0,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0003",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          500.35,
+          245.88
+        ],
+        [
+          497.77,
+          251.14
+        ],
+        [
+          511.38,
+          257.83
+        ],
+        [
+          513.97,
+          252.56
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 11.18,
+      "roofRgb": [
+        162,
+        64,
+        62
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0004",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          381.05,
+          256.21
+        ],
+        [
+          383.37,
+          245.99
+        ],
+        [
+          395.62,
+          248.79
+        ],
+        [
+          393.3,
+          259.0
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 14.0,
+      "roofRgb": [
+        182,
+        70,
+        59
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0005",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          680.38,
+          243.95
+        ],
+        [
+          690.84,
+          256.02
+        ],
+        [
+          684.28,
+          261.7
+        ],
+        [
+          673.82,
+          249.62
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.140000000000001,
+      "baseElevationMeters": 10.94,
+      "roofRgb": [
+        37,
+        58,
+        29
+      ],
+      "wallRgb": [
+        232,
+        224,
+        206
+      ],
+      "wallRgbIndex": 0,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0006",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          540.24,
+          263.66
+        ],
+        [
+          528.52,
+          257.14
+        ],
+        [
+          534.54,
+          246.32
+        ],
+        [
+          546.26,
+          252.83
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 9.72,
+      "roofRgb": [
+        137,
+        130,
+        125
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0007",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          457.78,
+          252.45
+        ],
+        [
+          454.45,
+          262.85
+        ],
+        [
+          463.98,
+          266.76
+        ],
+        [
+          469.04,
+          256.55
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 12.94,
+      "roofRgb": [
+        29,
+        66,
+        96
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0008",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          684.39,
+          263.63
+        ],
+        [
+          676.52,
+          270.99
+        ],
+        [
+          664.08,
+          257.68
+        ],
+        [
+          671.95,
+          250.33
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 10.53,
+      "roofRgb": [
+        92,
+        79,
+        54
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0009",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          367.45,
+          266.22
+        ],
+        [
+          368.27,
+          255.78
+        ],
+        [
+          380.8,
+          256.76
+        ],
+        [
+          379.98,
+          267.2
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 13.87,
+      "roofRgb": [
+        185,
+        110,
+        100
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0010",
+      "archetype": "residential_house",
+      "roofStyle": "hipped",
+      "footprint": [
+        [
+          499.6,
+          256.7
+        ],
+        [
+          496.35,
+          263.28
+        ],
+        [
+          507.43,
+          268.44
+        ],
+        [
+          511.52,
+          261.76
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 11.28,
+      "roofRgb": [
+        25,
+        56,
+        51
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 22.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0011",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          483.25,
+          255.02
+        ],
+        [
+          477.63,
+          267.32
+        ],
+        [
+          486.68,
+          272.48
+        ],
+        [
+          493.46,
+          260.08
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 12.25,
+      "roofRgb": [
+        237,
+        235,
+        214
+      ],
+      "wallRgb": [
+        198,
+        214,
+        202
+      ],
+      "wallRgbIndex": 4,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0012",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          383.6,
+          267.89
+        ],
+        [
+          384.42,
+          260.27
+        ],
+        [
+          400.09,
+          261.96
+        ],
+        [
+          399.27,
+          269.58
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 14.0,
+      "roofRgb": [
+        40,
+        75,
+        61
+      ],
+      "wallRgb": [
+        232,
+        224,
+        206
+      ],
+      "wallRgbIndex": 0,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0013",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          534.29,
+          275.26
+        ],
+        [
+          525.09,
+          270.07
+        ],
+        [
+          531.47,
+          258.79
+        ],
+        [
+          540.24,
+          263.66
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 9.41,
+      "roofRgb": [
+        71,
+        82,
+        62
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0014",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          332.04,
+          262.44
+        ],
+        [
+          342.38,
+          261.2
+        ],
+        [
+          342.5,
+          272.16
+        ],
+        [
+          333.27,
+          273.13
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 10.58,
+      "roofRgb": [
+        36,
+        70,
+        62
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0015",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          345.57,
+          261.32
+        ],
+        [
+          357.39,
+          263.66
+        ],
+        [
+          356.03,
+          273.01
+        ],
+        [
+          343.25,
+          270.67
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 11.78,
+      "roofRgb": [
+        196,
+        200,
+        194
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0016",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          309.51,
+          262.07
+        ],
+        [
+          319.96,
+          261.33
+        ],
+        [
+          320.84,
+          273.87
+        ],
+        [
+          310.4,
+          274.6
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 9.81,
+      "roofRgb": [
+        89,
+        101,
+        103
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0017",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          662.94,
+          258.42
+        ],
+        [
+          675.81,
+          272.19
+        ],
+        [
+          669.6,
+          278.0
+        ],
+        [
+          656.72,
+          264.23
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 10.16,
+      "roofRgb": [
+        94,
+        96,
+        85
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0018",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          291.24,
+          265.04
+        ],
+        [
+          298.89,
+          264.47
+        ],
+        [
+          299.79,
+          276.4
+        ],
+        [
+          292.13,
+          276.96
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 9.0,
+      "roofRgb": [
+        98,
+        131,
+        182
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0019",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          457.36,
+          278.47
+        ],
+        [
+          445.76,
+          273.91
+        ],
+        [
+          449.52,
+          264.33
+        ],
+        [
+          461.12,
+          268.88
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 14.0,
+      "roofRgb": [
+        79,
+        48,
+        42
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0020",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          740.71,
+          258.89
+        ],
+        [
+          750.58,
+          270.23
+        ],
+        [
+          732.31,
+          286.14
+        ],
+        [
+          722.44,
+          274.8
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 9.47,
+      "roofRgb": [
+        145,
+        76,
+        68
+      ],
+      "wallRgb": [
+        214,
+        198,
+        172
+      ],
+      "wallRgbIndex": 2,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0021",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          278.39,
+          266.99
+        ],
+        [
+          289.28,
+          266.72
+        ],
+        [
+          289.56,
+          278.27
+        ],
+        [
+          278.68,
+          278.53
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 9.0,
+      "roofRgb": [
+        178,
+        85,
+        80
+      ],
+      "wallRgb": [
+        186,
+        122,
+        96
+      ],
+      "wallRgbIndex": 7,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0022",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          493.3,
+          265.48
+        ],
+        [
+          488.34,
+          275.49
+        ],
+        [
+          499.79,
+          280.84
+        ],
+        [
+          505.7,
+          270.25
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 11.47,
+      "roofRgb": [
+        42,
+        70,
+        62
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0023",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          418.2,
+          280.28
+        ],
+        [
+          403.55,
+          275.94
+        ],
+        [
+          406.09,
+          267.39
+        ],
+        [
+          420.74,
+          271.73
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 14.01,
+      "roofRgb": [
+        114,
+        117,
+        102
+      ],
+      "wallRgb": [
+        232,
+        224,
+        206
+      ],
+      "wallRgbIndex": 0,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0024",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          266.9,
+          268.43
+        ],
+        [
+          276.51,
+          268.04
+        ],
+        [
+          276.97,
+          279.41
+        ],
+        [
+          267.34,
+          279.79
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 9.02,
+      "roofRgb": [
+        184,
+        82,
+        72
+      ],
+      "wallRgb": [
+        198,
+        214,
+        202
+      ],
+      "wallRgbIndex": 4,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0025",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          381.47,
+          278.44
+        ],
+        [
+          381.98,
+          270.22
+        ],
+        [
+          396.06,
+          271.09
+        ],
+        [
+          395.56,
+          279.31
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 13.98,
+      "roofRgb": [
+        176,
+        68,
+        62
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0026",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          255.8,
+          269.67
+        ],
+        [
+          265.91,
+          268.84
+        ],
+        [
+          267.34,
+          279.79
+        ],
+        [
+          256.75,
+          281.16
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 9.06,
+      "roofRgb": [
+        254,
+        254,
+        252
+      ],
+      "wallRgb": [
+        232,
+        224,
+        206
+      ],
+      "wallRgbIndex": 0,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0027",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          657.0,
+          265.5
+        ],
+        [
+          667.14,
+          276.34
+        ],
+        [
+          656.68,
+          286.11
+        ],
+        [
+          646.54,
+          275.27
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 9.15,
+      "roofRgb": [
+        96,
+        108,
+        134
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0028",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          685.33,
+          265.81
+        ],
+        [
+          698.2,
+          279.58
+        ],
+        [
+          690.32,
+          286.95
+        ],
+        [
+          677.45,
+          273.18
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 9.67,
+      "roofRgb": [
+        120,
+        154,
+        159
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0029",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          333.16,
+          274.98
+        ],
+        [
+          343.48,
+          273.38
+        ],
+        [
+          345.34,
+          286.43
+        ],
+        [
+          334.38,
+          288.27
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 10.22,
+      "roofRgb": [
+        210,
+        207,
+        198
+      ],
+      "wallRgb": [
+        232,
+        224,
+        206
+      ],
+      "wallRgbIndex": 0,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0030",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          428.14,
+          287.77
+        ],
+        [
+          421.45,
+          286.37
+        ],
+        [
+          423.95,
+          274.41
+        ],
+        [
+          430.65,
+          275.82
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 14.53,
+      "roofRgb": [
+        59,
+        90,
+        69
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0031",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          474.48,
+          274.1
+        ],
+        [
+          469.8,
+          282.4
+        ],
+        [
+          475.33,
+          287.84
+        ],
+        [
+          481.06,
+          290.03
+        ],
+        [
+          485.64,
+          278.78
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.140000000000001,
+      "baseElevationMeters": 13.34,
+      "roofRgb": [
+        198,
+        112,
+        98
+      ],
+      "wallRgb": [
+        214,
+        198,
+        172
+      ],
+      "wallRgbIndex": 2,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0032",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          300.4,
+          276.96
+        ],
+        [
+          310.85,
+          276.23
+        ],
+        [
+          311.73,
+          288.76
+        ],
+        [
+          301.29,
+          289.5
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 9.31,
+      "roofRgb": [
+        167,
+        105,
+        87
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0033",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          313.35,
+          279.78
+        ],
+        [
+          322.33,
+          277.44
+        ],
+        [
+          324.29,
+          288.03
+        ],
+        [
+          315.44,
+          288.15
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 9.95,
+      "roofRgb": [
+        174,
+        84,
+        77
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0034",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          365.59,
+          287.35
+        ],
+        [
+          366.1,
+          279.12
+        ],
+        [
+          380.19,
+          279.99
+        ],
+        [
+          379.68,
+          288.22
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 13.29,
+      "roofRgb": [
+        187,
+        79,
+        70
+      ],
+      "wallRgb": [
+        214,
+        198,
+        172
+      ],
+      "wallRgbIndex": 2,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0035",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          289.23,
+          279.66
+        ],
+        [
+          298.22,
+          277.69
+        ],
+        [
+          300.31,
+          289.25
+        ],
+        [
+          291.33,
+          291.22
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 9.03,
+      "roofRgb": [
+        223,
+        222,
+        200
+      ],
+      "wallRgb": [
+        214,
+        198,
+        172
+      ],
+      "wallRgbIndex": 2,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0036",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          380.89,
+          288.42
+        ],
+        [
+          381.4,
+          280.19
+        ],
+        [
+          395.49,
+          281.06
+        ],
+        [
+          394.98,
+          289.29
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 13.55,
+      "roofRgb": [
+        62,
+        57,
+        56
+      ],
+      "wallRgb": [
+        232,
+        224,
+        206
+      ],
+      "wallRgbIndex": 0,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0037",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          676.89,
+          274.35
+        ],
+        [
+          689.48,
+          287.81
+        ],
+        [
+          681.36,
+          295.39
+        ],
+        [
+          668.78,
+          281.93
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 9.22,
+      "roofRgb": [
+        142,
+        125,
+        121
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0038",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          522.22,
+          278.27
+        ],
+        [
+          515.66,
+          291.6
+        ],
+        [
+          523.6,
+          295.39
+        ],
+        [
+          532.91,
+          279.65
+        ],
+        [
+          523.84,
+          275.49
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 9.26,
+      "roofRgb": [
+        105,
+        113,
+        97
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0039",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          441.95,
+          292.52
+        ],
+        [
+          446.95,
+          293.09
+        ],
+        [
+          447.13,
+          291.51
+        ],
+        [
+          454.09,
+          292.34
+        ],
+        [
+          454.35,
+          290.14
+        ],
+        [
+          458.14,
+          290.58
+        ],
+        [
+          458.77,
+          285.2
+        ],
+        [
+          456.03,
+          284.89
+        ],
+        [
+          456.56,
+          280.38
+        ],
+        [
+          443.55,
+          278.86
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 14.09,
+      "roofRgb": [
+        176,
+        70,
+        62
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0040",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          431.36,
+          289.96
+        ],
+        [
+          432.59,
+          280.98
+        ],
+        [
+          441.03,
+          282.13
+        ],
+        [
+          439.8,
+          291.11
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.5,
+      "baseElevationMeters": 14.45,
+      "roofRgb": [
+        143,
+        147,
+        151
+      ],
+      "wallRgb": [
+        186,
+        122,
+        96
+      ],
+      "wallRgbIndex": 7,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0041",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          488.41,
+          277.05
+        ],
+        [
+          482.3,
+          289.64
+        ],
+        [
+          495.85,
+          296.42
+        ],
+        [
+          501.85,
+          283.16
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 11.67,
+      "roofRgb": [
+        187,
+        97,
+        78
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0042",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          269.18,
+          282.61
+        ],
+        [
+          279.14,
+          281.51
+        ],
+        [
+          279.14,
+          291.71
+        ],
+        [
+          269.3,
+          291.1
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 9.08,
+      "roofRgb": [
+        202,
+        87,
+        79
+      ],
+      "wallRgb": [
+        232,
+        224,
+        206
+      ],
+      "wallRgbIndex": 0,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0043",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          258.36,
+          283.48
+        ],
+        [
+          267.71,
+          282.49
+        ],
+        [
+          268.32,
+          292.2
+        ],
+        [
+          259.71,
+          292.45
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 9.05,
+      "roofRgb": [
+        81,
+        108,
+        70
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0044",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          245.93,
+          282.85
+        ],
+        [
+          257.25,
+          282.61
+        ],
+        [
+          257.99,
+          292.83
+        ],
+        [
+          245.93,
+          292.2
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 9.09,
+      "roofRgb": [
+        41,
+        83,
+        76
+      ],
+      "wallRgb": [
+        232,
+        224,
+        206
+      ],
+      "wallRgbIndex": 0,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0045",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          748.01,
+          273.19
+        ],
+        [
+          763.63,
+          291.14
+        ],
+        [
+          749.93,
+          303.07
+        ],
+        [
+          734.3,
+          285.12
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 8.5,
+      "baseElevationMeters": 9.76,
+      "roofRgb": [
+        221,
+        224,
+        228
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0046",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          721.99,
+          275.02
+        ],
+        [
+          737.45,
+          292.77
+        ],
+        [
+          723.03,
+          305.33
+        ],
+        [
+          707.57,
+          287.58
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 9.0,
+      "baseElevationMeters": 9.16,
+      "roofRgb": [
+        114,
+        72,
+        65
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0047",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          661.58,
+          289.24
+        ],
+        [
+          668.27,
+          282.98
+        ],
+        [
+          679.59,
+          295.08
+        ],
+        [
+          672.9,
+          301.34
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 9.01,
+      "roofRgb": [
+        156,
+        64,
+        57
+      ],
+      "wallRgb": [
+        198,
+        214,
+        202
+      ],
+      "wallRgbIndex": 4,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0048",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          364.85,
+          296.67
+        ],
+        [
+          365.36,
+          288.44
+        ],
+        [
+          379.44,
+          289.3
+        ],
+        [
+          378.93,
+          297.52
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 12.71,
+      "roofRgb": [
+        128,
+        128,
+        112
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0049",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          647.1,
+          295.7
+        ],
+        [
+          639.47,
+          302.85
+        ],
+        [
+          629.09,
+          291.75
+        ],
+        [
+          636.72,
+          284.6
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 8.61,
+      "roofRgb": [
+        98,
+        71,
+        55
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0050",
+      "archetype": "residential_house",
+      "roofStyle": "hipped",
+      "footprint": [
+        [
+          656.88,
+          289.53
+        ],
+        [
+          661.5,
+          294.47
+        ],
+        [
+          654.67,
+          300.88
+        ],
+        [
+          650.03,
+          295.92
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.5,
+      "baseElevationMeters": 9.01,
+      "roofRgb": [
+        167,
+        75,
+        72
+      ],
+      "wallRgb": [
+        214,
+        198,
+        172
+      ],
+      "wallRgbIndex": 2,
+      "roofPitchDeg": 22.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0051",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          403.42,
+          303.51
+        ],
+        [
+          405.4,
+          291.16
+        ],
+        [
+          417.23,
+          293.04
+        ],
+        [
+          415.26,
+          305.4
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 12.79,
+      "roofRgb": [
+        221,
+        225,
+        218
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0052",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          511.77,
+          290.48
+        ],
+        [
+          506.74,
+          301.04
+        ],
+        [
+          518.05,
+          307.84
+        ],
+        [
+          523.22,
+          296.89
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 9.69,
+      "roofRgb": [
+        210,
+        222,
+        226
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0053",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          452.11,
+          303.67
+        ],
+        [
+          453.34,
+          294.7
+        ],
+        [
+          461.78,
+          295.86
+        ],
+        [
+          460.55,
+          304.83
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.5,
+      "baseElevationMeters": 13.88,
+      "roofRgb": [
+        153,
+        75,
+        65
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0054",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          323.61,
+          293.51
+        ],
+        [
+          334.86,
+          293.09
+        ],
+        [
+          336.15,
+          306.64
+        ],
+        [
+          324.72,
+          307.05
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 10.0,
+      "roofRgb": [
+        181,
+        94,
+        79
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0055",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          710.65,
+          299.56
+        ],
+        [
+          700.93,
+          308.45
+        ],
+        [
+          694.23,
+          301.11
+        ],
+        [
+          703.96,
+          292.23
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 9.0,
+      "roofRgb": [
+        136,
+        93,
+        75
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0056",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          312.36,
+          294.52
+        ],
+        [
+          323.61,
+          293.51
+        ],
+        [
+          324.72,
+          307.05
+        ],
+        [
+          313.79,
+          308.5
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 9.98,
+      "roofRgb": [
+        155,
+        71,
+        66
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0057",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          618.22,
+          300.19
+        ],
+        [
+          627.68,
+          291.34
+        ],
+        [
+          639.91,
+          304.4
+        ],
+        [
+          630.44,
+          313.25
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 8.58,
+      "roofRgb": [
+        172,
+        80,
+        72
+      ],
+      "wallRgb": [
+        198,
+        214,
+        202
+      ],
+      "wallRgbIndex": 4,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0058",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          664.08,
+          294.55
+        ],
+        [
+          671.51,
+          302.49
+        ],
+        [
+          662.62,
+          310.81
+        ],
+        [
+          655.2,
+          302.87
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 9.0,
+      "roofRgb": [
+        138,
+        110,
+        86
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0059",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          291.23,
+          296.08
+        ],
+        [
+          301.89,
+          295.0
+        ],
+        [
+          303.1,
+          309.83
+        ],
+        [
+          291.83,
+          310.96
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 9.82,
+      "roofRgb": [
+        170,
+        65,
+        59
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0060",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          267.17,
+          297.8
+        ],
+        [
+          280.35,
+          296.9
+        ],
+        [
+          281.35,
+          311.61
+        ],
+        [
+          269.41,
+          313.02
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 9.47,
+      "roofRgb": [
+        38,
+        75,
+        63
+      ],
+      "wallRgb": [
+        186,
+        122,
+        96
+      ],
+      "wallRgbIndex": 7,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0061",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          254.67,
+          299.56
+        ],
+        [
+          267.17,
+          297.8
+        ],
+        [
+          269.41,
+          313.02
+        ],
+        [
+          257.53,
+          313.87
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 9.23,
+      "roofRgb": [
+        50,
+        86,
+        70
+      ],
+      "wallRgb": [
+        232,
+        224,
+        206
+      ],
+      "wallRgbIndex": 0,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0062",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          642.83,
+          303.51
+        ],
+        [
+          649.06,
+          297.68
+        ],
+        [
+          662.41,
+          311.95
+        ],
+        [
+          656.18,
+          317.79
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 9.0,
+      "roofRgb": [
+        185,
+        108,
+        99
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0063",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          402.04,
+          313.54
+        ],
+        [
+          403.42,
+          303.51
+        ],
+        [
+          415.26,
+          305.4
+        ],
+        [
+          416.16,
+          305.19
+        ],
+        [
+          415.05,
+          315.02
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 12.24,
+      "roofRgb": [
+        52,
+        81,
+        80
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0064",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          710.87,
+          301.4
+        ],
+        [
+          718.73,
+          310.0
+        ],
+        [
+          706.38,
+          321.28
+        ],
+        [
+          698.52,
+          312.68
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 9.0,
+      "roofRgb": [
+        149,
+        132,
+        122
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0065",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          506.48,
+          303.06
+        ],
+        [
+          501.32,
+          315.27
+        ],
+        [
+          513.77,
+          321.06
+        ],
+        [
+          518.05,
+          309.74
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 10.53,
+      "roofRgb": [
+        103,
+        66,
+        54
+      ],
+      "wallRgb": [
+        214,
+        198,
+        172
+      ],
+      "wallRgbIndex": 2,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0066",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          336.15,
+          306.64
+        ],
+        [
+          351.2,
+          306.23
+        ],
+        [
+          350.3,
+          318.44
+        ],
+        [
+          337.32,
+          319.39
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 9.91,
+      "roofRgb": [
+        147,
+        126,
+        113
+      ],
+      "wallRgb": [
+        186,
+        122,
+        96
+      ],
+      "wallRgbIndex": 7,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0067",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          324.72,
+          307.05
+        ],
+        [
+          326.41,
+          320.59
+        ],
+        [
+          315.07,
+          321.59
+        ],
+        [
+          313.79,
+          308.5
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 3.1,
+      "baseElevationMeters": 9.8,
+      "roofRgb": [
+        61,
+        85,
+        68
+      ],
+      "wallRgb": [
+        198,
+        214,
+        202
+      ],
+      "wallRgbIndex": 4,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0068",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          303.1,
+          309.83
+        ],
+        [
+          313.79,
+          308.5
+        ],
+        [
+          315.07,
+          321.59
+        ],
+        [
+          303.57,
+          323.07
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 9.72,
+      "roofRgb": [
+        187,
+        187,
+        159
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0069",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          652.93,
+          318.72
+        ],
+        [
+          643.77,
+          327.29
+        ],
+        [
+          631.27,
+          313.92
+        ],
+        [
+          640.44,
+          305.35
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 9.0,
+      "roofRgb": [
+        137,
+        180,
+        167
+      ],
+      "wallRgb": [
+        198,
+        214,
+        202
+      ],
+      "wallRgbIndex": 4,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0070",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          281.35,
+          311.61
+        ],
+        [
+          291.83,
+          310.96
+        ],
+        [
+          291.52,
+          324.4
+        ],
+        [
+          282.29,
+          325.18
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 9.61,
+      "roofRgb": [
+        98,
+        104,
+        114
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0071",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          419.42,
+          324.14
+        ],
+        [
+          420.32,
+          311.95
+        ],
+        [
+          426.99,
+          312.44
+        ],
+        [
+          426.11,
+          324.62
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 11.91,
+      "roofRgb": [
+        72,
+        50,
+        42
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0072",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          401.15,
+          322.84
+        ],
+        [
+          402.04,
+          313.54
+        ],
+        [
+          415.05,
+          315.02
+        ],
+        [
+          413.69,
+          324.51
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 11.74,
+      "roofRgb": [
+        218,
+        176,
+        151
+      ],
+      "wallRgb": [
+        232,
+        224,
+        206
+      ],
+      "wallRgbIndex": 0,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0073",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          719.88,
+          310.62
+        ],
+        [
+          727.69,
+          319.11
+        ],
+        [
+          715.03,
+          330.72
+        ],
+        [
+          707.22,
+          322.23
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 9.02,
+      "roofRgb": [
+        55,
+        96,
+        82
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0074",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          257.53,
+          313.87
+        ],
+        [
+          269.41,
+          313.02
+        ],
+        [
+          270.79,
+          327.96
+        ],
+        [
+          260.94,
+          331.05
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 9.62,
+      "roofRgb": [
+        131,
+        60,
+        58
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0075",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          443.02,
+          325.17
+        ],
+        [
+          444.64,
+          315.77
+        ],
+        [
+          462.02,
+          318.75
+        ],
+        [
+          458.92,
+          336.7
+        ],
+        [
+          451.69,
+          335.45
+        ],
+        [
+          453.16,
+          326.91
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 12.99,
+      "roofRgb": [
+        155,
+        163,
+        156
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0076",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          722.66,
+          337.22
+        ],
+        [
+          716.51,
+          330.49
+        ],
+        [
+          727.95,
+          320.01
+        ],
+        [
+          734.11,
+          326.75
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 9.0,
+      "roofRgb": [
+        90,
+        93,
+        80
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0077",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          502.2,
+          318.29
+        ],
+        [
+          494.65,
+          334.53
+        ],
+        [
+          506.1,
+          339.18
+        ],
+        [
+          513.02,
+          322.95
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 11.5,
+      "roofRgb": [
+        218,
+        201,
+        181
+      ],
+      "wallRgb": [
+        214,
+        198,
+        172
+      ],
+      "wallRgbIndex": 2,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0078",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          600.87,
+          322.57
+        ],
+        [
+          592.32,
+          333.89
+        ],
+        [
+          600.38,
+          339.18
+        ],
+        [
+          608.81,
+          326.72
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.5,
+      "baseElevationMeters": 9.1,
+      "roofRgb": [
+        83,
+        67,
+        58
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0079",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          336.69,
+          327.27
+        ],
+        [
+          349.02,
+          326.53
+        ],
+        [
+          348.87,
+          340.9
+        ],
+        [
+          338.18,
+          341.69
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 8.82,
+      "roofRgb": [
+        50,
+        72,
+        64
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0080",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          609.31,
+          328.1
+        ],
+        [
+          602.64,
+          337.8
+        ],
+        [
+          607.29,
+          341.73
+        ],
+        [
+          614.22,
+          332.64
+        ],
+        [
+          608.81,
+          326.72
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.5,
+      "baseElevationMeters": 9.0,
+      "roofRgb": [
+        84,
+        66,
+        51
+      ],
+      "wallRgb": [
+        186,
+        122,
+        96
+      ],
+      "wallRgbIndex": 7,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0081",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          690.1,
+          322.52
+        ],
+        [
+          680.57,
+          330.66
+        ],
+        [
+          695.26,
+          347.85
+        ],
+        [
+          707.15,
+          337.7
+        ],
+        [
+          702.03,
+          331.7
+        ],
+        [
+          699.68,
+          333.72
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 9.25,
+      "roofRgb": [
+        150,
+        144,
+        134
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0082",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          323.41,
+          329.01
+        ],
+        [
+          335.82,
+          328.19
+        ],
+        [
+          337.31,
+          342.43
+        ],
+        [
+          325.58,
+          344.66
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 8.71,
+      "roofRgb": [
+        183,
+        125,
+        114
+      ],
+      "wallRgb": [
+        214,
+        198,
+        172
+      ],
+      "wallRgbIndex": 2,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0083",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          301.14,
+          330.92
+        ],
+        [
+          311.57,
+          329.66
+        ],
+        [
+          314.05,
+          344.25
+        ],
+        [
+          303.17,
+          346.96
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 8.97,
+      "roofRgb": [
+        90,
+        66,
+        55
+      ],
+      "wallRgb": [
+        232,
+        224,
+        206
+      ],
+      "wallRgbIndex": 0,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0084",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          589.55,
+          333.27
+        ],
+        [
+          585.9,
+          339.31
+        ],
+        [
+          592.32,
+          343.33
+        ],
+        [
+          595.59,
+          336.67
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.5,
+      "baseElevationMeters": 9.78,
+      "roofRgb": [
+        93,
+        87,
+        66
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0085",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          747.26,
+          342.36
+        ],
+        [
+          740.03,
+          348.97
+        ],
+        [
+          727.34,
+          335.07
+        ],
+        [
+          734.57,
+          328.47
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 8.45,
+      "roofRgb": [
+        122,
+        69,
+        63
+      ],
+      "wallRgb": [
+        214,
+        198,
+        172
+      ],
+      "wallRgbIndex": 2,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0086",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          402.12,
+          343.6
+        ],
+        [
+          402.79,
+          334.56
+        ],
+        [
+          411.27,
+          335.18
+        ],
+        [
+          410.61,
+          344.22
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.5,
+      "baseElevationMeters": 10.92,
+      "roofRgb": [
+        196,
+        166,
+        150
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0087",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          279.04,
+          333.88
+        ],
+        [
+          291.54,
+          332.39
+        ],
+        [
+          293.43,
+          348.16
+        ],
+        [
+          280.92,
+          349.66
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.5,
+      "baseElevationMeters": 9.0,
+      "roofRgb": [
+        69,
+        80,
+        53
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0088",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          494.39,
+          336.29
+        ],
+        [
+          489.86,
+          346.86
+        ],
+        [
+          499.43,
+          350.01
+        ],
+        [
+          504.59,
+          340.19
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 12.88,
+      "roofRgb": [
+        169,
+        84,
+        69
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0089",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          375.47,
+          348.55
+        ],
+        [
+          380.35,
+          349.4
+        ],
+        [
+          381.74,
+          341.33
+        ],
+        [
+          376.87,
+          340.49
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.140000000000001,
+      "baseElevationMeters": 10.12,
+      "roofRgb": [
+        174,
+        168,
+        162
+      ],
+      "wallRgb": [
+        186,
+        122,
+        96
+      ],
+      "wallRgbIndex": 7,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0090",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          612.96,
+          334.91
+        ],
+        [
+          606.17,
+          343.09
+        ],
+        [
+          623.16,
+          355.68
+        ],
+        [
+          629.83,
+          348.0
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 8.3,
+      "roofRgb": [
+        147,
+        88,
+        72
+      ],
+      "wallRgb": [
+        232,
+        224,
+        206
+      ],
+      "wallRgbIndex": 0,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0091",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          253.85,
+          344.52
+        ],
+        [
+          266.12,
+          338.85
+        ],
+        [
+          268.57,
+          352.09
+        ],
+        [
+          260.78,
+          357.17
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 9.07,
+      "roofRgb": [
+        153,
+        93,
+        76
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0092",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          375.9,
+          355.72
+        ],
+        [
+          376.58,
+          348.74
+        ],
+        [
+          380.35,
+          349.4
+        ],
+        [
+          379.93,
+          356.32
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.5,
+      "baseElevationMeters": 10.05,
+      "roofRgb": [
+        126,
+        106,
+        82
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0093",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          487.08,
+          355.86
+        ],
+        [
+          488.13,
+          349.79
+        ],
+        [
+          493.22,
+          350.66
+        ],
+        [
+          492.17,
+          356.74
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.5,
+      "baseElevationMeters": 14.06,
+      "roofRgb": [
+        85,
+        49,
+        41
+      ],
+      "wallRgb": [
+        198,
+        214,
+        202
+      ],
+      "wallRgbIndex": 4,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0094",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          456.49,
+          348.38
+        ],
+        [
+          476.76,
+          348.1
+        ],
+        [
+          476.92,
+          358.72
+        ],
+        [
+          456.64,
+          359.01
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 13.72,
+      "roofRgb": [
+        174,
+        75,
+        66
+      ],
+      "wallRgb": [
+        214,
+        198,
+        172
+      ],
+      "wallRgbIndex": 2,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0095",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          606.54,
+          344.6
+        ],
+        [
+          600.87,
+          352.53
+        ],
+        [
+          613.46,
+          362.47
+        ],
+        [
+          621.65,
+          356.56
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 8.35,
+      "roofRgb": [
+        179,
+        74,
+        66
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0096",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          493.85,
+          356.75
+        ],
+        [
+          494.9,
+          350.67
+        ],
+        [
+          499.98,
+          351.54
+        ],
+        [
+          498.94,
+          357.62
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.140000000000001,
+      "baseElevationMeters": 13.75,
+      "roofRgb": [
+        98,
+        44,
+        38
+      ],
+      "wallRgb": [
+        198,
+        214,
+        202
+      ],
+      "wallRgbIndex": 4,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0097",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          500.07,
+          357.04
+        ],
+        [
+          501.11,
+          350.96
+        ],
+        [
+          506.2,
+          351.83
+        ],
+        [
+          505.15,
+          357.9
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.5,
+      "baseElevationMeters": 13.43,
+      "roofRgb": [
+        172,
+        78,
+        73
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0098",
+      "archetype": "residential_house",
+      "roofStyle": "hipped",
+      "footprint": [
+        [
+          506.15,
+          357.59
+        ],
+        [
+          507.5,
+          351.58
+        ],
+        [
+          512.55,
+          352.71
+        ],
+        [
+          511.2,
+          358.73
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.0,
+      "baseElevationMeters": 13.13,
+      "roofRgb": [
+        96,
+        45,
+        36
+      ],
+      "wallRgb": [
+        186,
+        122,
+        96
+      ],
+      "wallRgbIndex": 7,
+      "roofPitchDeg": 22.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0099",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          515.28,
+          349.26
+        ],
+        [
+          511.89,
+          359.83
+        ],
+        [
+          526.37,
+          363.35
+        ],
+        [
+          528.25,
+          352.53
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 12.78,
+      "roofRgb": [
+        85,
+        120,
+        140
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0100",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          586.53,
+          350.13
+        ],
+        [
+          583.76,
+          354.54
+        ],
+        [
+          581.88,
+          353.15
+        ],
+        [
+          580.73,
+          354.92
+        ],
+        [
+          594.08,
+          363.73
+        ],
+        [
+          597.85,
+          356.18
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 9.63,
+      "roofRgb": [
+        159,
+        65,
+        57
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0101",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          375.12,
+          361.02
+        ],
+        [
+          375.9,
+          355.72
+        ],
+        [
+          379.93,
+          356.32
+        ],
+        [
+          379.16,
+          361.61
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.0,
+      "baseElevationMeters": 10.05,
+      "roofRgb": [
+        136,
+        118,
+        106
+      ],
+      "wallRgb": [
+        198,
+        214,
+        202
+      ],
+      "wallRgbIndex": 4,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0102",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          529.14,
+          353.91
+        ],
+        [
+          526.61,
+          365.24
+        ],
+        [
+          532.91,
+          366.24
+        ],
+        [
+          535.55,
+          355.04
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.140000000000001,
+      "baseElevationMeters": 12.85,
+      "roofRgb": [
+        174,
+        128,
+        124
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0103",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          544.74,
+          356.68
+        ],
+        [
+          543.23,
+          364.74
+        ],
+        [
+          552.29,
+          367.38
+        ],
+        [
+          554.43,
+          358.06
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 12.96,
+      "roofRgb": [
+        182,
+        90,
+        78
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0104",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          536.57,
+          355.3
+        ],
+        [
+          533.16,
+          369.01
+        ],
+        [
+          539.7,
+          372.67
+        ],
+        [
+          543.73,
+          357.68
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 12.89,
+      "roofRgb": [
+        147,
+        73,
+        65
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0105",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          487.6,
+          359.45
+        ],
+        [
+          486.47,
+          371.29
+        ],
+        [
+          498.42,
+          372.54
+        ],
+        [
+          498.55,
+          360.33
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.140000000000001,
+      "baseElevationMeters": 13.9,
+      "roofRgb": [
+        109,
+        147,
+        128
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0106",
+      "archetype": "residential_house",
+      "roofStyle": "hipped",
+      "footprint": [
+        [
+          516.99,
+          369.89
+        ],
+        [
+          518.02,
+          363.83
+        ],
+        [
+          523.11,
+          364.7
+        ],
+        [
+          522.08,
+          370.77
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.0,
+      "baseElevationMeters": 13.0,
+      "roofRgb": [
+        174,
+        84,
+        84
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 22.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0107",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          457.44,
+          377.84
+        ],
+        [
+          457.01,
+          361.09
+        ],
+        [
+          475.23,
+          360.63
+        ],
+        [
+          475.64,
+          377.4
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 13.75,
+      "roofRgb": [
+        54,
+        77,
+        71
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0108",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          573.06,
+          363.48
+        ],
+        [
+          570.29,
+          372.54
+        ],
+        [
+          579.22,
+          377.2
+        ],
+        [
+          583.76,
+          368.51
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 10.84,
+      "roofRgb": [
+        114,
+        74,
+        81
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0109",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          525.48,
+          365.62
+        ],
+        [
+          523.22,
+          374.68
+        ],
+        [
+          530.39,
+          375.68
+        ],
+        [
+          532.4,
+          367.38
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.5,
+      "baseElevationMeters": 13.0,
+      "roofRgb": [
+        207,
+        183,
+        174
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0110",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          584.39,
+          369.65
+        ],
+        [
+          583.01,
+          372.54
+        ],
+        [
+          589.18,
+          375.3
+        ],
+        [
+          590.43,
+          371.79
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.0,
+      "baseElevationMeters": 10.11,
+      "roofRgb": [
+        144,
+        80,
+        67
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0111",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          392.08,
+          379.21
+        ],
+        [
+          392.78,
+          365.98
+        ],
+        [
+          401.66,
+          366.45
+        ],
+        [
+          400.96,
+          379.68
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 10.87,
+      "roofRgb": [
+        89,
+        91,
+        87
+      ],
+      "wallRgb": [
+        198,
+        214,
+        202
+      ],
+      "wallRgbIndex": 4,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0112",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          593.7,
+          366.88
+        ],
+        [
+          590.05,
+          378.33
+        ],
+        [
+          598.11,
+          382.23
+        ],
+        [
+          605.91,
+          382.61
+        ],
+        [
+          612.96,
+          371.29
+        ],
+        [
+          606.41,
+          367.76
+        ],
+        [
+          604.9,
+          371.79
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 8.11,
+      "roofRgb": [
+        180,
+        70,
+        62
+      ],
+      "wallRgb": [
+        214,
+        198,
+        172
+      ],
+      "wallRgbIndex": 2,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0113",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          488.73,
+          372.54
+        ],
+        [
+          488.73,
+          381.73
+        ],
+        [
+          507.61,
+          381.98
+        ],
+        [
+          503.96,
+          371.29
+        ],
+        [
+          499.56,
+          370.15
+        ],
+        [
+          499.18,
+          373.04
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 13.05,
+      "roofRgb": [
+        127,
+        90,
+        73
+      ],
+      "wallRgb": [
+        232,
+        224,
+        206
+      ],
+      "wallRgbIndex": 0,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0114",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          514.15,
+          378.2
+        ],
+        [
+          514.15,
+          381.73
+        ],
+        [
+          533.42,
+          381.73
+        ],
+        [
+          533.54,
+          377.07
+        ],
+        [
+          520.95,
+          375.44
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 13.0,
+      "roofRgb": [
+        174,
+        58,
+        56
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0115",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          392.08,
+          379.21
+        ],
+        [
+          400.96,
+          379.68
+        ],
+        [
+          400.6,
+          388.26
+        ],
+        [
+          391.55,
+          387.81
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.5,
+      "baseElevationMeters": 11.55,
+      "roofRgb": [
+        208,
+        120,
+        110
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0116",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          455.44,
+          392.37
+        ],
+        [
+          454.99,
+          380.02
+        ],
+        [
+          470.89,
+          379.45
+        ],
+        [
+          471.34,
+          391.79
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 13.44,
+      "roofRgb": [
+        202,
+        191,
+        173
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0117",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          414.79,
+          389.91
+        ],
+        [
+          423.41,
+          390.6
+        ],
+        [
+          421.76,
+          411.05
+        ],
+        [
+          413.13,
+          410.35
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 13.35,
+      "roofRgb": [
+        202,
+        123,
+        113
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0118",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          432.91,
+          392.19
+        ],
+        [
+          431.26,
+          412.57
+        ],
+        [
+          422.7,
+          411.88
+        ],
+        [
+          424.35,
+          391.5
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 13.86,
+      "roofRgb": [
+        197,
+        128,
+        116
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0119",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          457.18,
+          402.51
+        ],
+        [
+          457.03,
+          412.41
+        ],
+        [
+          435.26,
+          412.1
+        ],
+        [
+          435.4,
+          402.2
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 13.08,
+      "roofRgb": [
+        166,
+        78,
+        64
+      ],
+      "wallRgb": [
+        214,
+        198,
+        172
+      ],
+      "wallRgbIndex": 2,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0120",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          269.14,
+          396.92
+        ],
+        [
+          283.46,
+          397.21
+        ],
+        [
+          297.19,
+          424.11
+        ],
+        [
+          318.67,
+          414.05
+        ],
+        [
+          323.37,
+          434.0
+        ],
+        [
+          294.59,
+          446.81
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 12.4,
+      "baseElevationMeters": 7.05,
+      "roofRgb": [
+        219,
+        171,
+        147
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0121",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          387.62,
+          414.43
+        ],
+        [
+          402.95,
+          415.67
+        ],
+        [
+          401.16,
+          437.87
+        ],
+        [
+          385.83,
+          436.63
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 13.15,
+      "roofRgb": [
+        116,
+        116,
+        106
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0122",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          405.86,
+          414.22
+        ],
+        [
+          420.14,
+          415.37
+        ],
+        [
+          417.93,
+          442.76
+        ],
+        [
+          403.65,
+          441.61
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.5,
+      "baseElevationMeters": 13.27,
+      "roofRgb": [
+        102,
+        137,
+        119
+      ],
+      "wallRgb": [
+        186,
+        122,
+        96
+      ],
+      "wallRgbIndex": 7,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0123",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          421.6,
+          419.52
+        ],
+        [
+          431.48,
+          420.29
+        ],
+        [
+          429.67,
+          443.71
+        ],
+        [
+          419.79,
+          442.94
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 8.0,
+      "baseElevationMeters": 12.95,
+      "roofRgb": [
+        95,
+        65,
+        58
+      ],
+      "wallRgb": [
+        198,
+        214,
+        202
+      ],
+      "wallRgbIndex": 4,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0124",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          318.03,
+          568.66
+        ],
+        [
+          309.04,
+          618.73
+        ],
+        [
+          292.4,
+          615.73
+        ],
+        [
+          301.4,
+          565.67
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 8.0,
+      "baseElevationMeters": 8.88,
+      "roofRgb": [
+        190,
+        115,
+        100
+      ],
+      "wallRgb": [
+        232,
+        224,
+        206
+      ],
+      "wallRgbIndex": 0,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0125",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          417.37,
+          606.54
+        ],
+        [
+          420.32,
+          590.15
+        ],
+        [
+          452.37,
+          595.91
+        ],
+        [
+          449.43,
+          612.29
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 9.0,
+      "baseElevationMeters": 12.22,
+      "roofRgb": [
+        168,
+        88,
+        80
+      ],
+      "wallRgb": [
+        232,
+        224,
+        206
+      ],
+      "wallRgbIndex": 0,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0126",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          317.5,
+          630.77
+        ],
+        [
+          328.12,
+          571.61
+        ],
+        [
+          372.67,
+          579.61
+        ],
+        [
+          362.05,
+          638.77
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.5,
+      "baseElevationMeters": 9.54,
+      "roofRgb": [
+        186,
+        101,
+        89
+      ],
+      "wallRgb": [
+        198,
+        214,
+        202
+      ],
+      "wallRgbIndex": 4,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0127",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          494.88,
+          601.08
+        ],
+        [
+          493.91,
+          613.46
+        ],
+        [
+          509.69,
+          614.7
+        ],
+        [
+          510.66,
+          602.32
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 12.5,
+      "roofRgb": [
+        86,
+        43,
+        36
+      ],
+      "wallRgb": [
+        232,
+        224,
+        206
+      ],
+      "wallRgbIndex": 0,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0128",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          604.81,
+          601.05
+        ],
+        [
+          604.91,
+          615.37
+        ],
+        [
+          588.17,
+          615.49
+        ],
+        [
+          588.06,
+          601.17
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 12.22,
+      "roofRgb": [
+        117,
+        118,
+        107
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0129",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          564.65,
+          602.52
+        ],
+        [
+          576.95,
+          602.43
+        ],
+        [
+          577.04,
+          614.81
+        ],
+        [
+          564.74,
+          614.9
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 12.0,
+      "roofRgb": [
+        147,
+        108,
+        97
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0130",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          646.63,
+          602.33
+        ],
+        [
+          646.75,
+          615.01
+        ],
+        [
+          632.47,
+          615.14
+        ],
+        [
+          632.35,
+          602.46
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 10.88,
+      "roofRgb": [
+        162,
+        78,
+        72
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0131",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          386.66,
+          581.81
+        ],
+        [
+          409.64,
+          585.94
+        ],
+        [
+          398.95,
+          645.56
+        ],
+        [
+          375.95,
+          641.43
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 10.79,
+      "roofRgb": [
+        168,
+        72,
+        58
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0132",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          497.56,
+          621.22
+        ],
+        [
+          497.68,
+          617.34
+        ],
+        [
+          505.09,
+          617.56
+        ],
+        [
+          504.97,
+          621.44
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.5,
+      "baseElevationMeters": 12.76,
+      "roofRgb": [
+        107,
+        95,
+        75
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0133",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          634.08,
+          628.4
+        ],
+        [
+          633.98,
+          617.98
+        ],
+        [
+          662.0,
+          617.73
+        ],
+        [
+          662.1,
+          628.13
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 10.05,
+      "roofRgb": [
+        176,
+        171,
+        151
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0134",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          604.12,
+          616.45
+        ],
+        [
+          604.21,
+          630.05
+        ],
+        [
+          591.08,
+          630.14
+        ],
+        [
+          590.99,
+          616.53
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 12.94,
+      "roofRgb": [
+        121,
+        158,
+        140
+      ],
+      "wallRgb": [
+        198,
+        214,
+        202
+      ],
+      "wallRgbIndex": 4,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0135",
+      "archetype": "residential_house",
+      "roofStyle": "hipped",
+      "footprint": [
+        [
+          490.57,
+          630.55
+        ],
+        [
+          491.07,
+          622.7
+        ],
+        [
+          502.35,
+          623.43
+        ],
+        [
+          501.85,
+          631.27
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 13.19,
+      "roofRgb": [
+        200,
+        199,
+        184
+      ],
+      "wallRgb": [
+        214,
+        198,
+        172
+      ],
+      "wallRgbIndex": 2,
+      "roofPitchDeg": 22.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0136",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          647.25,
+          629.2
+        ],
+        [
+          647.39,
+          643.43
+        ],
+        [
+          631.32,
+          643.57
+        ],
+        [
+          631.19,
+          629.36
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 10.85,
+      "roofRgb": [
+        172,
+        87,
+        75
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0137",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          649.55,
+          629.2
+        ],
+        [
+          663.99,
+          629.07
+        ],
+        [
+          664.12,
+          643.57
+        ],
+        [
+          649.69,
+          643.71
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 10.03,
+      "roofRgb": [
+        175,
+        158,
+        135
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0138",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          619.65,
+          630.29
+        ],
+        [
+          619.75,
+          643.67
+        ],
+        [
+          607.06,
+          643.76
+        ],
+        [
+          606.96,
+          630.38
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 12.21,
+      "roofRgb": [
+        199,
+        153,
+        129
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0139",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          545.31,
+          631.74
+        ],
+        [
+          566.07,
+          631.59
+        ],
+        [
+          566.18,
+          645.99
+        ],
+        [
+          545.41,
+          646.15
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 8.0,
+      "baseElevationMeters": 11.16,
+      "roofRgb": [
+        88,
+        78,
+        79
+      ],
+      "wallRgb": [
+        186,
+        122,
+        96
+      ],
+      "wallRgbIndex": 7,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0140",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          606.72,
+          645.12
+        ],
+        [
+          606.63,
+          659.15
+        ],
+        [
+          593.25,
+          659.07
+        ],
+        [
+          593.29,
+          652.95
+        ],
+        [
+          590.8,
+          652.93
+        ],
+        [
+          590.86,
+          645.02
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.5,
+      "baseElevationMeters": 12.12,
+      "roofRgb": [
+        187,
+        147,
+        133
+      ],
+      "wallRgb": [
+        186,
+        122,
+        96
+      ],
+      "wallRgbIndex": 7,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0141",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          563.28,
+          647.35
+        ],
+        [
+          563.37,
+          660.73
+        ],
+        [
+          548.98,
+          660.83
+        ],
+        [
+          548.9,
+          647.45
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 11.0,
+      "roofRgb": [
+        141,
+        138,
+        115
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0142",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          564.34,
+          647.3
+        ],
+        [
+          578.51,
+          647.2
+        ],
+        [
+          578.71,
+          674.7
+        ],
+        [
+          564.53,
+          674.8
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 8.0,
+      "baseElevationMeters": 11.0,
+      "roofRgb": [
+        85,
+        110,
+        75
+      ],
+      "wallRgb": [
+        198,
+        214,
+        202
+      ],
+      "wallRgbIndex": 4,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0143",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          664.63,
+          658.09
+        ],
+        [
+          664.75,
+          671.66
+        ],
+        [
+          651.52,
+          671.79
+        ],
+        [
+          651.39,
+          658.21
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 10.38,
+      "roofRgb": [
+        138,
+        99,
+        88
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0144",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          648.57,
+          658.54
+        ],
+        [
+          648.7,
+          672.35
+        ],
+        [
+          630.3,
+          672.53
+        ],
+        [
+          630.17,
+          658.7
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 11.91,
+      "roofRgb": [
+        188,
+        154,
+        141
+      ],
+      "wallRgb": [
+        232,
+        224,
+        206
+      ],
+      "wallRgbIndex": 0,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0145",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          609.45,
+          672.64
+        ],
+        [
+          591.67,
+          672.52
+        ],
+        [
+          591.74,
+          660.04
+        ],
+        [
+          609.53,
+          660.15
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.5,
+      "baseElevationMeters": 11.97,
+      "roofRgb": [
+        131,
+        98,
+        86
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0146",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          620.39,
+          659.83
+        ],
+        [
+          620.3,
+          673.22
+        ],
+        [
+          610.39,
+          673.15
+        ],
+        [
+          610.48,
+          659.76
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 12.04,
+      "roofRgb": [
+        125,
+        88,
+        74
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0147",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          523.02,
+          664.76
+        ],
+        [
+          532.21,
+          666.32
+        ],
+        [
+          530.69,
+          675.31
+        ],
+        [
+          521.49,
+          673.75
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 11.35,
+      "roofRgb": [
+        66,
+        86,
+        66
+      ],
+      "wallRgb": [
+        214,
+        198,
+        172
+      ],
+      "wallRgbIndex": 2,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0148",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          564.01,
+          669.0
+        ],
+        [
+          564.07,
+          676.09
+        ],
+        [
+          546.63,
+          676.22
+        ],
+        [
+          546.58,
+          669.12
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 11.0,
+      "roofRgb": [
+        130,
+        103,
+        95
+      ],
+      "wallRgb": [
+        186,
+        122,
+        96
+      ],
+      "wallRgbIndex": 7,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0149",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          489.04,
+          668.52
+        ],
+        [
+          507.99,
+          671.82
+        ],
+        [
+          504.08,
+          694.22
+        ],
+        [
+          485.14,
+          690.93
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 8.5,
+      "baseElevationMeters": 14.04,
+      "roofRgb": [
+        88,
+        136,
+        88
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0150",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          648.89,
+          676.66
+        ],
+        [
+          649.03,
+          690.9
+        ],
+        [
+          635.64,
+          691.02
+        ],
+        [
+          635.5,
+          676.79
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 12.6,
+      "roofRgb": [
+        83,
+        104,
+        94
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0151",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          747.82,
+          685.95
+        ],
+        [
+          750.3,
+          692.31
+        ],
+        [
+          739.47,
+          697.22
+        ],
+        [
+          734.66,
+          686.61
+        ],
+        [
+          737.06,
+          685.52
+        ],
+        [
+          736.72,
+          685.51
+        ],
+        [
+          736.92,
+          679.44
+        ],
+        [
+          734.83,
+          679.44
+        ],
+        [
+          734.83,
+          675.1
+        ],
+        [
+          749.15,
+          675.1
+        ],
+        [
+          749.15,
+          679.0
+        ],
+        [
+          749.54,
+          679.01
+        ],
+        [
+          749.3,
+          685.94
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 8.0,
+      "baseElevationMeters": 12.0,
+      "roofRgb": [
+        184,
+        142,
+        110
+      ],
+      "wallRgb": [
+        198,
+        214,
+        202
+      ],
+      "wallRgbIndex": 4,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0152",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          605.08,
+          677.84
+        ],
+        [
+          604.98,
+          692.21
+        ],
+        [
+          590.08,
+          692.11
+        ],
+        [
+          590.17,
+          677.75
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 8.0,
+      "baseElevationMeters": 11.91,
+      "roofRgb": [
+        105,
+        142,
+        128
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0153",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          620.9,
+          677.74
+        ],
+        [
+          620.81,
+          692.31
+        ],
+        [
+          606.42,
+          692.22
+        ],
+        [
+          606.51,
+          677.65
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 12.31,
+      "roofRgb": [
+        167,
+        77,
+        70
+      ],
+      "wallRgb": [
+        198,
+        214,
+        202
+      ],
+      "wallRgbIndex": 4,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0154",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          413.84,
+          667.11
+        ],
+        [
+          408.94,
+          702.61
+        ],
+        [
+          361.66,
+          696.08
+        ],
+        [
+          364.09,
+          678.47
+        ],
+        [
+          389.09,
+          681.92
+        ],
+        [
+          391.55,
+          664.05
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 9.0,
+      "baseElevationMeters": 12.66,
+      "roofRgb": [
+        174,
+        68,
+        57
+      ],
+      "wallRgb": [
+        214,
+        198,
+        172
+      ],
+      "wallRgbIndex": 2,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0155",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          451.26,
+          708.44
+        ],
+        [
+          433.51,
+          705.95
+        ],
+        [
+          439.52,
+          663.28
+        ],
+        [
+          457.26,
+          665.78
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 9.0,
+      "baseElevationMeters": 14.73,
+      "roofRgb": [
+        110,
+        69,
+        61
+      ],
+      "wallRgb": [
+        186,
+        122,
+        96
+      ],
+      "wallRgbIndex": 7,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0156",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          664.59,
+          677.04
+        ],
+        [
+          664.78,
+          698.71
+        ],
+        [
+          652.06,
+          698.83
+        ],
+        [
+          651.85,
+          677.15
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 11.39,
+      "roofRgb": [
+        162,
+        156,
+        138
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0157",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          649.33,
+          705.68
+        ],
+        [
+          636.21,
+          705.8
+        ],
+        [
+          636.08,
+          691.91
+        ],
+        [
+          649.2,
+          691.79
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 12.07,
+      "roofRgb": [
+        79,
+        106,
+        90
+      ],
+      "wallRgb": [
+        198,
+        214,
+        202
+      ],
+      "wallRgbIndex": 4,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0158",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          465.95,
+          696.8
+        ],
+        [
+          465.09,
+          702.01
+        ],
+        [
+          468.85,
+          702.63
+        ],
+        [
+          469.71,
+          697.42
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.140000000000001,
+      "baseElevationMeters": 15.72,
+      "roofRgb": [
+        70,
+        80,
+        72
+      ],
+      "wallRgb": [
+        186,
+        122,
+        96
+      ],
+      "wallRgbIndex": 7,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0159",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          607.7,
+          693.62
+        ],
+        [
+          620.78,
+          693.7
+        ],
+        [
+          620.71,
+          706.01
+        ],
+        [
+          607.61,
+          705.94
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 12.89,
+      "roofRgb": [
+        187,
+        88,
+        76
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0160",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          604.96,
+          692.93
+        ],
+        [
+          604.86,
+          707.19
+        ],
+        [
+          590.9,
+          707.1
+        ],
+        [
+          590.99,
+          692.84
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 12.17,
+      "roofRgb": [
+        203,
+        192,
+        163
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0161",
+      "archetype": "residential_house",
+      "roofStyle": "hipped",
+      "footprint": [
+        [
+          516.08,
+          696.72
+        ],
+        [
+          524.07,
+          698.07
+        ],
+        [
+          522.77,
+          705.74
+        ],
+        [
+          514.78,
+          704.38
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.5,
+      "baseElevationMeters": 13.45,
+      "roofRgb": [
+        131,
+        162,
+        138
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 22.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0162",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          547.18,
+          698.91
+        ],
+        [
+          546.76,
+          711.33
+        ],
+        [
+          558.61,
+          711.74
+        ],
+        [
+          559.02,
+          699.31
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 11.56,
+      "roofRgb": [
+        230,
+        231,
+        192
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0163",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          606.95,
+          708.46
+        ],
+        [
+          606.91,
+          715.1
+        ],
+        [
+          594.98,
+          715.03
+        ],
+        [
+          595.02,
+          708.38
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.140000000000001,
+      "baseElevationMeters": 12.98,
+      "roofRgb": [
+        114,
+        111,
+        97
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0164",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          663.84,
+          705.39
+        ],
+        [
+          663.97,
+          718.75
+        ],
+        [
+          652.36,
+          718.86
+        ],
+        [
+          652.23,
+          705.49
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 11.39,
+      "roofRgb": [
+        205,
+        198,
+        191
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0165",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          610.89,
+          707.03
+        ],
+        [
+          621.58,
+          707.09
+        ],
+        [
+          621.51,
+          717.86
+        ],
+        [
+          610.81,
+          717.79
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 12.66,
+      "roofRgb": [
+        181,
+        128,
+        116
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0166",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          636.16,
+          706.64
+        ],
+        [
+          650.1,
+          706.5
+        ],
+        [
+          650.22,
+          720.04
+        ],
+        [
+          636.29,
+          720.17
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 11.33,
+      "roofRgb": [
+        202,
+        192,
+        176
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0167",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          724.28,
+          712.98
+        ],
+        [
+          741.19,
+          712.75
+        ],
+        [
+          741.33,
+          723.16
+        ],
+        [
+          724.43,
+          723.39
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 12.09,
+      "roofRgb": [
+        228,
+        226,
+        199
+      ],
+      "wallRgb": [
+        214,
+        198,
+        172
+      ],
+      "wallRgbIndex": 2,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0168",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          279.14,
+          713.81
+        ],
+        [
+          277.85,
+          731.31
+        ],
+        [
+          288.93,
+          732.12
+        ],
+        [
+          290.22,
+          714.63
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 15.78,
+      "roofRgb": [
+        43,
+        81,
+        72
+      ],
+      "wallRgb": [
+        198,
+        214,
+        202
+      ],
+      "wallRgbIndex": 4,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0169",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          642.9,
+          733.4
+        ],
+        [
+          642.78,
+          721.0
+        ],
+        [
+          664.56,
+          720.8
+        ],
+        [
+          664.67,
+          733.19
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 10.65,
+      "roofRgb": [
+        87,
+        98,
+        90
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0170",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          721.25,
+          725.27
+        ],
+        [
+          740.74,
+          724.55
+        ],
+        [
+          741.17,
+          736.26
+        ],
+        [
+          721.68,
+          736.98
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 8.0,
+      "baseElevationMeters": 12.21,
+      "roofRgb": [
+        217,
+        178,
+        148
+      ],
+      "wallRgb": [
+        232,
+        224,
+        206
+      ],
+      "wallRgbIndex": 0,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0171",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          410.87,
+          727.68
+        ],
+        [
+          408.5,
+          741.57
+        ],
+        [
+          425.98,
+          744.55
+        ],
+        [
+          428.35,
+          730.66
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 13.98,
+      "roofRgb": [
+        90,
+        108,
+        107
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0172",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          247.07,
+          728.52
+        ],
+        [
+          245.3,
+          745.87
+        ],
+        [
+          256.77,
+          747.02
+        ],
+        [
+          258.54,
+          729.69
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 14.05,
+      "roofRgb": [
+        167,
+        82,
+        74
+      ],
+      "wallRgb": [
+        186,
+        122,
+        96
+      ],
+      "wallRgbIndex": 7,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0173",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          432.87,
+          728.13
+        ],
+        [
+          430.06,
+          745.39
+        ],
+        [
+          446.13,
+          748.0
+        ],
+        [
+          448.94,
+          730.75
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 12.66,
+      "roofRgb": [
+        97,
+        122,
+        104
+      ],
+      "wallRgb": [
+        198,
+        214,
+        202
+      ],
+      "wallRgbIndex": 4,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0174",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          259.72,
+          729.69
+        ],
+        [
+          257.6,
+          748.08
+        ],
+        [
+          271.38,
+          749.66
+        ],
+        [
+          273.5,
+          731.27
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.2,
+      "baseElevationMeters": 14.06,
+      "roofRgb": [
+        56,
+        92,
+        73
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0175",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          401.48,
+          739.08
+        ],
+        [
+          400.86,
+          743.43
+        ],
+        [
+          396.51,
+          742.82
+        ],
+        [
+          397.13,
+          738.45
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 4.5,
+      "baseElevationMeters": 15.0,
+      "roofRgb": [
+        172,
+        152,
+        132
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0176",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          549.19,
+          736.63
+        ],
+        [
+          550.16,
+          745.93
+        ],
+        [
+          554.61,
+          747.17
+        ],
+        [
+          561.45,
+          746.45
+        ],
+        [
+          560.29,
+          735.46
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.5200000000000005,
+      "baseElevationMeters": 12.5,
+      "roofRgb": [
+        136,
+        135,
+        100
+      ],
+      "wallRgb": [
+        198,
+        214,
+        202
+      ],
+      "wallRgbIndex": 4,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0177",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          666.22,
+          734.96
+        ],
+        [
+          666.35,
+          748.47
+        ],
+        [
+          652.17,
+          748.6
+        ],
+        [
+          652.04,
+          735.09
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 10.29,
+      "roofRgb": [
+        104,
+        103,
+        98
+      ],
+      "wallRgb": [
+        214,
+        198,
+        172
+      ],
+      "wallRgbIndex": 2,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0178",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          650.92,
+          735.58
+        ],
+        [
+          651.03,
+          748.66
+        ],
+        [
+          635.29,
+          748.82
+        ],
+        [
+          635.17,
+          735.74
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 9.77,
+      "roofRgb": [
+        152,
+        74,
+        66
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0179",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          305.75,
+          749.66
+        ],
+        [
+          307.34,
+          735.61
+        ],
+        [
+          316.61,
+          736.66
+        ],
+        [
+          315.02,
+          750.71
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 14.61,
+      "roofRgb": [
+        30,
+        62,
+        44
+      ],
+      "wallRgb": [
+        176,
+        178,
+        176
+      ],
+      "wallRgbIndex": 5,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0180",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          289.19,
+          733.51
+        ],
+        [
+          287.25,
+          751.67
+        ],
+        [
+          301.2,
+          753.16
+        ],
+        [
+          303.14,
+          735.01
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 7.0,
+      "baseElevationMeters": 14.54,
+      "roofRgb": [
+        123,
+        77,
+        60
+      ],
+      "wallRgb": [
+        232,
+        224,
+        206
+      ],
+      "wallRgbIndex": 0,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0181",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          318.89,
+          752.46
+        ],
+        [
+          324.25,
+          753.11
+        ],
+        [
+          323.95,
+          755.58
+        ],
+        [
+          328.28,
+          756.11
+        ],
+        [
+          330.64,
+          736.77
+        ],
+        [
+          320.95,
+          735.59
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 14.07,
+      "roofRgb": [
+        110,
+        75,
+        54
+      ],
+      "wallRgb": [
+        190,
+        182,
+        170
+      ],
+      "wallRgbIndex": 6,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0182",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          522.23,
+          741.55
+        ],
+        [
+          520.56,
+          754.15
+        ],
+        [
+          485.15,
+          749.45
+        ],
+        [
+          486.82,
+          736.85
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 9.0,
+      "baseElevationMeters": 12.27,
+      "roofRgb": [
+        164,
+        190,
+        113
+      ],
+      "wallRgb": [
+        238,
+        238,
+        232
+      ],
+      "wallRgbIndex": 1,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0183",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          718.95,
+          742.6
+        ],
+        [
+          720.51,
+          752.96
+        ],
+        [
+          737.04,
+          750.46
+        ],
+        [
+          735.49,
+          740.11
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.0,
+      "baseElevationMeters": 13.73,
+      "roofRgb": [
+        38,
+        81,
+        68
+      ],
+      "wallRgb": [
+        214,
+        198,
+        172
+      ],
+      "wallRgbIndex": 2,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0184",
+      "archetype": "residential_house",
+      "roofStyle": "gabled",
+      "footprint": [
+        [
+          566.2,
+          741.58
+        ],
+        [
+          563.86,
+          751.28
+        ],
+        [
+          577.59,
+          754.59
+        ],
+        [
+          576.67,
+          740.87
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 11.87,
+      "roofRgb": [
+        82,
+        129,
+        91
+      ],
+      "wallRgb": [
+        186,
+        122,
+        96
+      ],
+      "wallRgbIndex": 7,
+      "roofPitchDeg": 28.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0185",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          332.31,
+          741.54
+        ],
+        [
+          330.76,
+          752.83
+        ],
+        [
+          343.26,
+          754.54
+        ],
+        [
+          344.8,
+          743.25
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 5.0,
+      "baseElevationMeters": 14.0,
+      "roofRgb": [
+        32,
+        61,
+        56
+      ],
+      "wallRgb": [
+        226,
+        196,
+        168
+      ],
+      "wallRgbIndex": 3,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    },
+    {
+      "id": "b_0186",
+      "archetype": "commercial_strip",
+      "roofStyle": "flat_satellite",
+      "footprint": [
+        [
+          345.97,
+          738.67
+        ],
+        [
+          343.91,
+          756.11
+        ],
+        [
+          353.25,
+          757.2
+        ],
+        [
+          352.92,
+          760.05
+        ],
+        [
+          357.76,
+          760.62
+        ],
+        [
+          360.15,
+          740.34
+        ]
+      ],
+      "holes": [],
+      "heightMeters": 6.5,
+      "baseElevationMeters": 14.0,
+      "roofRgb": [
+        175,
+        72,
+        65
+      ],
+      "wallRgb": [
+        198,
+        214,
+        202
+      ],
+      "wallRgbIndex": 4,
+      "roofPitchDeg": 0.0,
+      "source": "osm"
+    }
+  ]
+}

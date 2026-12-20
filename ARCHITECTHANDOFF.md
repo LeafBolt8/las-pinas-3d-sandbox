@@ -6,7 +6,7 @@
 | Repo | `C:\Projects\las-pinas-3d-sandbox` |
 | Platform | Windows 11, Git Bash, Node.js v24.22.0, npm 11.19.1, Git 2.56.0.windows.2, Python 3.14.8 |
 | Package managers | `npm` locked for the frontend viewer; `.venv` + `pip` for the Python baker |
-| Document status | Pass 1 complete |
+| Document status | Pass 2 complete |
 
 This document is the cold-start brain for Xavi, the architect. Read it fully before any pass. It defines the roadmap, the immutable invariants, the theme tokens, the schemas and the coordinate contract.
 
@@ -466,7 +466,32 @@ These tuples live in `baker/constants.py` and `src/lib/constants/theme.ts` as ty
 
 ---
 
-## Section E — Pass 1 Checkpoint Snapshot & Pass 2 Entry Conditions
+## Section E — Pass 2 Checkpoint Snapshot & Pass 3 Entry Conditions
+
+**Pass 2 status: COMPLETE.** The local Python geospatial baker, the fully offline `pytest` suite, the live baked `3 × 3` Las Piñas pilot slice and the multi-chunk terrain viewer are on disk and verified.
+
+### Pass 2 verified facts
+
+- Project-local `.venv` (Python 3.14.8) holds `Pillow 13.0.0`, `numpy 2.5.5`, `shapely 2.2.0`, `requests 2.34.2`, `pytest 9.2.0` and optional `duckdb 2.0.1` (prebuilt `cp312-abi3` wheel). Zero GDAL/rasterio. `baker/requirements.txt` lists the five required packages.
+- `baker/` modules: `constants.py` (every named constant, no magic numbers), `io_atomic.py` (`.tmp.<pid>.<counter>` + bounded `os.replace` retries, `ATOMIC_RENAME_MAX_RETRIES = 5`, temp cleanup on failure), `geo.py` (exact parity with `src/lib/geo/projection.ts`, `meters_per_deg_lon(14.4328) = 107806.8115`), `fetchers.py` (`DataFetcher` protocol, `HttpCachedFetcher` with `.bake-cache/` disk cache, polite `User-Agent`, retries, Overpass mirror failover; `OfflineFixtureFetcher` never touches the network), `imagery.py` (Esri World Imagery XYZ mosaic, exact per-chunk `1024 × 1024` crop with row 0 = North), `elevation.py` (Terrarium decode `R*256 + G + B/256 - 32768`, regional 5th-percentile datum, continuous bilinear sampling on shared world vertex coordinates), `buildings.py` (OSM ways + multipolygon relations with concave rings and holes, `make_valid`, `simplify(0.15)`, `merge_overture_and_osm` with IoU threshold `0.25` and optional DuckDB path, 4 Las Piñas archetypes, tag-first heights with deterministic hash-varied fallbacks, eroded-footprint satellite roof RGB median with dark-shadow filtering, centroid chunk assignment), `vegetation.py` (Meta/WRI canopy raster hook + Excess-Green detector, rasterized building/water/road exclusions, block connected-component crowns, 3 tree kinds with mangrove classification near water, `MAX_TREES_PER_CHUNK = 2500`), `water.py` (OSM water polygons + buffered linear waterways, chunk clipping, water level below banks), `bake.py` (CLI contract from Section D.3, exit codes `0` / `1` / `2`, atomic writes, structured `BAKE_SUMMARY` output).
+- Offline `pytest`: 35/35 passed with zero network access. Coverage: geo parity, Terrarium decode and seam parity, concave L-shape and courtyard hole, Overture dedup, 4 archetypes, explicit vs fallback heights, roof RGB sampling, Excess-Green mask, roof/water exclusions, mangrove classification, tree cap, canopy raster hook, creek buffering and clipping, atomic retry/cleanup, CLI exit codes and a deterministic full 9-chunk offline fixture bake.
+- Live bake of the Las Piñas pilot slice (`public/world/pilot/`): `manifest.json` + 9 chunk folders `c_0_0`..`c_2_2` with 5 lowercase files each, `4.88 MB` total (target `<= 15 MB`). `baseElevationMeters = 25.0`, datum-relative elevation range `-7.23 m .. 23.75 m`, `maxSeamDiffM = 0.0` across every shared edge and corner.
+- Pilot building data: `1687` buildings assigned to chunks from `1747` parsed OSM footprints (the rest have centroids outside the grid): `residential_house = 1291`, `commercial_strip = 372`, `commercial_large = 14`, `midrise_condo = 10`. Overture optional path: `duckdb 2.0.1` is installed, the STAC catalog responded, but the catalog probe found no direct buildings GeoParquet link, so the baker fell back cleanly to OSM Overpass and recorded `osm-overpass(skipped:overture-parquet-not-found)` in `manifest.json` `metadata.buildingSource` and in `generatedFrom`.
+- Pilot vegetation and water: `2484` trees (`tropical_broadleaf = 1905`, `palm = 439`, `mangrove_cluster = 140`) from the satellite Excess-Green detector; `20` water polygons (Talon Creek and pond polygons clipped to chunks). Satellite tiles are Esri World Imagery zoom `18` JPEG quality `82`; elevation tiles are AWS Terrarium zoom `15`.
+- Viewer port moved to `127.0.0.1:3002` (`strictPort: true`). `DEFAULT_WORLD_ID = "pilot"` so `/` loads the 9-chunk pilot; `/?world=fixture-dev` still loads the Pass 1 fixture. `PILOT_TERRAIN_DRAW_CALL_BUDGET = 15`. All manifest chunks load in parallel with `Promise.all`, each terrain mesh is centered at its `chunkGridToLocalBounds` center inside a `terrainGroup`, satellite textures use `ClampToEdgeWrapping` on both axes, camera framing scales with the world span (`CAMERA_FRAMING`), and the HUD shows `Active Chunks` (`9 / 9 chunks`).
+- Pass 2 gates: `pytest` 35/35 exit `0`; pilot audit `maxSeamDiffM = 0.0`; `tsc --noEmit` exit `0`; `eslint --max-warnings=0` exit `0`; `vitest run` 26/26 exit `0`; `npm run build` exit `0`; Playwright 2/2 exit `0` on `127.0.0.1:3002` (fixture: `drawCalls = 1`, `triangles = 2048`, `activeChunks = ["c_0_0"]`; pilot: `drawCalls = 9`, `triangles = 18432`, all 9 chunks active, `1002` unique screenshot colors, zero console errors, zero page errors); hex sweep clean; `public/**` lowercase clean; no temp artifacts; lockfile hygiene OK; ports `3001` and `3002` both `http=000`.
+- Screenshots reviewed: `test-results/pass2-fixture-terrain.png` and `test-results/pass2-pilot-terrain.png`. The pilot screenshot shows the real Las Piñas satellite drape (SM Southmall and Alabang-Zapote corridor recognizable) across all 9 chunks with no gaps, seams or flipped tiles.
+
+### Pass 3 entry checklist (`127.0.0.1:3003`)
+
+1. Xavi sign-off on Pass 2 in `STATUS.md`.
+2. Port `3003` verified free: `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3003` returns `http=000`.
+3. Read all 4 `.md` files and load the Pass 3 skills: `spec-driven-development`, `incremental-implementation`, `debugging-and-error-recovery`, `threejs-geometry`, `threejs-materials`, `threejs-textures`, `threejs-performance`, `3dviz-pro-max`.
+4. Build chunk-merged `BufferGeometry` from `public/world/pilot/chunks/*/buildings.json` (`<= 3` draw calls per chunk: `walls`, `pitchedRoofs`, `flatSatelliteRoofs`), preserving concave footprints and courtyard holes.
+5. Render all 4 archetypes: `residential_house` with gabled/hipped pitched roofs, `commercial_strip` and `commercial_large` with flat satellite-UV roofs sampled inside the roof inset from the chunk `satellite.jpg`, `midrise_condo` with flat parapet roofs; use `roofRgb`, the 8-color `wallRgb` palette, procedural stucco/concrete/storefront facade atlas, base wall-to-ground AO and sloped-lot foundation skirts from `baseElevationMeters`.
+6. Keep every Pass 1 and Pass 2 test green (fixture and 9-chunk pilot E2E); total draw calls within the `<= 65` pilot ceiling; port `3003` torn down (`http=000`); Pass 3 committed on `main`.
+
+### Pass 1 snapshot (history)
 
 **Pass 1 status: COMPLETE.** The Vite + Three.js `r186+` viewer scaffold, reversible projection, deterministic 1-chunk dev fixture and baseline terrain viewer are on disk and verified.
 
@@ -482,7 +507,7 @@ These tuples live in `baker/constants.py` and `src/lib/constants/theme.ts` as ty
 - Verification gates: `tsc --noEmit` exit 0; `eslint --max-warnings=0` exit 0; `vitest run` 25/25 passed; `npm run build` exit 0; Playwright smoke 1/1 passed with zero console errors, zero page errors, `drawCalls = 1`, `triangles = 2048`, `activeChunks = ["c_0_0"]`, `threeRevision = "186"`; screenshot `test-results/pass1-fixture-terrain.png` confirmed non-uniform rendered pixels (unique colors above 64).
 - Port `127.0.0.1:3001` returned `http=000` after the E2E run.
 
-**Pass 2 entry checklist (`127.0.0.1:3002`)**
+**Pass 2 entry checklist (history, completed in Pass 2)**
 
 1. Xavi sign-off on Pass 1 in `STATUS.md`.
 2. Port `3002` verified free: `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3002` returns `http=000`.
