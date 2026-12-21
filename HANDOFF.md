@@ -73,7 +73,7 @@ The 14 verified folders under `.agents/skills/` (identical set under `.claude/sk
 
 Anti-collision lock: `cesartevisual/threejs-skills` contributed ONLY `threejs-spatial-data`. Never install any other skill from that repo.
 
-## 4. Sequential Dev Port Table (Passes 1–6, with Pass 2.1)
+## 4. Sequential Dev Port Table (Passes 1–6, with Pass 2.1 and Pass 3.1)
 
 Only one pass port is active at a time. Start a server only on the port of the current pass. Before closing the pass, stop the server and run the teardown command.
 
@@ -82,10 +82,11 @@ Only one pass port is active at a time. Start a server only on the port of the c
 | Pass 1 | `127.0.0.1:3001` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3001` | `http=000` |
 | Pass 2 | `127.0.0.1:3002` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3002` | `http=000` |
 | Pass 3 | `127.0.0.1:3004` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3004` | `http=000` |
+| Pass 3.1 | `127.0.0.1:3005` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3005` | `http=000` |
 | Pass 2.1 | `127.0.0.1:3003` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3003` | `http=000` |
-| Pass 4 | `127.0.0.1:3005` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3005` | `http=000` |
-| Pass 5 | `127.0.0.1:3006` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3006` | `http=000` |
-| Pass 6 | `127.0.0.1:3007` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3007` | `http=000` |
+| Pass 4 | `127.0.0.1:3006` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3006` | `http=000` |
+| Pass 5 | `127.0.0.1:3007` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3007` | `http=000` |
+| Pass 6 | `127.0.0.1:3008` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3008` | `http=000` |
 
 - Pass 0 has no port.
 - A pass cannot be signed off while its teardown check returns anything other than `http=000`.
@@ -180,3 +181,17 @@ Only one pass port is active at a time. Start a server only on the port of the c
 - Gate evidence: `npx tsc --noEmit` exit `0`; `npm run lint` exit `0`; `npm test` 37/37 exit `0`; `./.venv/Scripts/python.exe -m pytest baker/tests -q` 40 passed exit `0`; `npm run build` exit `0`; `npm run test:e2e` 2/2 exit `0` on `127.0.0.1:3004` with fixture telemetry `buildingsTotal=2`, `drawCalls=4`, `triangles=2140` and pilot telemetry `buildingsTotal=5342`, `drawCalls=36`, `triangles=194028`, all 9 chunks active, zero console/page errors; oblique screenshot `3216` unique colors, top-down screenshot `4659` unique colors; screenshots visually reviewed; hex sweep clean; `public/**` lowercase clean; no temp files; lockfile hygiene OK; ports `3001`, `3002`, `3003`, `3004` all `http=000`.
 - Commit message: `feat(pass-3): add msfs procedural building engine, las pinas facade atlas, and chunk batching`. No amend after commit.
 - Next pass: Pass 4 on `127.0.0.1:3005`, not started.
+
+## Pass 3.1 — COMPLETE (2026-12-21)
+
+- Port `127.0.0.1:3005` (`package.json`, `vite.config.ts`, `playwright.config.ts`, `strictPort: true`).
+- Red-before-green: 5 new tests written first (elevation smoothing/pad leveling, large-footprint reclassification, mall height/roof, relation outline/part dedupe and height precedence, condo palette, world-UV flat roofs). Red output: `4 failed, 1 passed`, exit `1`, plus vitest `1 failed | 8 passed`; strengthened mall test failed `assert 16.0 <= 9.3`.
+- `baker/constants.py`: `TERRAIN_OUTLIER_LOW_PCT = 5.0`, `TERRAIN_OUTLIER_HIGH_PCT = 95.0`, `TERRAIN_OUTLIER_MARGIN_METERS = 1.5`, `TERRAIN_SMOOTH_SIGMA_METERS = 55.0`, `TERRAIN_PAD_MIN_AREA_SQM = 1200.0`, `TERRAIN_PAD_BLEND_METERS = 28.0`, `LARGE_NON_RESIDENTIAL_AREA_SQM = 400.0`, `MALL_MIN_AREA_SQM = 10_000.0`, `MALL_DEFAULT_HEIGHT_METERS = 18.0`, `MALL_DEFAULT_STORIES = 4`, `MALL_MIN_HEIGHT_METERS = 16.0`, `MALL_MAX_HEIGHT_METERS = 22.0`, `MALL_NAME_TOKENS`, `WAREHOUSE_MIN_HEIGHT_METERS = 7.5`, `WAREHOUSE_MAX_HEIGHT_METERS = 11.5`, `CONDO_WALL_PALETTE_RGB`.
+- `baker/elevation.py`: `smooth_urban_dem(field, origin_lat)` clips `[p5 - 1.5 m, p95 + 1.5 m]` outliers then applies a pure-numpy separable Gaussian blur on the continuous stitched region DEM; `level_large_building_pads(field, pad_polygons, origin_lat, origin_lon, blend_meters)` blends each pad toward its interior median with a cosine feather apron. Both run before chunk slicing, so `maxSeamDiffM = 0.0`.
+- `baker/buildings.py`: OSM `type=building` outline/part relations no longer duplicate the outline way; taller relation/part heights merge onto the outline way; untagged/generic footprints `>= 400 m2` reclassify to `commercial_large` while tagged small houses stay residential; malls (`shop=mall`, `building=mall`, `southmall`/`mall` names, or `>= 10_000 m2`) get `16–22 m` height and `flat_satellite` roofs; midrise condos use the crisp light `CONDO_WALL_PALETTE_RGB`; `select_pad_polygons` merges overlapping large pads so mall + towers share one level.
+- `baker/bake.py`: order is imagery -> smoothed DEM -> buildings -> merged pad leveling -> final shared elevation sampling -> buildings with the leveled datum -> water -> vegetation -> writes.
+- Viewer: `buildChunkBuildingBatches(buildings, chunkBounds, elevation?, worldBounds?)` maps flat satellite roof UVs into world-composite bounds without clamping; one `createWorldSatelliteAtlas` `CanvasTexture` (`2048 px`, SRGB, clamp, anisotropy `4`) and one shared flat-roof material serve all chunks (`drawCalls = 36`); deterministic rooftop HVAC/mechanical boxes add depth to large flat roofs at zero extra draw calls; brightened `commercial_large` (precast + glass arcade) and `midrise_condo` (light balcony slabs, airy glass) atlas bands; balanced hemisphere fill (`1.25`) vs sun (`2.5`); darker HUD card backdrop and higher-contrast labels/values through `--hud-*` tokens only.
+- Re-bake: `5340` buildings (`4674 / 527 / 129 / 10`), elevation `-3.16..14.79 m`, `maxSeamDiffM = 0.0`, SM Southmall `18.0 m` with pad relief `0.28 m`, trees `2594`, water `20`, `7.26 MB`.
+- Verification: `pytest` `45/45`, exit `0`; `tsc --noEmit` exit `0`; `lint` exit `0`; `vitest` `38/38` exit `0`; `build` exit `0`; `test:e2e` `2/2` exit `0` (`drawCalls = 36`, `triangles = 199215`, zero console/page errors); hex sweep clean; `public/**` lowercase; no temp files; lockfile hygiene OK; ports `3001`..`3005` all `http=000`.
+- Commit message: `fix(pass-3.1): smooth urban terrain, seamless world-uv mall roofs, and polish large buildings`. No amend after commit.
+- Next pass: Pass 4 on `127.0.0.1:3006`, not started.

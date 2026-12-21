@@ -456,3 +456,50 @@ describe("createChunkBuildingMeshes", () => {
     }
   });
 });
+
+describe("buildChunkBuildingBatches — world-composite satellite roof UVs", () => {
+  it("maps cross-chunk flat roof UVs into world bounds without chunk clamping", () => {
+    const worldBounds: ChunkBoundsRect = { minX: -500, maxX: 1000, minZ: -500, maxZ: 1000 };
+    const building = makeBuilding({
+      footprint: [
+        [-100, 100],
+        [600, 100],
+        [600, 300],
+        [-100, 300],
+      ],
+      archetype: "commercial_large",
+      roofStyle: "flat_satellite",
+      heightMeters: 18,
+    });
+    const batches = buildChunkBuildingBatches(
+      [building],
+      CHUNK_BOUNDS,
+      flatElevation(5),
+      worldBounds,
+    );
+    const flat = batches.flatSatelliteRoofsGeometry;
+    if (flat === null) {
+      throw new Error("flatSatelliteRoofsGeometry missing");
+    }
+    const position = flat.getAttribute("position");
+    const uv = flat.getAttribute("uv");
+    const spanX = worldBounds.maxX - worldBounds.minX;
+    const spanZ = worldBounds.maxZ - worldBounds.minZ;
+    let minU = Number.POSITIVE_INFINITY;
+    let maxU = Number.NEGATIVE_INFINITY;
+    for (let index = 0; index < position.count; index += 1) {
+      const x = position.getX(index);
+      const z = position.getZ(index);
+      const expectedU = (x - worldBounds.minX) / spanX;
+      const expectedV = 1 - (z - worldBounds.minZ) / spanZ;
+      expect(uv.getX(index)).toBeCloseTo(expectedU, 5);
+      expect(uv.getY(index)).toBeCloseTo(expectedV, 5);
+      expect(uv.getX(index)).toBeGreaterThan(BUILDING_CONSTANTS.SATELLITE_UV_MIN + 0.01);
+      expect(uv.getX(index)).toBeLessThan(BUILDING_CONSTANTS.SATELLITE_UV_MAX - 0.01);
+      minU = Math.min(minU, uv.getX(index));
+      maxU = Math.max(maxU, uv.getX(index));
+    }
+    // Footprint spans x=-100..600 across a chunk seam: u must span a wide world range, not clamp.
+    expect(maxU - minU).toBeGreaterThan(0.4);
+  });
+});

@@ -52,8 +52,8 @@ export const CAMERA_FRAMING = {
 
 /** Baseline lighting. Pass 4 tunes the sun and adds shadows and sky. */
 export const LIGHTING_DEFAULTS = {
-  hemisphereIntensity: 0.9,
-  sunIntensity: 2.4,
+  hemisphereIntensity: 1.25,
+  sunIntensity: 2.5,
   sunPosition: { x: -450, y: 780, z: 320 },
 } as const;
 
@@ -120,6 +120,18 @@ export const BUILDING_CONSTANTS = {
   PITCHED_ROOFS_METALNESS: 0.18,
   FLAT_ROOFS_ROUGHNESS: 0.9,
   FLAT_ROOFS_METALNESS: 0.0,
+  ROOFTOP_MIN_AREA_SQ_M: 450,
+  ROOFTOP_BOX_MIN_HEIGHT_METERS: 1.8,
+  ROOFTOP_BOX_MAX_HEIGHT_METERS: 3.2,
+  ROOFTOP_BOX_INSET_METERS: 4.0,
+  ROOFTOP_BOX_MIN_HALF_EXTENT_METERS: 2.5,
+  ROOFTOP_BOX_MAX_HALF_EXTENT_METERS: 7.0,
+  ROOFTOP_BOX_COUNT_MODULUS: 3,
+  ROOFTOP_BOX_HALF_EXTENT_RATIO: 0.09,
+  ROOFTOP_BOX_SPACING_METERS: 2.0,
+  ROOFTOP_SHADE_FACTOR: 0.92,
+  WORLD_SATELLITE_ATLAS_MAX_PX: 2048,
+  SATELLITE_ATLAS_ANISOTROPY: 4,
 } as const;
 
 export type BuildingArchetypeBandIndex = 0 | 1 | 2 | 3;

@@ -92,6 +92,14 @@ ELEVATION_DATUM_PERCENTILE = 5.0
 ELEVATION_DECIMALS = 2
 ELEVATION_DATUM_DECIMALS = 1
 TILE_FETCH_MARGIN = 1
+# Urban bare-earth DEM smoothing (removes SRTM/ALOS roof and canopy wobbles).
+TERRAIN_OUTLIER_LOW_PCT = 5.0
+TERRAIN_OUTLIER_HIGH_PCT = 95.0
+TERRAIN_OUTLIER_MARGIN_METERS = 1.5
+TERRAIN_SMOOTH_SIGMA_METERS = 55.0
+# Flat pad leveling beneath malls, schools and large warehouse footprints.
+TERRAIN_PAD_MIN_AREA_SQM = 1200.0
+TERRAIN_PAD_BLEND_METERS = 28.0
 
 # ---------------------------------------------------------------------------
 # Imagery
@@ -127,6 +135,14 @@ WALL_PALETTE = (
     (176, 178, 176),
     (190, 182, 170),
     (186, 122, 96),
+)
+
+# Crisp light Manila condo/concrete tones (no dark brown towers).
+CONDO_WALL_PALETTE_RGB = (
+    (238, 238, 232),
+    (232, 226, 212),
+    (214, 216, 214),
+    (242, 238, 228),
 )
 
 # ---------------------------------------------------------------------------
@@ -173,6 +189,16 @@ COMMERCIAL_LARGE_MIN_AREA_M2 = 900.0
 COMMERCIAL_LARGE_MALL_MIN_AREA_M2 = 5000.0
 COMMERCIAL_STRIP_MIN_AREA_M2 = 45.0
 HIPPED_ROOF_HASH_MODULUS = 5
+# Large non-residential footprints and hero mall height rules.
+LARGE_NON_RESIDENTIAL_AREA_SQM = 400.0
+MALL_MIN_AREA_SQM = 10_000.0
+MALL_DEFAULT_HEIGHT_METERS = 18.0
+MALL_DEFAULT_STORIES = 4
+MALL_MIN_HEIGHT_METERS = 16.0
+MALL_MAX_HEIGHT_METERS = 22.0
+MALL_NAME_TOKENS = ("southmall", "mall")
+WAREHOUSE_MIN_HEIGHT_METERS = 7.5
+WAREHOUSE_MAX_HEIGHT_METERS = 11.5
 
 RESIDENTIAL_BUILDING_TAGS = frozenset(
     {

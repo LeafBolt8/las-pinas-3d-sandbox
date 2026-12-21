@@ -13,6 +13,7 @@ from .buildings import (
     build_chunk_buildings,
     buildings_chunk_payload,
     load_buildings,
+    select_pad_polygons,
 )
 from .constants import (
     CHUNK_IMAGE_SIZE_PX,
@@ -30,7 +31,12 @@ from .constants import (
     SCHEMA_VERSION,
     TERRARIUM_ZOOM,
 )
-from .elevation import build_elevation_chunks, build_elevation_field
+from .elevation import (
+    build_elevation_chunks,
+    build_elevation_field,
+    level_large_building_pads,
+    smooth_urban_dem,
+)
 from .fetchers import (
     DataFetcher,
     FetchError,
@@ -163,10 +169,9 @@ def run_bake(args: argparse.Namespace) -> int:
             satellite_bytes[cell.chunk_id] = encode_jpeg(image, SATELLITE_JPEG_QUALITY)
             chunk_images[cell.chunk_id] = image_to_array(image)
 
-        # 2. Elevation: bilinear Terrarium sampling on shared world vertex coordinates.
-        elevation_field = build_elevation_field(fetcher, bounds, TERRARIUM_ZOOM)
-        base_elevation, elevation_payloads = build_elevation_chunks(
-            elevation_field, cells, origin_lat, origin_lon, chunk_size
+        # 2. Elevation: smooth urban bare-earth DEM, then level large building pads.
+        elevation_field = smooth_urban_dem(
+            build_elevation_field(fetcher, bounds, TERRARIUM_ZOOM), origin_lat
         )
 
         # 3. Buildings: OSM Overpass (+ optional Overture merge) with archetypes and roof RGB.
@@ -175,6 +180,14 @@ def run_bake(args: argparse.Namespace) -> int:
         )
         if not building_features:
             raise FetchError("No valid building footprints were parsed from the data source")
+        pad_polygons = select_pad_polygons(building_features, roads)
+        if pad_polygons:
+            elevation_field = level_large_building_pads(
+                elevation_field, pad_polygons, origin_lat, origin_lon
+            )
+        base_elevation, elevation_payloads = build_elevation_chunks(
+            elevation_field, cells, origin_lat, origin_lon, chunk_size
+        )
         building_lists = build_chunk_buildings(
             building_features,
             cells,

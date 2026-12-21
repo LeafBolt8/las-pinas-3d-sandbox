@@ -76,6 +76,70 @@ const BUILDING_ARCHETYPES: readonly BuildingArchetype[] = [
   "midrise_condo",
 ];
 
+interface WorldRect {
+  readonly minX: number;
+  readonly maxX: number;
+  readonly minZ: number;
+  readonly maxZ: number;
+}
+
+function computeWorldRect(chunks: readonly LoadedChunk[]): WorldRect {
+  let minX = Number.POSITIVE_INFINITY;
+  let maxX = Number.NEGATIVE_INFINITY;
+  let minZ = Number.POSITIVE_INFINITY;
+  let maxZ = Number.NEGATIVE_INFINITY;
+  for (const chunk of chunks) {
+    minX = Math.min(minX, chunk.entry.minX);
+    maxX = Math.max(maxX, chunk.entry.maxX);
+    minZ = Math.min(minZ, chunk.entry.minZ);
+    maxZ = Math.max(maxZ, chunk.entry.maxZ);
+  }
+  return { minX, maxX, minZ, maxZ };
+}
+
+/** One seamless world-composite satellite atlas so cross-chunk flat roofs never streak. */
+export function createWorldSatelliteAtlas(
+  chunks: readonly LoadedChunk[],
+  worldRect: WorldRect,
+): THREE.CanvasTexture {
+  const maxPx = BUILDING_CONSTANTS.WORLD_SATELLITE_ATLAS_MAX_PX;
+  const spanX = Math.max(worldRect.maxX - worldRect.minX, 1);
+  const spanZ = Math.max(worldRect.maxZ - worldRect.minZ, 1);
+  const scale = Math.min(maxPx / spanX, maxPx / spanZ);
+  const width = Math.max(1, Math.round(spanX * scale));
+  const height = Math.max(1, Math.round(spanZ * scale));
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  if (context === null) {
+    throw new Error("Could not create 2D canvas context for world satellite atlas");
+  }
+  context.clearRect(0, 0, width, height);
+  for (const chunk of chunks) {
+    const image = chunk.satelliteTexture.image as CanvasImageSource | undefined;
+    if (image === undefined || image === null) {
+      continue;
+    }
+    const dx = ((chunk.entry.minX - worldRect.minX) / spanX) * width;
+    const dy = ((chunk.entry.minZ - worldRect.minZ) / spanZ) * height;
+    const dw = ((chunk.entry.maxX - chunk.entry.minX) / spanX) * width;
+    const dh = ((chunk.entry.maxZ - chunk.entry.minZ) / spanZ) * height;
+    context.drawImage(image, dx, dy, dw + 0.5, dh + 0.5);
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.name = "world-satellite-atlas";
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.generateMipmaps = true;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  texture.anisotropy = BUILDING_CONSTANTS.SATELLITE_ATLAS_ANISOTROPY;
+  texture.needsUpdate = true;
+  return texture;
+}
+
 function emptyArchetypeCounts(): Record<BuildingArchetype, number> {
   return {
     residential_house: 0,
@@ -287,6 +351,18 @@ export async function mountSandboxApp(
       }),
     );
 
+    const worldRect = computeWorldRect(loadedChunks);
+    const worldSatelliteAtlas = createWorldSatelliteAtlas(loadedChunks, worldRect);
+    textures.push(worldSatelliteAtlas);
+    const flatSatelliteRoofsMaterial = new THREE.MeshStandardMaterial({
+      map: worldSatelliteAtlas,
+      roughness: BUILDING_CONSTANTS.FLAT_ROOFS_ROUGHNESS,
+      metalness: BUILDING_CONSTANTS.FLAT_ROOFS_METALNESS,
+      side: THREE.FrontSide,
+    });
+    flatSatelliteRoofsMaterial.name = "building-flat-satellite-roofs-material";
+    materials.push(flatSatelliteRoofsMaterial);
+
     const activeChunks: string[] = [];
     let buildingsTotal = 0;
     const buildingsByArchetype = emptyArchetypeCounts();
@@ -316,6 +392,7 @@ export async function mountSandboxApp(
           maxZ: bounds.maxZ,
         },
         chunk.elevation,
+        worldRect,
       );
       buildingsTotal += batches.buildingCount;
       for (const archetype of BUILDING_ARCHETYPES) {
@@ -327,6 +404,7 @@ export async function mountSandboxApp(
         chunk.satelliteTexture,
         wallsMaterial,
         pitchedRoofsMaterial,
+        flatSatelliteRoofsMaterial,
       );
       for (const geometry of buildingMeshes.geometries) {
         geometries.push(geometry);

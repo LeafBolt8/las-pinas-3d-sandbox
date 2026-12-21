@@ -852,38 +852,223 @@ function addFlatSatelliteRoof(
   const spanX = bounds.maxX - bounds.minX;
   const spanZ = bounds.maxZ - bounds.minZ;
   const white: RingColor = { r: 1, g: 1, b: 1 };
+  const toU = (x: number): number => (x - bounds.minX) / spanX;
+  const toV = (z: number): number => 1 - (z - bounds.minZ) / spanZ;
   for (const triangle of triangulatePolygon(outer, holes)) {
     const [a, b, c] = triangle;
-    const va = upwardVertex(
-      a[0],
-      eaveY,
-      a[1],
-      clamp((a[0] - bounds.minX) / spanX, BC.SATELLITE_UV_MIN, BC.SATELLITE_UV_MAX),
-      clamp(1 - (a[1] - bounds.minZ) / spanZ, BC.SATELLITE_UV_MIN, BC.SATELLITE_UV_MAX),
-    );
-    const vb = upwardVertex(
-      b[0],
-      eaveY,
-      b[1],
-      clamp((b[0] - bounds.minX) / spanX, BC.SATELLITE_UV_MIN, BC.SATELLITE_UV_MAX),
-      clamp(1 - (b[1] - bounds.minZ) / spanZ, BC.SATELLITE_UV_MIN, BC.SATELLITE_UV_MAX),
-    );
-    const vc = upwardVertex(
-      c[0],
-      eaveY,
-      c[1],
-      clamp((c[0] - bounds.minX) / spanX, BC.SATELLITE_UV_MIN, BC.SATELLITE_UV_MAX),
-      clamp(1 - (c[1] - bounds.minZ) / spanZ, BC.SATELLITE_UV_MIN, BC.SATELLITE_UV_MAX),
-    );
+    const va = upwardVertex(a[0], eaveY, a[1], toU(a[0]), toV(a[1]));
+    const vb = upwardVertex(b[0], eaveY, b[1], toU(b[0]), toV(b[1]));
+    const vc = upwardVertex(c[0], eaveY, c[1], toU(c[0]), toV(c[1]));
     addUpwardTriangle(flatAcc, va, vb, vc, white);
   }
   addParapetRim(wallsAcc, outer, wallLinear, archetype, eaveY);
+}
+
+function hashStringXZ(value: string): number {
+  let hash = 2_166_136_261;
+  for (let index = 0; index < value.length; index += 1) {
+    hash ^= value.charCodeAt(index);
+    hash = Math.imul(hash, 16_777_619);
+  }
+  return hash >>> 0;
+}
+
+function hashUnit(value: string): number {
+  return (hashStringXZ(value) % 10_000) / 10_000;
+}
+
+function segmentDistanceSq(
+  px: number,
+  pz: number,
+  ax: number,
+  az: number,
+  bx: number,
+  bz: number,
+): number {
+  const dx = bx - ax;
+  const dz = bz - az;
+  const lengthSq = dx * dx + dz * dz;
+  if (lengthSq <= Number.EPSILON) {
+    return (px - ax) * (px - ax) + (pz - az) * (pz - az);
+  }
+  const t = clamp(((px - ax) * dx + (pz - az) * dz) / lengthSq, 0, 1);
+  const qx = ax + dx * t;
+  const qz = az + dz * t;
+  return (px - qx) * (px - qx) + (pz - qz) * (pz - qz);
+}
+
+function pointInRingXZ(x: number, z: number, ring: readonly Point2[]): boolean {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i, i += 1) {
+    const pi = ring[i];
+    const pj = ring[j];
+    if (pi === undefined || pj === undefined) {
+      continue;
+    }
+    const crosses =
+      pi[1] > z !== pj[1] > z &&
+      x < ((pj[0] - pi[0]) * (z - pi[1])) / (pj[1] - pi[1]) + pi[0];
+    if (crosses) {
+      inside = !inside;
+    }
+  }
+  return inside;
+}
+
+function ringEdgeDistance(x: number, z: number, ring: readonly Point2[]): number {
+  let bestSq = Number.POSITIVE_INFINITY;
+  for (let index = 0; index < ring.length; index += 1) {
+    const a = ring[index];
+    const b = ring[(index + 1) % ring.length];
+    if (a === undefined || b === undefined) {
+      continue;
+    }
+    bestSq = Math.min(bestSq, segmentDistanceSq(x, z, a[0], a[1], b[0], b[1]));
+  }
+  return Math.sqrt(bestSq);
+}
+
+function isInsideSafeInterior(
+  x: number,
+  z: number,
+  outer: readonly Point2[],
+  holes: readonly (readonly Point2[])[],
+  margin: number,
+): boolean {
+  if (!pointInRingXZ(x, z, outer) || ringEdgeDistance(x, z, outer) < margin) {
+    return false;
+  }
+  for (const hole of holes) {
+    if (pointInRingXZ(x, z, hole) || ringEdgeDistance(x, z, hole) < margin) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function addRooftopBox(
+  acc: GeometryAccumulator,
+  centerX: number,
+  centerZ: number,
+  half: number,
+  baseY: number,
+  topY: number,
+  color: RingColor,
+): void {
+  const tile = BC.ROOF_TEXTURE_TILE_METERS;
+  const corners: readonly Point2[] = [
+    [centerX - half, centerZ - half],
+    [centerX - half, centerZ + half],
+    [centerX + half, centerZ + half],
+    [centerX + half, centerZ - half],
+  ];
+  let cumulative = 0;
+  for (let index = 0; index < corners.length; index += 1) {
+    const p0 = corners[index];
+    const p1 = corners[(index + 1) % corners.length];
+    if (p0 === undefined || p1 === undefined) {
+      continue;
+    }
+    const dx = p1[0] - p0[0];
+    const dz = p1[1] - p0[1];
+    const length = Math.hypot(dx, dz);
+    if (length < BC.MIN_EDGE_LENGTH_METERS) {
+      continue;
+    }
+    let nx = -dz / length;
+    let nz = dx / length;
+    const midX = (p0[0] + p1[0]) / 2 - centerX;
+    const midZ = (p0[1] + p1[1]) / 2 - centerZ;
+    if (nx * midX + nz * midZ < 0) {
+      nx = -nx;
+      nz = -nz;
+    }
+    const shade = scaleColor(color, facetShade(nx, nz));
+    const u0 = cumulative / tile;
+    const u1 = (cumulative + length) / tile;
+    const vTop = (topY - baseY) / tile;
+    acc.addVertex(p0[0], baseY, p0[1], nx, 0, nz, u0, 0, shade);
+    acc.addVertex(p1[0], baseY, p1[1], nx, 0, nz, u1, 0, shade);
+    acc.addVertex(p1[0], topY, p1[1], nx, 0, nz, u1, vTop, shade);
+    acc.addVertex(p0[0], baseY, p0[1], nx, 0, nz, u0, 0, shade);
+    acc.addVertex(p1[0], topY, p1[1], nx, 0, nz, u1, vTop, shade);
+    acc.addVertex(p0[0], topY, p0[1], nx, 0, nz, u0, vTop, shade);
+    cumulative += length;
+  }
+  const topColor = scaleColor(color, BC.ROOF_RIDGE_BRIGHTEN);
+  const a = upwardVertex(centerX - half, topY, centerZ - half, (centerX - half) / tile, (centerZ - half) / tile);
+  const b = upwardVertex(centerX + half, topY, centerZ - half, (centerX + half) / tile, (centerZ - half) / tile);
+  const c = upwardVertex(centerX + half, topY, centerZ + half, (centerX + half) / tile, (centerZ + half) / tile);
+  const d = upwardVertex(centerX - half, topY, centerZ + half, (centerX - half) / tile, (centerZ + half) / tile);
+  addUpwardQuad(acc, a, b, c, d, topColor);
+}
+
+function addRooftopDetails(
+  acc: GeometryAccumulator,
+  building: BakedBuilding,
+  outer: readonly Point2[],
+  holes: readonly (readonly Point2[])[],
+  area: number,
+  eaveY: number,
+  wallLinear: RingColor,
+): void {
+  if (area < BC.ROOFTOP_MIN_AREA_SQ_M) {
+    return;
+  }
+  let minX = Number.POSITIVE_INFINITY;
+  let maxX = Number.NEGATIVE_INFINITY;
+  let minZ = Number.POSITIVE_INFINITY;
+  let maxZ = Number.NEGATIVE_INFINITY;
+  for (const point of outer) {
+    minX = Math.min(minX, point[0]);
+    maxX = Math.max(maxX, point[0]);
+    minZ = Math.min(minZ, point[1]);
+    maxZ = Math.max(maxZ, point[1]);
+  }
+  const spanX = maxX - minX;
+  const spanZ = maxZ - minZ;
+  if (spanX <= 0 || spanZ <= 0) {
+    return;
+  }
+  const desired = 1 + (hashStringXZ(building.id) % BC.ROOFTOP_BOX_COUNT_MODULUS);
+  const color = scaleColor(wallLinear, BC.ROOFTOP_SHADE_FACTOR);
+  const placed: { readonly x: number; readonly z: number; readonly half: number }[] = [];
+  const baseHalf = clamp(
+    Math.min(spanX, spanZ) * BC.ROOFTOP_BOX_HALF_EXTENT_RATIO,
+    BC.ROOFTOP_BOX_MIN_HALF_EXTENT_METERS,
+    BC.ROOFTOP_BOX_MAX_HALF_EXTENT_METERS,
+  );
+  for (let attempt = 0; attempt < desired * 6 && placed.length < desired; attempt += 1) {
+    const cx = minX + spanX * (0.15 + 0.7 * hashUnit(`${building.id}:roof-x:${attempt}`));
+    const cz = minZ + spanZ * (0.15 + 0.7 * hashUnit(`${building.id}:roof-z:${attempt}`));
+    const heightUnit = hashUnit(`${building.id}:roof-h:${attempt}`);
+    const half = baseHalf * (0.75 + 0.4 * heightUnit);
+    if (!isInsideSafeInterior(cx, cz, outer, holes, half + BC.ROOFTOP_BOX_INSET_METERS)) {
+      continue;
+    }
+    let overlaps = false;
+    for (const box of placed) {
+      if (Math.hypot(cx - box.x, cz - box.z) < half + box.half + BC.ROOFTOP_BOX_SPACING_METERS) {
+        overlaps = true;
+        break;
+      }
+    }
+    if (overlaps) {
+      continue;
+    }
+    const height =
+      BC.ROOFTOP_BOX_MIN_HEIGHT_METERS +
+      (BC.ROOFTOP_BOX_MAX_HEIGHT_METERS - BC.ROOFTOP_BOX_MIN_HEIGHT_METERS) * heightUnit;
+    addRooftopBox(acc, cx, cz, half, eaveY, eaveY + height, color);
+    placed.push({ x: cx, z: cz, half });
+  }
 }
 
 export function buildChunkBuildingBatches(
   buildings: readonly BakedBuilding[],
   chunkBounds: ChunkBoundsRect,
   elevation?: ChunkElevationData,
+  worldBounds?: ChunkBoundsRect,
 ): ChunkBuildingBatches {
   const walls = new GeometryAccumulator();
   const pitched = new GeometryAccumulator();
@@ -911,9 +1096,13 @@ export function buildChunkBuildingBatches(
     processed += 1;
     buildingsByArchetype[building.archetype] += 1;
 
+    const isPitched = building.roofStyle === "gabled" || building.roofStyle === "hipped";
+    const isLargeFlatArchetype =
+      !isPitched &&
+      (building.archetype === "commercial_large" || building.archetype === "midrise_condo");
     const groundElevation = building.baseElevationMeters;
     let minGroundElevation = groundElevation;
-    if (elevation !== undefined) {
+    if (elevation !== undefined && !isLargeFlatArchetype) {
       for (const point of outer) {
         const sampled = sampleElevation(elevation, chunkBounds, point[0], point[1]);
         if (sampled !== null) {
@@ -932,7 +1121,6 @@ export function buildChunkBuildingBatches(
       addWallRing(walls, hole, slices, wallLinear, groundElevation, eaveY);
     }
 
-    const isPitched = building.roofStyle === "gabled" || building.roofStyle === "hipped";
     if (isPitched) {
       const outerArea = Math.abs(signedAreaXZ(outer));
       const obb = computeObb(outer);
@@ -966,11 +1154,22 @@ export function buildChunkBuildingBatches(
         walls,
         outer,
         holes,
-        chunkBounds,
+        worldBounds ?? chunkBounds,
         eaveY,
         wallLinear,
         building.archetype,
       );
+      if (isLargeFlatArchetype) {
+        addRooftopDetails(
+          pitched,
+          building,
+          outer,
+          holes,
+          Math.abs(signedAreaXZ(outer)),
+          eaveY,
+          wallLinear,
+        );
+      }
     }
   }
 
@@ -989,21 +1188,27 @@ export function createChunkBuildingMeshes(
   satelliteTexture: THREE.Texture,
   wallsMaterial: THREE.MeshStandardMaterial,
   pitchedRoofsMaterial: THREE.MeshStandardMaterial,
+  sharedFlatRoofMaterial?: THREE.MeshStandardMaterial | null,
 ): ChunkBuildingMeshes {
   const group = new THREE.Group();
   group.name = `buildings-${chunkId}`;
   const geometries: THREE.BufferGeometry[] = [];
-  const flatRoofMaterial =
-    batches.flatSatelliteRoofsGeometry === null
-      ? null
-      : new THREE.MeshStandardMaterial({
-          map: satelliteTexture,
-          roughness: BC.FLAT_ROOFS_ROUGHNESS,
-          metalness: BC.FLAT_ROOFS_METALNESS,
-        });
-  if (flatRoofMaterial !== null) {
+  let flatRoofMaterial: THREE.MeshStandardMaterial | null = null;
+  if (
+    batches.flatSatelliteRoofsGeometry !== null &&
+    (sharedFlatRoofMaterial === undefined || sharedFlatRoofMaterial === null)
+  ) {
+    flatRoofMaterial = new THREE.MeshStandardMaterial({
+      map: satelliteTexture,
+      roughness: BC.FLAT_ROOFS_ROUGHNESS,
+      metalness: BC.FLAT_ROOFS_METALNESS,
+    });
     flatRoofMaterial.name = `flat-satellite-roof-material-${chunkId}`;
   }
+  const flatMaterial: THREE.Material =
+    sharedFlatRoofMaterial !== undefined && sharedFlatRoofMaterial !== null
+      ? sharedFlatRoofMaterial
+      : flatRoofMaterial ?? wallsMaterial;
   const addMesh = (geometry: THREE.BufferGeometry | null, material: THREE.Material, suffix: string): void => {
     if (geometry === null) {
       return;
@@ -1018,6 +1223,6 @@ export function createChunkBuildingMeshes(
   };
   addMesh(batches.wallsGeometry, wallsMaterial, "walls");
   addMesh(batches.pitchedRoofsGeometry, pitchedRoofsMaterial, "pitched-roofs");
-  addMesh(batches.flatSatelliteRoofsGeometry, flatRoofMaterial ?? wallsMaterial, "flat-satellite-roofs");
+  addMesh(batches.flatSatelliteRoofsGeometry, flatMaterial, "flat-satellite-roofs");
   return { group, geometries, flatRoofMaterial };
 }

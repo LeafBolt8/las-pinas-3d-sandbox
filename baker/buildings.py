@@ -31,8 +31,15 @@ from .constants import (
     HEIGHT_ROUNDING_METERS,
     HEIGHT_VARIATION_MAX,
     HEIGHT_VARIATION_MIN,
+    CONDO_WALL_PALETTE_RGB,
     HIPPED_ROOF_HASH_MODULUS,
     INDUSTRIAL_BUILDING_TAGS,
+    LARGE_NON_RESIDENTIAL_AREA_SQM,
+    MALL_DEFAULT_HEIGHT_METERS,
+    MALL_MAX_HEIGHT_METERS,
+    MALL_MIN_AREA_SQM,
+    MALL_MIN_HEIGHT_METERS,
+    MALL_NAME_TOKENS,
     MIDRISE_BUILDING_TAGS,
     MIDRISE_MIN_HEIGHT_METERS,
     MIDRISE_MIN_LEVELS,
@@ -53,7 +60,10 @@ from .constants import (
     ROOF_SHADOW_MIN_SUM,
     SCHEMA_VERSION,
     STORY_HEIGHT_METERS,
+    TERRAIN_PAD_MIN_AREA_SQM,
     WALL_PALETTE,
+    WAREHOUSE_MAX_HEIGHT_METERS,
+    WAREHOUSE_MIN_HEIGHT_METERS,
     fallback_height_meters,
 )
 from .elevation import ElevationField
@@ -172,12 +182,45 @@ def parse_overpass_buildings(
     payload: dict[str, Any], origin_lat: float, origin_lon: float
 ) -> list[BuildingFeature]:
     """Parses Overpass ways and multipolygon relations, preserving concave rings and holes."""
+    # 3D-building relations (outline + part) carry optional taller landmark heights.
+    outline_hints: dict[Any, tuple[float | None, int | None]] = {}
+    for element in payload.get("elements", []):
+        if not isinstance(element, dict) or element.get("type") != "relation":
+            continue
+        members = element.get("members")
+        if not isinstance(members, list):
+            continue
+        rel_tags = element.get("tags") if isinstance(element.get("tags"), dict) else {}
+        hint_height, hint_levels = parse_height_tags(rel_tags)
+        outline_refs: set[Any] = set()
+        for member in members:
+            if not isinstance(member, dict) or member.get("type") != "way":
+                continue
+            role = member.get("role")
+            if role == "outline" and member.get("ref") is not None:
+                outline_refs.add(member.get("ref"))
+            elif role == "part":
+                part_tags = member.get("tags") if isinstance(member.get("tags"), dict) else {}
+                part_height, part_levels = parse_height_tags(part_tags)
+                if part_height is not None and (hint_height is None or part_height > hint_height):
+                    hint_height = part_height
+                if part_levels is not None and (hint_levels is None or part_levels > hint_levels):
+                    hint_levels = part_levels
+        for ref in outline_refs:
+            current_height, current_levels = outline_hints.get(ref, (None, None))
+            merged_height = max(current_height or 0.0, hint_height or 0.0)
+            merged_levels = max(current_levels or 0, hint_levels or 0)
+            outline_hints[ref] = (
+                merged_height if merged_height > 0.0 else None,
+                merged_levels if merged_levels > 0 else None,
+            )
+
     features: list[BuildingFeature] = []
     for element in payload.get("elements", []):
         if not isinstance(element, dict):
             continue
         tags = element.get("tags") if isinstance(element.get("tags"), dict) else {}
-        if _tag_str(tags, "building") is None and "building:part" not in tags:
+        if _tag_str(tags, "building") is None:
             continue
         element_type = element.get("type")
         element_id = element.get("id")
@@ -186,6 +229,13 @@ def parse_overpass_buildings(
         explicit_height, explicit_levels = parse_height_tags(tags)
         base_id = f"{element_type}/{element_id}"
         if element_type == "way":
+            hint = outline_hints.get(element_id)
+            if hint is not None:
+                hint_height, hint_levels = hint
+                if hint_height is not None and (explicit_height is None or hint_height > explicit_height):
+                    explicit_height = hint_height
+                if hint_levels is not None and (explicit_levels is None or hint_levels > explicit_levels):
+                    explicit_levels = hint_levels
             outer = _local_ring(element.get("geometry"), origin_lat, origin_lon)
             if len(outer) < 3:
                 continue
@@ -207,6 +257,14 @@ def parse_overpass_buildings(
         elif element_type == "relation":
             members = element.get("members")
             if not isinstance(members, list):
+                continue
+            roles = {
+                str(member.get("role", ""))
+                for member in members
+                if isinstance(member, dict)
+            }
+            # Outline/part building relations must not duplicate the outline way footprint.
+            if "outline" in roles or "part" in roles:
                 continue
             outers: list[list[tuple[float, float]]] = []
             inners: list[list[tuple[float, float]]] = []
@@ -469,20 +527,43 @@ def classify_archetype(
             return ARCHETYPE_COMMERCIAL_STRIP
         if area_m2 >= 600.0:
             return ARCHETYPE_COMMERCIAL_STRIP
+        if area_m2 >= LARGE_NON_RESIDENTIAL_AREA_SQM:
+            return ARCHETYPE_COMMERCIAL_LARGE
         return ARCHETYPE_RESIDENTIAL_HOUSE
 
     if near_primary_road and area_m2 >= COMMERCIAL_STRIP_MIN_AREA_M2 * 3.0:
         return ARCHETYPE_COMMERCIAL_STRIP
-    if building in RESIDENTIAL_BUILDING_TAGS:
+    if building in RESIDENTIAL_BUILDING_TAGS and not (
+        building == "yes" and area_m2 >= LARGE_NON_RESIDENTIAL_AREA_SQM
+    ):
         return ARCHETYPE_RESIDENTIAL_HOUSE
-    if area_m2 >= COMMERCIAL_LARGE_MALL_MIN_AREA_M2:
+    if area_m2 >= LARGE_NON_RESIDENTIAL_AREA_SQM:
         return ARCHETYPE_COMMERCIAL_LARGE
     return ARCHETYPE_RESIDENTIAL_HOUSE
+
+
+def is_mall_building(tags: dict[str, Any], area_m2: float) -> bool:
+    """True for explicit malls, named Southmall/mall landmarks, or huge retail slabs."""
+    building = _tag_str(tags, "building") or ""
+    shop = _tag_str(tags, "shop") or ""
+    name = _tag_str(tags, "name") or ""
+    if shop in {"mall", "department_store"} or building == "mall":
+        return True
+    if any(token in name for token in MALL_NAME_TOKENS):
+        return True
+    return area_m2 >= MALL_MIN_AREA_SQM
 
 
 def estimate_height(
     archetype: str, area_m2: float, feature: BuildingFeature
 ) -> float:
+    if archetype == ARCHETYPE_COMMERCIAL_LARGE and is_mall_building(feature.tags, area_m2):
+        base = max(MALL_DEFAULT_HEIGHT_METERS, feature.explicit_height_m or 0.0)
+        jitter = HEIGHT_VARIATION_MIN + (HEIGHT_VARIATION_MAX - HEIGHT_VARIATION_MIN) * _hash_unit(
+            feature.source_id, "mall-height"
+        )
+        stepped = round(base * jitter / HEIGHT_ROUNDING_METERS) * HEIGHT_ROUNDING_METERS
+        return float(max(MALL_MIN_HEIGHT_METERS, min(MALL_MAX_HEIGHT_METERS, stepped)))
     if feature.explicit_height_m is not None:
         return round(feature.explicit_height_m, COORDINATE_DECIMALS)
     base = fallback_height_meters(archetype, area_m2)
@@ -490,9 +571,48 @@ def estimate_height(
         feature.source_id, "height"
     )
     stepped = base * jitter
+    if archetype == ARCHETYPE_COMMERCIAL_LARGE:
+        stepped = min(max(stepped, WAREHOUSE_MIN_HEIGHT_METERS), WAREHOUSE_MAX_HEIGHT_METERS)
     stepped = round(stepped / HEIGHT_ROUNDING_METERS) * HEIGHT_ROUNDING_METERS
     minimum = max(HEIGHT_ROUNDING_METERS, base * HEIGHT_VARIATION_MIN)
-    return float(max(minimum, stepped))
+    height = float(max(minimum, stepped))
+    if archetype == ARCHETYPE_COMMERCIAL_LARGE:
+        height = min(max(height, WAREHOUSE_MIN_HEIGHT_METERS), WAREHOUSE_MAX_HEIGHT_METERS)
+    return height
+
+
+def select_pad_polygons(features: list[BuildingFeature], roads: list[Any]) -> list[Polygon]:
+    """Returns large commercial_large footprints that need flat terrain pads."""
+    road_union = unary_union(roads) if roads else None
+    road_prepared = prep(road_union) if road_union is not None else None
+    pads: list[Polygon] = []
+    for feature in features:
+        polygon = feature.polygon
+        if polygon.is_empty or not isinstance(polygon, Polygon):
+            continue
+        area = float(polygon.area)
+        if area < TERRAIN_PAD_MIN_AREA_SQM:
+            continue
+        near_primary = (
+            _nearest_road_distance(polygon, road_union, road_prepared)
+            <= NEAR_PRIMARY_ROAD_METERS
+        )
+        archetype = classify_archetype(
+            feature.tags,
+            area,
+            near_primary,
+            feature.explicit_height_m,
+            feature.explicit_levels,
+        )
+        if archetype == ARCHETYPE_COMMERCIAL_LARGE:
+            pads.append(polygon)
+    if not pads:
+        return []
+    # Overlapping pads (mall + towers/wings) must share one level elevation.
+    merged = unary_union(pads)
+    if isinstance(merged, Polygon):
+        return [merged]
+    return [geom for geom in getattr(merged, "geoms", []) if isinstance(geom, Polygon)]
 
 
 def choose_roof_style(
@@ -624,8 +744,12 @@ def build_chunk_buildings(
         )
         height = estimate_height(archetype, area, feature)
         roof_style = choose_roof_style(archetype, feature, near_primary_road)
-        wall_index = _hash_int(feature.source_id, "wall") % len(WALL_PALETTE)
-        wall_rgb = WALL_PALETTE[wall_index]
+        if archetype == ARCHETYPE_MIDRISE_CONDO:
+            wall_index = _hash_int(feature.source_id, "wall") % len(CONDO_WALL_PALETTE_RGB)
+            wall_rgb = CONDO_WALL_PALETTE_RGB[wall_index]
+        else:
+            wall_index = _hash_int(feature.source_id, "wall") % len(WALL_PALETTE)
+            wall_rgb = WALL_PALETTE[wall_index]
         roof_rgb = sample_roof_rgb(
             chunk_images[cell.chunk_id], cell, polygon, chunk_size_meters
         )

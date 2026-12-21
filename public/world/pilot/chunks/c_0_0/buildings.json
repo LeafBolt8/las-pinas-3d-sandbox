@@ -26,7 +26,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 4.0,
+      "baseElevationMeters": 2.49,
       "roofRgb": [
         106,
         90,
@@ -65,7 +65,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.09,
+      "baseElevationMeters": 1.06,
       "roofRgb": [
         101,
         97,
@@ -104,7 +104,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.55,
+      "baseElevationMeters": 1.13,
       "roofRgb": [
         80,
         64,
@@ -143,7 +143,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.98,
+      "baseElevationMeters": 1.42,
       "roofRgb": [
         142,
         121,
@@ -182,7 +182,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.0,
+      "baseElevationMeters": 1.37,
       "roofRgb": [
         82,
         71,
@@ -221,7 +221,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 4.0,
+      "baseElevationMeters": 2.54,
       "roofRgb": [
         151,
         151,
@@ -260,7 +260,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.23,
+      "baseElevationMeters": 0.64,
       "roofRgb": [
         162,
         170,
@@ -299,7 +299,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": 0.3,
+      "baseElevationMeters": 0.85,
       "roofRgb": [
         206,
         145,
@@ -338,7 +338,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": 1.46,
       "roofRgb": [
         98,
         103,
@@ -377,7 +377,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": 1.54,
+      "baseElevationMeters": -1.18,
       "roofRgb": [
         175,
         111,
@@ -416,7 +416,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 3.97,
+      "baseElevationMeters": 2.71,
       "roofRgb": [
         119,
         119,
@@ -455,7 +455,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.0,
+      "baseElevationMeters": 1.28,
       "roofRgb": [
         182,
         108,
@@ -494,7 +494,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": 1.43,
       "roofRgb": [
         177,
         85,
@@ -533,7 +533,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.63,
+      "baseElevationMeters": 0.44,
       "roofRgb": [
         137,
         100,
@@ -572,7 +572,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 1.36,
+      "baseElevationMeters": -1.01,
       "roofRgb": [
         120,
         102,
@@ -611,7 +611,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 2.0,
+      "baseElevationMeters": 1.08,
       "roofRgb": [
         140,
         128,
@@ -650,7 +650,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 1.14,
+      "baseElevationMeters": 0.83,
       "roofRgb": [
         48,
         80,
@@ -689,7 +689,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 4.67,
+      "baseElevationMeters": 2.97,
       "roofRgb": [
         90,
         92,
@@ -728,7 +728,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.07,
+      "baseElevationMeters": 1.28,
       "roofRgb": [
         138,
         108,
@@ -767,7 +767,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.16,
+      "baseElevationMeters": 1.41,
       "roofRgb": [
         200,
         194,
@@ -806,7 +806,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.13,
+      "baseElevationMeters": 1.17,
       "roofRgb": [
         92,
         100,
@@ -869,7 +869,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 1.23,
+      "baseElevationMeters": 1.32,
       "roofRgb": [
         134,
         111,
@@ -908,7 +908,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 0.73,
+      "baseElevationMeters": -1.39,
       "roofRgb": [
         56,
         90,
@@ -947,7 +947,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": 1.42,
       "roofRgb": [
         84,
         72,
@@ -994,7 +994,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.16,
+      "baseElevationMeters": 1.41,
       "roofRgb": [
         162,
         158,
@@ -1033,7 +1033,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.37,
+      "baseElevationMeters": 0.62,
       "roofRgb": [
         94,
         71,
@@ -1080,7 +1080,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.0,
+      "baseElevationMeters": 0.17,
       "roofRgb": [
         147,
         136,
@@ -1119,7 +1119,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.73,
+      "baseElevationMeters": 0.34,
       "roofRgb": [
         188,
         188,
@@ -1158,7 +1158,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 4.48,
+      "baseElevationMeters": 3.05,
       "roofRgb": [
         91,
         90,
@@ -1197,7 +1197,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": 1.42,
       "roofRgb": [
         132,
         136,
@@ -1236,7 +1236,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 2.46,
+      "baseElevationMeters": 1.24,
       "roofRgb": [
         135,
         101,
@@ -1275,7 +1275,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 2.43,
+      "baseElevationMeters": 1.16,
       "roofRgb": [
         194,
         194,
@@ -1314,7 +1314,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.9,
+      "baseElevationMeters": 0.23,
       "roofRgb": [
         146,
         91,
@@ -1353,7 +1353,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -0.18,
+      "baseElevationMeters": -0.58,
       "roofRgb": [
         208,
         204,
@@ -1392,7 +1392,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": 0.68,
+      "baseElevationMeters": -1.31,
       "roofRgb": [
         159,
         166,
@@ -1431,7 +1431,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.72,
+      "baseElevationMeters": 1.05,
       "roofRgb": [
         72,
         112,
@@ -1470,7 +1470,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": 1.14,
+      "baseElevationMeters": 0.6,
       "roofRgb": [
         147,
         75,
@@ -1509,7 +1509,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": 1.03,
+      "baseElevationMeters": 1.42,
       "roofRgb": [
         161,
         60,
@@ -1548,7 +1548,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 0.0,
+      "baseElevationMeters": 0.42,
       "roofRgb": [
         146,
         74,
@@ -1619,7 +1619,7 @@
       ],
       "holes": [],
       "heightMeters": 7.5,
-      "baseElevationMeters": 2.38,
+      "baseElevationMeters": 2.73,
       "roofRgb": [
         214,
         204,
@@ -1658,7 +1658,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.93,
+      "baseElevationMeters": 1.09,
       "roofRgb": [
         190,
         189,
@@ -1697,7 +1697,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.04,
+      "baseElevationMeters": 1.42,
       "roofRgb": [
         94,
         72,
@@ -1736,7 +1736,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.97,
+      "baseElevationMeters": 1.25,
       "roofRgb": [
         147,
         104,
@@ -1775,7 +1775,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.06,
+      "baseElevationMeters": 1.42,
       "roofRgb": [
         58,
         106,
@@ -1814,7 +1814,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.11,
+      "baseElevationMeters": 0.53,
       "roofRgb": [
         136,
         74,
@@ -1853,7 +1853,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 2.05,
+      "baseElevationMeters": 1.9,
       "roofRgb": [
         102,
         102,
@@ -1892,7 +1892,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 2.44,
+      "baseElevationMeters": 1.36,
       "roofRgb": [
         38,
         85,
@@ -1931,7 +1931,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.39,
+      "baseElevationMeters": 2.47,
       "roofRgb": [
         175,
         85,
@@ -1978,7 +1978,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": 3.15,
+      "baseElevationMeters": 3.13,
       "roofRgb": [
         179,
         181,
@@ -2025,7 +2025,7 @@
       ],
       "holes": [],
       "heightMeters": 9.3,
-      "baseElevationMeters": 2.68,
+      "baseElevationMeters": 1.03,
       "roofRgb": [
         129,
         156,
@@ -2064,7 +2064,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.38,
+      "baseElevationMeters": -1.43,
       "roofRgb": [
         215,
         209,
@@ -2115,7 +2115,7 @@
       ],
       "holes": [],
       "heightMeters": 3.1,
-      "baseElevationMeters": 2.0,
+      "baseElevationMeters": 2.45,
       "roofRgb": [
         212,
         210,
@@ -2154,7 +2154,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.13,
+      "baseElevationMeters": -0.88,
       "roofRgb": [
         201,
         199,
@@ -2193,7 +2193,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.09,
+      "baseElevationMeters": -0.81,
       "roofRgb": [
         195,
         194,
@@ -2232,7 +2232,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 3.81,
+      "baseElevationMeters": 3.36,
       "roofRgb": [
         211,
         214,
@@ -2271,7 +2271,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.92,
+      "baseElevationMeters": 0.87,
       "roofRgb": [
         168,
         70,
@@ -2310,7 +2310,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.12,
+      "baseElevationMeters": -1.58,
       "roofRgb": [
         162,
         108,
@@ -2349,7 +2349,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": 1.6,
+      "baseElevationMeters": 1.43,
       "roofRgb": [
         85,
         90,
@@ -2388,7 +2388,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 2.08,
+      "baseElevationMeters": 3.02,
       "roofRgb": [
         166,
         163,
@@ -2427,7 +2427,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -0.93,
+      "baseElevationMeters": -0.17,
       "roofRgb": [
         39,
         97,
@@ -2466,7 +2466,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 1.88,
+      "baseElevationMeters": 1.69,
       "roofRgb": [
         159,
         149,
@@ -2505,7 +2505,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 3.0,
+      "baseElevationMeters": 1.11,
       "roofRgb": [
         82,
         80,
@@ -2544,7 +2544,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 0.07,
+      "baseElevationMeters": -1.13,
       "roofRgb": [
         190,
         187,
@@ -2583,7 +2583,7 @@
       ],
       "holes": [],
       "heightMeters": 8.5,
-      "baseElevationMeters": 2.92,
+      "baseElevationMeters": 1.3,
       "roofRgb": [
         165,
         164,
@@ -2622,7 +2622,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -0.1,
+      "baseElevationMeters": -1.97,
       "roofRgb": [
         91,
         80,
@@ -2669,7 +2669,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": 2.0,
+      "baseElevationMeters": 2.46,
       "roofRgb": [
         195,
         114,
@@ -2708,7 +2708,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.86,
+      "baseElevationMeters": -0.31,
       "roofRgb": [
         74,
         97,
@@ -2747,7 +2747,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.21,
+      "baseElevationMeters": -0.22,
       "roofRgb": [
         80,
         100,
@@ -2786,7 +2786,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.67,
+      "baseElevationMeters": -0.42,
       "roofRgb": [
         63,
         98,
@@ -2825,7 +2825,7 @@
       ],
       "holes": [],
       "heightMeters": 12.4,
-      "baseElevationMeters": 2.01,
+      "baseElevationMeters": 1.47,
       "roofRgb": [
         202,
         106,
@@ -2864,7 +2864,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": 2.44,
+      "baseElevationMeters": 3.3,
       "roofRgb": [
         102,
         117,
@@ -2903,7 +2903,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.54,
+      "baseElevationMeters": 2.19,
       "roofRgb": [
         152,
         155,
@@ -2942,7 +2942,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 0.51,
+      "baseElevationMeters": -1.43,
       "roofRgb": [
         88,
         94,
@@ -2981,7 +2981,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.92,
+      "baseElevationMeters": -1.53,
       "roofRgb": [
         83,
         74,
@@ -3020,7 +3020,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 0.0,
+      "baseElevationMeters": -0.53,
       "roofRgb": [
         84,
         96,
@@ -3059,7 +3059,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -0.27,
+      "baseElevationMeters": -0.58,
       "roofRgb": [
         57,
         95,
@@ -3098,7 +3098,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 2.09,
+      "baseElevationMeters": 2.95,
       "roofRgb": [
         220,
         198,
@@ -3137,7 +3137,7 @@
       ],
       "holes": [],
       "heightMeters": 9.5,
-      "baseElevationMeters": -1.0,
+      "baseElevationMeters": -1.76,
       "roofRgb": [
         79,
         120,
@@ -3176,7 +3176,7 @@
       ],
       "holes": [],
       "heightMeters": 12.4,
-      "baseElevationMeters": 2.0,
+      "baseElevationMeters": 1.56,
       "roofRgb": [
         94,
         71,
@@ -3215,7 +3215,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.36,
+      "baseElevationMeters": 1.58,
       "roofRgb": [
         101,
         120,
@@ -3254,7 +3254,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 1.65,
+      "baseElevationMeters": 1.59,
       "roofRgb": [
         98,
         95,
@@ -3293,7 +3293,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": 0.5,
+      "baseElevationMeters": -0.44,
       "roofRgb": [
         37,
         67,
@@ -3332,7 +3332,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.01,
+      "baseElevationMeters": 1.65,
       "roofRgb": [
         71,
         84,
@@ -3371,7 +3371,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 3.43,
+      "baseElevationMeters": 0.68,
       "roofRgb": [
         80,
         91,
@@ -3410,7 +3410,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 2.61,
+      "baseElevationMeters": 0.29,
       "roofRgb": [
         228,
         228,
@@ -3449,7 +3449,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.0,
+      "baseElevationMeters": 1.72,
       "roofRgb": [
         126,
         120,
@@ -3488,7 +3488,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 2.0,
+      "baseElevationMeters": 1.75,
       "roofRgb": [
         113,
         119,
@@ -3527,7 +3527,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 2.19,
+      "baseElevationMeters": 1.67,
       "roofRgb": [
         183,
         191,
@@ -3566,7 +3566,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 0.76,
+      "baseElevationMeters": -1.87,
       "roofRgb": [
         170,
         156,
@@ -3605,7 +3605,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 1.62,
+      "baseElevationMeters": 1.78,
       "roofRgb": [
         51,
         63,
@@ -3652,7 +3652,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 1.46,
+      "baseElevationMeters": 1.63,
       "roofRgb": [
         122,
         122,
@@ -3691,7 +3691,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 2.63,
+      "baseElevationMeters": 3.31,
       "roofRgb": [
         219,
         220,
@@ -3738,7 +3738,7 @@
       ],
       "holes": [],
       "heightMeters": 8.0,
-      "baseElevationMeters": 2.0,
+      "baseElevationMeters": 2.46,
       "roofRgb": [
         189,
         187,
@@ -3777,7 +3777,7 @@
       ],
       "holes": [],
       "heightMeters": 3.1,
-      "baseElevationMeters": 2.58,
+      "baseElevationMeters": 1.17,
       "roofRgb": [
         216,
         218,
@@ -3816,7 +3816,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": 2.58,
+      "baseElevationMeters": 0.44,
       "roofRgb": [
         139,
         99,
@@ -3855,7 +3855,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.13,
+      "baseElevationMeters": 1.56,
       "roofRgb": [
         146,
         125,
@@ -3894,7 +3894,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": 1.61,
+      "baseElevationMeters": -0.07,
       "roofRgb": [
         48,
         79,
@@ -3941,7 +3941,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.73,
+      "baseElevationMeters": -2.29,
       "roofRgb": [
         178,
         179,
@@ -3980,7 +3980,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.81,
+      "baseElevationMeters": 1.7,
       "roofRgb": [
         200,
         99,
@@ -4019,7 +4019,7 @@
       ],
       "holes": [],
       "heightMeters": 3.1,
-      "baseElevationMeters": 2.0,
+      "baseElevationMeters": 1.74,
       "roofRgb": [
         150,
         82,
@@ -4058,7 +4058,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 2.29,
+      "baseElevationMeters": 1.49,
       "roofRgb": [
         229,
         228,
@@ -4097,7 +4097,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 2.45,
+      "baseElevationMeters": 0.91,
       "roofRgb": [
         61,
         94,
@@ -4136,7 +4136,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.0,
+      "baseElevationMeters": 2.57,
       "roofRgb": [
         156,
         146,
@@ -4175,7 +4175,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.26,
+      "baseElevationMeters": 0.05,
       "roofRgb": [
         197,
         96,
@@ -4214,7 +4214,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.0,
+      "baseElevationMeters": 2.46,
       "roofRgb": [
         182,
         166,
@@ -4231,8 +4231,8 @@
     },
     {
       "id": "b_0106",
-      "archetype": "residential_house",
-      "roofStyle": "gabled",
+      "archetype": "commercial_large",
+      "roofStyle": "flat_satellite",
       "footprint": [
         [
           -653.9,
@@ -4252,8 +4252,8 @@
         ]
       ],
       "holes": [],
-      "heightMeters": 7.0,
-      "baseElevationMeters": -0.68,
+      "heightMeters": 8.5,
+      "baseElevationMeters": -0.89,
       "roofRgb": [
         88,
         122,
@@ -4265,7 +4265,7 @@
         170
       ],
       "wallRgbIndex": 6,
-      "roofPitchDeg": 28.0,
+      "roofPitchDeg": 0.0,
       "source": "osm"
     },
     {
@@ -4292,7 +4292,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 3.07,
+      "baseElevationMeters": 3.3,
       "roofRgb": [
         231,
         226,
@@ -4309,8 +4309,8 @@
     },
     {
       "id": "b_0108",
-      "archetype": "residential_house",
-      "roofStyle": "gabled",
+      "archetype": "commercial_large",
+      "roofStyle": "flat_satellite",
       "footprint": [
         [
           -652.12,
@@ -4330,8 +4330,8 @@
         ]
       ],
       "holes": [],
-      "heightMeters": 7.5,
-      "baseElevationMeters": -1.86,
+      "heightMeters": 9.0,
+      "baseElevationMeters": -2.11,
       "roofRgb": [
         46,
         75,
@@ -4343,7 +4343,7 @@
         176
       ],
       "wallRgbIndex": 5,
-      "roofPitchDeg": 28.0,
+      "roofPitchDeg": 0.0,
       "source": "osm"
     },
     {
@@ -4370,7 +4370,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.17,
+      "baseElevationMeters": 1.92,
       "roofRgb": [
         47,
         52,
@@ -4409,7 +4409,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 2.64,
+      "baseElevationMeters": 1.23,
       "roofRgb": [
         45,
         52,
@@ -4448,7 +4448,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.36,
+      "baseElevationMeters": 2.1,
       "roofRgb": [
         134,
         108,
@@ -4487,7 +4487,7 @@
       ],
       "holes": [],
       "heightMeters": 9.3,
-      "baseElevationMeters": 1.13,
+      "baseElevationMeters": 1.82,
       "roofRgb": [
         132,
         144,
@@ -4526,7 +4526,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": 1.69,
       "roofRgb": [
         218,
         218,
@@ -4565,7 +4565,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.92,
+      "baseElevationMeters": 1.91,
       "roofRgb": [
         172,
         179,
@@ -4604,7 +4604,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.5,
+      "baseElevationMeters": 2.78,
       "roofRgb": [
         175,
         172,
@@ -4643,7 +4643,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.06,
+      "baseElevationMeters": 0.53,
       "roofRgb": [
         101,
         113,
@@ -4682,7 +4682,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 2.25,
+      "baseElevationMeters": 2.2,
       "roofRgb": [
         72,
         64,
@@ -4752,8 +4752,8 @@
         ]
       ],
       "holes": [],
-      "heightMeters": 12.5,
-      "baseElevationMeters": 3.2,
+      "heightMeters": 11.5,
+      "baseElevationMeters": 3.55,
       "roofRgb": [
         84,
         100,
@@ -4792,7 +4792,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 3.06,
+      "baseElevationMeters": 2.18,
       "roofRgb": [
         200,
         204,
@@ -4831,7 +4831,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 3.44,
+      "baseElevationMeters": 3.41,
       "roofRgb": [
         148,
         144,
@@ -4870,7 +4870,7 @@
       ],
       "holes": [],
       "heightMeters": 9.0,
-      "baseElevationMeters": -1.86,
+      "baseElevationMeters": -2.23,
       "roofRgb": [
         238,
         224,
@@ -4909,7 +4909,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 3.09,
+      "baseElevationMeters": 1.58,
       "roofRgb": [
         159,
         71,
@@ -4948,7 +4948,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.01,
+      "baseElevationMeters": 2.26,
       "roofRgb": [
         72,
         66,
@@ -4987,7 +4987,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.81,
+      "baseElevationMeters": 0.59,
       "roofRgb": [
         62,
         102,
@@ -5026,7 +5026,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -2.48,
+      "baseElevationMeters": -2.36,
       "roofRgb": [
         57,
         54,
@@ -5065,7 +5065,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": 1.79,
       "roofRgb": [
         151,
         112,
@@ -5104,7 +5104,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.5,
+      "baseElevationMeters": 1.27,
       "roofRgb": [
         183,
         152,
@@ -5143,7 +5143,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 3.81,
+      "baseElevationMeters": 2.09,
       "roofRgb": [
         195,
         184,
@@ -5182,7 +5182,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 3.58,
+      "baseElevationMeters": 1.91,
       "roofRgb": [
         175,
         76,
@@ -5229,7 +5229,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 2.81,
+      "baseElevationMeters": 2.44,
       "roofRgb": [
         224,
         227,
@@ -5268,7 +5268,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 1.46,
+      "baseElevationMeters": 0.92,
       "roofRgb": [
         36,
         62,
@@ -5315,7 +5315,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 3.64,
+      "baseElevationMeters": 2.31,
       "roofRgb": [
         128,
         124,
@@ -5354,7 +5354,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": -3.63,
+      "baseElevationMeters": -1.85,
       "roofRgb": [
         164,
         134,
@@ -5393,7 +5393,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -0.14,
+      "baseElevationMeters": 0.23,
       "roofRgb": [
         144,
         146,
@@ -5432,7 +5432,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 3.0,
+      "baseElevationMeters": 2.76,
       "roofRgb": [
         216,
         180,
@@ -5471,7 +5471,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.3,
+      "baseElevationMeters": 0.46,
       "roofRgb": [
         112,
         114,
@@ -5518,7 +5518,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 2.0,
+      "baseElevationMeters": 2.35,
       "roofRgb": [
         72,
         68,
@@ -5557,7 +5557,7 @@
       ],
       "holes": [],
       "heightMeters": 8.0,
-      "baseElevationMeters": 4.4,
+      "baseElevationMeters": 3.71,
       "roofRgb": [
         30,
         66,
@@ -5596,7 +5596,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 2.13,
+      "baseElevationMeters": 2.38,
       "roofRgb": [
         70,
         72,
@@ -5635,7 +5635,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 3.91,
+      "baseElevationMeters": 2.45,
       "roofRgb": [
         128,
         124,
@@ -5674,7 +5674,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 2.25,
+      "baseElevationMeters": 2.39,
       "roofRgb": [
         80,
         87,
@@ -5713,7 +5713,7 @@
       ],
       "holes": [],
       "heightMeters": 8.0,
-      "baseElevationMeters": -4.67,
+      "baseElevationMeters": -1.55,
       "roofRgb": [
         78,
         149,
@@ -5752,7 +5752,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 0.67,
+      "baseElevationMeters": 0.6,
       "roofRgb": [
         106,
         111,
@@ -5791,7 +5791,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 4.94,
+      "baseElevationMeters": 2.03,
       "roofRgb": [
         88,
         107,
@@ -5830,7 +5830,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -2.62,
+      "baseElevationMeters": -2.43,
       "roofRgb": [
         70,
         82,
@@ -5869,7 +5869,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -1.9,
+      "baseElevationMeters": -2.31,
       "roofRgb": [
         84,
         70,
@@ -5908,7 +5908,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 3.0,
+      "baseElevationMeters": 2.38,
       "roofRgb": [
         116,
         136,
@@ -5947,7 +5947,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 2.23,
+      "baseElevationMeters": 2.45,
       "roofRgb": [
         40,
         86,
@@ -5986,7 +5986,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -1.98,
+      "baseElevationMeters": -2.31,
       "roofRgb": [
         78,
         98,
@@ -6025,7 +6025,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": 4.62,
+      "baseElevationMeters": 1.71,
       "roofRgb": [
         179,
         106,
@@ -6064,7 +6064,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -2.37,
       "roofRgb": [
         123,
         84,
@@ -6103,7 +6103,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 5.77,
+      "baseElevationMeters": 2.28,
       "roofRgb": [
         122,
         116,
@@ -6142,7 +6142,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 3.63,
+      "baseElevationMeters": 2.61,
       "roofRgb": [
         168,
         149,
@@ -6181,7 +6181,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -3.63,
+      "baseElevationMeters": -2.2,
       "roofRgb": [
         204,
         190,
@@ -6220,7 +6220,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -2.08,
+      "baseElevationMeters": -0.24,
       "roofRgb": [
         167,
         172,
@@ -6259,7 +6259,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 2.07,
+      "baseElevationMeters": 2.51,
       "roofRgb": [
         94,
         60,
@@ -6298,7 +6298,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 3.57,
+      "baseElevationMeters": 3.37,
       "roofRgb": [
         205,
         209,
@@ -6337,7 +6337,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 3.39,
+      "baseElevationMeters": 2.6,
       "roofRgb": [
         144,
         89,
@@ -6376,7 +6376,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -2.1,
+      "baseElevationMeters": -2.45,
       "roofRgb": [
         84,
         66,
@@ -6415,7 +6415,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.14,
+      "baseElevationMeters": 0.37,
       "roofRgb": [
         78,
         90,
@@ -6470,7 +6470,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 6.25,
+      "baseElevationMeters": 2.41,
       "roofRgb": [
         145,
         122,
@@ -6509,7 +6509,7 @@
       ],
       "holes": [],
       "heightMeters": 8.5,
-      "baseElevationMeters": -4.9,
+      "baseElevationMeters": -2.53,
       "roofRgb": [
         135,
         177,
@@ -6548,7 +6548,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 3.48,
+      "baseElevationMeters": 2.55,
       "roofRgb": [
         58,
         98,
@@ -6587,7 +6587,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 7.74,
+      "baseElevationMeters": 2.12,
       "roofRgb": [
         160,
         110,
@@ -6626,7 +6626,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -2.5,
       "roofRgb": [
         62,
         93,
@@ -6665,7 +6665,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -6.22,
+      "baseElevationMeters": -2.22,
       "roofRgb": [
         183,
         178,
@@ -6704,7 +6704,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -2.5,
       "roofRgb": [
         149,
         166,
@@ -6743,7 +6743,7 @@
       ],
       "holes": [],
       "heightMeters": 6.2,
-      "baseElevationMeters": 3.0,
+      "baseElevationMeters": 2.34,
       "roofRgb": [
         186,
         199,
@@ -6782,7 +6782,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": 5.55,
+      "baseElevationMeters": 3.66,
       "roofRgb": [
         167,
         112,
@@ -6829,7 +6829,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 5.77,
+      "baseElevationMeters": 2.77,
       "roofRgb": [
         76,
         62,
@@ -6868,7 +6868,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 4.25,
+      "baseElevationMeters": 2.55,
       "roofRgb": [
         86,
         98,
@@ -6907,7 +6907,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -2.54,
       "roofRgb": [
         86,
         80,
@@ -6946,7 +6946,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -2.6,
       "roofRgb": [
         41,
         70,
@@ -6985,7 +6985,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": 1.8,
+      "baseElevationMeters": 0.38,
       "roofRgb": [
         58,
         109,
@@ -7032,7 +7032,7 @@
       ],
       "holes": [],
       "heightMeters": 3.1,
-      "baseElevationMeters": 3.0,
+      "baseElevationMeters": 2.22,
       "roofRgb": [
         68,
         99,
@@ -7071,7 +7071,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 7.13,
+      "baseElevationMeters": 2.61,
       "roofRgb": [
         121,
         80,
@@ -7110,7 +7110,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -1.91,
+      "baseElevationMeters": -2.51,
       "roofRgb": [
         99,
         80,
@@ -7149,7 +7149,7 @@
       ],
       "holes": [],
       "heightMeters": 7.5,
-      "baseElevationMeters": 6.03,
+      "baseElevationMeters": 4.09,
       "roofRgb": [
         143,
         63,
@@ -7188,7 +7188,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": 2.13,
       "roofRgb": [
         105,
         155,
@@ -7235,7 +7235,7 @@
       ],
       "holes": [],
       "heightMeters": 9.3,
-      "baseElevationMeters": 1.35,
+      "baseElevationMeters": 2.54,
       "roofRgb": [
         202,
         188,
@@ -7274,7 +7274,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.35,
+      "baseElevationMeters": -2.68,
       "roofRgb": [
         123,
         71,
@@ -7313,7 +7313,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 6.66,
+      "baseElevationMeters": 4.19,
       "roofRgb": [
         154,
         92,
@@ -7352,7 +7352,7 @@
       ],
       "holes": [],
       "heightMeters": 6.2,
-      "baseElevationMeters": 3.85,
+      "baseElevationMeters": 2.92,
       "roofRgb": [
         92,
         104,
@@ -7391,7 +7391,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.76,
+      "baseElevationMeters": -2.84,
       "roofRgb": [
         136,
         98,
@@ -7430,7 +7430,7 @@
       ],
       "holes": [],
       "heightMeters": 8.5,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": 1.85,
       "roofRgb": [
         99,
         136,
@@ -7469,7 +7469,7 @@
       ],
       "holes": [],
       "heightMeters": 7.5,
-      "baseElevationMeters": 2.01,
+      "baseElevationMeters": 0.26,
       "roofRgb": [
         139,
         149,
@@ -7508,7 +7508,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 6.92,
+      "baseElevationMeters": 4.14,
       "roofRgb": [
         131,
         137,
@@ -7547,7 +7547,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -4.74,
+      "baseElevationMeters": -1.14,
       "roofRgb": [
         152,
         157,
@@ -7586,7 +7586,7 @@
       ],
       "holes": [],
       "heightMeters": 8.0,
-      "baseElevationMeters": 8.86,
+      "baseElevationMeters": 1.68,
       "roofRgb": [
         80,
         41,
@@ -7625,7 +7625,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -1.02,
+      "baseElevationMeters": -2.58,
       "roofRgb": [
         161,
         172,
@@ -7664,7 +7664,7 @@
       ],
       "holes": [],
       "heightMeters": 9.3,
-      "baseElevationMeters": 5.99,
+      "baseElevationMeters": 3.19,
       "roofRgb": [
         134,
         142,
@@ -7703,7 +7703,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.23,
+      "baseElevationMeters": 1.99,
       "roofRgb": [
         106,
         102,
@@ -7742,7 +7742,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 1.55,
+      "baseElevationMeters": 1.83,
       "roofRgb": [
         159,
         76,
@@ -7781,7 +7781,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": 1.91,
       "roofRgb": [
         132,
         121,
@@ -7820,7 +7820,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.03,
+      "baseElevationMeters": 2.24,
       "roofRgb": [
         166,
         169,
@@ -7859,7 +7859,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 9.64,
+      "baseElevationMeters": 2.36,
       "roofRgb": [
         118,
         83,
@@ -7898,7 +7898,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 6.11,
+      "baseElevationMeters": 3.97,
       "roofRgb": [
         20,
         67,
@@ -7937,7 +7937,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": -0.56,
+      "baseElevationMeters": -2.73,
       "roofRgb": [
         38,
         77,
@@ -7976,7 +7976,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 9.4,
+      "baseElevationMeters": 2.45,
       "roofRgb": [
         82,
         131,
@@ -8015,7 +8015,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.14,
+      "baseElevationMeters": -2.46,
       "roofRgb": [
         75,
         100,
@@ -8054,7 +8054,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -4.56,
+      "baseElevationMeters": -3.08,
       "roofRgb": [
         187,
         185,
@@ -8093,7 +8093,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": 1.81,
       "roofRgb": [
         96,
         94,
@@ -8132,7 +8132,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 2.09,
+      "baseElevationMeters": 1.93,
       "roofRgb": [
         43,
         58,
@@ -8171,7 +8171,7 @@
       ],
       "holes": [],
       "heightMeters": 12.4,
-      "baseElevationMeters": 5.87,
+      "baseElevationMeters": 3.4,
       "roofRgb": [
         62,
         71,
@@ -8210,7 +8210,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.95,
+      "baseElevationMeters": -2.83,
       "roofRgb": [
         47,
         91,
@@ -8249,7 +8249,7 @@
       ],
       "holes": [],
       "heightMeters": 7.5,
-      "baseElevationMeters": 7.04,
+      "baseElevationMeters": 2.52,
       "roofRgb": [
         179,
         199,
@@ -8288,7 +8288,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 0.0,
+      "baseElevationMeters": -2.56,
       "roofRgb": [
         85,
         133,
@@ -8327,7 +8327,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.69,
+      "baseElevationMeters": 1.79,
       "roofRgb": [
         32,
         66,
@@ -8366,7 +8366,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 8.63,
+      "baseElevationMeters": 1.78,
       "roofRgb": [
         58,
         99,
@@ -8413,7 +8413,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 1.94,
+      "baseElevationMeters": 1.78,
       "roofRgb": [
         68,
         60,
@@ -8452,7 +8452,7 @@
       ],
       "holes": [],
       "heightMeters": 6.2,
-      "baseElevationMeters": 4.75,
+      "baseElevationMeters": 3.26,
       "roofRgb": [
         193,
         91,
@@ -8499,7 +8499,7 @@
       ],
       "holes": [],
       "heightMeters": 9.5,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": 1.59,
       "roofRgb": [
         115,
         134,
@@ -8538,7 +8538,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -6.0,
+      "baseElevationMeters": -2.7,
       "roofRgb": [
         62,
         83,
@@ -8577,7 +8577,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 0.0,
+      "baseElevationMeters": -2.47,
       "roofRgb": [
         54,
         73,
@@ -8616,7 +8616,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.87,
+      "baseElevationMeters": -2.93,
       "roofRgb": [
         56,
         108,
@@ -8655,7 +8655,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -6.0,
+      "baseElevationMeters": -2.79,
       "roofRgb": [
         128,
         134,
@@ -8694,7 +8694,7 @@
       ],
       "holes": [],
       "heightMeters": 8.0,
-      "baseElevationMeters": 3.21,
+      "baseElevationMeters": 2.25,
       "roofRgb": [
         124,
         156,
@@ -8733,7 +8733,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 5.79,
+      "baseElevationMeters": 3.74,
       "roofRgb": [
         106,
         119,
@@ -8772,7 +8772,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 4.28,
+      "baseElevationMeters": 2.11,
       "roofRgb": [
         120,
         132,
@@ -8811,7 +8811,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -5.94,
+      "baseElevationMeters": -3.07,
       "roofRgb": [
         205,
         143,
@@ -8850,7 +8850,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -0.61,
+      "baseElevationMeters": -2.73,
       "roofRgb": [
         182,
         119,
@@ -8889,7 +8889,7 @@
       ],
       "holes": [],
       "heightMeters": 6.2,
-      "baseElevationMeters": 4.28,
+      "baseElevationMeters": 3.28,
       "roofRgb": [
         87,
         59,
@@ -8928,7 +8928,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": 1.08,
+      "baseElevationMeters": 1.75,
       "roofRgb": [
         66,
         94,
@@ -8945,8 +8945,8 @@
     },
     {
       "id": "b_0224",
-      "archetype": "residential_house",
-      "roofStyle": "gabled",
+      "archetype": "commercial_large",
+      "roofStyle": "flat_satellite",
       "footprint": [
         [
           -593.94,
@@ -8966,8 +8966,8 @@
         ]
       ],
       "holes": [],
-      "heightMeters": 8.0,
-      "baseElevationMeters": -4.53,
+      "heightMeters": 9.5,
+      "baseElevationMeters": -1.52,
       "roofRgb": [
         105,
         170,
@@ -8979,7 +8979,7 @@
         96
       ],
       "wallRgbIndex": 7,
-      "roofPitchDeg": 28.0,
+      "roofPitchDeg": 0.0,
       "source": "osm"
     },
     {
@@ -9006,7 +9006,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 3.42,
+      "baseElevationMeters": 1.86,
       "roofRgb": [
         157,
         102,
@@ -9045,7 +9045,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": 1.54,
       "roofRgb": [
         71,
         52,
@@ -9084,7 +9084,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -1.54,
+      "baseElevationMeters": -2.84,
       "roofRgb": [
         191,
         123,
@@ -9123,7 +9123,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -3.26,
+      "baseElevationMeters": -3.1,
       "roofRgb": [
         77,
         111,
@@ -9162,7 +9162,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -5.77,
+      "baseElevationMeters": -2.74,
       "roofRgb": [
         30,
         60,
@@ -9201,7 +9201,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.14,
+      "baseElevationMeters": -2.71,
       "roofRgb": [
         71,
         126,
@@ -9244,7 +9244,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -0.24,
+      "baseElevationMeters": -2.47,
       "roofRgb": [
         163,
         119,
@@ -9283,7 +9283,7 @@
       ],
       "holes": [],
       "heightMeters": 6.2,
-      "baseElevationMeters": 4.02,
+      "baseElevationMeters": 3.24,
       "roofRgb": [
         97,
         77,
@@ -9322,7 +9322,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 4.58,
+      "baseElevationMeters": 0.94,
       "roofRgb": [
         76,
         98,
@@ -9361,7 +9361,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.01,
+      "baseElevationMeters": 1.53,
       "roofRgb": [
         78,
         56,
@@ -9400,7 +9400,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 3.12,
+      "baseElevationMeters": 1.89,
       "roofRgb": [
         108,
         125,
@@ -9439,7 +9439,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 2.13,
+      "baseElevationMeters": 1.78,
       "roofRgb": [
         23,
         59,
@@ -9486,7 +9486,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -4.75,
+      "baseElevationMeters": -3.15,
       "roofRgb": [
         126,
         110,
@@ -9525,7 +9525,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": 0.97,
+      "baseElevationMeters": 1.51,
       "roofRgb": [
         83,
         60,
@@ -9564,7 +9564,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 4.11,
+      "baseElevationMeters": 2.01,
       "roofRgb": [
         205,
         202,
@@ -9603,7 +9603,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -5.94,
+      "baseElevationMeters": -2.9,
       "roofRgb": [
         48,
         71,
@@ -9642,7 +9642,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.63,
+      "baseElevationMeters": -2.78,
       "roofRgb": [
         73,
         128,
@@ -9681,7 +9681,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -0.51,
+      "baseElevationMeters": -2.41,
       "roofRgb": [
         103,
         61,
@@ -9720,7 +9720,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -2.76,
+      "baseElevationMeters": -2.99,
       "roofRgb": [
         70,
         111,
@@ -9759,7 +9759,7 @@
       ],
       "holes": [],
       "heightMeters": 3.1,
-      "baseElevationMeters": 2.19,
+      "baseElevationMeters": 1.99,
       "roofRgb": [
         132,
         79,
@@ -9798,7 +9798,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -1.31,
+      "baseElevationMeters": -2.66,
       "roofRgb": [
         219,
         221,
@@ -9837,7 +9837,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.04,
+      "baseElevationMeters": 1.56,
       "roofRgb": [
         205,
         190,
@@ -9876,7 +9876,7 @@
       ],
       "holes": [],
       "heightMeters": 9.3,
-      "baseElevationMeters": 2.77,
+      "baseElevationMeters": 1.52,
       "roofRgb": [
         45,
         94,
@@ -9915,7 +9915,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.77,
+      "baseElevationMeters": 2.42,
       "roofRgb": [
         64,
         64,
@@ -9954,7 +9954,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -5.92,
+      "baseElevationMeters": -3.08,
       "roofRgb": [
         33,
         62,
@@ -9993,7 +9993,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 0.2,
+      "baseElevationMeters": 1.28,
       "roofRgb": [
         74,
         55,
@@ -10032,7 +10032,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.53,
+      "baseElevationMeters": 1.53,
       "roofRgb": [
         205,
         197,
@@ -10071,7 +10071,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -4.56,
+      "baseElevationMeters": -3.07,
       "roofRgb": [
         86,
         118,
@@ -10110,7 +10110,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.43,
+      "baseElevationMeters": 2.37,
       "roofRgb": [
         98,
         77,
@@ -10149,7 +10149,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -5.97,
+      "baseElevationMeters": -2.96,
       "roofRgb": [
         44,
         57,
@@ -10188,7 +10188,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -5.74,
+      "baseElevationMeters": -2.59,
       "roofRgb": [
         103,
         110,
@@ -10227,7 +10227,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.01,
+      "baseElevationMeters": -2.47,
       "roofRgb": [
         154,
         82,
@@ -10266,7 +10266,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -3.43,
+      "baseElevationMeters": -1.76,
       "roofRgb": [
         32,
         61,
@@ -10305,7 +10305,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -0.96,
+      "baseElevationMeters": -2.32,
       "roofRgb": [
         43,
         79,
@@ -10344,7 +10344,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.58,
+      "baseElevationMeters": 1.27,
       "roofRgb": [
         73,
         49,
@@ -10361,8 +10361,8 @@
     },
     {
       "id": "b_0260",
-      "archetype": "residential_house",
-      "roofStyle": "gabled",
+      "archetype": "commercial_large",
+      "roofStyle": "flat_satellite",
       "footprint": [
         [
           -431.77,
@@ -10382,7 +10382,7 @@
         ]
       ],
       "holes": [],
-      "heightMeters": 7.0,
+      "heightMeters": 8.5,
       "baseElevationMeters": 1.0,
       "roofRgb": [
         144,
@@ -10395,7 +10395,7 @@
         96
       ],
       "wallRgbIndex": 7,
-      "roofPitchDeg": 28.0,
+      "roofPitchDeg": 0.0,
       "source": "osm"
     },
     {
@@ -10422,7 +10422,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": -5.51,
+      "baseElevationMeters": -3.13,
       "roofRgb": [
         79,
         77,
@@ -10461,7 +10461,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 0.29,
+      "baseElevationMeters": 1.23,
       "roofRgb": [
         93,
         80,
@@ -10500,7 +10500,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -5.88,
+      "baseElevationMeters": -2.72,
       "roofRgb": [
         76,
         88,
@@ -10539,7 +10539,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 1.53,
+      "baseElevationMeters": 1.96,
       "roofRgb": [
         90,
         100,
@@ -10578,7 +10578,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 0.0,
+      "baseElevationMeters": 1.16,
       "roofRgb": [
         138,
         84,
@@ -10595,8 +10595,8 @@
     },
     {
       "id": "b_0266",
-      "archetype": "residential_house",
-      "roofStyle": "gabled",
+      "archetype": "commercial_large",
+      "roofStyle": "flat_satellite",
       "footprint": [
         [
           -482.39,
@@ -10616,8 +10616,8 @@
         ]
       ],
       "holes": [],
-      "heightMeters": 7.5,
-      "baseElevationMeters": 1.54,
+      "heightMeters": 9.0,
+      "baseElevationMeters": 1.18,
       "roofRgb": [
         31,
         76,
@@ -10629,13 +10629,13 @@
         168
       ],
       "wallRgbIndex": 3,
-      "roofPitchDeg": 28.0,
+      "roofPitchDeg": 0.0,
       "source": "osm"
     },
     {
       "id": "b_0267",
-      "archetype": "residential_house",
-      "roofStyle": "gabled",
+      "archetype": "commercial_large",
+      "roofStyle": "flat_satellite",
       "footprint": [
         [
           -494.59,
@@ -10655,8 +10655,8 @@
         ]
       ],
       "holes": [],
-      "heightMeters": 8.0,
-      "baseElevationMeters": -1.86,
+      "heightMeters": 9.5,
+      "baseElevationMeters": 0.72,
       "roofRgb": [
         24,
         53,
@@ -10668,7 +10668,7 @@
         170
       ],
       "wallRgbIndex": 6,
-      "roofPitchDeg": 28.0,
+      "roofPitchDeg": 0.0,
       "source": "osm"
     },
     {
@@ -10695,7 +10695,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.65,
+      "baseElevationMeters": 1.23,
       "roofRgb": [
         108,
         82,
@@ -10734,7 +10734,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -1.34,
+      "baseElevationMeters": -2.54,
       "roofRgb": [
         94,
         89,
@@ -10773,7 +10773,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -3.68,
+      "baseElevationMeters": -2.92,
       "roofRgb": [
         181,
         92,
@@ -10812,7 +10812,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": 1.68,
+      "baseElevationMeters": 1.52,
       "roofRgb": [
         155,
         105,
@@ -10851,7 +10851,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -5.25,
+      "baseElevationMeters": -3.05,
       "roofRgb": [
         61,
         78,
@@ -10890,7 +10890,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.4,
+      "baseElevationMeters": -1.14,
       "roofRgb": [
         60,
         97,
@@ -10929,7 +10929,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -5.78,
+      "baseElevationMeters": -2.53,
       "roofRgb": [
         122,
         80,
@@ -10968,7 +10968,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.43,
+      "baseElevationMeters": -2.38,
       "roofRgb": [
         86,
         136,
@@ -11007,7 +11007,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 0.68,
+      "baseElevationMeters": 1.13,
       "roofRgb": [
         140,
         78,
@@ -11046,7 +11046,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 0.97,
+      "baseElevationMeters": 1.67,
       "roofRgb": [
         120,
         115,
@@ -11085,7 +11085,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 0.79,
+      "baseElevationMeters": 1.42,
       "roofRgb": [
         38,
         64,
@@ -11124,7 +11124,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 0.35,
+      "baseElevationMeters": 1.16,
       "roofRgb": [
         102,
         83,
@@ -11163,7 +11163,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 1.45,
+      "baseElevationMeters": 1.15,
       "roofRgb": [
         168,
         175,
@@ -11180,8 +11180,8 @@
     },
     {
       "id": "b_0281",
-      "archetype": "residential_house",
-      "roofStyle": "gabled",
+      "archetype": "commercial_large",
+      "roofStyle": "flat_satellite",
       "footprint": [
         [
           -493.29,
@@ -11201,8 +11201,8 @@
         ]
       ],
       "holes": [],
-      "heightMeters": 7.5,
-      "baseElevationMeters": -1.21,
+      "heightMeters": 9.0,
+      "baseElevationMeters": 0.71,
       "roofRgb": [
         21,
         63,
@@ -11214,7 +11214,7 @@
         172
       ],
       "wallRgbIndex": 2,
-      "roofPitchDeg": 28.0,
+      "roofPitchDeg": 0.0,
       "source": "osm"
     },
     {
@@ -11241,7 +11241,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.92,
+      "baseElevationMeters": 1.19,
       "roofRgb": [
         126,
         79,
@@ -11280,7 +11280,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -4.31,
+      "baseElevationMeters": -2.94,
       "roofRgb": [
         143,
         88,
@@ -11319,7 +11319,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 0.05,
+      "baseElevationMeters": 0.89,
       "roofRgb": [
         172,
         168,
@@ -11358,7 +11358,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -5.89,
+      "baseElevationMeters": -3.1,
       "roofRgb": [
         99,
         117,
@@ -11397,7 +11397,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 2.35,
+      "baseElevationMeters": 1.26,
       "roofRgb": [
         122,
         69,
@@ -11436,7 +11436,7 @@
       ],
       "holes": [],
       "heightMeters": 7.5,
-      "baseElevationMeters": -0.14,
+      "baseElevationMeters": 0.86,
       "roofRgb": [
         18,
         64,
@@ -11475,7 +11475,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.07,
+      "baseElevationMeters": 1.47,
       "roofRgb": [
         30,
         62,
@@ -11514,7 +11514,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.84,
+      "baseElevationMeters": 0.67,
       "roofRgb": [
         53,
         95,
@@ -11553,7 +11553,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 1.1,
+      "baseElevationMeters": 1.09,
       "roofRgb": [
         23,
         68,
@@ -11600,7 +11600,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 1.71,
+      "baseElevationMeters": 1.2,
       "roofRgb": [
         180,
         119,
@@ -11639,7 +11639,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.0,
+      "baseElevationMeters": 1.0,
       "roofRgb": [
         114,
         97,
@@ -11678,7 +11678,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -1.66,
+      "baseElevationMeters": -2.34,
       "roofRgb": [
         109,
         118,
@@ -11733,7 +11733,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": 0.15,
+      "baseElevationMeters": 1.31,
       "roofRgb": [
         45,
         65,
@@ -11772,7 +11772,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.22,
+      "baseElevationMeters": 1.23,
       "roofRgb": [
         84,
         125,
@@ -11811,7 +11811,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -5.64,
+      "baseElevationMeters": -2.89,
       "roofRgb": [
         109,
         89,
@@ -11858,7 +11858,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 0.07,
+      "baseElevationMeters": 0.94,
       "roofRgb": [
         134,
         142,
@@ -11897,7 +11897,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -3.35,
+      "baseElevationMeters": -2.75,
       "roofRgb": [
         204,
         142,
@@ -11936,7 +11936,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.92,
+      "baseElevationMeters": 1.22,
       "roofRgb": [
         112,
         114,
@@ -11975,7 +11975,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.0,
+      "baseElevationMeters": 0.94,
       "roofRgb": [
         166,
         163,
@@ -12014,7 +12014,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": -5.75,
+      "baseElevationMeters": -2.57,
       "roofRgb": [
         99,
         100,
@@ -12053,7 +12053,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.27,
+      "baseElevationMeters": 1.27,
       "roofRgb": [
         30,
         54,
@@ -12092,7 +12092,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -4.89,
+      "baseElevationMeters": -2.88,
       "roofRgb": [
         172,
         98,
@@ -12135,7 +12135,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -5.96,
+      "baseElevationMeters": -3.03,
       "roofRgb": [
         32,
         74,
@@ -12174,7 +12174,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": 0.31,
+      "baseElevationMeters": 0.84,
       "roofRgb": [
         102,
         92,
@@ -12213,7 +12213,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.01,
+      "baseElevationMeters": 0.91,
       "roofRgb": [
         122,
         125,
@@ -12252,7 +12252,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.0,
+      "baseElevationMeters": 1.22,
       "roofRgb": [
         130,
         108,
@@ -12291,7 +12291,7 @@
       ],
       "holes": [],
       "heightMeters": 9.5,
-      "baseElevationMeters": 0.75,
+      "baseElevationMeters": 1.25,
       "roofRgb": [
         155,
         126,
@@ -12330,7 +12330,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": 0.7,
+      "baseElevationMeters": 0.75,
       "roofRgb": [
         70,
         55,
@@ -12369,7 +12369,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.77,
+      "baseElevationMeters": 0.89,
       "roofRgb": [
         108,
         88,
@@ -12408,7 +12408,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.0,
+      "baseElevationMeters": 1.22,
       "roofRgb": [
         55,
         57,
@@ -12447,7 +12447,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -4.23,
+      "baseElevationMeters": -2.77,
       "roofRgb": [
         180,
         84,
@@ -12486,7 +12486,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -4.67,
+      "baseElevationMeters": -2.7,
       "roofRgb": [
         200,
         131,
@@ -12525,7 +12525,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -3.66,
+      "baseElevationMeters": -2.28,
       "roofRgb": [
         87,
         132,
@@ -12564,7 +12564,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.06,
+      "baseElevationMeters": 0.73,
       "roofRgb": [
         51,
         77,
@@ -12627,7 +12627,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -0.6,
+      "baseElevationMeters": -1.41,
       "roofRgb": [
         113,
         121,
@@ -12666,7 +12666,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 1.05,
+      "baseElevationMeters": 0.75,
       "roofRgb": [
         74,
         64,
@@ -12705,7 +12705,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.26,
+      "baseElevationMeters": 0.73,
       "roofRgb": [
         181,
         178,
@@ -12744,7 +12744,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -5.25,
+      "baseElevationMeters": -2.84,
       "roofRgb": [
         35,
         67,
@@ -12783,7 +12783,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.17,
+      "baseElevationMeters": 0.64,
       "roofRgb": [
         44,
         76,
@@ -12822,7 +12822,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -5.16,
+      "baseElevationMeters": -2.91,
       "roofRgb": [
         173,
         81,
@@ -12861,7 +12861,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -2.58,
+      "baseElevationMeters": -2.41,
       "roofRgb": [
         169,
         82,
@@ -12878,8 +12878,8 @@
     },
     {
       "id": "b_0323",
-      "archetype": "residential_house",
-      "roofStyle": "gabled",
+      "archetype": "commercial_large",
+      "roofStyle": "flat_satellite",
       "footprint": [
         [
           -493.03,
@@ -12899,8 +12899,8 @@
         ]
       ],
       "holes": [],
-      "heightMeters": 8.0,
-      "baseElevationMeters": -0.71,
+      "heightMeters": 9.5,
+      "baseElevationMeters": 0.06,
       "roofRgb": [
         72,
         94,
@@ -12912,7 +12912,7 @@
         96
       ],
       "wallRgbIndex": 7,
-      "roofPitchDeg": 28.0,
+      "roofPitchDeg": 0.0,
       "source": "overture"
     },
     {
@@ -12939,7 +12939,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 0.0,
+      "baseElevationMeters": 0.97,
       "roofRgb": [
         157,
         90,
@@ -12978,7 +12978,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.24,
+      "baseElevationMeters": 0.79,
       "roofRgb": [
         22,
         58,
@@ -13017,7 +13017,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -2.69,
+      "baseElevationMeters": -2.02,
       "roofRgb": [
         83,
         85,
@@ -13056,7 +13056,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 0.7,
+      "baseElevationMeters": 0.67,
       "roofRgb": [
         85,
         71,
@@ -13095,7 +13095,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.07,
+      "baseElevationMeters": 0.79,
       "roofRgb": [
         66,
         66,
@@ -13134,7 +13134,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -4.31,
+      "baseElevationMeters": -2.75,
       "roofRgb": [
         204,
         154,
@@ -13173,7 +13173,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.0,
+      "baseElevationMeters": 1.16,
       "roofRgb": [
         102,
         92,
@@ -13212,7 +13212,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": -3.37,
+      "baseElevationMeters": -2.56,
       "roofRgb": [
         148,
         67,
@@ -13251,7 +13251,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 2.53,
+      "baseElevationMeters": 0.76,
       "roofRgb": [
         71,
         65,
@@ -13290,7 +13290,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.19,
+      "baseElevationMeters": 0.72,
       "roofRgb": [
         90,
         83,
@@ -13329,7 +13329,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.8,
+      "baseElevationMeters": 0.72,
       "roofRgb": [
         45,
         58,
@@ -13368,7 +13368,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -1.47,
+      "baseElevationMeters": -1.71,
       "roofRgb": [
         176,
         96,
@@ -13407,7 +13407,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 3.34,
+      "baseElevationMeters": 0.7,
       "roofRgb": [
         91,
         65,
@@ -13454,7 +13454,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 0.57,
+      "baseElevationMeters": 0.47,
       "roofRgb": [
         38,
         69,
@@ -13493,7 +13493,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.0,
+      "baseElevationMeters": 1.07,
       "roofRgb": [
         107,
         104,
@@ -13532,7 +13532,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 3.81,
+      "baseElevationMeters": 0.59,
       "roofRgb": [
         36,
         72,
@@ -13571,7 +13571,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 3.19,
+      "baseElevationMeters": 0.67,
       "roofRgb": [
         52,
         62,
@@ -13610,7 +13610,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.2,
+      "baseElevationMeters": 0.7,
       "roofRgb": [
         39,
         75,
@@ -13649,7 +13649,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.13,
+      "baseElevationMeters": 0.55,
       "roofRgb": [
         109,
         109,
@@ -13688,7 +13688,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.0,
+      "baseElevationMeters": 1.11,
       "roofRgb": [
         68,
         75,
@@ -13727,7 +13727,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -4.27,
+      "baseElevationMeters": -2.68,
       "roofRgb": [
         197,
         142,
@@ -13766,7 +13766,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -2.68,
+      "baseElevationMeters": -2.37,
       "roofRgb": [
         160,
         75,
@@ -13805,7 +13805,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.0,
+      "baseElevationMeters": 0.87,
       "roofRgb": [
         70,
         65,
@@ -13844,7 +13844,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 0.41,
+      "baseElevationMeters": 0.36,
       "roofRgb": [
         67,
         110,
@@ -13883,7 +13883,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.42,
+      "baseElevationMeters": 0.55,
       "roofRgb": [
         138,
         172,
@@ -13930,7 +13930,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -3.04,
+      "baseElevationMeters": -2.57,
       "roofRgb": [
         141,
         80,
@@ -13969,7 +13969,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -0.83,
+      "baseElevationMeters": -1.44,
       "roofRgb": [
         30,
         66,
@@ -14008,7 +14008,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -3.35,
+      "baseElevationMeters": -2.51,
       "roofRgb": [
         178,
         77,
@@ -14047,7 +14047,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.19,
+      "baseElevationMeters": 0.5,
       "roofRgb": [
         92,
         93,
@@ -14086,7 +14086,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -1.84,
+      "baseElevationMeters": -2.32,
       "roofRgb": [
         170,
         117,
@@ -14125,7 +14125,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": 0.38,
       "roofRgb": [
         66,
         74,
@@ -14164,7 +14164,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": 0.4,
       "roofRgb": [
         201,
         197,
@@ -14203,7 +14203,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.0,
+      "baseElevationMeters": 0.92,
       "roofRgb": [
         80,
         116,
@@ -14246,7 +14246,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": -1.66,
+      "baseElevationMeters": -2.21,
       "roofRgb": [
         123,
         90,
@@ -14293,7 +14293,7 @@
       ],
       "holes": [],
       "heightMeters": 7.5,
-      "baseElevationMeters": -2.81,
+      "baseElevationMeters": -2.39,
       "roofRgb": [
         99,
         112,
@@ -14332,7 +14332,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.06,
+      "baseElevationMeters": -0.95,
       "roofRgb": [
         134,
         150,
@@ -14379,7 +14379,7 @@
       ],
       "holes": [],
       "heightMeters": 9.5,
-      "baseElevationMeters": -0.29,
+      "baseElevationMeters": 0.05,
       "roofRgb": [
         183,
         75,
@@ -14418,7 +14418,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 1.5,
+      "baseElevationMeters": 0.37,
       "roofRgb": [
         70,
         84,
@@ -14457,7 +14457,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 3.89,
+      "baseElevationMeters": 0.4,
       "roofRgb": [
         72,
         108,
@@ -14520,7 +14520,7 @@
       ],
       "holes": [],
       "heightMeters": 9.3,
-      "baseElevationMeters": -0.7,
+      "baseElevationMeters": 1.21,
       "roofRgb": [
         219,
         220,
@@ -14559,7 +14559,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -2.58,
+      "baseElevationMeters": -2.53,
       "roofRgb": [
         82,
         134,
@@ -14598,7 +14598,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.25,
+      "baseElevationMeters": -1.82,
       "roofRgb": [
         106,
         58,
@@ -14637,7 +14637,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": -1.78,
+      "baseElevationMeters": -2.1,
       "roofRgb": [
         146,
         71,
@@ -14676,7 +14676,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.0,
+      "baseElevationMeters": 0.87,
       "roofRgb": [
         83,
         88,
@@ -14715,7 +14715,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 0.0,
+      "baseElevationMeters": 0.99,
       "roofRgb": [
         110,
         112,
@@ -14754,7 +14754,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.09,
+      "baseElevationMeters": -0.87,
       "roofRgb": [
         124,
         99,
@@ -14793,7 +14793,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 3.79,
+      "baseElevationMeters": 0.37,
       "roofRgb": [
         90,
         98,
@@ -14832,7 +14832,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.06,
+      "baseElevationMeters": 0.16,
       "roofRgb": [
         55,
         67,
@@ -14871,7 +14871,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -0.09,
+      "baseElevationMeters": -1.11,
       "roofRgb": [
         104,
         107,
@@ -14910,7 +14910,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.31,
+      "baseElevationMeters": -2.24,
       "roofRgb": [
         88,
         115,
@@ -14949,7 +14949,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 3.28,
+      "baseElevationMeters": 0.23,
       "roofRgb": [
         180,
         155,
@@ -14988,7 +14988,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.55,
+      "baseElevationMeters": 0.1,
       "roofRgb": [
         16,
         42,
@@ -15027,7 +15027,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -0.35,
+      "baseElevationMeters": -0.74,
       "roofRgb": [
         110,
         91,
@@ -15066,7 +15066,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.36,
+      "baseElevationMeters": -0.81,
       "roofRgb": [
         124,
         119,
@@ -15105,7 +15105,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.48,
+      "baseElevationMeters": -0.28,
       "roofRgb": [
         116,
         118,
@@ -15144,7 +15144,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -0.79,
+      "baseElevationMeters": -0.37,
       "roofRgb": [
         20,
         61,
@@ -15183,7 +15183,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.64,
+      "baseElevationMeters": -0.68,
       "roofRgb": [
         76,
         71,
@@ -15222,7 +15222,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -1.05,
+      "baseElevationMeters": -1.88,
       "roofRgb": [
         89,
         81,
@@ -15261,7 +15261,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.77,
+      "baseElevationMeters": 0.17,
       "roofRgb": [
         182,
         101,
@@ -15300,7 +15300,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.69,
+      "baseElevationMeters": -0.06,
       "roofRgb": [
         137,
         127,
@@ -15339,7 +15339,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 3.48,
+      "baseElevationMeters": 0.3,
       "roofRgb": [
         144,
         145,
@@ -15378,7 +15378,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": -1.64,
+      "baseElevationMeters": -2.43,
       "roofRgb": [
         157,
         84,
@@ -15417,7 +15417,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -1.85,
+      "baseElevationMeters": -2.15,
       "roofRgb": [
         173,
         156,
@@ -15456,7 +15456,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.0,
+      "baseElevationMeters": -1.77,
       "roofRgb": [
         139,
         72,
@@ -15495,7 +15495,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -0.84,
+      "baseElevationMeters": -0.61,
       "roofRgb": [
         59,
         45,
@@ -15558,7 +15558,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": 1.51,
+      "baseElevationMeters": -0.05,
       "roofRgb": [
         174,
         111,
@@ -15597,7 +15597,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.17,
+      "baseElevationMeters": -0.99,
       "roofRgb": [
         48,
         70,
@@ -15636,7 +15636,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -0.05,
+      "baseElevationMeters": 0.05,
       "roofRgb": [
         48,
         85,
@@ -15675,7 +15675,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": -1.43,
+      "baseElevationMeters": -2.04,
       "roofRgb": [
         49,
         82,
@@ -15714,7 +15714,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.78,
+      "baseElevationMeters": -0.67,
       "roofRgb": [
         126,
         89,
@@ -15753,7 +15753,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 3.24,
+      "baseElevationMeters": 0.15,
       "roofRgb": [
         147,
         146,
@@ -15792,7 +15792,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -0.7,
+      "baseElevationMeters": -0.78,
       "roofRgb": [
         148,
         112,
@@ -15831,7 +15831,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -1.08,
+      "baseElevationMeters": -2.3,
       "roofRgb": [
         41,
         71,
@@ -15870,7 +15870,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.41,
+      "baseElevationMeters": -0.98,
       "roofRgb": [
         78,
         94,
@@ -15909,7 +15909,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -0.15,
+      "baseElevationMeters": -1.66,
       "roofRgb": [
         184,
         166,
@@ -15948,7 +15948,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -0.92,
+      "baseElevationMeters": -0.58,
       "roofRgb": [
         77,
         88,
@@ -15987,7 +15987,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.42,
+      "baseElevationMeters": 0.07,
       "roofRgb": [
         179,
         92,
@@ -16026,7 +16026,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.86,
+      "baseElevationMeters": -0.53,
       "roofRgb": [
         90,
         104,
@@ -16065,7 +16065,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 3.14,
+      "baseElevationMeters": 0.22,
       "roofRgb": [
         106,
         100,
@@ -16104,7 +16104,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.17,
+      "baseElevationMeters": -1.13,
       "roofRgb": [
         38,
         64,
@@ -16143,7 +16143,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.86,
+      "baseElevationMeters": -0.78,
       "roofRgb": [
         90,
         68,
@@ -16182,7 +16182,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.02,
+      "baseElevationMeters": -1.91,
       "roofRgb": [
         149,
         140,
@@ -16221,7 +16221,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -0.06,
+      "baseElevationMeters": 0.99,
       "roofRgb": [
         201,
         199,
@@ -16260,7 +16260,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 3.07,
+      "baseElevationMeters": 0.15,
       "roofRgb": [
         136,
         105,
@@ -16299,7 +16299,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.56,
+      "baseElevationMeters": -0.51,
       "roofRgb": [
         124,
         107,
@@ -16338,7 +16338,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.23,
+      "baseElevationMeters": -0.29,
       "roofRgb": [
         165,
         105,
@@ -16377,7 +16377,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -1.05,
+      "baseElevationMeters": -1.71,
       "roofRgb": [
         156,
         154,
@@ -16416,7 +16416,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.98,
+      "baseElevationMeters": 0.09,
       "roofRgb": [
         133,
         90,
@@ -16455,7 +16455,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -0.84,
+      "baseElevationMeters": -1.89,
       "roofRgb": [
         172,
         90,
@@ -16494,7 +16494,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -0.99,
+      "baseElevationMeters": -0.68,
       "roofRgb": [
         144,
         120,
@@ -16533,7 +16533,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.0,
+      "baseElevationMeters": -0.91,
       "roofRgb": [
         102,
         97,
@@ -16572,7 +16572,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 2.6,
+      "baseElevationMeters": 0.17,
       "roofRgb": [
         147,
         149,
@@ -16611,7 +16611,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.89,
+      "baseElevationMeters": 0.05,
       "roofRgb": [
         88,
         99,
@@ -16650,7 +16650,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -0.09,
+      "baseElevationMeters": -2.21,
       "roofRgb": [
         81,
         51,
@@ -16689,7 +16689,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -1.28,
+      "baseElevationMeters": -1.65,
       "roofRgb": [
         110,
         111,
@@ -16728,7 +16728,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.08,
+      "baseElevationMeters": 0.01,
       "roofRgb": [
         75,
         85,
@@ -16767,7 +16767,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.63,
+      "baseElevationMeters": -1.11,
       "roofRgb": [
         72,
         60,
@@ -16806,7 +16806,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.0,
+      "baseElevationMeters": -0.81,
       "roofRgb": [
         126,
         114,
@@ -16845,7 +16845,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.76,
+      "baseElevationMeters": 0.12,
       "roofRgb": [
         86,
         70,
@@ -16884,7 +16884,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.02,
+      "baseElevationMeters": -1.93,
       "roofRgb": [
         130,
         122,
@@ -16923,7 +16923,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.82,
+      "baseElevationMeters": -0.6,
       "roofRgb": [
         89,
         77,
@@ -16962,7 +16962,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 0.74,
+      "baseElevationMeters": 0.06,
       "roofRgb": [
         29,
         71,
@@ -17001,7 +17001,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 0.49,
+      "baseElevationMeters": -0.28,
       "roofRgb": [
         118,
         102,
@@ -17040,7 +17040,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.65,
+      "baseElevationMeters": 0.04,
       "roofRgb": [
         194,
         119,
@@ -17079,7 +17079,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.96,
+      "baseElevationMeters": -0.08,
       "roofRgb": [
         68,
         74,
@@ -17118,7 +17118,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.34,
+      "baseElevationMeters": 0.11,
       "roofRgb": [
         115,
         127,
@@ -17157,7 +17157,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.39,
+      "baseElevationMeters": -0.52,
       "roofRgb": [
         169,
         156,
@@ -17196,7 +17196,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.34,
+      "baseElevationMeters": -0.51,
       "roofRgb": [
         102,
         101,
@@ -17235,7 +17235,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.88,
+      "baseElevationMeters": -1.11,
       "roofRgb": [
         122,
         103,
@@ -17274,7 +17274,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.51,
+      "baseElevationMeters": 0.05,
       "roofRgb": [
         201,
         114,
@@ -17313,7 +17313,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.92,
+      "baseElevationMeters": 0.08,
       "roofRgb": [
         178,
         170,
@@ -17352,7 +17352,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.59,
+      "baseElevationMeters": -2.09,
       "roofRgb": [
         137,
         106,
@@ -17391,7 +17391,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 0.06,
+      "baseElevationMeters": -0.04,
       "roofRgb": [
         130,
         112,
@@ -17430,7 +17430,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.0,
+      "baseElevationMeters": -0.8,
       "roofRgb": [
         104,
         126,
@@ -17469,7 +17469,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 1.9,
+      "baseElevationMeters": -0.1,
       "roofRgb": [
         80,
         89,
@@ -17508,7 +17508,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.07,
+      "baseElevationMeters": -0.21,
       "roofRgb": [
         149,
         97,
@@ -17547,7 +17547,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.0,
+      "baseElevationMeters": -0.93,
       "roofRgb": [
         128,
         112,
@@ -17594,7 +17594,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -0.86,
+      "baseElevationMeters": -0.18,
       "roofRgb": [
         59,
         78,
@@ -17633,7 +17633,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": -0.53,
+      "baseElevationMeters": -1.66,
       "roofRgb": [
         175,
         79,
@@ -17672,7 +17672,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.57,
+      "baseElevationMeters": -1.47,
       "roofRgb": [
         57,
         82,
@@ -17711,7 +17711,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.74,
+      "baseElevationMeters": -0.66,
       "roofRgb": [
         169,
         150,
@@ -17750,7 +17750,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 2.19,
+      "baseElevationMeters": -0.03,
       "roofRgb": [
         191,
         193,
@@ -17789,7 +17789,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.09,
+      "baseElevationMeters": 0.03,
       "roofRgb": [
         66,
         67,
@@ -17828,7 +17828,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -0.96,
+      "baseElevationMeters": -1.93,
       "roofRgb": [
         148,
         108,
@@ -17867,7 +17867,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.59,
+      "baseElevationMeters": 0.04,
       "roofRgb": [
         83,
         74,
@@ -17906,7 +17906,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.4,
+      "baseElevationMeters": -0.22,
       "roofRgb": [
         37,
         43,
@@ -17945,7 +17945,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.36,
+      "baseElevationMeters": -0.2,
       "roofRgb": [
         127,
         122,
@@ -17984,7 +17984,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -0.95,
+      "baseElevationMeters": -0.78,
       "roofRgb": [
         179,
         181,
@@ -18023,7 +18023,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.9,
+      "baseElevationMeters": -0.14,
       "roofRgb": [
         98,
         105,
@@ -18062,7 +18062,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.56,
+      "baseElevationMeters": -0.6,
       "roofRgb": [
         99,
         120,
@@ -18101,7 +18101,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.74,
+      "baseElevationMeters": -2.03,
       "roofRgb": [
         138,
         93,
@@ -18140,7 +18140,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -1.0,
+      "baseElevationMeters": -1.1,
       "roofRgb": [
         85,
         74,
@@ -18179,7 +18179,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.33,
+      "baseElevationMeters": -1.73,
       "roofRgb": [
         91,
         112,
@@ -18218,7 +18218,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.12,
+      "baseElevationMeters": -0.48,
       "roofRgb": [
         93,
         81,
@@ -18257,7 +18257,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.88,
+      "baseElevationMeters": 0.0,
       "roofRgb": [
         53,
         85,
@@ -18296,7 +18296,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.82,
+      "baseElevationMeters": -0.29,
       "roofRgb": [
         102,
         92,
@@ -18335,7 +18335,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 0.09,
+      "baseElevationMeters": -0.44,
       "roofRgb": [
         112,
         86,
@@ -18374,7 +18374,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 1.79,
+      "baseElevationMeters": -0.08,
       "roofRgb": [
         126,
         131,
@@ -18413,7 +18413,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.88,
+      "baseElevationMeters": -0.77,
       "roofRgb": [
         113,
         99,
@@ -18452,7 +18452,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": 0.23,
+      "baseElevationMeters": -2.03,
       "roofRgb": [
         175,
         157,
@@ -18491,7 +18491,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -0.17,
+      "baseElevationMeters": 0.03,
       "roofRgb": [
         78,
         108,
@@ -18530,7 +18530,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.39,
+      "baseElevationMeters": -0.1,
       "roofRgb": [
         100,
         94,
@@ -18569,7 +18569,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.11,
+      "baseElevationMeters": -0.06,
       "roofRgb": [
         92,
         82,
@@ -18608,7 +18608,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.35,
+      "baseElevationMeters": -1.95,
       "roofRgb": [
         91,
         87,
@@ -18647,7 +18647,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 1.61,
+      "baseElevationMeters": -0.17,
       "roofRgb": [
         64,
         82,
@@ -18686,7 +18686,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 1.18,
+      "baseElevationMeters": -0.25,
       "roofRgb": [
         128,
         167,
@@ -18725,7 +18725,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.54,
+      "baseElevationMeters": -0.23,
       "roofRgb": [
         85,
         77,
@@ -18764,7 +18764,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.51,
+      "baseElevationMeters": -0.09,
       "roofRgb": [
         192,
         182,
@@ -18803,7 +18803,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -1.01,
+      "baseElevationMeters": -1.31,
       "roofRgb": [
         63,
         65,
@@ -18842,7 +18842,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -1.82,
+      "baseElevationMeters": -1.59,
       "roofRgb": [
         76,
         82,
@@ -18881,7 +18881,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.24,
+      "baseElevationMeters": -0.08,
       "roofRgb": [
         154,
         151,
@@ -18920,7 +18920,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.46,
+      "baseElevationMeters": 1.1,
       "roofRgb": [
         138,
         144,
@@ -18959,7 +18959,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.35,
+      "baseElevationMeters": -0.39,
       "roofRgb": [
         124,
         127,
@@ -18998,7 +18998,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.99,
+      "baseElevationMeters": -0.76,
       "roofRgb": [
         127,
         122,
@@ -19037,7 +19037,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -0.57,
+      "baseElevationMeters": -1.88,
       "roofRgb": [
         142,
         75,
@@ -19088,7 +19088,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -0.47,
+      "baseElevationMeters": -0.58,
       "roofRgb": [
         120,
         102,
@@ -19127,7 +19127,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -0.48,
+      "baseElevationMeters": -1.34,
       "roofRgb": [
         103,
         109,
@@ -19166,7 +19166,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.16,
+      "baseElevationMeters": -0.18,
       "roofRgb": [
         90,
         91,
@@ -19205,7 +19205,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.26,
+      "baseElevationMeters": -0.54,
       "roofRgb": [
         98,
         78,
@@ -19244,7 +19244,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -0.66,
+      "baseElevationMeters": -1.96,
       "roofRgb": [
         86,
         48,
@@ -19283,7 +19283,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.06,
+      "baseElevationMeters": -0.95,
       "roofRgb": [
         180,
         160,
@@ -19322,7 +19322,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.35,
+      "baseElevationMeters": -0.41,
       "roofRgb": [
         144,
         135,
@@ -19361,7 +19361,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -1.56,
       "roofRgb": [
         42,
         82,
@@ -19400,7 +19400,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.31,
+      "baseElevationMeters": -1.72,
       "roofRgb": [
         194,
         203,
@@ -19439,7 +19439,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.02,
+      "baseElevationMeters": -0.25,
       "roofRgb": [
         174,
         180,
@@ -19478,7 +19478,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.86,
+      "baseElevationMeters": -0.69,
       "roofRgb": [
         119,
         118,
@@ -19517,7 +19517,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -0.06,
+      "baseElevationMeters": 0.34,
       "roofRgb": [
         83,
         96,
@@ -19556,7 +19556,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.06,
+      "baseElevationMeters": -1.09,
       "roofRgb": [
         30,
         56,
@@ -19595,7 +19595,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.61,
+      "baseElevationMeters": -1.42,
       "roofRgb": [
         109,
         63,
@@ -19634,7 +19634,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -0.53,
+      "baseElevationMeters": -0.61,
       "roofRgb": [
         159,
         159,
@@ -19673,7 +19673,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -2.39,
+      "baseElevationMeters": -1.76,
       "roofRgb": [
         187,
         190,
@@ -19712,7 +19712,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -0.18,
+      "baseElevationMeters": -1.86,
       "roofRgb": [
         208,
         153,
@@ -19775,7 +19775,7 @@
       ],
       "holes": [],
       "heightMeters": 8.5,
-      "baseElevationMeters": -1.98,
+      "baseElevationMeters": -0.42,
       "roofRgb": [
         120,
         120,
@@ -19814,7 +19814,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.7,
+      "baseElevationMeters": -0.37,
       "roofRgb": [
         36,
         86,
@@ -19853,7 +19853,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.16,
+      "baseElevationMeters": -0.84,
       "roofRgb": [
         140,
         136,
@@ -19900,7 +19900,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.27,
+      "baseElevationMeters": -0.15,
       "roofRgb": [
         143,
         82,
@@ -19979,7 +19979,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": -1.53,
+      "baseElevationMeters": -0.27,
       "roofRgb": [
         122,
         103,
@@ -20018,7 +20018,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -0.35,
+      "baseElevationMeters": -1.14,
       "roofRgb": [
         70,
         131,
@@ -20057,7 +20057,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 0.66,
+      "baseElevationMeters": -0.14,
       "roofRgb": [
         149,
         122,
@@ -20096,7 +20096,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.15,
+      "baseElevationMeters": -0.77,
       "roofRgb": [
         152,
         154,
@@ -20143,7 +20143,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.37,
+      "baseElevationMeters": -0.94,
       "roofRgb": [
         105,
         98,
@@ -20182,7 +20182,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -1.25,
+      "baseElevationMeters": -1.05,
       "roofRgb": [
         182,
         172,
@@ -20221,7 +20221,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.43,
+      "baseElevationMeters": -0.32,
       "roofRgb": [
         71,
         60,
@@ -20260,7 +20260,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -2.08,
+      "baseElevationMeters": -1.8,
       "roofRgb": [
         151,
         74,
@@ -20299,7 +20299,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -0.38,
+      "baseElevationMeters": -0.59,
       "roofRgb": [
         178,
         173,
@@ -20338,7 +20338,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -1.32,
+      "baseElevationMeters": -1.02,
       "roofRgb": [
         226,
         226,
@@ -20377,7 +20377,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.05,
+      "baseElevationMeters": -0.52,
       "roofRgb": [
         135,
         127,
@@ -20416,7 +20416,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.38,
+      "baseElevationMeters": -0.86,
       "roofRgb": [
         142,
         144,
@@ -20455,7 +20455,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.21,
+      "baseElevationMeters": -0.18,
       "roofRgb": [
         101,
         78,
@@ -20494,7 +20494,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.72,
+      "baseElevationMeters": -0.19,
       "roofRgb": [
         189,
         179,
@@ -20533,7 +20533,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -2.81,
+      "baseElevationMeters": -1.54,
       "roofRgb": [
         179,
         96,
@@ -20572,7 +20572,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -1.57,
       "roofRgb": [
         84,
         101,
@@ -20611,7 +20611,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -1.51,
+      "baseElevationMeters": -0.99,
       "roofRgb": [
         138,
         146,
@@ -20650,7 +20650,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.2,
+      "baseElevationMeters": -0.79,
       "roofRgb": [
         183,
         117,
@@ -20689,7 +20689,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.49,
+      "baseElevationMeters": -0.63,
       "roofRgb": [
         88,
         75,
@@ -20728,7 +20728,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.58,
+      "baseElevationMeters": -1.1,
       "roofRgb": [
         110,
         134,
@@ -20775,7 +20775,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 0.46,
+      "baseElevationMeters": -0.51,
       "roofRgb": [
         141,
         139,
@@ -20814,7 +20814,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -1.49,
       "roofRgb": [
         33,
         74,
@@ -20853,7 +20853,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.07,
+      "baseElevationMeters": -1.71,
       "roofRgb": [
         136,
         111,
@@ -20892,7 +20892,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -1.25,
+      "baseElevationMeters": -0.8,
       "roofRgb": [
         123,
         83,
@@ -20931,7 +20931,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.54,
+      "baseElevationMeters": -0.24,
       "roofRgb": [
         150,
         116,
@@ -20970,7 +20970,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.8,
+      "baseElevationMeters": -1.09,
       "roofRgb": [
         142,
         140,
@@ -21009,7 +21009,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.57,
+      "baseElevationMeters": -1.63,
       "roofRgb": [
         25,
         63,
@@ -21048,7 +21048,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -3.03,
+      "baseElevationMeters": -1.62,
       "roofRgb": [
         168,
         70,
@@ -21087,7 +21087,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -1.48,
+      "baseElevationMeters": -0.41,
       "roofRgb": [
         130,
         134,
@@ -21126,7 +21126,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.85,
+      "baseElevationMeters": -0.71,
       "roofRgb": [
         97,
         77,
@@ -21173,7 +21173,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 0.92,
+      "baseElevationMeters": -0.27,
       "roofRgb": [
         71,
         100,
@@ -21212,7 +21212,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -1.41,
+      "baseElevationMeters": -1.33,
       "roofRgb": [
         186,
         180,
@@ -21251,7 +21251,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.75,
+      "baseElevationMeters": -0.28,
       "roofRgb": [
         94,
         115,
@@ -21290,7 +21290,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.77,
+      "baseElevationMeters": -0.33,
       "roofRgb": [
         69,
         74,
@@ -21329,7 +21329,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.79,
+      "baseElevationMeters": -0.26,
       "roofRgb": [
         149,
         151,
@@ -21368,7 +21368,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -1.09,
+      "baseElevationMeters": -0.77,
       "roofRgb": [
         64,
         50,
@@ -21407,7 +21407,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -0.86,
+      "baseElevationMeters": 0.68,
       "roofRgb": [
         88,
         90,
@@ -21446,7 +21446,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -0.42,
       "roofRgb": [
         229,
         200,
@@ -21485,7 +21485,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": -0.36,
+      "baseElevationMeters": -1.69,
       "roofRgb": [
         55,
         81,
@@ -21524,7 +21524,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -3.07,
+      "baseElevationMeters": -1.3,
       "roofRgb": [
         131,
         75,
@@ -21571,7 +21571,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.08,
+      "baseElevationMeters": -0.38,
       "roofRgb": [
         126,
         125,
@@ -21610,7 +21610,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -1.98,
+      "baseElevationMeters": -1.57,
       "roofRgb": [
         132,
         85,
@@ -21649,7 +21649,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -1.07,
       "roofRgb": [
         69,
         74,
@@ -21800,7 +21800,7 @@
       ],
       "holes": [],
       "heightMeters": 9.5,
-      "baseElevationMeters": 0.71,
+      "baseElevationMeters": -0.55,
       "roofRgb": [
         160,
         129,
@@ -21839,7 +21839,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.82,
+      "baseElevationMeters": -0.74,
       "roofRgb": [
         116,
         109,
@@ -21878,7 +21878,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.91,
+      "baseElevationMeters": 0.51,
       "roofRgb": [
         118,
         82,
@@ -21917,7 +21917,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -1.49,
       "roofRgb": [
         124,
         168,
@@ -21956,7 +21956,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -0.68,
+      "baseElevationMeters": -0.33,
       "roofRgb": [
         174,
         170,
@@ -21995,7 +21995,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.09,
+      "baseElevationMeters": -0.78,
       "roofRgb": [
         122,
         113,
@@ -22034,7 +22034,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.3,
+      "baseElevationMeters": -0.3,
       "roofRgb": [
         101,
         104,
@@ -22073,7 +22073,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.79,
+      "baseElevationMeters": -1.4,
       "roofRgb": [
         172,
         103,
@@ -22112,7 +22112,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": -1.19,
+      "baseElevationMeters": -1.58,
       "roofRgb": [
         102,
         136,
@@ -22151,7 +22151,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -1.06,
+      "baseElevationMeters": -0.42,
       "roofRgb": [
         75,
         70,
@@ -22190,7 +22190,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.26,
+      "baseElevationMeters": -0.45,
       "roofRgb": [
         96,
         95,
@@ -22229,7 +22229,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -1.51,
+      "baseElevationMeters": -0.37,
       "roofRgb": [
         92,
         79,
@@ -22268,7 +22268,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 0.48,
+      "baseElevationMeters": -0.32,
       "roofRgb": [
         128,
         136,
@@ -22307,7 +22307,7 @@
       ],
       "holes": [],
       "heightMeters": 8.0,
-      "baseElevationMeters": -3.06,
+      "baseElevationMeters": -1.09,
       "roofRgb": [
         179,
         93,
@@ -22346,7 +22346,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.14,
+      "baseElevationMeters": -0.66,
       "roofRgb": [
         140,
         145,
@@ -22385,7 +22385,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.94,
+      "baseElevationMeters": -1.0,
       "roofRgb": [
         92,
         78,
@@ -22424,7 +22424,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": -1.43,
+      "baseElevationMeters": -1.51,
       "roofRgb": [
         179,
         159,
@@ -22463,7 +22463,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.1,
+      "baseElevationMeters": -0.34,
       "roofRgb": [
         114,
         119,
@@ -22502,7 +22502,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.24,
+      "baseElevationMeters": -0.31,
       "roofRgb": [
         73,
         93,
@@ -22549,7 +22549,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -1.95,
+      "baseElevationMeters": -0.44,
       "roofRgb": [
         131,
         101,
@@ -22588,7 +22588,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.86,
+      "baseElevationMeters": 0.3,
       "roofRgb": [
         78,
         79,
@@ -22627,7 +22627,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.0,
+      "baseElevationMeters": -0.21,
       "roofRgb": [
         40,
         68,
@@ -22666,7 +22666,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.76,
+      "baseElevationMeters": -0.95,
       "roofRgb": [
         128,
         119,
@@ -22705,7 +22705,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -3.74,
+      "baseElevationMeters": -1.23,
       "roofRgb": [
         90,
         95,
@@ -22744,7 +22744,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.93,
+      "baseElevationMeters": -0.46,
       "roofRgb": [
         103,
         96,
@@ -22783,7 +22783,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.33,
+      "baseElevationMeters": -0.35,
       "roofRgb": [
         140,
         129,
@@ -22822,7 +22822,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -1.2,
+      "baseElevationMeters": -0.46,
       "roofRgb": [
         132,
         111,
@@ -22861,7 +22861,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -0.91,
+      "baseElevationMeters": -0.44,
       "roofRgb": [
         112,
         119,
@@ -22900,7 +22900,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.72,
+      "baseElevationMeters": -0.8,
       "roofRgb": [
         149,
         150,
@@ -22939,7 +22939,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.99,
+      "baseElevationMeters": -1.36,
       "roofRgb": [
         57,
         94,
@@ -22978,7 +22978,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.65,
+      "baseElevationMeters": -0.34,
       "roofRgb": [
         84,
         89,
@@ -23017,7 +23017,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.96,
+      "baseElevationMeters": -1.48,
       "roofRgb": [
         160,
         96,
@@ -23056,7 +23056,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.45,
+      "baseElevationMeters": -1.46,
       "roofRgb": [
         151,
         86,
@@ -23103,7 +23103,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -1.43,
       "roofRgb": [
         104,
         112,
@@ -23142,7 +23142,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.48,
+      "baseElevationMeters": -0.39,
       "roofRgb": [
         112,
         96,
@@ -23220,7 +23220,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -1.16,
+      "baseElevationMeters": -0.36,
       "roofRgb": [
         65,
         65,
@@ -23259,7 +23259,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.0,
+      "baseElevationMeters": -1.43,
       "roofRgb": [
         74,
         107,
@@ -23306,7 +23306,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -0.1,
+      "baseElevationMeters": -0.23,
       "roofRgb": [
         146,
         137,
@@ -23345,7 +23345,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": -3.73,
+      "baseElevationMeters": -1.07,
       "roofRgb": [
         72,
         106,
@@ -23384,7 +23384,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.62,
+      "baseElevationMeters": -0.35,
       "roofRgb": [
         134,
         120,
@@ -23423,7 +23423,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.98,
+      "baseElevationMeters": -0.46,
       "roofRgb": [
         94,
         82,
@@ -23462,7 +23462,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -2.28,
+      "baseElevationMeters": -0.78,
       "roofRgb": [
         85,
         68,
@@ -23501,7 +23501,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -2.75,
+      "baseElevationMeters": -1.26,
       "roofRgb": [
         74,
         100,
@@ -23540,7 +23540,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.46,
+      "baseElevationMeters": -0.47,
       "roofRgb": [
         44,
         58,
@@ -23579,7 +23579,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -0.59,
+      "baseElevationMeters": -0.47,
       "roofRgb": [
         126,
         93,
@@ -23618,7 +23618,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.95,
+      "baseElevationMeters": -0.86,
       "roofRgb": [
         74,
         84,
@@ -23657,7 +23657,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.55,
+      "baseElevationMeters": -0.46,
       "roofRgb": [
         113,
         95,
@@ -23696,7 +23696,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.1,
+      "baseElevationMeters": -0.38,
       "roofRgb": [
         102,
         87,
@@ -23735,7 +23735,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -0.32,
+      "baseElevationMeters": -0.76,
       "roofRgb": [
         90,
         91,
@@ -23774,7 +23774,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -1.36,
+      "baseElevationMeters": -0.41,
       "roofRgb": [
         96,
         67,
@@ -23813,7 +23813,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.05,
+      "baseElevationMeters": -0.37,
       "roofRgb": [
         130,
         78,
@@ -23852,7 +23852,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -1.38,
+      "baseElevationMeters": -0.97,
       "roofRgb": [
         135,
         149,
@@ -23891,7 +23891,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -0.85,
+      "baseElevationMeters": -0.37,
       "roofRgb": [
         86,
         79,
@@ -23930,7 +23930,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -0.48,
+      "baseElevationMeters": -0.45,
       "roofRgb": [
         45,
         56,
@@ -23969,7 +23969,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -0.07,
+      "baseElevationMeters": -0.14,
       "roofRgb": [
         74,
         67,
@@ -24008,7 +24008,7 @@
       ],
       "holes": [],
       "heightMeters": 8.0,
-      "baseElevationMeters": -1.0,
+      "baseElevationMeters": -1.38,
       "roofRgb": [
         140,
         94,
@@ -24047,7 +24047,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": -3.58,
+      "baseElevationMeters": -0.91,
       "roofRgb": [
         78,
         56,
@@ -24086,7 +24086,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -1.38,
       "roofRgb": [
         73,
         107,
@@ -24125,7 +24125,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.31,
+      "baseElevationMeters": -0.52,
       "roofRgb": [
         162,
         77,
@@ -24164,7 +24164,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.17,
+      "baseElevationMeters": -0.48,
       "roofRgb": [
         70,
         60,
@@ -24203,7 +24203,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.0,
+      "baseElevationMeters": -1.23,
       "roofRgb": [
         141,
         97,
@@ -24242,7 +24242,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.56,
+      "baseElevationMeters": -0.36,
       "roofRgb": [
         59,
         56,
@@ -24281,7 +24281,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.94,
+      "baseElevationMeters": -0.41,
       "roofRgb": [
         110,
         86,
@@ -24320,7 +24320,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.0,
+      "baseElevationMeters": -1.1,
       "roofRgb": [
         115,
         122,
@@ -24359,7 +24359,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.41,
+      "baseElevationMeters": -0.44,
       "roofRgb": [
         54,
         56,
@@ -24398,7 +24398,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.37,
+      "baseElevationMeters": -0.4,
       "roofRgb": [
         132,
         78,
@@ -24437,7 +24437,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.18,
+      "baseElevationMeters": -1.36,
       "roofRgb": [
         136,
         128,
@@ -24476,7 +24476,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.79,
+      "baseElevationMeters": -0.44,
       "roofRgb": [
         112,
         109,
@@ -24515,7 +24515,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.1,
+      "baseElevationMeters": -0.46,
       "roofRgb": [
         40,
         54,
@@ -24554,7 +24554,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.08,
+      "baseElevationMeters": -0.47,
       "roofRgb": [
         64,
         76,
@@ -24593,7 +24593,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 0.06,
+      "baseElevationMeters": -0.49,
       "roofRgb": [
         135,
         123,
@@ -24632,7 +24632,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -0.27,
+      "baseElevationMeters": -0.37,
       "roofRgb": [
         182,
         173,
@@ -24671,7 +24671,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.81,
+      "baseElevationMeters": -0.37,
       "roofRgb": [
         112,
         111,
@@ -24710,7 +24710,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.13,
+      "baseElevationMeters": -0.48,
       "roofRgb": [
         76,
         79,
@@ -24749,7 +24749,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 0.0,
+      "baseElevationMeters": -0.26,
       "roofRgb": [
         33,
         51,
@@ -24788,7 +24788,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.91,
+      "baseElevationMeters": -1.41,
       "roofRgb": [
         105,
         88,
@@ -24827,7 +24827,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -0.57,
+      "baseElevationMeters": -0.39,
       "roofRgb": [
         151,
         117,
@@ -24874,7 +24874,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -0.13,
+      "baseElevationMeters": -0.76,
       "roofRgb": [
         170,
         121,
@@ -24913,7 +24913,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -3.02,
+      "baseElevationMeters": -0.65,
       "roofRgb": [
         97,
         57,
@@ -24952,7 +24952,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.0,
+      "baseElevationMeters": -1.04,
       "roofRgb": [
         68,
         65,
@@ -24991,7 +24991,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -1.38,
       "roofRgb": [
         101,
         107,
@@ -25030,7 +25030,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.24,
+      "baseElevationMeters": 0.05,
       "roofRgb": [
         41,
         57,
@@ -25069,7 +25069,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.0,
+      "baseElevationMeters": -1.14,
       "roofRgb": [
         92,
         79,
@@ -25108,7 +25108,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.71,
+      "baseElevationMeters": -0.43,
       "roofRgb": [
         106,
         68,
@@ -25147,7 +25147,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.19,
+      "baseElevationMeters": -0.37,
       "roofRgb": [
         83,
         76,
@@ -25186,7 +25186,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.51,
+      "baseElevationMeters": -0.49,
       "roofRgb": [
         84,
         89,
@@ -25225,7 +25225,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.06,
+      "baseElevationMeters": -0.42,
       "roofRgb": [
         123,
         88,
@@ -25264,7 +25264,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.07,
+      "baseElevationMeters": -0.16,
       "roofRgb": [
         92,
         101,
@@ -25303,7 +25303,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": -1.39,
+      "baseElevationMeters": -1.07,
       "roofRgb": [
         79,
         120,
@@ -25350,7 +25350,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": 0.14,
+      "baseElevationMeters": -0.48,
       "roofRgb": [
         91,
         94,
@@ -25389,7 +25389,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -1.27,
       "roofRgb": [
         60,
         114,
@@ -25428,7 +25428,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 0.46,
+      "baseElevationMeters": -0.4,
       "roofRgb": [
         140,
         96,
@@ -25467,7 +25467,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -1.95,
+      "baseElevationMeters": -1.35,
       "roofRgb": [
         116,
         84,
@@ -25506,7 +25506,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -0.94,
+      "baseElevationMeters": -1.25,
       "roofRgb": [
         144,
         80,
@@ -25545,7 +25545,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 0.01,
+      "baseElevationMeters": -0.37,
       "roofRgb": [
         111,
         113,
@@ -25584,7 +25584,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 0.99,
+      "baseElevationMeters": -0.49,
       "roofRgb": [
         115,
         91,
@@ -25631,7 +25631,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -0.3,
+      "baseElevationMeters": -0.38,
       "roofRgb": [
         197,
         202,
@@ -25670,7 +25670,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": -3.34,
+      "baseElevationMeters": -0.89,
       "roofRgb": [
         107,
         94,
@@ -25717,7 +25717,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 0.49,
+      "baseElevationMeters": 0.12,
       "roofRgb": [
         97,
         80,
@@ -25756,7 +25756,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -1.42,
+      "baseElevationMeters": -1.01,
       "roofRgb": [
         221,
         220,
@@ -25803,7 +25803,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -2.34,
+      "baseElevationMeters": -0.44,
       "roofRgb": [
         69,
         68,
@@ -25842,7 +25842,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -1.36,
       "roofRgb": [
         200,
         164,
@@ -25889,7 +25889,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 0.58,
+      "baseElevationMeters": -0.51,
       "roofRgb": [
         96,
         92,
@@ -25967,7 +25967,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.75,
+      "baseElevationMeters": -0.42,
       "roofRgb": [
         172,
         102,
@@ -26014,7 +26014,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.26,
+      "baseElevationMeters": -0.49,
       "roofRgb": [
         118,
         97,
@@ -26061,7 +26061,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.15,
+      "baseElevationMeters": -0.57,
       "roofRgb": [
         95,
         86,
@@ -26100,7 +26100,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -2.04,
+      "baseElevationMeters": -0.88,
       "roofRgb": [
         138,
         138,
@@ -26139,7 +26139,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.67,
+      "baseElevationMeters": -0.39,
       "roofRgb": [
         68,
         58,
@@ -26186,7 +26186,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.94,
+      "baseElevationMeters": -1.28,
       "roofRgb": [
         187,
         82,
@@ -26225,7 +26225,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 1.25,
+      "baseElevationMeters": -0.43,
       "roofRgb": [
         130,
         122,
@@ -26264,7 +26264,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.95,
+      "baseElevationMeters": -0.92,
       "roofRgb": [
         72,
         53,
@@ -26303,7 +26303,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -1.27,
       "roofRgb": [
         148,
         73,
@@ -26342,7 +26342,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.79,
+      "baseElevationMeters": -0.38,
       "roofRgb": [
         176,
         107,
@@ -26381,7 +26381,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.9,
+      "baseElevationMeters": -0.4,
       "roofRgb": [
         185,
         169,
@@ -26420,7 +26420,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 0.63,
+      "baseElevationMeters": -0.47,
       "roofRgb": [
         90,
         81,
@@ -26459,7 +26459,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -1.31,
       "roofRgb": [
         58,
         96,
@@ -26498,7 +26498,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -2.79,
+      "baseElevationMeters": -0.61,
       "roofRgb": [
         165,
         79,
@@ -26537,7 +26537,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 0.84,
+      "baseElevationMeters": -0.36,
       "roofRgb": [
         135,
         103,
@@ -26576,7 +26576,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 1.91,
+      "baseElevationMeters": -0.5,
       "roofRgb": [
         160,
         143,
@@ -26623,7 +26623,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -2.05,
+      "baseElevationMeters": -0.62,
       "roofRgb": [
         166,
         145,
@@ -26662,7 +26662,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 0.34,
+      "baseElevationMeters": -0.5,
       "roofRgb": [
         157,
         129,
@@ -26701,7 +26701,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 1.96,
+      "baseElevationMeters": -0.47,
       "roofRgb": [
         105,
         90,
@@ -26740,7 +26740,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": -1.0,
+      "baseElevationMeters": -0.86,
       "roofRgb": [
         29,
         60,
@@ -26779,7 +26779,7 @@
       ],
       "holes": [],
       "heightMeters": 7.5,
-      "baseElevationMeters": -0.59,
+      "baseElevationMeters": -1.06,
       "roofRgb": [
         51,
         69,
@@ -26818,7 +26818,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.51,
+      "baseElevationMeters": -0.74,
       "roofRgb": [
         149,
         105,
@@ -26857,7 +26857,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.05,
+      "baseElevationMeters": -0.36,
       "roofRgb": [
         144,
         116,
@@ -26896,7 +26896,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -0.97,
+      "baseElevationMeters": -0.7,
       "roofRgb": [
         185,
         106,
@@ -26935,7 +26935,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.77,
+      "baseElevationMeters": -0.38,
       "roofRgb": [
         82,
         55,
@@ -26974,7 +26974,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.1,
+      "baseElevationMeters": -0.41,
       "roofRgb": [
         89,
         73,
@@ -27013,7 +27013,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -1.12,
       "roofRgb": [
         177,
         173,
@@ -27052,7 +27052,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -1.76,
+      "baseElevationMeters": -1.14,
       "roofRgb": [
         182,
         91,
@@ -27091,7 +27091,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.99,
+      "baseElevationMeters": -0.01,
       "roofRgb": [
         189,
         137,
@@ -27130,7 +27130,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.14,
+      "baseElevationMeters": -0.45,
       "roofRgb": [
         104,
         89,
@@ -27169,7 +27169,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.19,
+      "baseElevationMeters": -0.52,
       "roofRgb": [
         75,
         74,
@@ -27208,7 +27208,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 1.06,
+      "baseElevationMeters": -0.36,
       "roofRgb": [
         92,
         79,
@@ -27247,7 +27247,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.22,
+      "baseElevationMeters": -0.48,
       "roofRgb": [
         152,
         110,
@@ -27286,7 +27286,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.93,
+      "baseElevationMeters": -0.39,
       "roofRgb": [
         41,
         42,
@@ -27325,7 +27325,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": -2.48,
+      "baseElevationMeters": -0.38,
       "roofRgb": [
         200,
         200,
@@ -27364,7 +27364,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.88,
+      "baseElevationMeters": -0.37,
       "roofRgb": [
         135,
         113,
@@ -27403,7 +27403,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -1.24,
       "roofRgb": [
         178,
         107,
@@ -27450,7 +27450,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.62,
+      "baseElevationMeters": -0.48,
       "roofRgb": [
         96,
         78,
@@ -27489,7 +27489,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.21,
+      "baseElevationMeters": -0.48,
       "roofRgb": [
         109,
         84,
@@ -27528,7 +27528,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.32,
+      "baseElevationMeters": -0.43,
       "roofRgb": [
         152,
         158,
@@ -27567,7 +27567,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.67,
+      "baseElevationMeters": -0.55,
       "roofRgb": [
         89,
         117,
@@ -27606,7 +27606,7 @@
       ],
       "holes": [],
       "heightMeters": 7.5,
-      "baseElevationMeters": -0.57,
+      "baseElevationMeters": -0.64,
       "roofRgb": [
         68,
         97,
@@ -27645,7 +27645,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.9,
+      "baseElevationMeters": -0.1,
       "roofRgb": [
         134,
         124,
@@ -27700,7 +27700,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 0.01,
+      "baseElevationMeters": -0.45,
       "roofRgb": [
         163,
         89,
@@ -27739,7 +27739,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.26,
+      "baseElevationMeters": -1.0,
       "roofRgb": [
         195,
         186,
@@ -27778,7 +27778,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 2.03,
+      "baseElevationMeters": -0.38,
       "roofRgb": [
         222,
         198,
@@ -27825,7 +27825,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 1.08,
+      "baseElevationMeters": -0.36,
       "roofRgb": [
         175,
         96,
@@ -27864,7 +27864,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 2.59,
+      "baseElevationMeters": -0.46,
       "roofRgb": [
         105,
         90,
@@ -27903,7 +27903,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": -0.87,
+      "baseElevationMeters": -0.88,
       "roofRgb": [
         200,
         102,
@@ -27942,7 +27942,7 @@
       ],
       "holes": [],
       "heightMeters": 7.5,
-      "baseElevationMeters": -0.51,
+      "baseElevationMeters": -0.66,
       "roofRgb": [
         183,
         79,
@@ -27981,7 +27981,7 @@
       ],
       "holes": [],
       "heightMeters": 7.5,
-      "baseElevationMeters": -0.85,
+      "baseElevationMeters": -0.29,
       "roofRgb": [
         23,
         59,
@@ -28020,7 +28020,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.81,
+      "baseElevationMeters": -0.33,
       "roofRgb": [
         104,
         62,
@@ -28059,7 +28059,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.17,
+      "baseElevationMeters": -0.39,
       "roofRgb": [
         153,
         142,
@@ -28106,7 +28106,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.92,
+      "baseElevationMeters": -0.53,
       "roofRgb": [
         65,
         87,
@@ -28145,7 +28145,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -1.13,
       "roofRgb": [
         142,
         88,
@@ -28184,7 +28184,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -0.76,
+      "baseElevationMeters": -0.49,
       "roofRgb": [
         108,
         108,
@@ -28223,7 +28223,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": -1.26,
+      "baseElevationMeters": -0.98,
       "roofRgb": [
         36,
         50,
@@ -28262,7 +28262,7 @@
       ],
       "holes": [],
       "heightMeters": 8.5,
-      "baseElevationMeters": -2.64,
+      "baseElevationMeters": -0.61,
       "roofRgb": [
         232,
         232,
@@ -28301,7 +28301,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 2.62,
+      "baseElevationMeters": -0.43,
       "roofRgb": [
         144,
         133,
@@ -28340,7 +28340,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": -1.75,
+      "baseElevationMeters": -0.77,
       "roofRgb": [
         210,
         218,
@@ -28379,7 +28379,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.74,
+      "baseElevationMeters": -0.21,
       "roofRgb": [
         38,
         64,
@@ -28418,7 +28418,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -1.07,
+      "baseElevationMeters": -0.56,
       "roofRgb": [
         70,
         90,
@@ -28457,7 +28457,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 1.56,
+      "baseElevationMeters": -0.32,
       "roofRgb": [
         91,
         75,
@@ -28496,7 +28496,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": 0.65,
+      "baseElevationMeters": -0.33,
       "roofRgb": [
         138,
         73,
@@ -28535,7 +28535,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.45,
+      "baseElevationMeters": -0.69,
       "roofRgb": [
         160,
         94,
@@ -28574,7 +28574,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.41,
+      "baseElevationMeters": -0.35,
       "roofRgb": [
         127,
         111,
@@ -28613,7 +28613,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 0.0,
+      "baseElevationMeters": -0.39,
       "roofRgb": [
         96,
         75,
@@ -28652,7 +28652,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 2.13,
+      "baseElevationMeters": -0.39,
       "roofRgb": [
         118,
         98,
@@ -28691,7 +28691,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.79,
+      "baseElevationMeters": -0.47,
       "roofRgb": [
         81,
         90,
@@ -28730,7 +28730,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -0.17,
+      "baseElevationMeters": -0.06,
       "roofRgb": [
         89,
         113,
@@ -28769,7 +28769,7 @@
       ],
       "holes": [],
       "heightMeters": 7.5,
-      "baseElevationMeters": -0.47,
+      "baseElevationMeters": 0.09,
       "roofRgb": [
         194,
         197,
@@ -28808,7 +28808,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 1.31,
+      "baseElevationMeters": -0.3,
       "roofRgb": [
         91,
         91,
@@ -28847,7 +28847,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.34,
+      "baseElevationMeters": -0.31,
       "roofRgb": [
         110,
         123,
@@ -28886,7 +28886,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 0.69,
+      "baseElevationMeters": -0.32,
       "roofRgb": [
         103,
         87,
@@ -28925,7 +28925,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -0.06,
+      "baseElevationMeters": -0.59,
       "roofRgb": [
         136,
         130,
@@ -28964,7 +28964,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.24,
+      "baseElevationMeters": -0.3,
       "roofRgb": [
         173,
         163,
@@ -29003,7 +29003,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.89,
+      "baseElevationMeters": -0.99,
       "roofRgb": [
         97,
         126,
@@ -29042,7 +29042,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 1.62,
+      "baseElevationMeters": -0.35,
       "roofRgb": [
         128,
         85,
@@ -29081,7 +29081,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 0.24,
+      "baseElevationMeters": 0.05,
       "roofRgb": [
         66,
         80,
@@ -29120,7 +29120,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.1,
+      "baseElevationMeters": -0.49,
       "roofRgb": [
         117,
         86,
@@ -29159,7 +29159,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -1.01,
       "roofRgb": [
         155,
         170,
@@ -29198,7 +29198,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 0.42,
+      "baseElevationMeters": -0.31,
       "roofRgb": [
         27,
         54,
@@ -29237,7 +29237,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 1.06,
+      "baseElevationMeters": -0.28,
       "roofRgb": [
         129,
         156,
@@ -29276,7 +29276,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.35,
+      "baseElevationMeters": -0.29,
       "roofRgb": [
         169,
         162,
@@ -29315,7 +29315,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.06,
+      "baseElevationMeters": -0.26,
       "roofRgb": [
         216,
         206,
@@ -29354,7 +29354,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 0.11,
+      "baseElevationMeters": -0.3,
       "roofRgb": [
         64,
         67,
@@ -29393,7 +29393,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 0.36,
+      "baseElevationMeters": -0.45,
       "roofRgb": [
         143,
         112,
@@ -29432,7 +29432,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 1.27,
+      "baseElevationMeters": -0.15,
       "roofRgb": [
         87,
         72,
@@ -29471,7 +29471,7 @@
       ],
       "holes": [],
       "heightMeters": 7.5,
-      "baseElevationMeters": 0.43,
+      "baseElevationMeters": 0.33,
       "roofRgb": [
         38,
         84,
@@ -29510,7 +29510,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.79,
+      "baseElevationMeters": -0.59,
       "roofRgb": [
         153,
         84,
@@ -29549,7 +29549,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": -0.28,
       "roofRgb": [
         117,
         133,
@@ -29588,7 +29588,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.73,
+      "baseElevationMeters": -0.37,
       "roofRgb": [
         157,
         140,
@@ -29627,7 +29627,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -0.93,
+      "baseElevationMeters": -0.82,
       "roofRgb": [
         54,
         87,
@@ -29674,7 +29674,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.66,
+      "baseElevationMeters": -0.3,
       "roofRgb": [
         180,
         73,
@@ -29713,7 +29713,7 @@
       ],
       "holes": [],
       "heightMeters": 8.0,
-      "baseElevationMeters": 1.57,
+      "baseElevationMeters": 0.02,
       "roofRgb": [
         176,
         83,
@@ -29752,7 +29752,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.99,
+      "baseElevationMeters": -0.23,
       "roofRgb": [
         130,
         105,
@@ -29791,7 +29791,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.16,
+      "baseElevationMeters": -0.3,
       "roofRgb": [
         60,
         86,
@@ -29830,7 +29830,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 0.75,
+      "baseElevationMeters": -0.24,
       "roofRgb": [
         104,
         76,
@@ -29869,7 +29869,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 1.53,
+      "baseElevationMeters": 0.27,
       "roofRgb": [
         42,
         74,
@@ -29908,7 +29908,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 0.56,
+      "baseElevationMeters": -0.22,
       "roofRgb": [
         202,
         178,
@@ -29947,7 +29947,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.3,
+      "baseElevationMeters": -0.81,
       "roofRgb": [
         216,
         218,
@@ -29986,7 +29986,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.35,
+      "baseElevationMeters": -0.4,
       "roofRgb": [
         52,
         78,
@@ -30025,7 +30025,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -0.22,
+      "baseElevationMeters": -0.52,
       "roofRgb": [
         162,
         69,
@@ -30064,7 +30064,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": -0.21,
       "roofRgb": [
         138,
         152,
@@ -30103,7 +30103,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 0.0,
+      "baseElevationMeters": -0.26,
       "roofRgb": [
         134,
         128,
@@ -30142,7 +30142,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -0.44,
+      "baseElevationMeters": -0.31,
       "roofRgb": [
         89,
         107,
@@ -30181,7 +30181,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -1.05,
+      "baseElevationMeters": -0.35,
       "roofRgb": [
         158,
         150,
@@ -30220,7 +30220,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": -0.21,
       "roofRgb": [
         118,
         110,
@@ -30259,7 +30259,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.25,
+      "baseElevationMeters": -0.31,
       "roofRgb": [
         139,
         167,
@@ -30298,7 +30298,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 0.54,
+      "baseElevationMeters": -0.19,
       "roofRgb": [
         132,
         99,
@@ -30337,7 +30337,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 0.88,
+      "baseElevationMeters": -0.17,
       "roofRgb": [
         153,
         57,
@@ -30376,7 +30376,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": 0.02,
+      "baseElevationMeters": -0.59,
       "roofRgb": [
         159,
         95,
@@ -30415,7 +30415,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 0.87,
+      "baseElevationMeters": -0.17,
       "roofRgb": [
         93,
         83,
@@ -30454,7 +30454,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": 2.75,
+      "baseElevationMeters": 0.5,
       "roofRgb": [
         189,
         189,
@@ -30493,7 +30493,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": -0.18,
       "roofRgb": [
         73,
         60,
@@ -30540,7 +30540,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": -2.0,
+      "baseElevationMeters": -0.74,
       "roofRgb": [
         199,
         184,
@@ -30579,7 +30579,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -1.27,
+      "baseElevationMeters": -0.67,
       "roofRgb": [
         206,
         178,
@@ -30618,7 +30618,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": -1.67,
+      "baseElevationMeters": -0.41,
       "roofRgb": [
         120,
         123,
@@ -30657,7 +30657,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 0.58,
+      "baseElevationMeters": -0.15,
       "roofRgb": [
         140,
         119,
@@ -30696,7 +30696,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 2.29,
+      "baseElevationMeters": 0.28,
       "roofRgb": [
         162,
         80,
@@ -30735,7 +30735,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.01,
+      "baseElevationMeters": -0.18,
       "roofRgb": [
         78,
         76,
@@ -30774,7 +30774,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.9,
+      "baseElevationMeters": -0.25,
       "roofRgb": [
         107,
         82,
@@ -30813,7 +30813,7 @@
       ],
       "holes": [],
       "heightMeters": 7.5,
-      "baseElevationMeters": 2.97,
+      "baseElevationMeters": 0.35,
       "roofRgb": [
         41,
         82,
@@ -30852,7 +30852,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": -0.13,
       "roofRgb": [
         70,
         63,
@@ -30891,7 +30891,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 0.19,
+      "baseElevationMeters": -0.16,
       "roofRgb": [
         104,
         93,
@@ -30930,7 +30930,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": 0.95,
+      "baseElevationMeters": -0.12,
       "roofRgb": [
         107,
         94,
@@ -30969,7 +30969,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.37,
+      "baseElevationMeters": -0.17,
       "roofRgb": [
         127,
         127,
@@ -31008,7 +31008,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 1.71,
+      "baseElevationMeters": 0.2,
       "roofRgb": [
         55,
         64,
@@ -31047,7 +31047,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.29,
+      "baseElevationMeters": -0.45,
       "roofRgb": [
         88,
         106,
@@ -31094,7 +31094,7 @@
       ],
       "holes": [],
       "heightMeters": 8.0,
-      "baseElevationMeters": 0.86,
+      "baseElevationMeters": -0.26,
       "roofRgb": [
         134,
         103,
@@ -31133,7 +31133,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": -0.29,
+      "baseElevationMeters": -0.59,
       "roofRgb": [
         158,
         80,
@@ -31172,7 +31172,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 0.85,
+      "baseElevationMeters": -0.1,
       "roofRgb": [
         107,
         78,
@@ -31211,7 +31211,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 0.93,
+      "baseElevationMeters": -0.07,
       "roofRgb": [
         177,
         76,
@@ -31250,7 +31250,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": 2.54,
+      "baseElevationMeters": 0.64,
       "roofRgb": [
         170,
         96,
@@ -31289,7 +31289,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.98,
+      "baseElevationMeters": -0.08,
       "roofRgb": [
         69,
         55,
@@ -31328,7 +31328,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.68,
+      "baseElevationMeters": -0.08,
       "roofRgb": [
         100,
         84,
@@ -31367,7 +31367,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.01,
+      "baseElevationMeters": -0.09,
       "roofRgb": [
         115,
         118,
@@ -31406,7 +31406,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": -0.07,
       "roofRgb": [
         77,
         71,
@@ -31445,7 +31445,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": -0.1,
       "roofRgb": [
         191,
         190,
@@ -31484,7 +31484,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": 2.56,
+      "baseElevationMeters": 0.33,
       "roofRgb": [
         183,
         88,
@@ -31523,7 +31523,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.83,
+      "baseElevationMeters": -0.03,
       "roofRgb": [
         189,
         179,
@@ -31562,7 +31562,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.37,
+      "baseElevationMeters": -0.08,
       "roofRgb": [
         66,
         81,
@@ -31601,7 +31601,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 0.68,
+      "baseElevationMeters": -0.24,
       "roofRgb": [
         108,
         128,
@@ -31640,7 +31640,7 @@
       ],
       "holes": [],
       "heightMeters": 9.0,
-      "baseElevationMeters": -2.59,
+      "baseElevationMeters": -0.58,
       "roofRgb": [
         231,
         233,
@@ -31679,7 +31679,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.32,
+      "baseElevationMeters": -0.01,
       "roofRgb": [
         105,
         84,
@@ -31718,7 +31718,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.9,
+      "baseElevationMeters": -0.01,
       "roofRgb": [
         70,
         72,
@@ -31757,7 +31757,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": -0.98,
+      "baseElevationMeters": -0.16,
       "roofRgb": [
         78,
         50,
@@ -31796,7 +31796,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 0.68,
+      "baseElevationMeters": -0.34,
       "roofRgb": [
         225,
         219,
@@ -31835,7 +31835,7 @@
       ],
       "holes": [],
       "heightMeters": 7.5,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": 0.09,
       "roofRgb": [
         155,
         84,
@@ -31874,7 +31874,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": -0.05,
       "roofRgb": [
         96,
         88,
@@ -31913,7 +31913,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.76,
+      "baseElevationMeters": -0.04,
       "roofRgb": [
         68,
         70,
@@ -31952,7 +31952,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.17,
+      "baseElevationMeters": 0.02,
       "roofRgb": [
         107,
         105,
@@ -31991,7 +31991,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 2.66,
+      "baseElevationMeters": 0.49,
       "roofRgb": [
         124,
         96,
@@ -32030,7 +32030,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 0.97,
+      "baseElevationMeters": -0.06,
       "roofRgb": [
         64,
         93,
@@ -32069,7 +32069,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": -0.04,
       "roofRgb": [
         67,
         82,
@@ -32116,7 +32116,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.08,
+      "baseElevationMeters": 0.07,
       "roofRgb": [
         89,
         89,
@@ -32155,7 +32155,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 3.49,
+      "baseElevationMeters": 0.67,
       "roofRgb": [
         177,
         93,
@@ -32194,7 +32194,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": 2.41,
+      "baseElevationMeters": 0.54,
       "roofRgb": [
         82,
         81,
@@ -32233,7 +32233,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 1.77,
+      "baseElevationMeters": 1.06,
       "roofRgb": [
         165,
         105,
@@ -32276,7 +32276,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -0.3,
+      "baseElevationMeters": 0.1,
       "roofRgb": [
         38,
         65,
@@ -32315,7 +32315,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": 0.08,
       "roofRgb": [
         189,
         103,
@@ -32354,7 +32354,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 0.98,
+      "baseElevationMeters": 0.29,
       "roofRgb": [
         103,
         70,
@@ -32393,7 +32393,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": -0.07,
       "roofRgb": [
         218,
         210,
@@ -32432,7 +32432,7 @@
       ],
       "holes": [],
       "heightMeters": 5.0,
-      "baseElevationMeters": -0.05,
+      "baseElevationMeters": 0.15,
       "roofRgb": [
         75,
         72,
@@ -32471,7 +32471,7 @@
       ],
       "holes": [],
       "heightMeters": 8.0,
-      "baseElevationMeters": 1.86,
+      "baseElevationMeters": 0.56,
       "roofRgb": [
         165,
         88,
@@ -32522,7 +32522,7 @@
       ],
       "holes": [],
       "heightMeters": 9.5,
-      "baseElevationMeters": -1.04,
+      "baseElevationMeters": -0.28,
       "roofRgb": [
         229,
         218,
@@ -32561,7 +32561,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.68,
+      "baseElevationMeters": 0.24,
       "roofRgb": [
         139,
         121,
@@ -32600,7 +32600,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 2.87,
+      "baseElevationMeters": 1.0,
       "roofRgb": [
         130,
         178,
@@ -32639,7 +32639,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": -0.22,
+      "baseElevationMeters": 0.17,
       "roofRgb": [
         75,
         69,
@@ -32678,7 +32678,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 3.04,
+      "baseElevationMeters": 0.82,
       "roofRgb": [
         205,
         119,
@@ -32756,7 +32756,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.42,
+      "baseElevationMeters": 0.08,
       "roofRgb": [
         72,
         113,
@@ -32795,7 +32795,7 @@
       ],
       "holes": [],
       "heightMeters": 8.0,
-      "baseElevationMeters": 1.39,
+      "baseElevationMeters": 1.03,
       "roofRgb": [
         84,
         90,
@@ -32834,7 +32834,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": -2.61,
+      "baseElevationMeters": -0.51,
       "roofRgb": [
         128,
         136,
@@ -32873,7 +32873,7 @@
       ],
       "holes": [],
       "heightMeters": 9.0,
-      "baseElevationMeters": -2.38,
+      "baseElevationMeters": -0.42,
       "roofRgb": [
         227,
         228,
@@ -32912,7 +32912,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 2.0,
+      "baseElevationMeters": 0.22,
       "roofRgb": [
         45,
         80,
@@ -32951,7 +32951,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": -0.47,
+      "baseElevationMeters": -0.29,
       "roofRgb": [
         153,
         145,
@@ -32990,7 +32990,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.24,
+      "baseElevationMeters": 0.29,
       "roofRgb": [
         176,
         206,
@@ -33029,7 +33029,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.03,
+      "baseElevationMeters": 0.27,
       "roofRgb": [
         79,
         66,
@@ -33068,7 +33068,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": 1.0,
+      "baseElevationMeters": 0.21,
       "roofRgb": [
         140,
         101,
@@ -33107,7 +33107,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 1.07,
+      "baseElevationMeters": 0.23,
       "roofRgb": [
         138,
         118,
@@ -33146,7 +33146,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 0.62,
+      "baseElevationMeters": 0.31,
       "roofRgb": [
         212,
         153,
@@ -33193,7 +33193,7 @@
       ],
       "holes": [],
       "heightMeters": 4.140000000000001,
-      "baseElevationMeters": 0.96,
+      "baseElevationMeters": 0.29,
       "roofRgb": [
         191,
         166,
@@ -33240,7 +33240,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": 1.02,
+      "baseElevationMeters": 0.22,
       "roofRgb": [
         109,
         86,
@@ -33279,7 +33279,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 1.16,
+      "baseElevationMeters": 0.67,
       "roofRgb": [
         70,
         62,
@@ -33326,7 +33326,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.22,
+      "baseElevationMeters": 0.34,
       "roofRgb": [
         59,
         67,
@@ -33343,8 +33343,8 @@
     },
     {
       "id": "b_0834",
-      "archetype": "residential_house",
-      "roofStyle": "gabled",
+      "archetype": "commercial_large",
+      "roofStyle": "flat_satellite",
       "footprint": [
         [
           -453.85,
@@ -33372,8 +33372,8 @@
         ]
       ],
       "holes": [],
-      "heightMeters": 7.5,
-      "baseElevationMeters": -0.17,
+      "heightMeters": 9.0,
+      "baseElevationMeters": 0.1,
       "roofRgb": [
         116,
         132,
@@ -33385,7 +33385,7 @@
         202
       ],
       "wallRgbIndex": 4,
-      "roofPitchDeg": 28.0,
+      "roofPitchDeg": 0.0,
       "source": "overture"
     },
     {
@@ -33412,7 +33412,7 @@
       ],
       "holes": [],
       "heightMeters": 7.5,
-      "baseElevationMeters": 2.74,
+      "baseElevationMeters": 1.07,
       "roofRgb": [
         154,
         109,
@@ -33451,7 +33451,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 2.46,
+      "baseElevationMeters": 0.93,
       "roofRgb": [
         166,
         109,
@@ -33490,7 +33490,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 1.53,
+      "baseElevationMeters": 1.22,
       "roofRgb": [
         198,
         133,
@@ -33529,7 +33529,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 2.49,
+      "baseElevationMeters": 0.37,
       "roofRgb": [
         58,
         80,
@@ -33568,7 +33568,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 0.78,
+      "baseElevationMeters": 0.49,
       "roofRgb": [
         215,
         175,
@@ -33607,7 +33607,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": 0.28,
+      "baseElevationMeters": 0.76,
       "roofRgb": [
         155,
         148,
@@ -33654,7 +33654,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": 0.36,
+      "baseElevationMeters": 0.41,
       "roofRgb": [
         125,
         122,
@@ -33693,7 +33693,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.04,
+      "baseElevationMeters": 0.49,
       "roofRgb": [
         104,
         88,
@@ -33732,7 +33732,7 @@
       ],
       "holes": [],
       "heightMeters": 6.5,
-      "baseElevationMeters": 2.89,
+      "baseElevationMeters": 1.21,
       "roofRgb": [
         228,
         222,
@@ -33771,7 +33771,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 0.61,
+      "baseElevationMeters": 0.47,
       "roofRgb": [
         194,
         201,
@@ -33810,7 +33810,7 @@
       ],
       "holes": [],
       "heightMeters": 5.5200000000000005,
-      "baseElevationMeters": 2.09,
+      "baseElevationMeters": 1.33,
       "roofRgb": [
         105,
         78,
@@ -33849,7 +33849,7 @@
       ],
       "holes": [],
       "heightMeters": 7.0,
-      "baseElevationMeters": 0.05,
+      "baseElevationMeters": 1.37,
       "roofRgb": [
         30,
         79,
@@ -33888,7 +33888,7 @@
       ],
       "holes": [],
       "heightMeters": 6.0,
-      "baseElevationMeters": 0.7,
+      "baseElevationMeters": 0.55,
       "roofRgb": [
         99,
         91,
@@ -33927,7 +33927,7 @@
       ],
       "holes": [],
       "heightMeters": 4.5,
-      "baseElevationMeters": 1.28,
+      "baseElevationMeters": 0.66,
       "roofRgb": [
         33,
         56,

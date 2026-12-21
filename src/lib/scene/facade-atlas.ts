@@ -187,8 +187,19 @@ function drawCommercialLargeBand(ctx: CanvasRenderingContext2D, top: number, ran
     fillRect(ctx, x + 10, top + 34, 44, 6, palette.concreteLight, 0.22);
   }
   fillRect(ctx, 0, top, 1024, 12, palette.concreteLight);
-  fillRect(ctx, 0, top + bandHeight - 26, 1024, 26, palette.concreteTrim);
-  fillRect(ctx, 0, top + bandHeight - 30, 1024, 4, palette.concreteJoint);
+  // Street-level glass arcade and mall entrance bays on the lower floor.
+  const arcadeTop = top + 164;
+  const arcadeHeight = bandHeight - 164 - 34;
+  fillRect(ctx, 0, arcadeTop, 1024, arcadeHeight, palette.storefrontGlass);
+  for (let x = 0; x < 1024; x += 128) {
+    fillRect(ctx, x, arcadeTop, 10, arcadeHeight, palette.concreteLight);
+    fillRect(ctx, x + 18, arcadeTop + 7, 96, arcadeHeight - 14, palette.storefrontReflection, 0.38);
+    fillRect(ctx, x + 66, arcadeTop, 4, arcadeHeight, palette.concreteJoint);
+  }
+  fillRect(ctx, 0, arcadeTop - 12, 1024, 12, palette.concreteLight);
+  fillRect(ctx, 0, arcadeTop - 15, 1024, 4, palette.concreteJoint);
+  fillRect(ctx, 0, top + bandHeight - 22, 1024, 22, palette.concreteTrim);
+  fillRect(ctx, 0, top + bandHeight - 26, 1024, 4, palette.concreteJoint);
 }
 
 function drawMidriseCondoBand(ctx: CanvasRenderingContext2D, top: number, random: () => number): void {
@@ -199,11 +210,11 @@ function drawMidriseCondoBand(ctx: CanvasRenderingContext2D, top: number, random
   for (let bay = 0; bay < 1024; bay += 256) {
     drawWindow(ctx, bay + 34, top + 30, 82, 92, palette.windowFrame, palette.condoGlass, palette.condoGlassLight);
     drawWindow(ctx, bay + 140, top + 30, 82, 92, palette.windowFrame, palette.condoGlass, palette.condoGlassLight);
-    // Recessed balcony shadow band.
-    fillRect(ctx, bay, top + 132, 256, 44, palette.balconyShadow);
+    // Recessed balcony shadow band (kept light and airy, never crushed dark).
+    fillRect(ctx, bay, top + 132, 256, 44, palette.balconyShadow, 0.72);
     fillRect(ctx, bay, top + 176, 256, 10, palette.balconySlab);
     // Railing bars.
-    fillRect(ctx, bay, top + 186, 256, 26, palette.balconyShadow, 0.75);
+    fillRect(ctx, bay, top + 186, 256, 26, palette.balconyShadow, 0.5);
     for (let bar = bay + 8; bar < bay + 256; bar += 24) {
       fillRect(ctx, bar, top + 184, 5, 28, palette.railingLight);
     }

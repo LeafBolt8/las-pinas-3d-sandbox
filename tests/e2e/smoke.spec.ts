@@ -3,8 +3,9 @@ import { mkdirSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 
 const FIXTURE_SCREENSHOT_PATH = "test-results/pass3-fixture-buildings.png";
-const PILOT_OBLIQUE_SCREENSHOT_PATH = "test-results/pass3-pilot-oblique.png";
-const PILOT_TOPDOWN_SCREENSHOT_PATH = "test-results/pass3-pilot-topdown.png";
+const PILOT_OBLIQUE_SCREENSHOT_PATH = "test-results/pass3-1-southmall-oblique.png";
+const PILOT_STREET_SCREENSHOT_PATH = "test-results/pass3-1-southmall-street.png";
+const PILOT_TOPDOWN_SCREENSHOT_PATH = "test-results/pass3-1-pilot-topdown.png";
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const MIN_CANVAS_WIDTH = 800;
 const MIN_CANVAS_HEIGHT = 500;
@@ -26,12 +27,14 @@ const PILOT_CHUNK_IDS = [
   "c_1_2",
   "c_2_2",
 ] as const;
-const PILOT_BUILDINGS_TOTAL = 5342;
+const PILOT_BUILDINGS_TOTAL = 5340;
 const PILOT_MIN_DRAW_CALLS = 10;
 const PILOT_MAX_DRAW_CALLS = 36;
 const PILOT_MIN_TRIANGLES = 100_000;
 const OBLIQUE_CAMERA_POS: [number, number, number] = [340, 300, 520];
 const OBLIQUE_CAMERA_TARGET: [number, number, number] = [-20, 5, -80];
+const STREET_CAMERA_POS: [number, number, number] = [360, 46, 430];
+const STREET_CAMERA_TARGET: [number, number, number] = [250, 16, 20];
 const TOPDOWN_CAMERA_POS: [number, number, number] = [0, 950, 1];
 const TOPDOWN_CAMERA_TARGET: [number, number, number] = [0, 0, 0];
 const CAMERA_SETTLE_MS = 300;
@@ -270,9 +273,9 @@ test("real Las Piñas pilot world renders all buildings, nine chunks and aligned
   expect([...debug.activeChunks].sort()).toEqual([...PILOT_CHUNK_IDS].sort());
   expect(debug.buildingsTotal).toBe(PILOT_BUILDINGS_TOTAL);
   expect(debug.buildingsByArchetype).toEqual({
-    residential_house: 4791,
+    residential_house: 4674,
     commercial_strip: 527,
-    commercial_large: 14,
+    commercial_large: 129,
     midrise_condo: 10,
   });
   expect(debug.drawCalls).toBeGreaterThanOrEqual(PILOT_MIN_DRAW_CALLS);
@@ -284,7 +287,7 @@ test("real Las Piñas pilot world renders all buildings, nine chunks and aligned
   await expect(hud).toContainText("Las Piñas Pilot Slice");
   await expect.poll(async () => hud.innerText()).toContain("READY");
   await expect(page.locator('[data-field="active-chunks"]')).toHaveText("9 / 9 chunks");
-  await expect(page.locator('[data-field="buildings"]')).toHaveText("5,342");
+  await expect(page.locator('[data-field="buildings"]')).toHaveText("5,340");
   await expect(page.locator('[data-field="draw-calls"]')).toHaveText(/^(1[0-9]|2[0-9]|3[0-6])$/);
   await expect(page.locator('[data-field="triangles"]')).toHaveText(/^\d{6,}$/);
 
@@ -315,6 +318,24 @@ test("real Las Piñas pilot world renders all buildings, nine chunks and aligned
   const obliqueUniqueColors = countUniqueColors(obliqueDecoded);
   console.log("PILOT_OBLIQUE_UNIQUE_COLORS", String(obliqueUniqueColors));
   expect(obliqueUniqueColors).toBeGreaterThan(MIN_PILOT_UNIQUE_COLORS);
+
+  await page.evaluate(
+    (view) => {
+      window.__SANDBOX_DEBUG__?.setCameraView(view.pos, view.target);
+    },
+    { pos: STREET_CAMERA_POS, target: STREET_CAMERA_TARGET },
+  );
+  await page.waitForTimeout(CAMERA_SETTLE_MS);
+  const streetScreenshot = await page.screenshot({
+    path: PILOT_STREET_SCREENSHOT_PATH,
+    fullPage: false,
+  });
+  const streetDecoded = decodePng(streetScreenshot);
+  expect(streetDecoded.width).toBeGreaterThanOrEqual(MIN_CANVAS_WIDTH);
+  expect(streetDecoded.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
+  const streetUniqueColors = countUniqueColors(streetDecoded);
+  console.log("PILOT_STREET_UNIQUE_COLORS", String(streetUniqueColors));
+  expect(streetUniqueColors).toBeGreaterThan(MIN_PILOT_UNIQUE_COLORS);
 
   await page.evaluate(
     (view) => {

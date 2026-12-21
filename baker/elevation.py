@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import math
 from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
 from PIL import Image
@@ -19,6 +20,11 @@ from .constants import (
     TERRARIUM_OFFSET,
     TERRARIUM_TILE_URL_TEMPLATE,
     TERRARIUM_ZOOM,
+    TERRAIN_OUTLIER_HIGH_PCT,
+    TERRAIN_OUTLIER_LOW_PCT,
+    TERRAIN_OUTLIER_MARGIN_METERS,
+    TERRAIN_PAD_BLEND_METERS,
+    TERRAIN_SMOOTH_SIGMA_METERS,
     TILE_FETCH_MARGIN,
     WEB_MERCATOR_TILE_PX,
 )
@@ -198,3 +204,123 @@ def build_elevation_chunks(
             "heightsMeters": heights,
         }
     return float(base_elevation), payloads
+
+
+EARTH_CIRCUMFERENCE_METERS = 40_075_016.686
+
+
+def meters_per_pixel(zoom: int, lat: float) -> float:
+    """Returns Web Mercator ground resolution in meters per pixel at a latitude."""
+    return (
+        EARTH_CIRCUMFERENCE_METERS
+        * math.cos(math.radians(lat))
+        / (WEB_MERCATOR_TILE_PX * (2**zoom))
+    )
+
+
+def _gaussian_blur_2d(values: np.ndarray, sigma_px: float) -> np.ndarray:
+    """Separable Gaussian blur in pure numpy (edge padding, normalized kernel)."""
+    if sigma_px <= 0.0:
+        return values
+    radius = max(1, int(math.ceil(3.0 * sigma_px)))
+    offsets = np.arange(-radius, radius + 1, dtype=np.float64)
+    kernel = np.exp(-0.5 * (offsets / sigma_px) ** 2)
+    kernel /= kernel.sum()
+    rows, cols = values.shape
+    padded_x = np.pad(values, ((0, 0), (radius, radius)), mode="edge")
+    blurred_x = np.zeros_like(values)
+    for index, weight in enumerate(kernel):
+        blurred_x += weight * padded_x[:, index : index + cols]
+    padded_y = np.pad(blurred_x, ((radius, radius), (0, 0)), mode="edge")
+    blurred = np.zeros_like(blurred_x)
+    for index, weight in enumerate(kernel):
+        blurred += weight * padded_y[index : index + rows, :]
+    return blurred
+
+
+def smooth_urban_dem(
+    field: ElevationField,
+    origin_lat: float,
+    sigma_meters: float = TERRAIN_SMOOTH_SIGMA_METERS,
+) -> ElevationField:
+    """Clips DSM crater/roof outliers and blurs the continuous region DEM."""
+    heights = np.asarray(field.heights, dtype=np.float64).copy()
+    finite = heights[np.isfinite(heights)]
+    if finite.size > 0:
+        low = float(np.percentile(finite, TERRAIN_OUTLIER_LOW_PCT)) - TERRAIN_OUTLIER_MARGIN_METERS
+        high = float(np.percentile(finite, TERRAIN_OUTLIER_HIGH_PCT)) + TERRAIN_OUTLIER_MARGIN_METERS
+        heights = np.clip(heights, low, high)
+        sigma_px = sigma_meters / max(meters_per_pixel(field.zoom, origin_lat), 1e-6)
+        heights = _gaussian_blur_2d(heights, sigma_px)
+    return ElevationField(
+        heights=heights,
+        zoom=field.zoom,
+        origin_px_x=field.origin_px_x,
+        origin_px_y=field.origin_px_y,
+    )
+
+
+def level_large_building_pads(
+    field: ElevationField,
+    pad_polygons: list[Any],
+    origin_lat: float,
+    origin_lon: float,
+    blend_meters: float = TERRAIN_PAD_BLEND_METERS,
+) -> ElevationField:
+    """Levels the continuous DEM beneath large building pads with a cosine feather apron."""
+    if not pad_polygons:
+        return field
+    import shapely
+    from shapely.geometry import Polygon
+
+    from .geo import lat_lon_to_pixel, local_to_lat_lon
+
+    heights = np.asarray(field.heights, dtype=np.float64).copy()
+    rows, cols = heights.shape
+    mpp = max(meters_per_pixel(field.zoom, origin_lat), 1e-6)
+    blend_px = blend_meters / mpp
+    for pad in pad_polygons:
+        if pad is None or pad.is_empty or pad.area <= 0.0:
+            continue
+        ring_pixels: list[tuple[float, float]] = []
+        for x, z in pad.exterior.coords:
+            coord = local_to_lat_lon(x, z, origin_lat, origin_lon)
+            px, py = lat_lon_to_pixel(coord.lat, coord.lon, field.zoom)
+            ring_pixels.append(
+                (px - field.origin_px_x - 0.5, py - field.origin_px_y - 0.5)
+            )
+        if len(ring_pixels) < 3:
+            continue
+        try:
+            pad_px = Polygon(ring_pixels)
+        except Exception:  # noqa: BLE001 - untrusted geometry
+            continue
+        if pad_px.is_empty or pad_px.area <= 0.0:
+            continue
+        min_x, min_y, max_x, max_y = pad_px.bounds
+        col0 = max(0, int(math.floor(min_x - blend_px)))
+        col1 = min(cols - 1, int(math.ceil(max_x + blend_px)))
+        row0 = max(0, int(math.floor(min_y - blend_px)))
+        row1 = min(rows - 1, int(math.ceil(max_y + blend_px)))
+        if col1 < col0 or row1 < row0:
+            continue
+        grid_cols, grid_rows = np.meshgrid(
+            np.arange(col0, col1 + 1, dtype=np.float64),
+            np.arange(row0, row1 + 1, dtype=np.float64),
+        )
+        points = shapely.points(grid_cols.ravel(), grid_rows.ravel())
+        inside = shapely.contains(pad_px, points).reshape(grid_cols.shape)
+        block = heights[row0 : row1 + 1, col0 : col1 + 1]
+        target = float(np.median(block[inside])) if inside.any() else float(np.median(block))
+        distance_m = shapely.distance(points, pad_px).reshape(grid_cols.shape) * mpp
+        weight = np.zeros_like(distance_m)
+        weight[distance_m <= 0.0] = 1.0
+        feather = (distance_m > 0.0) & (distance_m < blend_meters)
+        weight[feather] = 0.5 * (1.0 + np.cos(np.pi * distance_m[feather] / blend_meters))
+        heights[row0 : row1 + 1, col0 : col1 + 1] = block * (1.0 - weight) + target * weight
+    return ElevationField(
+        heights=heights,
+        zoom=field.zoom,
+        origin_px_x=field.origin_px_x,
+        origin_px_y=field.origin_px_y,
+    )

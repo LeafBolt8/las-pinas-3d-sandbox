@@ -6,7 +6,7 @@
 | Repo | `C:\Projects\las-pinas-3d-sandbox` |
 | Platform | Windows 11, Git Bash, Node.js v24.22.0, npm 11.19.1, Git 2.56.0.windows.2, Python 3.14.8 |
 | Package managers | `npm` locked for the frontend viewer; `.venv` + `pip` for the Python baker |
-| Document status | Pass 3 complete |
+| Document status | Pass 3.1 complete |
 
 This document is the cold-start brain for Xavi, the architect. Read it fully before any pass. It defines the roadmap, the immutable invariants, the theme tokens, the schemas and the coordinate contract.
 
@@ -26,7 +26,7 @@ This document is the cold-start brain for Xavi, the architect. Read it fully bef
 1. Read all 4 memory files: `ARCHITECTHANDOFF.md`, `HANDOFF.md`, `STATUS.md`, `PRD.md`. Read `AGENTS.md` too if it exists.
 2. Line 1 of every pass prompt must be the exact `Load skills:` list for that pass. Read each named skill under `.agents/skills/<name>/SKILL.md` before doing any work.
 3. Confirm `pwd` is `/c/Projects/las-pinas-3d-sandbox`.
-4. Confirm the port for the current pass is free (`http=000`) before starting. Port `0` and `3001`..`3007` map to passes `0`, `1`, `2`, `2.1`, `3`..`6`.
+4. Confirm the port for the current pass is free (`http=000`) before starting. Port `0` and `3001`..`3008` map to passes `0`, `1`, `2`, `2.1`, `3`, `3.1`, `4`, `5`, `6`.
 5. Run the pass pre-check and the scope boundary check before writing any file.
 
 **Sequential gate unlock rule**
@@ -57,9 +57,10 @@ This document is the cold-start brain for Xavi, the architect. Read it fully bef
 | **Pass 2** | `127.0.0.1:3002` | Local Python Geospatial Baker | `baker/` inside `.venv` with `Pillow`, `numpy`, `shapely`, `requests`, optional `duckdb` (direct Overture GeoParquet reads with automatic OSM Overpass fallback); injectable offline HTTP adapter + full offline `pytest` suite; live bake of the **1.5 km × 1.5 km Las Piñas Pilot Slice** (`3 × 3` chunks `c_0_0`..`c_2_2`) into `/public/world/pilot/` using Esri World Imagery XYZ, AWS Terrarium DEM, merged Overture+OSM exact concave footprints, satellite roof RGB sampling, Meta/WRI canopy + Excess-Green tree mask, and Overpass water polygons. | Offline `pytest` green; pilot bake green; manifest and all 9 chunk folders present; port `3002` torn down (`http=000`). |
 | **Pass 2.1** | `127.0.0.1:3003` | Decimal patch: direct Overture Maps GeoParquet S3/Azure fetch via DuckDB + pilot re-bake | Anonymous S3 (`s3://overturemaps-us-west-2`) building GeoParquet reads through DuckDB `httpfs`/`spatial` with Azure HTTPS fallback, STAC release resolution, `bbox` pushdown, `.bake-cache/` per-bbox cache; WKB concave/hole parsing; OSM-primary IoU merge; re-baked pilot world with Overture infill. | Red-before-green offline test; offline `pytest` green; pilot re-bake with `overture(<release>)+osm-overpass`, `maxSeamDiffM = 0.0`, compact size; all viewer checks green; port `3003` torn down (`http=000`). |
 | **Pass 3** | `127.0.0.1:3004` | MSFS-Style Procedural Building Engine & Las Piñas Facade Atlas | Chunk-merged `BufferGeometry` (`<= 3` draw calls per chunk: `walls`, `pitchedRoofs`, `flatSatelliteRoofs`); exact concave/L-shaped polygon extrusion with holes; 4 Las Piñas archetypes (`residential_house`, `commercial_strip`, `commercial_large`, `midrise_condo`); pitched gabled/hipped roofs with sampled RGB + flat satellite-UV roofs; procedural stucco/concrete/storefront facade atlas; base wall-to-ground AO darkening; sloped-lot foundation skirts. | All 4 archetypes render from the pilot bake; building draw calls within budget; `tsc`/`vitest`/`eslint`/`build` green; port `3004` torn down (`http=000`). |
-| **Pass 4** | `127.0.0.1:3005` | Tropical Vegetation Instancing, Animated Water & Philippine Atmosphere | 3 procedural low-poly tropical tree meshes rendered via `THREE.InstancedMesh` (`tropical_broadleaf`, `palm`, `mangrove_cluster`); animated reflective river/creek water shader; procedural sky dome; directional Philippine sun with tuned shadows; Time-of-Day slider (`05:30`–`19:30`) with Morning / Midday / Golden Hour / Twilight presets; `FogExp2` humid horizon haze; `ACESFilmicToneMapping`. | Trees instanced (not per-tree meshes); water animates; time presets change lighting; total draw calls `<= 65`; `tsc`/`vitest`/`eslint`/`build` green; port `3005` torn down (`http=000`). |
-| **Pass 5** | `127.0.0.1:3006` | Dual Camera Controls, Complete Explorer HUD & Visual Alignment Gate | Ground-clamped `MapControls` + `F` hotkey smooth WASD + Mouse `FreeFlyController` (`Shift` boost, `Q/E` altitude); Las Piñas landmark preset viewpoints (SM Southmall, Alabang-Zapote Commercial Strip, BF Resort Subdivision, Talon Creek); layer toggles; collapsible Technical Telemetry drawer (FPS, draw calls, triangles, active chunks, building/tree counts, camera lat/lon and altitude); double-clickable `start-las-pinas-sandbox.bat` binding `127.0.0.1`; Playwright automated top-down + 45° oblique visual alignment screenshots proving zero console errors and exact satellite alignment. | Visual alignment screenshots reviewed by Xavi; zero console errors; telemetry live; `.bat` launcher works; `tsc`/`vitest`/`eslint`/`build`/`playwright` green; port `3006` torn down (`http=000`). |
-| **Pass 6** | `127.0.0.1:3007` (future expansion, unlocked after Pass 5 sign-off) | Full Las Piñas City Streaming | Full Las Piñas City (~33 km², Pulang Lupa / CAVITEX / Wetland Park to Almanza) grid-based dynamic chunk streamer with LRU GPU disposal; elevated CAVITEX/river bridges; avenue streetlamps; rooftop HVAC/water-tank instancing; twilight/night glowing windows. | Streamer keeps draw calls and GPU memory bounded on a representative camera path; LRU disposal verified; all checks green; port `3007` torn down (`http=000`). |
+| **Pass 3.1** | `127.0.0.1:3005` | Decimal Patch: Urban Bare-Earth Terrain Smoothing, Seamless World-UV Mall Roofs & Large-Building Polish | `smooth_urban_dem` + merged flat pad leveling on the continuous region DEM; OSM outline/part relation dedupe; large non-residential reclassification; mall height `16–22 m`; crisp light condo palette; world-composite satellite atlas for flat roofs; rooftop HVAC boxes at zero extra draw calls; HUD contrast. | Red-before-green tests; `pytest` green; pilot re-bake `maxSeamDiffM = 0.0` and SM Southmall pad relief `<= 0.5 m`; `tsc`/`vitest`/`eslint`/`build` green; port `3005` torn down (`http=000`). |
+| **Pass 4** | `127.0.0.1:3006` | Tropical Vegetation Instancing, Animated Water & Philippine Atmosphere | 3 procedural low-poly tropical tree meshes rendered via `THREE.InstancedMesh` (`tropical_broadleaf`, `palm`, `mangrove_cluster`); animated reflective river/creek water shader; procedural sky dome; directional Philippine sun with tuned shadows; Time-of-Day slider (`05:30`–`19:30`) with Morning / Midday / Golden Hour / Twilight presets; `FogExp2` humid horizon haze; `ACESFilmicToneMapping`. | Trees instanced (not per-tree meshes); water animates; time presets change lighting; total draw calls `<= 65`; `tsc`/`vitest`/`eslint`/`build` green; port `3006` torn down (`http=000`). |
+| **Pass 5** | `127.0.0.1:3007` | Dual Camera Controls, Complete Explorer HUD & Visual Alignment Gate | Ground-clamped `MapControls` + `F` hotkey smooth WASD + Mouse `FreeFlyController` (`Shift` boost, `Q/E` altitude); Las Piñas landmark preset viewpoints (SM Southmall, Alabang-Zapote Commercial Strip, BF Resort Subdivision, Talon Creek); layer toggles; collapsible Technical Telemetry drawer (FPS, draw calls, triangles, active chunks, building/tree counts, camera lat/lon and altitude); double-clickable `start-las-pinas-sandbox.bat` binding `127.0.0.1`; Playwright automated top-down + 45° oblique visual alignment screenshots proving zero console errors and exact satellite alignment. | Visual alignment screenshots reviewed by Xavi; zero console errors; telemetry live; `.bat` launcher works; `tsc`/`vitest`/`eslint`/`build`/`playwright` green; port `3007` torn down (`http=000`). |
+| **Pass 6** | `127.0.0.1:3008` (future expansion, unlocked after Pass 5 sign-off) | Full Las Piñas City Streaming | Full Las Piñas City (~33 km², Pulang Lupa / CAVITEX / Wetland Park to Almanza) grid-based dynamic chunk streamer with LRU GPU disposal; elevated CAVITEX/river bridges; avenue streetlamps; rooftop HVAC/water-tank instancing; twilight/night glowing windows. | Streamer keeps draw calls and GPU memory bounded on a representative camera path; LRU disposal verified; all checks green; port `3008` torn down (`http=000`). |
 
 ### A.3 Verified .agents/skills/ Inventory (14 Folders)
 
@@ -467,13 +468,25 @@ These tuples live in `baker/constants.py` and `src/lib/constants/theme.ts` as ty
 
 ---
 
-## Section E — Pass 3 Checkpoint Snapshot & Pass 4 Entry Conditions
+## Section E — Pass 3.1 Checkpoint Snapshot & Pass 4 Entry Conditions
 
 **Pass 2 status: COMPLETE.** The local Python geospatial baker, the fully offline `pytest` suite, the live baked `3 × 3` Las Piñas pilot slice and the multi-chunk terrain viewer are on disk and verified.
 
 **Pass 2.1 status: COMPLETE.** The decimal patch added direct Overture Maps building GeoParquet reads through DuckDB and re-baked the Las Piñas pilot slice with Overture + OSM merged buildings. Pass 2 remains complete; its facts below are kept as history.
 
 **Pass 3 status: COMPLETE.** The MSFS-style procedural building engine, the Las Piñas facade atlas and the chunk-batched geometry render all `5342` pilot buildings across all 4 archetypes within `36` draw calls.
+
+**Pass 3.1 status: COMPLETE.** The decimal patch smooths the urban bare-earth DEM, levels large merged building pads, dedupes OSM outline/part relations, reclassifies large non-residential footprints and hero malls, and adds seamless world-UV flat satellite roofs, rooftop details and HUD contrast. The pilot re-bake has `5340` buildings (`4674 / 527 / 129 / 10`), elevation `-3.16..14.79 m`, `maxSeamDiffM = 0.0` and SM Southmall at `18.0 m` with `0.28 m` pad relief.
+
+### Pass 3.1 verified facts
+
+- Port moved to `127.0.0.1:3005`; Passes 4–6 now map to `127.0.0.1:3006`, `3007`, `3008`.
+- Diagnostic audit found the OSM `SM Southmall Main Building` duplicated by `type=building` relation `14485444` (outline + part), SM Southmall at `9.3 m`, `167` `residential_house` footprints `>= 350 m2`, and a `28.74 m` apron elevation swing around the mall; the Overpass cache has zero `building:part` elements.
+- `baker/elevation.py`: `smooth_urban_dem` clips `[p5 - 1.5 m, p95 + 1.5 m]` outliers and applies a pure-numpy separable Gaussian blur (`sigma = 55 m`) on the continuous stitched DEM; `level_large_building_pads` levels merged large pads to their interior median with a `28 m` cosine feather. Both run before chunk slicing, so seams remain mathematically exact (`maxSeamDiffM = 0.0`).
+- `baker/buildings.py`: outline/part relations skip duplicate emission and merge taller relation/part heights onto the outline way; generic/untagged footprints `>= 400 m2` become `commercial_large` while tagged small houses stay residential; malls (`shop=mall`, `building=mall`, `southmall`/`mall` names, or `>= 10_000 m2`) get `16–22 m` height and `flat_satellite` roofs; condos use light `CONDO_WALL_PALETTE_RGB`; `select_pad_polygons` merges overlapping pads. `baker/bake.py` orders imagery -> smoothed DEM -> buildings -> merged pad leveling -> final shared elevation sampling -> buildings -> water -> vegetation -> writes.
+- Viewer: `buildChunkBuildingBatches(..., worldBounds?)` maps flat satellite UVs into world-composite bounds with no clamping; one `createWorldSatelliteAtlas` `2048 px` texture and one shared flat-roof material serve all chunks; deterministic rooftop HVAC boxes add detail to large flat roofs at zero extra draw calls; brightened `commercial_large` (precast + glass arcade) and `midrise_condo` (light balconies, airy glass) atlas bands; hemisphere fill `1.25` vs sun `2.5`; higher-contrast HUD tokens and darker card backdrop via `--hud-*` only.
+- Tests: `baker/tests` `45/45` (`5` new Pass 3.1 tests); `vitest` `38/38` (`1` new world-UV cross-chunk test); E2E `2/2` on `127.0.0.1:3005` with pilot `buildingsTotal = 5340`, `drawCalls = 36`, `triangles = 199215`; screenshots `test-results/pass3-1-southmall-oblique.png`, `test-results/pass3-1-southmall-street.png`, `test-results/pass3-1-pilot-topdown.png` reviewed; zero console/page errors; hex sweep clean; `public/**` lowercase; no temp files; lockfile hygiene OK; ports `3001`..`3005` all `http=000`.
+- Commit: `fix(pass-3.1): smooth urban terrain, seamless world-uv mall roofs, and polish large buildings`. Next pass: Pass 4 on `127.0.0.1:3006`, not started.
 
 ### Pass 3 verified facts
 
@@ -511,13 +524,13 @@ These tuples live in `baker/constants.py` and `src/lib/constants/theme.ts` as ty
 - Pass 2 gates: `pytest` 35/35 exit `0`; pilot audit `maxSeamDiffM = 0.0`; `tsc --noEmit` exit `0`; `eslint --max-warnings=0` exit `0`; `vitest run` 26/26 exit `0`; `npm run build` exit `0`; Playwright 2/2 exit `0` on `127.0.0.1:3002` (fixture: `drawCalls = 1`, `triangles = 2048`, `activeChunks = ["c_0_0"]`; pilot: `drawCalls = 9`, `triangles = 18432`, all 9 chunks active, `1002` unique screenshot colors, zero console errors, zero page errors); hex sweep clean; `public/**` lowercase clean; no temp artifacts; lockfile hygiene OK; ports `3001` and `3002` both `http=000`.
 - Screenshots reviewed: `test-results/pass2-fixture-terrain.png` and `test-results/pass2-pilot-terrain.png`. The pilot screenshot shows the real Las Piñas satellite drape (SM Southmall and Alabang-Zapote corridor recognizable) across all 9 chunks with no gaps, seams or flipped tiles.
 
-### Pass 4 entry checklist (`127.0.0.1:3005`)
+### Pass 4 entry checklist (`127.0.0.1:3006`)
 
-1. Xavi sign-off on Pass 3 in `STATUS.md`.
-2. Port `3005` verified free: `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3005` returns `http=000`.
+1. Xavi sign-off on Pass 3.1 in `STATUS.md`.
+2. Port `3006` verified free: `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3006` returns `http=000`.
 3. Read all 4 `.md` files and load the Pass 4 skills (`spec-driven-development`, `incremental-implementation`, `threejs-performance`, `threejs-materials`, `threejs-shaders`, `threejs-lighting`, `3dviz-pro-max`, `browser-testing-with-devtools`).
 4. Render the 3 tree kinds (`tropical_broadleaf`, `palm`, `mangrove_cluster`) via `THREE.InstancedMesh`, animated water from `water.json`, a procedural sky dome, sun and shadows, `FogExp2`, and the Time-of-Day slider with presets.
-5. Keep every Pass 1–3 test green, keep total pilot draw calls `<= 65`, tear down port `3005` (`http=000`), and commit Pass 4 on `main`.
+5. Keep every Pass 1–3.1 test green, keep total pilot draw calls `<= 65`, tear down port `3006` (`http=000`), and commit Pass 4 on `main`.
 
 ### Pass 1 snapshot (history)
 

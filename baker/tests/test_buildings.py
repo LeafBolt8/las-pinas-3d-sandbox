@@ -262,3 +262,124 @@ def test_lat_lon_to_local_used_by_parser_matches_projection() -> None:
     local = lat_lon_to_local(coord.lat, coord.lon, PILOT_ORIGIN_LAT, PILOT_ORIGIN_LON)
     assert abs(local.x - 123.0) < 1e-6
     assert abs(local.z + 456.0) < 1e-6
+
+
+def test_large_untagged_footprint_never_classifies_as_residential_house() -> None:
+    from baker.constants import LARGE_NON_RESIDENTIAL_AREA_SQM
+
+    assert classify_archetype({"building": "yes"}, 450.0, False, None, None) == ARCHETYPE_COMMERCIAL_LARGE
+    assert classify_archetype({}, 5000.0, False, None, None) == ARCHETYPE_COMMERCIAL_LARGE
+    assert classify_archetype({"building": "school"}, 900.0, False, None, None) == ARCHETYPE_COMMERCIAL_LARGE
+    # Genuine tagged subdivision houses stay residential; generic/untagged large slabs do not.
+    assert classify_archetype({"building": "yes"}, 450.0, True, None, None) != ARCHETYPE_RESIDENTIAL_HOUSE
+    assert (
+        classify_archetype({"building": "yes"}, LARGE_NON_RESIDENTIAL_AREA_SQM - 1.0, False, None, None)
+        == ARCHETYPE_RESIDENTIAL_HOUSE
+    )
+    assert classify_archetype({"building": "house"}, 80.0, False, None, None) == ARCHETYPE_RESIDENTIAL_HOUSE
+
+
+def test_mall_gets_realistic_height_and_flat_satellite_roof() -> None:
+    from baker.buildings import choose_roof_style
+
+    mall = _feature(
+        "osm/900",
+        "osm",
+        [(0, 0), (300, 0), (300, 200), (0, 200)],
+        {"building": "commercial", "shop": "mall", "building:levels": "3"},
+    )
+    mall.explicit_height_m = 9.3  # building:levels=3 under-tagged like SM Southmall
+    assert classify_archetype(mall.tags, 60000.0, True, None, 3) == ARCHETYPE_COMMERCIAL_LARGE
+    height = estimate_height(ARCHETYPE_COMMERCIAL_LARGE, 60000.0, mall)
+    assert 16.0 <= height <= 22.0
+    assert choose_roof_style(ARCHETYPE_COMMERCIAL_LARGE, mall, True) == "flat_satellite"
+
+    large_untagged = _feature(
+        "osm/901", "osm", [(0, 0), (140, 0), (140, 145), (0, 145)], {"building": "commercial"}
+    )
+    assert classify_archetype(large_untagged.tags, 20300.0, False, None, None) == ARCHETYPE_COMMERCIAL_LARGE
+    assert estimate_height(ARCHETYPE_COMMERCIAL_LARGE, 20300.0, large_untagged) >= 16.0
+
+    southmall = _feature(
+        "osm/902",
+        "osm",
+        [(0, 0), (300, 0), (300, 200), (0, 200)],
+        {
+            "building": "commercial",
+            "name": "SM Southmall Main Building",
+            "building:levels": "3",
+        },
+    )
+    southmall.explicit_height_m = 9.3  # building:levels=3 real OSM tag
+    assert estimate_height(ARCHETYPE_COMMERCIAL_LARGE, 58624.0, southmall) >= 16.0
+
+    small_shop = _feature(
+        "osm/903", "osm", [(0, 0), (25, 0), (25, 40), (0, 40)], {"building": "retail"}
+    )
+    assert estimate_height(ARCHETYPE_COMMERCIAL_LARGE, 1000.0, small_shop) < 16.0
+
+
+def test_building_relation_dedupes_outline_and_keeps_taller_part_height() -> None:
+    outline_ring = [(60, 60), (100, 60), (100, 100), (60, 100)]
+    part_ring = [(66, 66), (94, 66), (94, 94), (66, 94)]
+    outline_way = _way(2, outline_ring, {"building": "commercial", "height": "10 m"})
+    relation = {
+        "type": "relation",
+        "id": 4,
+        "tags": {"type": "building", "building": "commercial"},
+        "members": [
+            {
+                "type": "way",
+                "ref": 2,
+                "role": "outline",
+                "geometry": _local_ring_to_geometry(outline_ring),
+            },
+            {
+                "type": "way",
+                "ref": 3,
+                "role": "part",
+                "tags": {"building:part": "commercial", "height": "24 m"},
+                "geometry": _local_ring_to_geometry(part_ring),
+            },
+        ],
+    }
+    features = parse_overpass_buildings(
+        {"elements": [outline_way, relation]}, PILOT_ORIGIN_LAT, PILOT_ORIGIN_LON
+    )
+    # The relation's outline/part members must not duplicate the way footprint.
+    assert len(features) == 1
+    assert math.isclose(features[0].polygon.area, 1600.0, rel_tol=1e-2)
+    # The taller explicit wing/relation height wins cleanly over the outline's 10 m.
+    assert features[0].explicit_height_m is not None
+    assert features[0].explicit_height_m >= 24.0
+
+
+def test_midrise_condo_uses_crisp_light_condo_palette() -> None:
+    from baker.buildings import build_chunk_buildings
+    from baker.constants import CONDO_WALL_PALETTE_RGB
+
+    cell = ChunkCell(gx=0, gz=0, chunk_id="c_0_0", min_x=-250.0, max_x=250.0, min_z=-250.0, max_z=250.0)
+    image = np.full((64, 64, 3), (150, 120, 100), dtype=np.uint8)
+    field = ElevationField(heights=np.full((32, 32), 30.0), zoom=15, origin_px_x=0.0, origin_px_y=0.0)
+    condo = _feature(
+        "osm/950",
+        "osm",
+        [(10, 10), (50, 10), (50, 40), (10, 40)],
+        {"building": "apartments", "building:levels": "12"},
+    )
+    result = build_chunk_buildings(
+        [condo],
+        [cell],
+        {"c_0_0": image},
+        field,
+        [],
+        base_elevation=30.0,
+        origin_lat=PILOT_ORIGIN_LAT,
+        origin_lon=PILOT_ORIGIN_LON,
+        chunk_size_meters=500.0,
+    )
+    building = result["c_0_0"][0]
+    assert building["archetype"] == ARCHETYPE_MIDRISE_CONDO
+    wall = building["wallRgb"]
+    assert wall in [list(color) for color in CONDO_WALL_PALETTE_RGB]
+    assert min(wall) >= 195
