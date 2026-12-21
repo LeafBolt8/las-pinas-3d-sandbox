@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Current pass | Pass 2.1 COMPLETE |
-| Next pass | Pass 3 NOT STARTED (`127.0.0.1:3004`) |
+| Current pass | Pass 3 COMPLETE |
+| Next pass | Pass 4 NOT STARTED (`127.0.0.1:3005`) |
 | Package manager | `npm` (viewer) + `.venv` pip (baker) |
 | Repository root | `C:\Projects\las-pinas-3d-sandbox` |
-| Last updated | 2026-12-20 |
+| Last updated | 2026-12-21 |
 
 ## Section 1 — Roadmap and Port Allocation
 
@@ -30,7 +30,7 @@
 | Pass 1 | COMPLETE | 2026-12-20 | `3001` | Vite + Three.js 0.186.1 scaffold, projection, fixture chunk, baseline terrain + HUD; all gates green; port torn down |
 | Pass 2 | COMPLETE | 2026-12-20 | `3002` | Python baker in `.venv`, offline pytest 35/35, live 9-chunk pilot bake, multi-chunk viewer; all gates green; port torn down |
 | Pass 2.1 | COMPLETE | 2026-12-20 | `3003` | Decimal patch: direct Overture GeoParquet S3 fetch via DuckDB; offline pytest 40/40; pilot re-bake `1687 -> 5342` buildings (`overture(2026-12-16.0)+osm-overpass`, `7.26 MB`, `maxSeamDiffM = 0.0`); port torn down |
-| Pass 3 | NOT STARTED | — | `3004` | Pending Xavi sign-off on Pass 2.1 |
+| Pass 3 | COMPLETE | 2026-12-21 | `3004` | MSFS procedural building engine, Las Piñas facade atlas, chunk batching; vitest 37/37; pilot `5342` buildings, `drawCalls = 36`, `triangles = 194028`; port torn down |
 | Pass 4 | NOT STARTED | — | `3005` | Pending Pass 3 sign-off |
 | Pass 5 | NOT STARTED | — | `3006` | Pending Pass 4 sign-off |
 | Pass 6 | NOT STARTED | — | `3007` | Pending Pass 5 sign-off |
@@ -139,3 +139,31 @@ Pass 2.1 is complete and ready for Xavi sign-off. Pass 3 is locked until sign-of
 - The Gate 2 audit snippet in the pass prompt read `el["heights"]`; the locked elevation schema key is `heightsMeters`, so the audit was run with `el["heightsMeters"]`.
 - The first Overture fetch returned `5467` rows from S3 in about 71 seconds; parsing dropped 4 rows that failed WKB polygon parsing, giving `overtureParsed = 5463`.
 - `parse_overture_rows` sorts features by `source_id` for deterministic output; the new test selects features by `source_id` prefix instead of list index.
+
+
+## Section 7 — Pass 3 Verification Evidence
+
+Recorded from verifier runs on 2026-12-21 in `/c/Projects/las-pinas-3d-sandbox`. The Pass 2.1 COMPLETE row above is unchanged and remains complete.
+
+| Gate | Check | Result |
+|---|---|---|
+| Gate 1 | `npx tsc --noEmit` | exit 0 |
+| Gate 1 | `npm run lint` (`eslint --max-warnings=0`) | exit 0 |
+| Gate 1 | `npm test` (`vitest run`) | 4 files, 37/37 tests passed, exit 0 (`buildings.test.ts` 8 new, `loader.test.ts` 3 new) |
+| Gate 1 | `./.venv/Scripts/python.exe -m pytest baker/tests -q` | 40 passed, exit 0 |
+| Gate 1 | `npm run build` (`tsc --noEmit && vite build`) | exit 0; `dist/index.html` + CSS + JS emitted (Vite 8.4.4) |
+| Gate 2 | `npm run test:e2e` (Playwright Chromium, `127.0.0.1:3004`) | 2/2 passed, exit 0; fixture: `buildingsTotal=2`, `drawCalls=4`, `triangles=2140`, `activeChunks=["c_0_0"]`; pilot: `buildingsTotal=5342`, `buildingsByArchetype={residential_house:4791,commercial_strip:527,commercial_large:14,midrise_condo:10}`, `drawCalls=36`, `triangles=194028`, all 9 chunks active; zero console/page errors |
+| Gate 2 | Visual QA screenshots | `test-results/pass3-pilot-oblique.png` (`3216` unique colors): colored gabled/hipped roofs, readable wall facades, SM Southmall satellite roof, midrise condos; `test-results/pass3-pilot-topdown.png` (`4659` unique colors): roofs sit on exact satellite footprints with no visible offset; `test-results/pass3-fixture-buildings.png`: gabled roof + flat satellite strip with parapet |
+| Gate 3 | Raw hex sweep in `src/` outside `theme.ts` | `HEX_SWEEP_CLEAN` |
+| Gate 3 | Lowercase `public/**` | `BAD_PUBLIC_CASE: []`, exit 0 |
+| Gate 3 | Temp artifacts `.tmp-*` / `*.tmp.*` | none found |
+| Gate 3 | Lockfile hygiene | `LOCKFILE_HYGIENE_OK` (`package-lock.json` only) |
+| Gate 4 | Ports `127.0.0.1:3001`, `3002`, `3003`, `3004` teardown | `http=000` / `http=000` / `http=000` / `http=000` |
+| Commit | Commit on `main`, message `feat(pass-3): add msfs procedural building engine, las pinas facade atlas, and chunk batching` | Created; see `git log -n 4 --oneline` |
+
+Pass 3 is complete and ready for Xavi sign-off. Pass 4 is locked until sign-off and moves to `127.0.0.1:3005`.
+
+### Pass 3 notes during verification
+
+- Unit tests caught one real UV bug: `bandVRange` mapped band 0 to `v = 0..0.25` instead of the canvas-top band `v = 0.75..1.0`; fixed before the first green unit run.
+- Concave pitched roofs use a vertical eave fascia in the pitched-roof batch plus an upward-facing triangulated cap; the L-shape unit test verifies both triangle families separately.

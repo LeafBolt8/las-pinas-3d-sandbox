@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { MapControls } from "three/examples/jsm/controls/MapControls.js";
 import { SCENE_COLORS } from "../constants/theme";
 import {
+  BUILDING_CONSTANTS,
   CAMERA_DEFAULTS,
   CAMERA_FRAMING,
   FPS_SAMPLE_WINDOW_MS,
@@ -13,12 +14,17 @@ import {
 import { chunkGridToLocalBounds, localToLatLon } from "../geo/projection";
 import {
   chunkFileUrl,
+  loadChunkBuildings,
   loadChunkElevation,
   loadWorldManifest,
   resolveWorldId,
 } from "../world/loader";
+import { createLasPinasFacadeAtlas, createPitchedRoofTexture } from "./facade-atlas";
+import { buildChunkBuildingBatches, createChunkBuildingMeshes } from "./buildings";
 import { createTerrainMesh } from "./terrain";
 import type {
+  BuildingArchetype,
+  ChunkBuildingsData,
   ChunkElevationData,
   ChunkManifestEntry,
   SandboxDebugHandle,
@@ -34,6 +40,8 @@ export interface SandboxTelemetry {
   readonly cameraAltitudeMeters: number;
   readonly activeChunks: readonly string[];
   readonly totalChunks: number;
+  readonly buildingsTotal: number;
+  readonly buildingsByArchetype: Record<BuildingArchetype, number>;
 }
 
 export interface SandboxAppOptions {
@@ -57,7 +65,24 @@ function defaultFetcher(url: string): Promise<Response> {
 interface LoadedChunk {
   readonly entry: ChunkManifestEntry;
   readonly elevation: ChunkElevationData;
+  readonly buildings: ChunkBuildingsData;
   readonly satelliteTexture: THREE.Texture;
+}
+
+const BUILDING_ARCHETYPES: readonly BuildingArchetype[] = [
+  "residential_house",
+  "commercial_strip",
+  "commercial_large",
+  "midrise_condo",
+];
+
+function emptyArchetypeCounts(): Record<BuildingArchetype, number> {
+  return {
+    residential_house: 0,
+    commercial_strip: 0,
+    commercial_large: 0,
+    midrise_condo: 0,
+  };
 }
 
 function frameCameraForWorld(
@@ -99,6 +124,11 @@ export async function mountSandboxApp(
     fps: 0,
     cameraLatLon: null,
     cameraAltitudeMeters: 0,
+    buildingsTotal: 0,
+    buildingsByArchetype: emptyArchetypeCounts(),
+    setCameraView: () => {
+      return;
+    },
   };
   publishDebug({ ...baseDebug, error: null });
 
@@ -144,6 +174,16 @@ export async function mountSandboxApp(
   controls.minDistance = CAMERA_DEFAULTS.minDistance;
   controls.maxDistance = CAMERA_DEFAULTS.maxDistance;
   controls.update();
+
+  const setCameraView = (
+    pos: [number, number, number],
+    target: [number, number, number],
+  ): void => {
+    camera.position.set(pos[0], pos[1], pos[2]);
+    controls.target.set(target[0], target[1], target[2]);
+    controls.update();
+    renderer.render(scene, camera);
+  };
 
   const hemisphere = new THREE.HemisphereLight(
     SCENE_COLORS.hemisphereSky,
@@ -206,22 +246,50 @@ export async function mountSandboxApp(
     options.onWorldName?.(manifest.name);
     frameCameraForWorld(camera, controls, manifest);
 
+    const facadeAtlasTexture = createLasPinasFacadeAtlas();
+    const pitchedRoofTexture = createPitchedRoofTexture();
+    textures.push(facadeAtlasTexture, pitchedRoofTexture);
+    const wallsMaterial = new THREE.MeshStandardMaterial({
+      map: facadeAtlasTexture,
+      vertexColors: true,
+      roughness: BUILDING_CONSTANTS.WALLS_ROUGHNESS,
+      metalness: BUILDING_CONSTANTS.WALLS_METALNESS,
+      side: THREE.FrontSide,
+    });
+    wallsMaterial.name = "building-walls-material";
+    const pitchedRoofsMaterial = new THREE.MeshStandardMaterial({
+      map: pitchedRoofTexture,
+      vertexColors: true,
+      roughness: BUILDING_CONSTANTS.PITCHED_ROOFS_ROUGHNESS,
+      metalness: BUILDING_CONSTANTS.PITCHED_ROOFS_METALNESS,
+      side: THREE.FrontSide,
+    });
+    pitchedRoofsMaterial.name = "building-pitched-roofs-material";
+    materials.push(wallsMaterial, pitchedRoofsMaterial);
+
+    const buildingsGroup = new THREE.Group();
+    buildingsGroup.name = "buildings-group";
+    scene.add(buildingsGroup);
+
     const textureLoader = new THREE.TextureLoader();
     const loadedChunks: LoadedChunk[] = await Promise.all(
       manifest.chunks.map(async (entry) => {
-        const [elevation, satelliteTexture] = await Promise.all([
+        const [elevation, buildings, satelliteTexture] = await Promise.all([
           loadChunkElevation(worldId, entry.id, defaultFetcher),
+          loadChunkBuildings(worldId, entry.id, defaultFetcher),
           textureLoader.loadAsync(chunkFileUrl(worldId, entry.files.satellite)),
         ]);
         satelliteTexture.colorSpace = THREE.SRGBColorSpace;
         satelliteTexture.wrapS = THREE.ClampToEdgeWrapping;
         satelliteTexture.wrapT = THREE.ClampToEdgeWrapping;
         satelliteTexture.needsUpdate = true;
-        return { entry, elevation, satelliteTexture };
+        return { entry, elevation, buildings, satelliteTexture };
       }),
     );
 
     const activeChunks: string[] = [];
+    let buildingsTotal = 0;
+    const buildingsByArchetype = emptyArchetypeCounts();
     for (const chunk of loadedChunks) {
       textures.push(chunk.satelliteTexture);
       const bounds = chunkGridToLocalBounds(
@@ -238,6 +306,36 @@ export async function mountSandboxApp(
       geometries.push(mesh.geometry);
       materials.push(mesh.material);
       terrainGroup.add(mesh);
+
+      const batches = buildChunkBuildingBatches(
+        chunk.buildings.buildings,
+        {
+          minX: bounds.minX,
+          maxX: bounds.maxX,
+          minZ: bounds.minZ,
+          maxZ: bounds.maxZ,
+        },
+        chunk.elevation,
+      );
+      buildingsTotal += batches.buildingCount;
+      for (const archetype of BUILDING_ARCHETYPES) {
+        buildingsByArchetype[archetype] += batches.buildingsByArchetype[archetype];
+      }
+      const buildingMeshes = createChunkBuildingMeshes(
+        chunk.entry.id,
+        batches,
+        chunk.satelliteTexture,
+        wallsMaterial,
+        pitchedRoofsMaterial,
+      );
+      for (const geometry of buildingMeshes.geometries) {
+        geometries.push(geometry);
+      }
+      if (buildingMeshes.flatRoofMaterial !== null) {
+        materials.push(buildingMeshes.flatRoofMaterial);
+      }
+      buildingsGroup.add(buildingMeshes.group);
+
       activeChunks.push(chunk.entry.id);
     }
 
@@ -263,6 +361,9 @@ export async function mountSandboxApp(
         cameraLatLon: latLon,
         cameraAltitudeMeters: camera.position.y,
         error: null,
+        buildingsTotal,
+        buildingsByArchetype: { ...buildingsByArchetype },
+        setCameraView,
       });
       options.onTelemetry?.({
         fps,
@@ -273,6 +374,8 @@ export async function mountSandboxApp(
         cameraAltitudeMeters: camera.position.y,
         activeChunks: [...activeChunks],
         totalChunks: manifest.chunks.length,
+        buildingsTotal,
+        buildingsByArchetype: { ...buildingsByArchetype },
       });
     };
 

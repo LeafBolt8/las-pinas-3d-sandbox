@@ -9,10 +9,15 @@ import {
   WORLD_ID_PATTERN,
 } from "../constants/world";
 import type {
+  BakedBuilding,
+  BuildingArchetype,
+  ChunkBuildingsData,
   ChunkElevationData,
   ChunkManifestEntry,
   GeoOrigin,
   LandmarkPreset,
+  RgbTuple,
+  RoofStyle,
   WorldBounds,
   WorldManifest,
 } from "../../types/world";
@@ -93,6 +98,10 @@ export function manifestUrl(worldId: string): string {
 
 export function chunkElevationUrl(worldId: string, chunkId: string): string {
   return `${WORLD_DATA_ROOT}/${worldId}/${CHUNKS_DIRECTORY_NAME}/${chunkId}/elevation.json`;
+}
+
+export function chunkBuildingsUrl(worldId: string, chunkId: string): string {
+  return `${WORLD_DATA_ROOT}/${worldId}/${CHUNKS_DIRECTORY_NAME}/${chunkId}/buildings.json`;
 }
 
 async function fetchJson(url: string, fetcher: FetchLike): Promise<{ value: unknown; error: string | null }> {
@@ -282,6 +291,122 @@ function parseElevation(
   };
 }
 
+const BUILDING_ARCHETYPES: readonly BuildingArchetype[] = [
+  "residential_house",
+  "commercial_strip",
+  "commercial_large",
+  "midrise_condo",
+];
+const ROOF_STYLES: readonly RoofStyle[] = ["gabled", "hipped", "flat_parapet", "flat_satellite"];
+const BUILDING_SOURCES: readonly ("overture" | "osm")[] = ["overture", "osm"];
+
+function parseBuildingPoint(value: unknown, label: string): readonly [number, number] {
+  if (!Array.isArray(value) || value.length !== 2) {
+    throw new Error(`${label} must be an [x, z] pair`);
+  }
+  const x = value[0];
+  const z = value[1];
+  if (typeof x !== "number" || !Number.isFinite(x) || typeof z !== "number" || !Number.isFinite(z)) {
+    throw new Error(`${label} must contain two finite numbers`);
+  }
+  return [x, z];
+}
+
+function parseBuildingRing(value: unknown, label: string): readonly (readonly [number, number])[] {
+  if (!Array.isArray(value) || value.length < 3) {
+    throw new Error(`${label} must be a ring of at least 3 points`);
+  }
+  return value.map((point, index) => parseBuildingPoint(point, `${label}[${index}]`));
+}
+
+function parseRgbTuple(value: unknown, label: string): RgbTuple {
+  if (!Array.isArray(value) || value.length !== 3) {
+    throw new Error(`${label} must be an [r, g, b] tuple`);
+  }
+  const channels = value.map((channel) => {
+    if (typeof channel !== "number" || !Number.isFinite(channel)) {
+      throw new Error(`${label} must contain three finite numbers`);
+    }
+    return channel;
+  });
+  const first = channels[0];
+  const second = channels[1];
+  const third = channels[2];
+  if (first === undefined || second === undefined || third === undefined) {
+    throw new Error(`${label} must contain three finite numbers`);
+  }
+  return [first, second, third];
+}
+
+function parseBakedBuilding(value: unknown, index: number): BakedBuilding {
+  const label = `buildings[${index}]`;
+  const record = requireRecord(value, label);
+  const archetype = requireString(record, "archetype", label);
+  if (!BUILDING_ARCHETYPES.includes(archetype as BuildingArchetype)) {
+    throw new Error(`${label}.archetype "${archetype}" is not a known archetype`);
+  }
+  const roofStyle = requireString(record, "roofStyle", label);
+  if (!ROOF_STYLES.includes(roofStyle as RoofStyle)) {
+    throw new Error(`${label}.roofStyle "${roofStyle}" is not a known roof style`);
+  }
+  const source = requireString(record, "source", label);
+  if (!BUILDING_SOURCES.includes(source as "overture" | "osm")) {
+    throw new Error(`${label}.source "${source}" is not a known source`);
+  }
+  const heightMeters = requireFiniteNumber(record, "heightMeters", label);
+  if (heightMeters <= 0) {
+    throw new Error(`${label}.heightMeters must be positive`);
+  }
+  const wallRgbIndex = requireFiniteNumber(record, "wallRgbIndex", label);
+  if (!Number.isInteger(wallRgbIndex) || wallRgbIndex < 0) {
+    throw new Error(`${label}.wallRgbIndex must be a non-negative integer`);
+  }
+  const rawHoles = record["holes"];
+  if (!Array.isArray(rawHoles)) {
+    throw new Error(`${label}.holes must be an array`);
+  }
+  return {
+    id: requireString(record, "id", label),
+    archetype: archetype as BuildingArchetype,
+    roofStyle: roofStyle as RoofStyle,
+    footprint: parseBuildingRing(record["footprint"], `${label}.footprint`),
+    holes: rawHoles.map((hole, holeIndex) =>
+      parseBuildingRing(hole, `${label}.holes[${holeIndex}]`),
+    ),
+    heightMeters,
+    baseElevationMeters: requireFiniteNumber(record, "baseElevationMeters", label),
+    roofRgb: parseRgbTuple(record["roofRgb"], `${label}.roofRgb`),
+    wallRgb: parseRgbTuple(record["wallRgb"], `${label}.wallRgb`),
+    wallRgbIndex,
+    roofPitchDeg: requireFiniteNumber(record, "roofPitchDeg", label),
+    source: source as "overture" | "osm",
+  };
+}
+
+function parseBuildings(value: unknown, expectedChunkId: string): ChunkBuildingsData {
+  const record = requireRecord(value, "buildings");
+  const schemaVersion = requireString(record, "schemaVersion", "buildings");
+  if (schemaVersion !== MANIFEST_SCHEMA_VERSION) {
+    throw new Error(
+      `Unsupported buildings schemaVersion "${schemaVersion}" (expected "${MANIFEST_SCHEMA_VERSION}")`,
+    );
+  }
+  const chunkId = requireString(record, "chunkId", "buildings");
+  if (chunkId !== expectedChunkId) {
+    throw new Error(
+      `Buildings chunkId "${chunkId}" does not match requested chunk "${expectedChunkId}"`,
+    );
+  }
+  const rawBuildings = record["buildings"];
+  if (!Array.isArray(rawBuildings)) {
+    throw new Error("buildings.buildings must be an array");
+  }
+  return {
+    chunkId,
+    buildings: rawBuildings.map((building, index) => parseBakedBuilding(building, index)),
+  };
+}
+
 function defaultFetcher(url: string): Promise<Response> {
   return fetch(url);
 }
@@ -318,4 +443,23 @@ export async function loadChunkElevation(
     throw new Error(`Failed to load elevation for chunk "${chunkId}": ${error}`);
   }
   return parseElevation(value, chunkId);
+}
+
+export async function loadChunkBuildings(
+  worldId: string,
+  chunkId: string,
+  fetcher: FetchLike = defaultFetcher,
+): Promise<ChunkBuildingsData> {
+  if (!WORLD_ID_PATTERN.test(worldId)) {
+    throw new Error(`Invalid world id "${worldId}"`);
+  }
+  if (!CHUNK_ID_PATTERN.test(chunkId)) {
+    throw new Error(`Invalid chunk id "${chunkId}"`);
+  }
+  const url = chunkBuildingsUrl(worldId, chunkId);
+  const { value, error } = await fetchJson(url, fetcher);
+  if (error !== null) {
+    throw new Error(`Failed to load buildings for chunk "${chunkId}": ${error}`);
+  }
+  return parseBuildings(value, chunkId);
 }

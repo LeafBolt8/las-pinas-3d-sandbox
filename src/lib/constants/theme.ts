@@ -60,3 +60,56 @@ export const SCENE_COLORS = {
   hemisphereSky: "#D6E8F7",
   hemisphereGround: "#55613F",
 } as const;
+
+/**
+ * Pass 3 procedural building palette (numeric RGB tuples, never CSS hex).
+ * The eight wall colors match the baked `wallRgb` palette in `baker/constants.py`.
+ */
+export const BUILDING_WALL_PALETTE: readonly (readonly [number, number, number])[] = [
+  [232, 224, 206],
+  [238, 238, 232],
+  [214, 198, 172],
+  [226, 196, 168],
+  [198, 214, 202],
+  [176, 178, 176],
+  [190, 182, 170],
+  [186, 122, 96],
+];
+
+/** Procedural facade atlas painting colors as numeric RGB tuples. */
+export const FACADE_ATLAS_PALETTE = {
+  stuccoBase: [228, 224, 214],
+  stuccoLight: [242, 239, 231],
+  stuccoShade: [200, 196, 186],
+  slabBand: [176, 172, 162],
+  windowGlass: [46, 58, 68],
+  windowGlassLight: [92, 114, 132],
+  windowFrame: [228, 226, 218],
+  louver: [138, 140, 138],
+  storefrontGlass: [38, 56, 68],
+  storefrontReflection: [86, 122, 146],
+  rollupShutter: [150, 154, 154],
+  rollupShutterDark: [108, 112, 112],
+  awning: [150, 62, 48],
+  awningShade: [104, 42, 34],
+  concreteBase: [206, 202, 192],
+  concreteLight: [230, 227, 220],
+  concreteJoint: [150, 148, 140],
+  concreteTrim: [188, 178, 158],
+  clerestoryGlass: [58, 78, 96],
+  balconyShadow: [52, 50, 48],
+  balconySlab: [222, 218, 208],
+  railingLight: [236, 234, 228],
+  condoGlass: [48, 66, 82],
+  condoGlassLight: [96, 124, 146],
+  mortarShadow: [0, 0, 0],
+} as const satisfies Readonly<Record<string, readonly [number, number, number]>>;
+
+/** Procedural corrugated galvanized-iron roof texture colors. */
+export const PITCHED_ROOF_PALETTE = {
+  base: [222, 222, 220],
+  ribHighlight: [242, 242, 240],
+  ribShadow: [178, 180, 182],
+  lapSeam: [152, 154, 156],
+  weathering: [198, 196, 190],
+} as const satisfies Readonly<Record<string, readonly [number, number, number]>>;

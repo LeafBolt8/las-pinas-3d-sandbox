@@ -6,7 +6,7 @@
 | Repo | `C:\Projects\las-pinas-3d-sandbox` |
 | Platform | Windows 11, Git Bash, Node.js v24.22.0, npm 11.19.1, Git 2.56.0.windows.2, Python 3.14.8 |
 | Package managers | `npm` locked for the frontend viewer; `.venv` + `pip` for the Python baker |
-| Document status | Pass 2.1 complete |
+| Document status | Pass 3 complete |
 
 This document is the cold-start brain for Xavi, the architect. Read it fully before any pass. It defines the roadmap, the immutable invariants, the theme tokens, the schemas and the coordinate contract.
 
@@ -467,11 +467,26 @@ These tuples live in `baker/constants.py` and `src/lib/constants/theme.ts` as ty
 
 ---
 
-## Section E — Pass 2.1 Checkpoint Snapshot & Pass 3 Entry Conditions
+## Section E — Pass 3 Checkpoint Snapshot & Pass 4 Entry Conditions
 
 **Pass 2 status: COMPLETE.** The local Python geospatial baker, the fully offline `pytest` suite, the live baked `3 × 3` Las Piñas pilot slice and the multi-chunk terrain viewer are on disk and verified.
 
 **Pass 2.1 status: COMPLETE.** The decimal patch added direct Overture Maps building GeoParquet reads through DuckDB and re-baked the Las Piñas pilot slice with Overture + OSM merged buildings. Pass 2 remains complete; its facts below are kept as history.
+
+**Pass 3 status: COMPLETE.** The MSFS-style procedural building engine, the Las Piñas facade atlas and the chunk-batched geometry render all `5342` pilot buildings across all 4 archetypes within `36` draw calls.
+
+### Pass 3 verified facts
+
+- Port moved to `127.0.0.1:3004` (`package.json`, `vite.config.ts`, `playwright.config.ts`, `strictPort: true`).
+- `src/lib/constants/world.ts`: `BUILDING_CONSTANTS` holds the building engine constants (foundation skirt `1.2 m`, parapet `0.45 m` / `0.35 m`, AO factors `0.56` / `2.6 m` / `0.88`, gable/hip ratios, rectangularity `0.78`, concave crown `0.9 m`, facade bay `6.0 m`, story height `3.2 m`, atlas and roof sizes, material parameters, draw-call budgets `36` / `4`) plus `ARCHETYPE_BAND_INDEX`. `src/lib/constants/theme.ts` adds numeric RGB tuples (`BUILDING_WALL_PALETTE`, `FACADE_ATLAS_PALETTE`, `PITCHED_ROOF_PALETTE`); zero raw hex exists outside `theme.ts`.
+- `src/types/world.ts`: `buildingsTotal` and `buildingsByArchetype` on `TelemetrySnapshot` and `SandboxDebugHandle`; `setCameraView(pos, target)` on `SandboxDebugHandle`. `src/lib/world/loader.ts`: `chunkBuildingsUrl` and `loadChunkBuildings` with strict runtime validation (`schemaVersion`, `chunkId`, outer ring at least 3 finite points, positive height, valid archetype/roofStyle/source).
+- `src/lib/scene/facade-atlas.ts`: deterministic `1024 x 1024` facade atlas with 4 horizontal strips (`residential_house` stucco/windows/louvers, `commercial_strip` storefront/shutter/awning with upper windows and pilasters, `commercial_large` precast panels and clerestory, `midrise_condo` balcony shadow bands and paired windows) and a neutral `512 x 512` corrugated GI roof texture. All colors use `rgb()`/`rgba()` helpers and theme numeric tuples.
+- `src/lib/scene/buildings.ts`: ring sanitization and winding normalization; per-story wall extrusion with facade-band UVs and a `2 px` inward margin; MSFS vertical AO (`0.56` at ground blending to `1.0` at `+2.6 m`, `0.88` at eave) plus subtle directional facet shading; outward flat wall normals; closed gable-end wall triangles; rotating-calipers OBB gabled and hipped roofs; concave pitched roofs with perimeter fascia and raised cap; exact `THREE.ShapeUtils.triangulateShape` concave/hole flat roofs with chunk-aligned satellite UVs, parapet rims, and foundation skirts (`min(groundElevation, minGroundElevation) - 1.2 m`); `GeometryAccumulator` merges every chunk into at most 3 `BufferGeometry` objects; `createChunkBuildingMeshes` creates at most 3 `THREE.Mesh` objects per chunk.
+- `src/lib/scene/sandbox-app.ts`: shared facade atlas and roof textures, shared `wallsMaterial` (`roughness 0.88`, `metalness 0.02`) and `pitchedRoofsMaterial` (`roughness 0.62`, `metalness 0.18`), parallel per-chunk `elevation.json` + `buildings.json` + `satellite.jpg` loading, a `buildingsGroup`, and debug handle fields `buildingsTotal`, `buildingsByArchetype`, `setCameraView`. `src/ui/hud.ts` adds a `Buildings` telemetry row formatted with thousands separators.
+- Unit tests: `tests/unit/buildings.test.ts` (8 tests: gabled closed gable ends and outward normals, hipped 4-face roof, L-shaped concave footprint, courtyard hole, flat satellite UVs and parapet, foundation skirt and base AO, 60-building batch merge invariant, mesh factory) plus 3 new `loadChunkBuildings` tests in `tests/unit/loader.test.ts`. Full `vitest` run: 37/37 passed, exit `0`.
+- E2E on `127.0.0.1:3004`: fixture `buildingsTotal = 2`, `drawCalls = 4`, `triangles = 2140`, `activeChunks = ["c_0_0"]`; pilot `buildingsTotal = 5342` (`residential_house 4791`, `commercial_strip 527`, `commercial_large 14`, `midrise_condo 10`), `drawCalls = 36`, `triangles = 194028`, all 9 chunks active, HUD `Buildings = 5,342`; zero console/page errors.
+- Visual QA screenshots reviewed: `test-results/pass3-pilot-oblique.png` (dense colored pitched roofs, readable stucco/storefront facades, SM Southmall flat satellite roof, midrise condos, `35` draw calls in view), `test-results/pass3-pilot-topdown.png` (all 5342 roofs sit on their exact satellite footprints with no visible offset), `test-results/pass3-fixture-buildings.png` (red gabled roof and flat satellite strip with parapet).
+- Gates: `npx tsc --noEmit` exit `0`; `npm run lint` exit `0`; `npm test` 37/37 exit `0`; `.venv/Scripts/python.exe -m pytest baker/tests -q` 40/40 exit `0`; `npm run build` exit `0`; `npm run test:e2e` 2/2 exit `0`; hex sweep clean; `public/**` lowercase clean; no temp files; lockfile hygiene OK; ports `3001`, `3002`, `3003`, `3004` all `http=000`.
 
 ### Pass 2.1 verified facts
 
@@ -496,14 +511,13 @@ These tuples live in `baker/constants.py` and `src/lib/constants/theme.ts` as ty
 - Pass 2 gates: `pytest` 35/35 exit `0`; pilot audit `maxSeamDiffM = 0.0`; `tsc --noEmit` exit `0`; `eslint --max-warnings=0` exit `0`; `vitest run` 26/26 exit `0`; `npm run build` exit `0`; Playwright 2/2 exit `0` on `127.0.0.1:3002` (fixture: `drawCalls = 1`, `triangles = 2048`, `activeChunks = ["c_0_0"]`; pilot: `drawCalls = 9`, `triangles = 18432`, all 9 chunks active, `1002` unique screenshot colors, zero console errors, zero page errors); hex sweep clean; `public/**` lowercase clean; no temp artifacts; lockfile hygiene OK; ports `3001` and `3002` both `http=000`.
 - Screenshots reviewed: `test-results/pass2-fixture-terrain.png` and `test-results/pass2-pilot-terrain.png`. The pilot screenshot shows the real Las Piñas satellite drape (SM Southmall and Alabang-Zapote corridor recognizable) across all 9 chunks with no gaps, seams or flipped tiles.
 
-### Pass 3 entry checklist (`127.0.0.1:3004`)
+### Pass 4 entry checklist (`127.0.0.1:3005`)
 
-1. Xavi sign-off on Pass 2.1 in `STATUS.md` (Pass 2 remains complete).
-2. Port `3004` verified free: `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3004` returns `http=000`.
-3. Read all 4 `.md` files and load the Pass 3 skills: `spec-driven-development`, `incremental-implementation`, `debugging-and-error-recovery`, `threejs-geometry`, `threejs-materials`, `threejs-textures`, `threejs-performance`, `3dviz-pro-max`.
-4. Build chunk-merged `BufferGeometry` from `public/world/pilot/chunks/*/buildings.json` (the re-baked pilot now holds `5342` Overture + OSM merged buildings: `residential_house 4791`, `commercial_strip 527`, `commercial_large 14`, `midrise_condo 10`) (`<= 3` draw calls per chunk: `walls`, `pitchedRoofs`, `flatSatelliteRoofs`), preserving concave footprints and courtyard holes.
-5. Render all 4 archetypes: `residential_house` with gabled/hipped pitched roofs, `commercial_strip` and `commercial_large` with flat satellite-UV roofs sampled inside the roof inset from the chunk `satellite.jpg`, `midrise_condo` with flat parapet roofs; use `roofRgb`, the 8-color `wallRgb` palette, procedural stucco/concrete/storefront facade atlas, base wall-to-ground AO and sloped-lot foundation skirts from `baseElevationMeters`.
-6. Keep every Pass 1 and Pass 2 test green (fixture and 9-chunk pilot E2E); total draw calls within the `<= 65` pilot ceiling; port `3004` torn down (`http=000`); Pass 3 committed on `main`.
+1. Xavi sign-off on Pass 3 in `STATUS.md`.
+2. Port `3005` verified free: `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3005` returns `http=000`.
+3. Read all 4 `.md` files and load the Pass 4 skills (`spec-driven-development`, `incremental-implementation`, `threejs-performance`, `threejs-materials`, `threejs-shaders`, `threejs-lighting`, `3dviz-pro-max`, `browser-testing-with-devtools`).
+4. Render the 3 tree kinds (`tropical_broadleaf`, `palm`, `mangrove_cluster`) via `THREE.InstancedMesh`, animated water from `water.json`, a procedural sky dome, sun and shadows, `FogExp2`, and the Time-of-Day slider with presets.
+5. Keep every Pass 1–3 test green, keep total pilot draw calls `<= 65`, tear down port `3005` (`http=000`), and commit Pass 4 on `main`.
 
 ### Pass 1 snapshot (history)
 

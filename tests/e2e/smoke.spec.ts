@@ -2,16 +2,19 @@ import { expect, test } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 
-const FIXTURE_SCREENSHOT_PATH = "test-results/pass2-fixture-terrain.png";
-const PILOT_SCREENSHOT_PATH = "test-results/pass2-pilot-terrain.png";
+const FIXTURE_SCREENSHOT_PATH = "test-results/pass3-fixture-buildings.png";
+const PILOT_OBLIQUE_SCREENSHOT_PATH = "test-results/pass3-pilot-oblique.png";
+const PILOT_TOPDOWN_SCREENSHOT_PATH = "test-results/pass3-pilot-topdown.png";
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const MIN_CANVAS_WIDTH = 800;
 const MIN_CANVAS_HEIGHT = 500;
-const MIN_TWELVE = 2048;
 const THREE_MIN_REVISION = 186;
 const MIN_UNIQUE_COLORS = 64;
 const MIN_PILOT_UNIQUE_COLORS = 128;
 const COLOR_SAMPLE_STEP = 13;
+const FIXTURE_BUILDINGS_TOTAL = 2;
+const FIXTURE_MAX_DRAW_CALLS = 4;
+const FIXTURE_MIN_TRIANGLES = 2048;
 const PILOT_CHUNK_IDS = [
   "c_0_0",
   "c_1_0",
@@ -23,9 +26,15 @@ const PILOT_CHUNK_IDS = [
   "c_1_2",
   "c_2_2",
 ] as const;
-const PILOT_MIN_DRAW_CALLS = 9;
-const PILOT_MAX_DRAW_CALLS = 15;
-const PILOT_MIN_TRIANGLES = 18_432;
+const PILOT_BUILDINGS_TOTAL = 5342;
+const PILOT_MIN_DRAW_CALLS = 10;
+const PILOT_MAX_DRAW_CALLS = 36;
+const PILOT_MIN_TRIANGLES = 100_000;
+const OBLIQUE_CAMERA_POS: [number, number, number] = [340, 300, 520];
+const OBLIQUE_CAMERA_TARGET: [number, number, number] = [-20, 5, -80];
+const TOPDOWN_CAMERA_POS: [number, number, number] = [0, 950, 1];
+const TOPDOWN_CAMERA_TARGET: [number, number, number] = [0, 0, 0];
+const CAMERA_SETTLE_MS = 300;
 
 interface DecodedPng {
   readonly width: number;
@@ -134,7 +143,7 @@ function countUniqueColors(png: DecodedPng): number {
   return colors.size;
 }
 
-test("fixture terrain renders with WebGL, clean console and live HUD", async ({ page }) => {
+test("fixture buildings render with WebGL, clean console and live HUD", async ({ page }) => {
   const consoleErrors: string[] = [];
   const pageErrors: string[] = [];
   page.on("console", (message) => {
@@ -160,6 +169,8 @@ test("fixture terrain renders with WebGL, clean console and live HUD", async ({ 
   console.log(
     "SANDBOX_TELEMETRY",
     JSON.stringify({
+      buildingsTotal: debug.buildingsTotal,
+      buildingsByArchetype: debug.buildingsByArchetype,
       drawCalls: debug.drawCalls,
       triangles: debug.triangles,
       activeChunks: debug.activeChunks,
@@ -172,6 +183,7 @@ test("fixture terrain renders with WebGL, clean console and live HUD", async ({ 
   expect(debug.worldId).toBe("fixture-dev");
   expect(consoleErrors).toEqual([]);
   expect(pageErrors).toEqual([]);
+  expect(debug.buildingsTotal).toBe(FIXTURE_BUILDINGS_TOTAL);
 
   const canvas = page.locator("canvas");
   await expect(canvas).toHaveCount(1);
@@ -183,8 +195,8 @@ test("fixture terrain renders with WebGL, clean console and live HUD", async ({ 
   expect(canvasSize.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
 
   expect(debug.drawCalls).toBeGreaterThan(0);
-  expect(debug.drawCalls).toBeLessThanOrEqual(10);
-  expect(debug.triangles).toBeGreaterThanOrEqual(MIN_TWELVE);
+  expect(debug.drawCalls).toBeLessThanOrEqual(FIXTURE_MAX_DRAW_CALLS);
+  expect(debug.triangles).toBeGreaterThanOrEqual(FIXTURE_MIN_TRIANGLES);
   expect(debug.activeChunks).toContain("c_0_0");
   expect(Number(debug.threeRevision)).toBeGreaterThanOrEqual(THREE_MIN_REVISION);
 
@@ -196,8 +208,9 @@ test("fixture terrain renders with WebGL, clean console and live HUD", async ({ 
   expect(hudText).toMatch(/14\.4[23]\d/);
   await expect(page.locator('[data-field="camera-latlon"]')).toHaveText(/14\.4[23]\d/);
   await expect(page.locator('[data-field="draw-calls"]')).toHaveText(/^[1-9]\d*$/);
-  await expect(page.locator('[data-field="triangles"]')).toHaveText(/^2048$/);
+  await expect(page.locator('[data-field="triangles"]')).toHaveText(/^[1-9]\d*$/);
   await expect(page.locator('[data-field="active-chunks"]')).toHaveText("1 / 1 chunks");
+  await expect(page.locator('[data-field="buildings"]')).toHaveText("2");
 
   mkdirSync("test-results", { recursive: true });
   const screenshot = await page.screenshot({ path: FIXTURE_SCREENSHOT_PATH, fullPage: false });
@@ -211,7 +224,7 @@ test("fixture terrain renders with WebGL, clean console and live HUD", async ({ 
   expect(pageErrors).toEqual([]);
 });
 
-test("real Las Piñas pilot world renders all nine chunks with satellite and elevation", async ({
+test("real Las Piñas pilot world renders all buildings, nine chunks and aligned views", async ({
   page,
 }) => {
   const consoleErrors: string[] = [];
@@ -239,6 +252,8 @@ test("real Las Piñas pilot world renders all nine chunks with satellite and ele
   console.log(
     "PILOT_TELEMETRY",
     JSON.stringify({
+      buildingsTotal: debug.buildingsTotal,
+      buildingsByArchetype: debug.buildingsByArchetype,
       drawCalls: debug.drawCalls,
       triangles: debug.triangles,
       activeChunks: debug.activeChunks,
@@ -253,6 +268,13 @@ test("real Las Piñas pilot world renders all nine chunks with satellite and ele
   expect(pageErrors).toEqual([]);
   expect(debug.activeChunks).toHaveLength(9);
   expect([...debug.activeChunks].sort()).toEqual([...PILOT_CHUNK_IDS].sort());
+  expect(debug.buildingsTotal).toBe(PILOT_BUILDINGS_TOTAL);
+  expect(debug.buildingsByArchetype).toEqual({
+    residential_house: 4791,
+    commercial_strip: 527,
+    commercial_large: 14,
+    midrise_condo: 10,
+  });
   expect(debug.drawCalls).toBeGreaterThanOrEqual(PILOT_MIN_DRAW_CALLS);
   expect(debug.drawCalls).toBeLessThanOrEqual(PILOT_MAX_DRAW_CALLS);
   expect(debug.triangles).toBeGreaterThanOrEqual(PILOT_MIN_TRIANGLES);
@@ -262,8 +284,9 @@ test("real Las Piñas pilot world renders all nine chunks with satellite and ele
   await expect(hud).toContainText("Las Piñas Pilot Slice");
   await expect.poll(async () => hud.innerText()).toContain("READY");
   await expect(page.locator('[data-field="active-chunks"]')).toHaveText("9 / 9 chunks");
-  await expect(page.locator('[data-field="draw-calls"]')).toHaveText(/^9$/);
-  await expect(page.locator('[data-field="triangles"]')).toHaveText(/^18432$/);
+  await expect(page.locator('[data-field="buildings"]')).toHaveText("5,342");
+  await expect(page.locator('[data-field="draw-calls"]')).toHaveText(/^(1[0-9]|2[0-9]|3[0-6])$/);
+  await expect(page.locator('[data-field="triangles"]')).toHaveText(/^\d{6,}$/);
 
   const canvas = page.locator("canvas");
   await expect(canvas).toHaveCount(1);
@@ -275,13 +298,41 @@ test("real Las Piñas pilot world renders all nine chunks with satellite and ele
   expect(canvasSize.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
 
   mkdirSync("test-results", { recursive: true });
-  const screenshot = await page.screenshot({ path: PILOT_SCREENSHOT_PATH, fullPage: false });
-  const decoded = decodePng(screenshot);
-  expect(decoded.width).toBeGreaterThanOrEqual(MIN_CANVAS_WIDTH);
-  expect(decoded.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
-  const uniqueColors = countUniqueColors(decoded);
-  console.log("PILOT_SCREENSHOT_UNIQUE_COLORS", String(uniqueColors));
-  expect(uniqueColors).toBeGreaterThan(MIN_PILOT_UNIQUE_COLORS);
+  await page.evaluate(
+    (view) => {
+      window.__SANDBOX_DEBUG__?.setCameraView(view.pos, view.target);
+    },
+    { pos: OBLIQUE_CAMERA_POS, target: OBLIQUE_CAMERA_TARGET },
+  );
+  await page.waitForTimeout(CAMERA_SETTLE_MS);
+  const obliqueScreenshot = await page.screenshot({
+    path: PILOT_OBLIQUE_SCREENSHOT_PATH,
+    fullPage: false,
+  });
+  const obliqueDecoded = decodePng(obliqueScreenshot);
+  expect(obliqueDecoded.width).toBeGreaterThanOrEqual(MIN_CANVAS_WIDTH);
+  expect(obliqueDecoded.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
+  const obliqueUniqueColors = countUniqueColors(obliqueDecoded);
+  console.log("PILOT_OBLIQUE_UNIQUE_COLORS", String(obliqueUniqueColors));
+  expect(obliqueUniqueColors).toBeGreaterThan(MIN_PILOT_UNIQUE_COLORS);
+
+  await page.evaluate(
+    (view) => {
+      window.__SANDBOX_DEBUG__?.setCameraView(view.pos, view.target);
+    },
+    { pos: TOPDOWN_CAMERA_POS, target: TOPDOWN_CAMERA_TARGET },
+  );
+  await page.waitForTimeout(CAMERA_SETTLE_MS);
+  const topdownScreenshot = await page.screenshot({
+    path: PILOT_TOPDOWN_SCREENSHOT_PATH,
+    fullPage: false,
+  });
+  const topdownDecoded = decodePng(topdownScreenshot);
+  expect(topdownDecoded.width).toBeGreaterThanOrEqual(MIN_CANVAS_WIDTH);
+  expect(topdownDecoded.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
+  const topdownUniqueColors = countUniqueColors(topdownDecoded);
+  console.log("PILOT_TOPDOWN_UNIQUE_COLORS", String(topdownUniqueColors));
+  expect(topdownUniqueColors).toBeGreaterThan(MIN_UNIQUE_COLORS);
 
   expect(consoleErrors).toEqual([]);
   expect(pageErrors).toEqual([]);

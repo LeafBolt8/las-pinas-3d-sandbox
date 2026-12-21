@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  loadChunkBuildings,
   loadChunkElevation,
   loadWorldManifest,
   resolveWorldId,
@@ -242,5 +243,75 @@ describe("loadChunkElevation", () => {
     );
     const notFound: FetchLike = async () => jsonResponse({}, 404);
     await expect(loadChunkElevation("fixture-dev", "c_0_0", notFound)).rejects.toThrow(/HTTP 404/);
+  });
+});
+
+function validBuildingsPayload(): Record<string, unknown> {
+  return {
+    schemaVersion: "1.0.0",
+    chunkId: "c_0_0",
+    buildings: [
+      {
+        id: "b_0001",
+        archetype: "residential_house",
+        roofStyle: "gabled",
+        footprint: [
+          [0, 0],
+          [10, 0],
+          [10, 8],
+          [0, 8],
+        ],
+        holes: [],
+        heightMeters: 4.5,
+        baseElevationMeters: 1.9,
+        roofRgb: [178, 94, 74],
+        wallRgb: [232, 224, 206],
+        wallRgbIndex: 0,
+        roofPitchDeg: 28,
+        source: "overture",
+      },
+    ],
+  };
+}
+
+describe("loadChunkBuildings", () => {
+  it("loads and validates buildings from the expected URL", async () => {
+    const requested: string[] = [];
+    const fetcher: FetchLike = async (url) => {
+      requested.push(url);
+      return jsonResponse(validBuildingsPayload());
+    };
+    const data = await loadChunkBuildings("fixture-dev", "c_0_0", fetcher);
+    expect(requested).toEqual(["/world/fixture-dev/chunks/c_0_0/buildings.json"]);
+    expect(data.chunkId).toBe("c_0_0");
+    expect(data.buildings).toHaveLength(1);
+    expect(data.buildings[0]?.footprint).toHaveLength(4);
+    expect(data.buildings[0]?.archetype).toBe("residential_house");
+    expect(data.buildings[0]?.roofStyle).toBe("gabled");
+  });
+
+  it("rejects a wrong schemaVersion", async () => {
+    const payload = validBuildingsPayload();
+    payload["schemaVersion"] = "9.9.9";
+    const fetcher: FetchLike = async () => jsonResponse(payload);
+    await expect(loadChunkBuildings("fixture-dev", "c_0_0", fetcher)).rejects.toThrow(
+      /schemaVersion/,
+    );
+  });
+
+  it("rejects an outer ring with fewer than 3 points", async () => {
+    const payload = validBuildingsPayload();
+    const buildings = payload["buildings"] as Record<string, unknown>[];
+    const first = buildings[0];
+    if (first !== undefined) {
+      first["footprint"] = [
+        [0, 0],
+        [10, 0],
+      ];
+    }
+    const fetcher: FetchLike = async () => jsonResponse(payload);
+    await expect(loadChunkBuildings("fixture-dev", "c_0_0", fetcher)).rejects.toThrow(
+      /at least 3 points/,
+    );
   });
 });

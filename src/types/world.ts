@@ -153,6 +153,8 @@ export interface TelemetrySnapshot {
   readonly cameraLon: number;
   readonly cameraAltitudeMeters: number;
   readonly timeOfDayMinutes: number;
+  readonly buildingsTotal: number;
+  readonly buildingsByArchetype: Record<BuildingArchetype, number>;
 }
 
 /** Read-only handle exposed on window.__SANDBOX_DEBUG__ for automated checks. */
@@ -167,6 +169,12 @@ export interface SandboxDebugHandle {
   readonly cameraLatLon: LatLon | null;
   readonly cameraAltitudeMeters: number;
   readonly error: string | null;
+  readonly buildingsTotal: number;
+  readonly buildingsByArchetype: Record<BuildingArchetype, number>;
+  readonly setCameraView: (
+    pos: [number, number, number],
+    target: [number, number, number],
+  ) => void;
 }
 
 declare global {

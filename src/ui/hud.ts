@@ -11,6 +11,7 @@ export interface HudTelemetry {
   readonly cameraAltitudeMeters: number;
   readonly activeChunks: readonly string[];
   readonly totalChunks: number;
+  readonly buildingsTotal: number;
 }
 
 export interface HudController {
@@ -64,6 +65,7 @@ export function createHud(root: HTMLElement): HudController {
     fps: el("dd", "hud-telemetry__value", EMPTY_VALUE),
     drawCalls: el("dd", "hud-telemetry__value", EMPTY_VALUE),
     triangles: el("dd", "hud-telemetry__value", EMPTY_VALUE),
+    buildings: el("dd", "hud-telemetry__value", EMPTY_VALUE),
   };
   values.cameraLatLon.dataset["field"] = "camera-latlon";
   values.cameraAltitude.dataset["field"] = "camera-altitude";
@@ -71,6 +73,7 @@ export function createHud(root: HTMLElement): HudController {
   values.fps.dataset["field"] = "fps";
   values.drawCalls.dataset["field"] = "draw-calls";
   values.triangles.dataset["field"] = "triangles";
+  values.buildings.dataset["field"] = "buildings";
 
   const rows: readonly (readonly [string, HTMLElement])[] = [
     ["Camera Lat/Lon", values.cameraLatLon],
@@ -79,6 +82,7 @@ export function createHud(root: HTMLElement): HudController {
     ["FPS", values.fps],
     ["Draw Calls", values.drawCalls],
     ["Triangles", values.triangles],
+    ["Buildings", values.buildings],
   ];
   for (const [label, value] of rows) {
     grid.append(el("dt", "hud-telemetry__label", label), value);
@@ -102,6 +106,7 @@ export function createHud(root: HTMLElement): HudController {
       values.fps.textContent = String(Math.round(telemetrySnapshot.fps));
       values.drawCalls.textContent = String(telemetrySnapshot.drawCalls);
       values.triangles.textContent = String(telemetrySnapshot.triangles);
+      values.buildings.textContent = telemetrySnapshot.buildingsTotal.toLocaleString("en-US");
     },
     dispose(): void {
       card.remove();
