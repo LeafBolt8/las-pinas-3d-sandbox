@@ -10,14 +10,20 @@ import {
 } from "../constants/world";
 import type {
   BakedBuilding,
+  BakedTree,
+  BakedWaterPolygon,
   BuildingArchetype,
   ChunkBuildingsData,
   ChunkElevationData,
   ChunkManifestEntry,
+  ChunkVegetationData,
+  ChunkWaterData,
   GeoOrigin,
   LandmarkPreset,
   RgbTuple,
   RoofStyle,
+  TreeKind,
+  WaterKind,
   WorldBounds,
   WorldManifest,
 } from "../../types/world";
@@ -102,6 +108,14 @@ export function chunkElevationUrl(worldId: string, chunkId: string): string {
 
 export function chunkBuildingsUrl(worldId: string, chunkId: string): string {
   return `${WORLD_DATA_ROOT}/${worldId}/${CHUNKS_DIRECTORY_NAME}/${chunkId}/buildings.json`;
+}
+
+export function chunkVegetationUrl(worldId: string, chunkId: string): string {
+  return `${WORLD_DATA_ROOT}/${worldId}/${CHUNKS_DIRECTORY_NAME}/${chunkId}/vegetation.json`;
+}
+
+export function chunkWaterUrl(worldId: string, chunkId: string): string {
+  return `${WORLD_DATA_ROOT}/${worldId}/${CHUNKS_DIRECTORY_NAME}/${chunkId}/water.json`;
 }
 
 async function fetchJson(url: string, fetcher: FetchLike): Promise<{ value: unknown; error: string | null }> {
@@ -407,6 +421,111 @@ function parseBuildings(value: unknown, expectedChunkId: string): ChunkBuildings
   };
 }
 
+const TREE_KINDS: readonly TreeKind[] = ["tropical_broadleaf", "palm", "mangrove_cluster"];
+const WATER_KINDS: readonly WaterKind[] = ["river", "creek", "pond", "coastal"];
+
+function parseBakedTree(value: unknown, index: number): BakedTree {
+  const label = `trees[${index}]`;
+  const record = requireRecord(value, label);
+  const kind = requireString(record, "kind", label);
+  if (!TREE_KINDS.includes(kind as TreeKind)) {
+    throw new Error(`${label}.kind "${kind}" is not a known tree kind`);
+  }
+  const heightMeters = requireFiniteNumber(record, "heightMeters", label);
+  if (heightMeters <= 0) {
+    throw new Error(`${label}.heightMeters must be positive`);
+  }
+  const canopyRadiusMeters = requireFiniteNumber(record, "canopyRadiusMeters", label);
+  if (canopyRadiusMeters <= 0) {
+    throw new Error(`${label}.canopyRadiusMeters must be positive`);
+  }
+  return {
+    id: requireString(record, "id", label),
+    kind: kind as TreeKind,
+    x: requireFiniteNumber(record, "x", label),
+    z: requireFiniteNumber(record, "z", label),
+    elevationMeters: requireFiniteNumber(record, "elevationMeters", label),
+    heightMeters,
+    canopyRadiusMeters,
+    rotationDeg: requireFiniteNumber(record, "rotationDeg", label),
+    rgb: parseRgbTuple(record["rgb"], `${label}.rgb`),
+  };
+}
+
+function parseVegetation(value: unknown, expectedChunkId: string): ChunkVegetationData {
+  const record = requireRecord(value, "vegetation");
+  const schemaVersion = requireString(record, "schemaVersion", "vegetation");
+  if (schemaVersion !== MANIFEST_SCHEMA_VERSION) {
+    throw new Error(
+      `Unsupported vegetation schemaVersion "${schemaVersion}" (expected "${MANIFEST_SCHEMA_VERSION}")`,
+    );
+  }
+  const chunkId = requireString(record, "chunkId", "vegetation");
+  if (chunkId !== expectedChunkId) {
+    throw new Error(
+      `Vegetation chunkId "${chunkId}" does not match requested chunk "${expectedChunkId}"`,
+    );
+  }
+  const rawTrees = record["trees"];
+  if (!Array.isArray(rawTrees)) {
+    throw new Error("vegetation.trees must be an array");
+  }
+  return {
+    chunkId,
+    trees: rawTrees.map((tree, index) => parseBakedTree(tree, index)),
+  };
+}
+
+function parseWaterRing(value: unknown, label: string): readonly (readonly [number, number])[] {
+  if (!Array.isArray(value) || value.length < 3) {
+    throw new Error(`${label} must be a ring of at least 3 points`);
+  }
+  return value.map((point, index) => parseBuildingPoint(point, `${label}[${index}]`));
+}
+
+function parseBakedWaterPolygon(value: unknown, index: number): BakedWaterPolygon {
+  const label = `polygons[${index}]`;
+  const record = requireRecord(value, label);
+  const kind = requireString(record, "kind", label);
+  if (!WATER_KINDS.includes(kind as WaterKind)) {
+    throw new Error(`${label}.kind "${kind}" is not a known water kind`);
+  }
+  const rawRings = record["rings"];
+  if (!Array.isArray(rawRings) || rawRings.length === 0) {
+    throw new Error(`${label}.rings must be a non-empty array with an outer ring`);
+  }
+  return {
+    id: requireString(record, "id", label),
+    kind: kind as WaterKind,
+    rings: rawRings.map((ring, ringIndex) => parseWaterRing(ring, `${label}.rings[${ringIndex}]`)),
+    waterLevelMeters: requireFiniteNumber(record, "waterLevelMeters", label),
+  };
+}
+
+function parseWater(value: unknown, expectedChunkId: string): ChunkWaterData {
+  const record = requireRecord(value, "water");
+  const schemaVersion = requireString(record, "schemaVersion", "water");
+  if (schemaVersion !== MANIFEST_SCHEMA_VERSION) {
+    throw new Error(
+      `Unsupported water schemaVersion "${schemaVersion}" (expected "${MANIFEST_SCHEMA_VERSION}")`,
+    );
+  }
+  const chunkId = requireString(record, "chunkId", "water");
+  if (chunkId !== expectedChunkId) {
+    throw new Error(
+      `Water chunkId "${chunkId}" does not match requested chunk "${expectedChunkId}"`,
+    );
+  }
+  const rawPolygons = record["polygons"];
+  if (!Array.isArray(rawPolygons)) {
+    throw new Error("water.polygons must be an array");
+  }
+  return {
+    chunkId,
+    polygons: rawPolygons.map((polygon, index) => parseBakedWaterPolygon(polygon, index)),
+  };
+}
+
 function defaultFetcher(url: string): Promise<Response> {
   return fetch(url);
 }
@@ -462,4 +581,42 @@ export async function loadChunkBuildings(
     throw new Error(`Failed to load buildings for chunk "${chunkId}": ${error}`);
   }
   return parseBuildings(value, chunkId);
+}
+
+export async function loadChunkVegetation(
+  worldId: string,
+  chunkId: string,
+  fetcher: FetchLike = defaultFetcher,
+): Promise<ChunkVegetationData> {
+  if (!WORLD_ID_PATTERN.test(worldId)) {
+    throw new Error(`Invalid world id "${worldId}"`);
+  }
+  if (!CHUNK_ID_PATTERN.test(chunkId)) {
+    throw new Error(`Invalid chunk id "${chunkId}"`);
+  }
+  const url = chunkVegetationUrl(worldId, chunkId);
+  const { value, error } = await fetchJson(url, fetcher);
+  if (error !== null) {
+    throw new Error(`Failed to load vegetation for chunk "${chunkId}": ${error}`);
+  }
+  return parseVegetation(value, chunkId);
+}
+
+export async function loadChunkWater(
+  worldId: string,
+  chunkId: string,
+  fetcher: FetchLike = defaultFetcher,
+): Promise<ChunkWaterData> {
+  if (!WORLD_ID_PATTERN.test(worldId)) {
+    throw new Error(`Invalid world id "${worldId}"`);
+  }
+  if (!CHUNK_ID_PATTERN.test(chunkId)) {
+    throw new Error(`Invalid chunk id "${chunkId}"`);
+  }
+  const url = chunkWaterUrl(worldId, chunkId);
+  const { value, error } = await fetchJson(url, fetcher);
+  if (error !== null) {
+    throw new Error(`Failed to load water for chunk "${chunkId}": ${error}`);
+  }
+  return parseWater(value, chunkId);
 }

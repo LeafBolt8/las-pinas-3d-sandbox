@@ -1,4 +1,4 @@
-import type { BuildingArchetype, GeoOrigin } from "../../types/world";
+import type { BuildingArchetype, GeoOrigin, TimeOfDayPreset } from "../../types/world";
 
 /** Geospatial contract. */
 export const METERS_PER_DEG_LAT = 111_320;
@@ -184,6 +184,49 @@ export const BUILDING_CONSTANTS = {
   WORLD_SATELLITE_ATLAS_MAX_PX: 2048,
   SATELLITE_ATLAS_ANISOTROPY: 4,
 } as const;
+
+/** Pass 4 time-of-day, atmosphere, shadow, vegetation and water constants. */
+export const TIME_OF_DAY_MIN_HOURS = 5.5;
+export const TIME_OF_DAY_MAX_HOURS = 19.5;
+export const TIME_OF_DAY_DEFAULT_HOURS = 9.5;
+export const TIME_OF_DAY_PRESETS: readonly TimeOfDayPreset[] = [
+  { id: "morning", label: "Morning", hours: 7.5 },
+  { id: "midday", label: "Midday", hours: 12.5 },
+  { id: "golden", label: "Golden Hour", hours: 17.25 },
+  { id: "twilight", label: "Twilight", hours: 18.6 },
+];
+export const TIME_OF_DAY_EVENT = "sandbox:time-of-day";
+export const TIME_OF_DAY_PRESET_TOLERANCE_HOURS = 0.01;
+export const PHILIPPINE_LATITUDE_DEG = 14.4328;
+export const SOLAR_NOON_HOURS = 12.0;
+export const MIN_SUN_Y = 0.05;
+export const SHADOW_CONSTANTS = {
+  mapSize: 2048,
+  frustumHalfExtent: 420,
+  cameraNear: 20,
+  cameraFar: 1800,
+  sunDistance: 750,
+  bias: -0.0005,
+  normalBias: 0.08,
+} as const;
+export const SHADOW_REFOCUS_DISTANCE_METERS = 8.0;
+export const VEGETATION_CONSTANTS = {
+  ROOT_ANCHOR_SINK_METERS: 0.35,
+  MIN_TREE_HEIGHT: 2.0,
+  MAX_TREE_HEIGHT: 22.0,
+  MIN_CANOPY_RADIUS: 1.0,
+  MAX_CANOPY_RADIUS: 10.0,
+  MAX_TEMPLATE_TRIANGLES: 160,
+} as const;
+export const WATER_CONSTANTS = {
+  SURFACE_OFFSET_METERS: 0.14,
+  RIPPLE_SPEED: 0.65,
+  RIPPLE_SCALE: 0.14,
+} as const;
+export const SKY_DOME_RADIUS_METERS = 4200;
+export const SKY_DOME_SEGMENTS = { width: 32, height: 16 } as const;
+export const FIXTURE_PASS4_DRAW_CALL_BUDGET = 10;
+export const PILOT_PASS4_TRIANGLE_BUDGET = 950_000;
 
 export type BuildingArchetypeBandIndex = 0 | 1 | 2 | 3;
 

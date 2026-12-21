@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Current pass | Pass 3.2 COMPLETE |
-| Next pass | Pass 4 NOT STARTED (`127.0.0.1:3007`) |
+| Current pass | Pass 4 COMPLETE |
+| Next pass | Pass 5 NOT STARTED (`127.0.0.1:3008`) |
 | Package manager | `npm` (viewer) + `.venv` pip (baker) |
 | Repository root | `C:\Projects\las-pinas-3d-sandbox` |
 | Last updated | 2026-12-21 |
@@ -35,7 +35,7 @@
 | Pass 3 | COMPLETE | 2026-12-21 | `3004` | MSFS procedural building engine, Las Piñas facade atlas, chunk batching; vitest 37/37; pilot `5342` buildings, `drawCalls = 36`, `triangles = 194028`; port torn down |
 | Pass 3.1 | COMPLETE | 2026-12-21 | `3005` | Urban bare-earth smoothing + merged pad leveling; OSM outline/part dedupe; mall height `18 m` (`flat_satellite`); world-UV flat roofs; HUD contrast; pytest `45/45`; vitest `38/38`; pilot `5340` buildings, `drawCalls = 36`, `triangles = 199215`; port torn down |
 | Pass 3.2 | COMPLETE | 2026-12-21 | `3006` | PBR facade/roof sets, overhanging eaves/soffits/ridge caps, parapet coping, strip awnings, condo penthouses/tanks, mall rooftop HVAC; pytest `45/45`; vitest `43/43`; pilot `5340` buildings, `drawCalls = 36`, `triangles = 371063`; port torn down |
-| Pass 4 | NOT STARTED | — | `3007` | Pending Pass 3.2 sign-off |
+| Pass 4 | COMPLETE | 2026-12-21 | `3007` | Instanced tropical vegetation (`3` `InstancedMesh` kinds, `2594` trees), animated reflective water GLSL shader, Philippine solar-arc atmosphere, procedural sky dome, texel-snapped PCF shadows, `FogExp2`, Time-of-Day slider and `4` presets; pytest `45/45`; vitest `58/58`; pilot `5340` buildings, `2594` trees, `20` water polygons, `drawCalls = 47`, `triangles = 606130`; port torn down |
 | Pass 5 | NOT STARTED | — | `3008` | Pending Pass 4 sign-off |
 | Pass 6 | NOT STARTED | — | `3009` | Pending Pass 5 sign-off |
 
@@ -219,3 +219,37 @@ Recorded from verifier runs on 2026-12-21 in `/c/Projects/las-pinas-3d-sandbox`.
 | Commit | Commit on `main`, message `feat(pass-3.2): upgrade building micro-detail, pbr facade and roof maps, eaves, awnings, and penthouses` | Created; see `git log -n 6 --oneline` |
 
 Pass 3.2 is complete and ready for Xavi sign-off. Pass 4 moves to `127.0.0.1:3007` and is locked until sign-off.
+
+## Section 10 — Pass 4 Verification Evidence
+
+Recorded from verifier runs on 2026-12-21 in `/c/Projects/las-pinas-3d-sandbox`. The Pass 3.2 COMPLETE row above is unchanged and remains complete.
+
+| Gate | Check | Result |
+|---|---|---|
+| Gate 1 | `npx tsc --noEmit` | exit 0 |
+| Gate 1 | `npm run lint` (`eslint --max-warnings=0`) | exit 0 |
+| Gate 1 | `npm test` (`vitest run`) | 7 files, 58/58 tests passed, exit 0 (`43` existing Pass 1–3.2 tests intact + `15` new Pass 4 tests) |
+| Gate 1 | `./.venv/Scripts/python.exe -m pytest baker/tests -q` | `45 passed in 7.55s`, exit 0 |
+| Gate 1 | `npm run build` (`tsc --noEmit && vite build`) | exit 0; `dist/index.html` + CSS + JS emitted (existing `>500 kB` chunk advisory only) |
+| Gate 2 | `npm run test:e2e` (Playwright Chromium, `127.0.0.1:3007`) | 2/2 passed, exit 0; zero console/page errors |
+| Gate 2 | Fixture telemetry (`/?world=fixture-dev`) | `buildingsTotal = 2`, `treesTotal = 4` (`2 / 1 / 1`), `waterPolygonsTotal = 1`, `drawCalls = 9` (`<= 10`), `triangles = 3596` |
+| Gate 2 | Pilot telemetry (`/`) | `buildingsTotal = 5340` (`4674 / 527 / 129 / 10`), `treesTotal = 2594` (`1989 / 481 / 124`), `waterPolygonsTotal = 20`, `drawCalls = 47` (`<= 65`), `triangles = 606130` (`<= 950000`), all 9 chunks active |
+| Gate 2 | Golden Hour preset click | HUD clock readout `17:15 PHT`, preset active class set, `window.__SANDBOX_DEBUG__.timeOfDayHours = 17.25` |
+| Gate 2 | Screenshot colour + warmth | Morning (`09:30`) `3403` unique colors, R/B ratio `0.9866`; Golden Hour (`17:15`) `3380` unique colors, R/B ratio `1.3805`; top-down (`12:30`) `4500` unique colors |
+| Gate 2 | Visual QA screenshots reviewed | `test-results/pass4-fixture-full.png`, `test-results/pass4-pilot-morning.png`, `test-results/pass4-pilot-golden.png`, `test-results/pass4-pilot-topdown.png` |
+| Gate 3 | Raw hex sweep in `src/` outside `theme.ts` | `HEX_SWEEP_CLEAN` |
+| Gate 3 | Lowercase `public/**` | `BAD_PUBLIC_CASE: []`, exit 0 |
+| Gate 3 | Temp artifacts `.tmp-*` / `*.tmp.*` | none found |
+| Gate 3 | Lockfile hygiene | `LOCKFILE_HYGIENE_OK` (`package-lock.json` only) |
+| Gate 4 | Ports `127.0.0.1:3001`..`3007` teardown | all `http=000` |
+| Commit | Commit on `main`, message `feat(pass-4): add instanced tropical vegetation, animated water shader, and philippine atmosphere` | Created; see `git log -n 5 --oneline` |
+
+### Pass 4 visual QA and known data limitation
+
+- Morning (`09:30`): dense Las Piñas houses, SM Southmall solar roof, condos and BF Resort render under a pale humid sky; low-poly broadleaf, palm and mangrove canopies are scattered throughout the scene (for example around the mall apron, condos and residential blocks); roofs and tree crowns cast visible grounded shadows; the Time-of-Day card shows `09:30 PHT` with the slider at the default and no preset highlighted.
+- Golden Hour (`17:15`): the same camera shows a warm orange sky and haze, warm-lit facades and roofs, and a clear measurable warmth shift (R/B `1.3805` vs `0.9866`); the Golden Hour preset is highlighted and the clock reads `17:15 PHT`.
+- Top-down (`12:30`): roofs, tree crowns and streets align over the satellite drape across the full 9-chunk grid; the Midday preset is highlighted.
+- Fixture: the blue creek ribbon triangulates and renders across the chunk with the road, the red gabled house and the flat-roof strip; `4` trees and `1` water polygon are live in telemetry.
+- Known data limitation (not changed in Pass 4): all `20` baked pilot water polygons lie `0.21–3.73 m` below the Pass 3.1 smoothed terrain grid (`waterLevelMeters + 0.14` is under every outer-ring vertex). The `7` pilot water meshes exist and are drawn (included in the `47` draw calls), but their surfaces are occluded from above by the terrain; only the fixture creek is visibly exposed. A future bake should recompute pilot `waterLevelMeters` against the smoothed DEM; `public/world/pilot/**` is protected in Pass 4.
+
+Pass 4 is complete and ready for Xavi sign-off. Pass 5 moves to `127.0.0.1:3008` and is locked until sign-off.

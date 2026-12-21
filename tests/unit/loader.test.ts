@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   loadChunkBuildings,
   loadChunkElevation,
+  loadChunkVegetation,
+  loadChunkWater,
   loadWorldManifest,
   resolveWorldId,
 } from "../../src/lib/world/loader";
@@ -311,6 +313,141 @@ describe("loadChunkBuildings", () => {
     }
     const fetcher: FetchLike = async () => jsonResponse(payload);
     await expect(loadChunkBuildings("fixture-dev", "c_0_0", fetcher)).rejects.toThrow(
+      /at least 3 points/,
+    );
+  });
+});
+
+function validVegetationPayload(): Record<string, unknown> {
+  return {
+    schemaVersion: "1.0.0",
+    chunkId: "c_0_0",
+    trees: [
+      {
+        id: "t_0001",
+        kind: "tropical_broadleaf",
+        x: 64,
+        z: -84,
+        elevationMeters: 6.4,
+        heightMeters: 9.5,
+        canopyRadiusMeters: 4.2,
+        rotationDeg: 15,
+        rgb: [64, 112, 56],
+      },
+      {
+        id: "t_0002",
+        kind: "palm",
+        x: -32,
+        z: 38,
+        elevationMeters: 5.1,
+        heightMeters: 8.2,
+        canopyRadiusMeters: 2.8,
+        rotationDeg: 80,
+        rgb: [88, 128, 62],
+      },
+    ],
+  };
+}
+
+describe("loadChunkVegetation", () => {
+  it("loads and validates vegetation from the expected URL", async () => {
+    const requested: string[] = [];
+    const fetcher: FetchLike = async (url) => {
+      requested.push(url);
+      return jsonResponse(validVegetationPayload());
+    };
+    const data = await loadChunkVegetation("fixture-dev", "c_0_0", fetcher);
+    expect(requested).toEqual(["/world/fixture-dev/chunks/c_0_0/vegetation.json"]);
+    expect(data.chunkId).toBe("c_0_0");
+    expect(data.trees).toHaveLength(2);
+    expect(data.trees[0]?.kind).toBe("tropical_broadleaf");
+    expect(data.trees[1]?.canopyRadiusMeters).toBe(2.8);
+  });
+
+  it("rejects an unknown tree kind and a wrong schemaVersion", async () => {
+    const badKind = validVegetationPayload();
+    const trees = badKind["trees"] as Record<string, unknown>[];
+    const first = trees[0];
+    if (first !== undefined) {
+      first["kind"] = "baobab";
+    }
+    const kindFetcher: FetchLike = async () => jsonResponse(badKind);
+    await expect(loadChunkVegetation("fixture-dev", "c_0_0", kindFetcher)).rejects.toThrow(
+      /not a known tree kind/,
+    );
+
+    const badSchema = validVegetationPayload();
+    badSchema["schemaVersion"] = "9.9.9";
+    const schemaFetcher: FetchLike = async () => jsonResponse(badSchema);
+    await expect(loadChunkVegetation("fixture-dev", "c_0_0", schemaFetcher)).rejects.toThrow(
+      /schemaVersion/,
+    );
+  });
+});
+
+function validWaterPayload(): Record<string, unknown> {
+  return {
+    schemaVersion: "1.0.0",
+    chunkId: "c_0_0",
+    polygons: [
+      {
+        id: "w_0001",
+        kind: "creek",
+        rings: [
+          [
+            [0, 0],
+            [10, 0],
+            [10, 10],
+            [0, 10],
+          ],
+        ],
+        waterLevelMeters: 0.4,
+      },
+    ],
+  };
+}
+
+describe("loadChunkWater", () => {
+  it("loads and validates water polygons from the expected URL", async () => {
+    const requested: string[] = [];
+    const fetcher: FetchLike = async (url) => {
+      requested.push(url);
+      return jsonResponse(validWaterPayload());
+    };
+    const data = await loadChunkWater("fixture-dev", "c_0_0", fetcher);
+    expect(requested).toEqual(["/world/fixture-dev/chunks/c_0_0/water.json"]);
+    expect(data.chunkId).toBe("c_0_0");
+    expect(data.polygons).toHaveLength(1);
+    expect(data.polygons[0]?.kind).toBe("creek");
+    expect(data.polygons[0]?.rings[0]).toHaveLength(4);
+    expect(data.polygons[0]?.waterLevelMeters).toBe(0.4);
+  });
+
+  it("rejects an invalid water kind and an outer ring with fewer than 3 points", async () => {
+    const badKind = validWaterPayload();
+    const polygons = badKind["polygons"] as Record<string, unknown>[];
+    const first = polygons[0];
+    if (first !== undefined) {
+      first["kind"] = "lava";
+    }
+    const kindFetcher: FetchLike = async () => jsonResponse(badKind);
+    await expect(loadChunkWater("fixture-dev", "c_0_0", kindFetcher)).rejects.toThrow(
+      /not a known water kind/,
+    );
+
+    const badRing = validWaterPayload();
+    const badPolygons = badRing["polygons"] as Record<string, unknown>[];
+    const badFirst = badPolygons[0];
+    if (badFirst !== undefined) {
+      badFirst["rings"] = [
+        [
+          [0, 0],
+          [10, 0],
+        ],
+      ];
+    }
+    const ringFetcher: FetchLike = async () => jsonResponse(badRing);
+    await expect(loadChunkWater("fixture-dev", "c_0_0", ringFetcher)).rejects.toThrow(
       /at least 3 points/,
     );
   });

@@ -6,7 +6,7 @@
 | Repo | `C:\Projects\las-pinas-3d-sandbox` |
 | Platform | Windows 11, Git Bash, Node.js v24.22.0, npm 11.19.1, Git 2.56.0.windows.2, Python 3.14.8 |
 | Package managers | `npm` locked for the frontend viewer; `.venv` + `pip` for the Python baker |
-| Document status | Pass 3.2 complete |
+| Document status | Pass 4 complete |
 
 This document is the cold-start brain for Xavi, the architect. Read it fully before any pass. It defines the roadmap, the immutable invariants, the theme tokens, the schemas and the coordinate contract.
 
@@ -469,7 +469,7 @@ These tuples live in `baker/constants.py` and `src/lib/constants/theme.ts` as ty
 
 ---
 
-## Section E — Pass 3.2 Checkpoint Snapshot & Pass 4 Entry Conditions
+## Section E — Pass 4 Checkpoint Snapshot & Pass 5 Entry Conditions
 
 **Pass 2 status: COMPLETE.** The local Python geospatial baker, the fully offline `pytest` suite, the live baked `3 × 3` Las Piñas pilot slice and the multi-chunk terrain viewer are on disk and verified.
 
@@ -481,7 +481,26 @@ These tuples live in `baker/constants.py` and `src/lib/constants/theme.ts` as ty
 
 **Pass 3.2 status: COMPLETE.** The realism patch upgrades every building with PBR facade and pitched-roof texture sets, overhanging eaves with fascia/soffit/ridge caps, window-free Band 4 trim swatches, parapet coping, commercial awnings, condo penthouses and water tanks, and mall rooftop HVAC clusters. Pilot telemetry: `5340` buildings (`4674 / 527 / 129 / 10`), `drawCalls = 36`, `triangles = 371063` (`199215 < triangles <= 650000`).
 
-### Pass 3.2 verified facts
+**Pass 4 status: COMPLETE.** The nature and atmosphere pass renders all `2594` pilot trees through `3` `InstancedMesh` objects, adds an animated reflective water shader for the baked water polygons, a pure Philippine solar-arc atmosphere with procedural sky dome, texel-snapped PCF shadows and `FogExp2`, and a compact Time-of-Day HUD card with slider and 4 presets. Pilot telemetry: `5340` buildings, `2594` trees (`1989 / 481 / 124`), `20` water polygons, `drawCalls = 47`, `triangles = 606130` (`<= 950000`).
+
+### Pass 4 verified facts
+
+- Port moved to `127.0.0.1:3007`; Passes 5–6 now map to `127.0.0.1:3008`, `3009`.
+- `src/lib/constants/world.ts`: `TIME_OF_DAY_MIN_HOURS = 5.5`, `TIME_OF_DAY_MAX_HOURS = 19.5`, `TIME_OF_DAY_DEFAULT_HOURS = 9.5`, `TIME_OF_DAY_PRESETS` (`morning 7.5`, `midday 12.5`, `golden 17.25`, `twilight 18.6`), `TIME_OF_DAY_EVENT`, `SHADOW_CONSTANTS` (`mapSize 2048`, `frustumHalfExtent 420`, `cameraNear 20`, `cameraFar 1800`, `sunDistance 750`, `bias -0.0005`, `normalBias 0.08`), `SHADOW_REFOCUS_DISTANCE_METERS = 8`, `VEGETATION_CONSTANTS`, `WATER_CONSTANTS` (`SURFACE_OFFSET_METERS 0.14`, `RIPPLE_SPEED 0.65`, `RIPPLE_SCALE 0.14`), `SKY_DOME_RADIUS_METERS = 4200`, `FIXTURE_PASS4_DRAW_CALL_BUDGET = 10`, `PILOT_PASS4_TRIANGLE_BUDGET = 950_000`.
+- `src/lib/constants/theme.ts`: `srgbTupleToLinear`, `VEGETATION_PALETTE`, `WATER_PALETTE`, `ATMOSPHERE_KEYFRAMES` (`dawn 5.75`, `morning 8.0`, `midday 12.5`, `golden 17.25`, `twilight 18.75` with sky/sun/hemisphere/fog tuples, fog density, intensities and exposure); zero raw hex outside `theme.ts`.
+- `src/types/world.ts`: `TimeOfDayPreset`, `Direction3`, `LinearRgb`, `AtmosphereState`; `treesTotal`, `treesByKind`, `waterPolygonsTotal`, `timeOfDayHours` on `TelemetrySnapshot` and `SandboxDebugHandle`; `setTimeOfDay(hours)` on `SandboxDebugHandle`.
+- `src/lib/world/loader.ts`: `loadChunkVegetation` and `loadChunkWater` validate the baked disk schema (`schemaVersion === "1.0.0"`, matching `chunkId`, known `TreeKind`/`WaterKind`, finite `x`/`z`/`heightMeters`/`canopyRadiusMeters`/`elevationMeters`, RGB tuple, `rings` outer ring of at least 3 finite `[x, z]` points, finite `waterLevelMeters`).
+- `src/lib/scene/vegetation.ts`: lean templates (`tropical_broadleaf` `92` tris, `palm` `82`, `mangrove_cluster` `82`, all `<= 160`) with unit height/radius, baked vertex colours and AO shading; `createVegetationInstancedGroup` produces at most `3` `InstancedMesh` objects, deterministic hash yaw, tilt `<= 4 deg`, root sink `0.35 m`, near-white per-instance colour variation (`0.86..1.12`), `castShadow`/`receiveShadow`, bounding spheres and disposal.
+- `src/lib/scene/water.ts`: concave + island-hole triangulation via `THREE.ShapeUtils.triangulateShape`, forced `+Y` winding/normals, per-chunk merge, `null` for empty chunks; shared `ShaderMaterial` with world-space ripples, Schlick Fresnel sky reflection, directional sun glint and `FogExp2`-matched haze; `updateWaterAtmosphere` re-tints on time change.
+- `src/lib/scene/atmosphere.ts`: pure `computePhilippineAtmosphere` (14.4328 N east-to-west arc: `+X` sunrise, `y > 0.85` at `12:30`, `-X` sunset, clamped `05:30–19:30`) and `formatTimeOfDay`; rig with `4200 m` sky dome (32×16, `BackSide`, `depthWrite: false`), `2048` `PCFShadowMap` sun (`+-420 m` frustum, `bias -0.0005`, `normalBias 0.08`), texel-snapped shadow focus, `HemisphereLight`, `FogExp2`, `ACESFilmicToneMapping` exposure sync. Shadow maps are frozen (`autoUpdate = false`) and re-rendered only on time change or focus travel `> 8 m`.
+- `src/lib/scene/sandbox-app.ts`: `PCFShadowMap` enabled; terrain `receiveShadow` only; building and tree meshes cast + receive; water and sky dome cast/receive disabled; parallel load of all 5 chunk files; shared water material across `7` water meshes; full disposal; debug handle exposes `treesTotal`, `treesByKind`, `waterPolygonsTotal`, `timeOfDayHours`, `setTimeOfDay`.
+- `src/ui/hud.ts` + `src/styles/hud.css`: top-right Time-of-Day card with clock (`[data-field="time-of-day"]`, e.g. `09:30 PHT`), range slider (`5.5..19.5`, step `0.05`), 4 preset buttons with active state, window event `sandbox:time-of-day` (keeps `main.ts` untouched), and `Trees` / `Water` telemetry rows; colours use `--hud-*` only.
+- Tests: `tests/unit/vegetation.test.ts` (`5`), `tests/unit/water.test.ts` (`2`), `tests/unit/atmosphere.test.ts` (`4`), `4` new loader tests; `vitest` `58/58` (`43` existing intact). E2E on `127.0.0.1:3007`: fixture `buildingsTotal = 2`, `treesTotal = 4`, `waterPolygonsTotal = 1`, `drawCalls = 9`, `triangles = 3596`; pilot `buildingsTotal = 5340`, `treesTotal = 2594` (`1989 / 481 / 124`), `waterPolygonsTotal = 20`, `drawCalls = 47`, `triangles = 606130`, all 9 chunks active; Golden Hour click gives `17:15 PHT` and `timeOfDayHours = 17.25`; warmth R/B `0.9866` -> `1.3805`; zero console/page errors.
+- Visual QA: `pass4-fixture-full.png` (`4` trees, blue creek ribbon, road and 2 buildings), `pass4-pilot-morning.png` (`3403` unique colors), `pass4-pilot-golden.png` (`3380`), `pass4-pilot-topdown.png` (`4500`); trees, shadows, sky haze and Golden Hour warmth reviewed. Known limitation: all `20` baked pilot water polygons sit `0.21–3.73 m` below the smoothed terrain grid, so the `7` drawn pilot water meshes are occluded from above; only the fixture creek is visibly exposed. A future bake should recompute pilot `waterLevelMeters` against the smoothed DEM.
+- Gates: `pytest` `45/45` exit `0`; `tsc --noEmit` exit `0`; `lint` exit `0`; `vitest` `58/58` exit `0`; `build` exit `0`; `test:e2e` `2/2` exit `0`; hex sweep clean; `public/**` lowercase; no temp files; lockfile hygiene OK; ports `3001`..`3007` all `http=000`.
+- Commit: `feat(pass-4): add instanced tropical vegetation, animated water shader, and philippine atmosphere`. Next pass: Pass 5 on `127.0.0.1:3008`, not started.
+
+### Pass 3.2 verified facts (history)
 
 - Port moved to `127.0.0.1:3006`; Passes 4–6 now map to `127.0.0.1:3007`, `3008`, `3009`.
 - `src/lib/constants/world.ts`: `FACADE_ATLAS_SIZE_PX = 2048`, `FACADE_BAND_HEIGHT_PX = 432`, `TRIM_BAND_TOP_Y_PX = 1728`, `TRIM_BAND_HEIGHT_PX = 320`, `TRIM_SWATCH_WIDTH_PX = 512`, `TRIM_SWATCH_INSET_PX = 6`, `ROOF_TEXTURE_SIZE_PX = 1024`, overhang/fascia/soffit/ridge-cap/coping/awning/condo/mall/tint/bump constants and `PILOT_PASS3_2_TRIANGLE_BUDGET = 650_000`.
@@ -541,13 +560,13 @@ These tuples live in `baker/constants.py` and `src/lib/constants/theme.ts` as ty
 - Pass 2 gates: `pytest` 35/35 exit `0`; pilot audit `maxSeamDiffM = 0.0`; `tsc --noEmit` exit `0`; `eslint --max-warnings=0` exit `0`; `vitest run` 26/26 exit `0`; `npm run build` exit `0`; Playwright 2/2 exit `0` on `127.0.0.1:3002` (fixture: `drawCalls = 1`, `triangles = 2048`, `activeChunks = ["c_0_0"]`; pilot: `drawCalls = 9`, `triangles = 18432`, all 9 chunks active, `1002` unique screenshot colors, zero console errors, zero page errors); hex sweep clean; `public/**` lowercase clean; no temp artifacts; lockfile hygiene OK; ports `3001` and `3002` both `http=000`.
 - Screenshots reviewed: `test-results/pass2-fixture-terrain.png` and `test-results/pass2-pilot-terrain.png`. The pilot screenshot shows the real Las Piñas satellite drape (SM Southmall and Alabang-Zapote corridor recognizable) across all 9 chunks with no gaps, seams or flipped tiles.
 
-### Pass 4 entry checklist (`127.0.0.1:3007`)
+### Pass 5 entry checklist (`127.0.0.1:3008`)
 
-1. Xavi sign-off on Pass 3.2 in `STATUS.md`.
-2. Port `3007` verified free: `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3007` returns `http=000`.
-3. Read all 4 `.md` files and load the Pass 4 skills (`spec-driven-development`, `incremental-implementation`, `threejs-performance`, `threejs-materials`, `threejs-shaders`, `threejs-lighting`, `3dviz-pro-max`, `browser-testing-with-devtools`).
-4. Render the 3 tree kinds (`tropical_broadleaf`, `palm`, `mangrove_cluster`) via `THREE.InstancedMesh`, animated water from `water.json`, a procedural sky dome, sun and shadows, `FogExp2`, and the Time-of-Day slider with presets.
-5. Keep every Pass 1–3.2 test green, keep total pilot draw calls `<= 65`, tear down port `3007` (`http=000`), and commit Pass 4 on `main`.
+1. Xavi sign-off on Pass 4 in `STATUS.md`.
+2. Port `3008` verified free: `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3008` returns `http=000`.
+3. Read all 4 `.md` files and load the Pass 5 skills (`spec-driven-development`, `incremental-implementation`, `threejs-fundamentals`, `threejs-interaction`, `threejs-performance`, `browser-testing-with-devtools`, `3dviz-pro-max`).
+4. Add ground-clamped `MapControls` plus the `F` hotkey smooth WASD / mouse `FreeFlyController` (`Shift` boost, `Q/E` altitude), Las Piñas landmark preset viewpoints, layer toggles, a collapsible technical telemetry drawer, and the double-clickable `start-las-pinas-sandbox.bat` launcher bound to `127.0.0.1:3008`.
+5. Keep every Pass 1–4 test green, keep total pilot draw calls `<= 65`, capture top-down and 45° oblique visual alignment screenshots, tear down port `3008` (`http=000`), and commit Pass 5 on `main`.
 
 ### Pass 1 snapshot (history)
 

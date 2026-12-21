@@ -30,6 +30,42 @@ export type CameraMode = "orbit" | "freefly";
 
 export type RgbTuple = readonly [r: number, g: number, b: number];
 
+export type TimeOfDayPresetId = "morning" | "midday" | "golden" | "twilight";
+
+export interface TimeOfDayPreset {
+  readonly id: TimeOfDayPresetId;
+  readonly label: string;
+  readonly hours: number;
+}
+
+export interface Direction3 {
+  readonly x: number;
+  readonly y: number;
+  readonly z: number;
+}
+
+export interface LinearRgb {
+  readonly r: number;
+  readonly g: number;
+  readonly b: number;
+}
+
+export interface AtmosphereState {
+  readonly hours: number;
+  readonly sunDirection: Direction3;
+  readonly sunElevationDeg: number;
+  readonly sunIntensity: number;
+  readonly sunColor: LinearRgb;
+  readonly hemiIntensity: number;
+  readonly hemiSkyColor: LinearRgb;
+  readonly hemiGroundColor: LinearRgb;
+  readonly skyZenithColor: LinearRgb;
+  readonly skyHorizonColor: LinearRgb;
+  readonly fogColor: LinearRgb;
+  readonly fogDensity: number;
+  readonly exposure: number;
+}
+
 export interface WorldBounds {
   readonly minLat: number;
   readonly maxLat: number;
@@ -155,6 +191,10 @@ export interface TelemetrySnapshot {
   readonly timeOfDayMinutes: number;
   readonly buildingsTotal: number;
   readonly buildingsByArchetype: Record<BuildingArchetype, number>;
+  readonly treesTotal: number;
+  readonly treesByKind: Record<TreeKind, number>;
+  readonly waterPolygonsTotal: number;
+  readonly timeOfDayHours: number;
 }
 
 /** Read-only handle exposed on window.__SANDBOX_DEBUG__ for automated checks. */
@@ -171,10 +211,15 @@ export interface SandboxDebugHandle {
   readonly error: string | null;
   readonly buildingsTotal: number;
   readonly buildingsByArchetype: Record<BuildingArchetype, number>;
+  readonly treesTotal: number;
+  readonly treesByKind: Record<TreeKind, number>;
+  readonly waterPolygonsTotal: number;
+  readonly timeOfDayHours: number;
   readonly setCameraView: (
     pos: [number, number, number],
     target: [number, number, number],
   ) => void;
+  readonly setTimeOfDay: (hours: number) => void;
 }
 
 declare global {

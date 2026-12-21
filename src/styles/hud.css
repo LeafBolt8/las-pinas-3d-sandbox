@@ -92,6 +92,79 @@ body {
   color: var(--hud-status-error);
 }
 
+.hud-timeofday {
+  top: 16px;
+  right: 16px;
+  width: 244px;
+  pointer-events: auto;
+  border-right: 3px solid var(--hud-accent-warm);
+  background: color-mix(in srgb, var(--hud-bg-elevated) 95%, transparent);
+}
+
+.hud-timeofday__title {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hud-accent-warm);
+}
+
+.hud-timeofday__clock {
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--hud-text-primary);
+}
+
+.hud-timeofday__slider {
+  width: 100%;
+  margin: 10px 0 10px;
+  accent-color: var(--hud-accent-warm);
+  cursor: pointer;
+}
+
+.hud-timeofday__slider:focus-visible {
+  outline: 2px solid var(--hud-border-active);
+  outline-offset: 3px;
+}
+
+.hud-timeofday__presets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.hud-timeofday__preset {
+  padding: 6px 8px;
+  border: 1px solid var(--hud-border-subtle);
+  border-radius: 8px;
+  background: var(--hud-bg-control);
+  color: var(--hud-text-secondary);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.hud-timeofday__preset:hover {
+  border-color: var(--hud-border-active);
+  color: var(--hud-text-primary);
+}
+
+.hud-timeofday__preset:focus-visible {
+  outline: 2px solid var(--hud-border-active);
+  outline-offset: 2px;
+}
+
+.hud-timeofday__preset.is-active {
+  border-color: var(--hud-accent-warm);
+  background: color-mix(in srgb, var(--hud-accent-warm) 22%, var(--hud-bg-control));
+  color: var(--hud-text-primary);
+}
+
 .hud-telemetry {
   left: 16px;
   bottom: 16px;

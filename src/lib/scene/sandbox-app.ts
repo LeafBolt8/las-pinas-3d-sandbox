@@ -1,33 +1,40 @@
 import * as THREE from "three";
 import { MapControls } from "three/examples/jsm/controls/MapControls.js";
-import { SCENE_COLORS } from "../constants/theme";
 import {
   BUILDING_CONSTANTS,
   CAMERA_DEFAULTS,
   CAMERA_FRAMING,
   FPS_SAMPLE_WINDOW_MS,
-  LIGHTING_DEFAULTS,
   MAX_RENDERER_PIXEL_RATIO,
-  RENDERER_DEFAULTS,
   TELEMETRY_INTERVAL_MS,
+  TIME_OF_DAY_DEFAULT_HOURS,
+  TIME_OF_DAY_EVENT,
 } from "../constants/world";
 import { chunkGridToLocalBounds, localToLatLon } from "../geo/projection";
 import {
   chunkFileUrl,
   loadChunkBuildings,
   loadChunkElevation,
+  loadChunkVegetation,
+  loadChunkWater,
   loadWorldManifest,
   resolveWorldId,
 } from "../world/loader";
 import { createLasPinasFacadeTextureSet, createPitchedRoofTextureSet } from "./facade-atlas";
 import { buildChunkBuildingBatches, createChunkBuildingMeshes } from "./buildings";
+import { createAtmosphereRig, type AtmosphereRig } from "./atmosphere";
+import { createVegetationInstancedGroup, type VegetationInstancedGroup } from "./vegetation";
+import { buildChunkWaterGeometry, createWaterMaterial, updateWaterAtmosphere } from "./water";
 import { createTerrainMesh } from "./terrain";
 import type {
   BuildingArchetype,
   ChunkBuildingsData,
   ChunkElevationData,
   ChunkManifestEntry,
+  ChunkVegetationData,
+  ChunkWaterData,
   SandboxDebugHandle,
+  TreeKind,
   WorldManifest,
 } from "../../types/world";
 
@@ -42,6 +49,10 @@ export interface SandboxTelemetry {
   readonly totalChunks: number;
   readonly buildingsTotal: number;
   readonly buildingsByArchetype: Record<BuildingArchetype, number>;
+  readonly treesTotal: number;
+  readonly treesByKind: Record<TreeKind, number>;
+  readonly waterPolygonsTotal: number;
+  readonly timeOfDayHours: number;
 }
 
 export interface SandboxAppOptions {
@@ -66,6 +77,8 @@ interface LoadedChunk {
   readonly entry: ChunkManifestEntry;
   readonly elevation: ChunkElevationData;
   readonly buildings: ChunkBuildingsData;
+  readonly vegetation: ChunkVegetationData;
+  readonly water: ChunkWaterData;
   readonly satelliteTexture: THREE.Texture;
 }
 
@@ -149,6 +162,14 @@ function emptyArchetypeCounts(): Record<BuildingArchetype, number> {
   };
 }
 
+function emptyTreeCounts(): Record<TreeKind, number> {
+  return {
+    tropical_broadleaf: 0,
+    palm: 0,
+    mangrove_cluster: 0,
+  };
+}
+
 function frameCameraForWorld(
   camera: THREE.PerspectiveCamera,
   controls: MapControls,
@@ -190,7 +211,14 @@ export async function mountSandboxApp(
     cameraAltitudeMeters: 0,
     buildingsTotal: 0,
     buildingsByArchetype: emptyArchetypeCounts(),
+    treesTotal: 0,
+    treesByKind: emptyTreeCounts(),
+    waterPolygonsTotal: 0,
+    timeOfDayHours: TIME_OF_DAY_DEFAULT_HOURS,
     setCameraView: () => {
+      return;
+    },
+    setTimeOfDay: () => {
       return;
     },
   };
@@ -205,13 +233,13 @@ export async function mountSandboxApp(
   );
   renderer.setSize(window.innerWidth, Math.max(window.innerHeight, 1), false);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = RENDERER_DEFAULTS.toneMappingExposure;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.domElement.classList.add("viewport-canvas");
   options.container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(SCENE_COLORS.skyBackground);
 
   const camera = new THREE.PerspectiveCamera(
     CAMERA_DEFAULTS.fov,
@@ -239,6 +267,11 @@ export async function mountSandboxApp(
   controls.maxDistance = CAMERA_DEFAULTS.maxDistance;
   controls.update();
 
+  let atmosphereRig: AtmosphereRig | null = null;
+  let vegetationInstances: VegetationInstancedGroup | null = null;
+  let timeOfDayHours = TIME_OF_DAY_DEFAULT_HOURS;
+  let timeOfDayListener: ((event: Event) => void) | null = null;
+
   const setCameraView = (
     pos: [number, number, number],
     target: [number, number, number],
@@ -246,24 +279,9 @@ export async function mountSandboxApp(
     camera.position.set(pos[0], pos[1], pos[2]);
     controls.target.set(target[0], target[1], target[2]);
     controls.update();
+    atmosphereRig?.update(camera.position, controls.target);
     renderer.render(scene, camera);
   };
-
-  const hemisphere = new THREE.HemisphereLight(
-    SCENE_COLORS.hemisphereSky,
-    SCENE_COLORS.hemisphereGround,
-    LIGHTING_DEFAULTS.hemisphereIntensity,
-  );
-  const sun = new THREE.DirectionalLight(
-    SCENE_COLORS.sunColor,
-    LIGHTING_DEFAULTS.sunIntensity,
-  );
-  sun.position.set(
-    LIGHTING_DEFAULTS.sunPosition.x,
-    LIGHTING_DEFAULTS.sunPosition.y,
-    LIGHTING_DEFAULTS.sunPosition.z,
-  );
-  scene.add(hemisphere, sun);
 
   const terrainGroup = new THREE.Group();
   terrainGroup.name = "terrain-group";
@@ -291,7 +309,13 @@ export async function mountSandboxApp(
     disposed = true;
     cancelAnimationFrame(animationFrameId);
     window.removeEventListener("resize", onResize);
+    if (timeOfDayListener !== null) {
+      window.removeEventListener(TIME_OF_DAY_EVENT, timeOfDayListener);
+      timeOfDayListener = null;
+    }
     controls.dispose();
+    vegetationInstances?.dispose();
+    atmosphereRig?.dispose();
     for (const geometry of geometries) {
       geometry.dispose();
     }
@@ -309,6 +333,9 @@ export async function mountSandboxApp(
     const manifest: WorldManifest = await loadWorldManifest(worldId);
     options.onWorldName?.(manifest.name);
     frameCameraForWorld(camera, controls, manifest);
+
+    const rig = createAtmosphereRig(scene, renderer, TIME_OF_DAY_DEFAULT_HOURS);
+    atmosphereRig = rig;
 
     const facadeTextureSet = createLasPinasFacadeTextureSet();
     const pitchedRoofTextureSet = createPitchedRoofTextureSet();
@@ -342,25 +369,31 @@ export async function mountSandboxApp(
       side: THREE.FrontSide,
     });
     pitchedRoofsMaterial.name = "building-pitched-roofs-material";
-    materials.push(wallsMaterial, pitchedRoofsMaterial);
+    const waterShaderMaterial = createWaterMaterial(rig.getState());
+    materials.push(wallsMaterial, pitchedRoofsMaterial, waterShaderMaterial);
 
     const buildingsGroup = new THREE.Group();
     buildingsGroup.name = "buildings-group";
     scene.add(buildingsGroup);
+    const waterGroup = new THREE.Group();
+    waterGroup.name = "water-group";
+    scene.add(waterGroup);
 
     const textureLoader = new THREE.TextureLoader();
     const loadedChunks: LoadedChunk[] = await Promise.all(
       manifest.chunks.map(async (entry) => {
-        const [elevation, buildings, satelliteTexture] = await Promise.all([
+        const [elevation, buildings, vegetation, water, satelliteTexture] = await Promise.all([
           loadChunkElevation(worldId, entry.id, defaultFetcher),
           loadChunkBuildings(worldId, entry.id, defaultFetcher),
+          loadChunkVegetation(worldId, entry.id, defaultFetcher),
+          loadChunkWater(worldId, entry.id, defaultFetcher),
           textureLoader.loadAsync(chunkFileUrl(worldId, entry.files.satellite)),
         ]);
         satelliteTexture.colorSpace = THREE.SRGBColorSpace;
         satelliteTexture.wrapS = THREE.ClampToEdgeWrapping;
         satelliteTexture.wrapT = THREE.ClampToEdgeWrapping;
         satelliteTexture.needsUpdate = true;
-        return { entry, elevation, buildings, satelliteTexture };
+        return { entry, elevation, buildings, vegetation, water, satelliteTexture };
       }),
     );
 
@@ -376,9 +409,18 @@ export async function mountSandboxApp(
     flatSatelliteRoofsMaterial.name = "building-flat-satellite-roofs-material";
     materials.push(flatSatelliteRoofsMaterial);
 
+    const allTrees = loadedChunks.flatMap((chunk) => chunk.vegetation.trees);
+    const vegetation = createVegetationInstancedGroup(allTrees);
+    vegetationInstances = vegetation;
+    scene.add(vegetation.group);
+    const treesByKind: Record<TreeKind, number> = { ...vegetation.countsByKind };
+    const treesTotal =
+      treesByKind.tropical_broadleaf + treesByKind.palm + treesByKind.mangrove_cluster;
+
     const activeChunks: string[] = [];
     let buildingsTotal = 0;
     const buildingsByArchetype = emptyArchetypeCounts();
+    let waterPolygonsTotal = 0;
     for (const chunk of loadedChunks) {
       textures.push(chunk.satelliteTexture);
       const bounds = chunkGridToLocalBounds(
@@ -392,6 +434,8 @@ export async function mountSandboxApp(
         bounds.centerX,
         bounds.centerZ,
       );
+      mesh.castShadow = false;
+      mesh.receiveShadow = true;
       geometries.push(mesh.geometry);
       materials.push(mesh.material);
       terrainGroup.add(mesh);
@@ -425,18 +469,37 @@ export async function mountSandboxApp(
       if (buildingMeshes.flatRoofMaterial !== null) {
         materials.push(buildingMeshes.flatRoofMaterial);
       }
+      buildingMeshes.group.traverse((child) => {
+        if (child instanceof THREE.Mesh) {
+          child.castShadow = true;
+          child.receiveShadow = true;
+        }
+      });
       buildingsGroup.add(buildingMeshes.group);
+
+      const waterGeometry = buildChunkWaterGeometry(chunk.water);
+      if (waterGeometry !== null) {
+        waterPolygonsTotal += chunk.water.polygons.length;
+        geometries.push(waterGeometry);
+        const waterMesh = new THREE.Mesh(waterGeometry, waterShaderMaterial);
+        waterMesh.name = `water-${chunk.entry.id}`;
+        waterMesh.castShadow = false;
+        waterMesh.receiveShadow = false;
+        waterGroup.add(waterMesh);
+      }
 
       activeChunks.push(chunk.entry.id);
     }
 
+    const waterTimeUniform = waterShaderMaterial.uniforms["uTime"];
+    const animationStartTime = performance.now();
     let frameCount = 0;
     let fpsWindowStart = performance.now();
     let fps = 0;
     let lastTelemetryTime = 0;
     let ready = false;
 
-    const publishState = (): void => {
+    function publishState(): void {
       const local = { x: camera.position.x, z: camera.position.z };
       const latLon = localToLatLon(local, manifest.origin);
       const drawCalls = renderer.info.render.calls;
@@ -454,7 +517,12 @@ export async function mountSandboxApp(
         error: null,
         buildingsTotal,
         buildingsByArchetype: { ...buildingsByArchetype },
+        treesTotal,
+        treesByKind: { ...treesByKind },
+        waterPolygonsTotal,
+        timeOfDayHours,
         setCameraView,
+        setTimeOfDay,
       });
       options.onTelemetry?.({
         fps,
@@ -467,8 +535,33 @@ export async function mountSandboxApp(
         totalChunks: manifest.chunks.length,
         buildingsTotal,
         buildingsByArchetype: { ...buildingsByArchetype },
+        treesTotal,
+        treesByKind: { ...treesByKind },
+        waterPolygonsTotal,
+        timeOfDayHours,
       });
+    }
+
+    function setTimeOfDay(hours: number): void {
+      if (disposed) {
+        return;
+      }
+      const next = rig.setTimeOfDay(hours);
+      timeOfDayHours = next.hours;
+      updateWaterAtmosphere(waterShaderMaterial, next);
+      rig.update(camera.position, controls.target);
+      renderer.render(scene, camera);
+      renderer.render(scene, camera);
+      publishState();
+    }
+
+    timeOfDayListener = (event: Event): void => {
+      const detail = (event as CustomEvent<{ hours?: unknown }>).detail;
+      if (typeof detail?.hours === "number" && Number.isFinite(detail.hours)) {
+        setTimeOfDay(detail.hours);
+      }
     };
+    window.addEventListener(TIME_OF_DAY_EVENT, timeOfDayListener);
 
     const animate = (now: number): void => {
       if (disposed) {
@@ -476,6 +569,10 @@ export async function mountSandboxApp(
       }
       animationFrameId = requestAnimationFrame(animate);
       controls.update();
+      if (waterTimeUniform !== undefined) {
+        waterTimeUniform.value = (now - animationStartTime) / 1000;
+      }
+      rig.update(camera.position, controls.target);
       renderer.render(scene, camera);
 
       frameCount += 1;

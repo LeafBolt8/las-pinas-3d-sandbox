@@ -1,14 +1,16 @@
 import { expect, test } from "@playwright/test";
-import { BUILDING_CONSTANTS } from "../../src/lib/constants/world";
+import {
+  FIXTURE_PASS4_DRAW_CALL_BUDGET,
+  PILOT_DRAW_CALL_BUDGET,
+  PILOT_PASS4_TRIANGLE_BUDGET,
+} from "../../src/lib/constants/world";
 import { mkdirSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 
-const FIXTURE_SCREENSHOT_PATH = "test-results/pass3-fixture-buildings.png";
-const PILOT_OVERVIEW_SCREENSHOT_PATH = "test-results/pass3-2-overview.png";
-const PILOT_HOUSES_SCREENSHOT_PATH = "test-results/pass3-2-houses-closeup.png";
-const PILOT_SOUTHMALL_SCREENSHOT_PATH = "test-results/pass3-2-southmall-closeup.png";
-const PILOT_CONDOS_SCREENSHOT_PATH = "test-results/pass3-2-condos-closeup.png";
-const PILOT_STRIP_SCREENSHOT_PATH = "test-results/pass3-2-strip-warehouses.png";
+const FIXTURE_SCREENSHOT_PATH = "test-results/pass4-fixture-full.png";
+const PILOT_MORNING_SCREENSHOT_PATH = "test-results/pass4-pilot-morning.png";
+const PILOT_GOLDEN_SCREENSHOT_PATH = "test-results/pass4-pilot-golden.png";
+const PILOT_TOPDOWN_SCREENSHOT_PATH = "test-results/pass4-pilot-topdown.png";
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const MIN_CANVAS_WIDTH = 800;
 const MIN_CANVAS_HEIGHT = 500;
@@ -17,7 +19,13 @@ const MIN_UNIQUE_COLORS = 64;
 const MIN_PILOT_UNIQUE_COLORS = 128;
 const COLOR_SAMPLE_STEP = 13;
 const FIXTURE_BUILDINGS_TOTAL = 2;
-const FIXTURE_MAX_DRAW_CALLS = 4;
+const FIXTURE_TREES_TOTAL = 4;
+const FIXTURE_WATER_POLYGONS_TOTAL = 1;
+const FIXTURE_TREES_BY_KIND = {
+  tropical_broadleaf: 2,
+  palm: 1,
+  mangrove_cluster: 1,
+} as const;
 const FIXTURE_MIN_TRIANGLES = 2048;
 const PILOT_CHUNK_IDS = [
   "c_0_0",
@@ -31,54 +39,23 @@ const PILOT_CHUNK_IDS = [
   "c_2_2",
 ] as const;
 const PILOT_BUILDINGS_TOTAL = 5340;
+const PILOT_TREES_TOTAL = 2594;
+const PILOT_TREES_BY_KIND = {
+  tropical_broadleaf: 1989,
+  palm: 481,
+  mangrove_cluster: 124,
+} as const;
+const PILOT_WATER_POLYGONS_TOTAL = 20;
 const PILOT_MIN_DRAW_CALLS = 10;
-const PILOT_MAX_DRAW_CALLS = 36;
+const PILOT_MAX_DRAW_CALLS = PILOT_DRAW_CALL_BUDGET;
 const PILOT_MIN_TRIANGLES = 199_216;
-const PILOT_MAX_TRIANGLES = BUILDING_CONSTANTS.PILOT_PASS3_2_TRIANGLE_BUDGET;
-const PILOT_VIEWS = [
-  {
-    name: "overview",
-    path: PILOT_OVERVIEW_SCREENSHOT_PATH,
-    pos: [340, 300, 520],
-    target: [-20, 5, -80],
-    minColors: MIN_PILOT_UNIQUE_COLORS,
-  },
-  {
-    name: "houses",
-    path: PILOT_HOUSES_SCREENSHOT_PATH,
-    pos: [-95, 44, 148],
-    target: [-167, 17, 76],
-    minColors: MIN_PILOT_UNIQUE_COLORS,
-  },
-  {
-    name: "southmall",
-    path: PILOT_SOUTHMALL_SCREENSHOT_PATH,
-    pos: [470, 95, 100],
-    target: [255, 20, -95],
-    minColors: MIN_PILOT_UNIQUE_COLORS,
-  },
-  {
-    name: "condos",
-    path: PILOT_CONDOS_SCREENSHOT_PATH,
-    pos: [315, 120, 365],
-    target: [140, 46, 188],
-    minColors: MIN_PILOT_UNIQUE_COLORS,
-  },
-  {
-    name: "strip",
-    path: PILOT_STRIP_SCREENSHOT_PATH,
-    pos: [-498, 6.2, -362],
-    target: [-533, 1, -335],
-    minColors: MIN_PILOT_UNIQUE_COLORS,
-  },
-] as const satisfies readonly {
-  readonly name: string;
-  readonly path: string;
-  readonly pos: readonly [number, number, number];
-  readonly target: readonly [number, number, number];
-  readonly minColors: number;
-}[];
-const CAMERA_SETTLE_MS = 300;
+const PILOT_MAX_TRIANGLES = PILOT_PASS4_TRIANGLE_BUDGET;
+const PILOT_OBLIQUE_POS = [430, 280, 560] as const;
+const PILOT_OBLIQUE_TARGET = [30, 8, 10] as const;
+const PILOT_TOPDOWN_POS = [0, 880, 120] as const;
+const PILOT_TOPDOWN_TARGET = [0, 0, 0] as const;
+const CAMERA_SETTLE_MS = 450;
+const GOLDEN_WARMTH_MARGIN = 0.03;
 
 interface DecodedPng {
   readonly width: number;
@@ -187,7 +164,22 @@ function countUniqueColors(png: DecodedPng): number {
   return colors.size;
 }
 
-test("fixture buildings render with WebGL, clean console and live HUD", async ({ page }) => {
+function meanRedToBlueRatio(png: DecodedPng): number {
+  let redTotal = 0;
+  let blueTotal = 0;
+  for (let y = 0; y < png.height; y += COLOR_SAMPLE_STEP) {
+    for (let x = 0; x < png.width; x += COLOR_SAMPLE_STEP) {
+      const index = (y * png.width + x) * png.bytesPerPixel;
+      redTotal += png.pixels[index] ?? 0;
+      blueTotal += png.pixels[index + 2] ?? 0;
+    }
+  }
+  return redTotal / Math.max(blueTotal, 1);
+}
+
+test("fixture world renders terrain, buildings, instanced trees, water and HUD", async ({
+  page,
+}) => {
   const consoleErrors: string[] = [];
   const pageErrors: string[] = [];
   page.on("console", (message) => {
@@ -215,6 +207,10 @@ test("fixture buildings render with WebGL, clean console and live HUD", async ({
     JSON.stringify({
       buildingsTotal: debug.buildingsTotal,
       buildingsByArchetype: debug.buildingsByArchetype,
+      treesTotal: debug.treesTotal,
+      treesByKind: debug.treesByKind,
+      waterPolygonsTotal: debug.waterPolygonsTotal,
+      timeOfDayHours: debug.timeOfDayHours,
       drawCalls: debug.drawCalls,
       triangles: debug.triangles,
       activeChunks: debug.activeChunks,
@@ -228,6 +224,9 @@ test("fixture buildings render with WebGL, clean console and live HUD", async ({
   expect(consoleErrors).toEqual([]);
   expect(pageErrors).toEqual([]);
   expect(debug.buildingsTotal).toBe(FIXTURE_BUILDINGS_TOTAL);
+  expect(debug.treesTotal).toBe(FIXTURE_TREES_TOTAL);
+  expect(debug.treesByKind).toEqual(FIXTURE_TREES_BY_KIND);
+  expect(debug.waterPolygonsTotal).toBe(FIXTURE_WATER_POLYGONS_TOTAL);
 
   const canvas = page.locator("canvas");
   await expect(canvas).toHaveCount(1);
@@ -239,7 +238,7 @@ test("fixture buildings render with WebGL, clean console and live HUD", async ({
   expect(canvasSize.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
 
   expect(debug.drawCalls).toBeGreaterThan(0);
-  expect(debug.drawCalls).toBeLessThanOrEqual(FIXTURE_MAX_DRAW_CALLS);
+  expect(debug.drawCalls).toBeLessThanOrEqual(FIXTURE_PASS4_DRAW_CALL_BUDGET);
   expect(debug.triangles).toBeGreaterThanOrEqual(FIXTURE_MIN_TRIANGLES);
   expect(debug.activeChunks).toContain("c_0_0");
   expect(Number(debug.threeRevision)).toBeGreaterThanOrEqual(THREE_MIN_REVISION);
@@ -255,6 +254,11 @@ test("fixture buildings render with WebGL, clean console and live HUD", async ({
   await expect(page.locator('[data-field="triangles"]')).toHaveText(/^[1-9]\d*$/);
   await expect(page.locator('[data-field="active-chunks"]')).toHaveText("1 / 1 chunks");
   await expect(page.locator('[data-field="buildings"]')).toHaveText("2");
+  await expect(page.locator('[data-field="trees"]')).toHaveText("4");
+  await expect(page.locator('[data-field="water"]')).toHaveText("1");
+  await expect(page.locator('[data-field="time-of-day"]')).toHaveText("09:30 PHT");
+  await expect(page.locator('[aria-label="Time of day"]')).toHaveCount(1);
+  await expect(page.locator(".hud-timeofday__preset")).toHaveCount(4);
 
   mkdirSync("test-results", { recursive: true });
   const screenshot = await page.screenshot({ path: FIXTURE_SCREENSHOT_PATH, fullPage: false });
@@ -268,7 +272,7 @@ test("fixture buildings render with WebGL, clean console and live HUD", async ({
   expect(pageErrors).toEqual([]);
 });
 
-test("real Las Piñas pilot world renders all buildings, nine chunks and aligned views", async ({
+test("real Las Piñas pilot world renders vegetation, water, shadows and time of day", async ({
   page,
 }) => {
   const consoleErrors: string[] = [];
@@ -298,6 +302,10 @@ test("real Las Piñas pilot world renders all buildings, nine chunks and aligned
     JSON.stringify({
       buildingsTotal: debug.buildingsTotal,
       buildingsByArchetype: debug.buildingsByArchetype,
+      treesTotal: debug.treesTotal,
+      treesByKind: debug.treesByKind,
+      waterPolygonsTotal: debug.waterPolygonsTotal,
+      timeOfDayHours: debug.timeOfDayHours,
       drawCalls: debug.drawCalls,
       triangles: debug.triangles,
       activeChunks: debug.activeChunks,
@@ -319,6 +327,10 @@ test("real Las Piñas pilot world renders all buildings, nine chunks and aligned
     commercial_large: 129,
     midrise_condo: 10,
   });
+  expect(debug.treesTotal).toBe(PILOT_TREES_TOTAL);
+  expect(debug.treesByKind).toEqual(PILOT_TREES_BY_KIND);
+  expect(debug.waterPolygonsTotal).toBe(PILOT_WATER_POLYGONS_TOTAL);
+  expect(debug.timeOfDayHours).toBe(9.5);
   expect(debug.drawCalls).toBeGreaterThanOrEqual(PILOT_MIN_DRAW_CALLS);
   expect(debug.drawCalls).toBeLessThanOrEqual(PILOT_MAX_DRAW_CALLS);
   expect(debug.triangles).toBeGreaterThanOrEqual(PILOT_MIN_TRIANGLES);
@@ -330,8 +342,11 @@ test("real Las Piñas pilot world renders all buildings, nine chunks and aligned
   await expect.poll(async () => hud.innerText()).toContain("READY");
   await expect(page.locator('[data-field="active-chunks"]')).toHaveText("9 / 9 chunks");
   await expect(page.locator('[data-field="buildings"]')).toHaveText("5,340");
-  await expect(page.locator('[data-field="draw-calls"]')).toHaveText(/^(1[0-9]|2[0-9]|3[0-6])$/);
-  await expect(page.locator('[data-field="triangles"]')).toHaveText(/^\d{6,}$/);
+  await expect(page.locator('[data-field="trees"]')).toHaveText("2,594");
+  await expect(page.locator('[data-field="water"]')).toHaveText("20");
+  await expect(page.locator('[data-field="draw-calls"]')).toHaveText(/^(1[0-9]|[2-5][0-9]|6[0-5])$/);
+  await expect(page.locator('[data-field="triangles"]')).toHaveText(/^\d{6}$/);
+  await expect(page.locator('[data-field="time-of-day"]')).toHaveText("09:30 PHT");
 
   const canvas = page.locator("canvas");
   await expect(canvas).toHaveCount(1);
@@ -343,22 +358,76 @@ test("real Las Piñas pilot world renders all buildings, nine chunks and aligned
   expect(canvasSize.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
 
   mkdirSync("test-results", { recursive: true });
-  for (const view of PILOT_VIEWS) {
-    await page.evaluate(
-      (cameraView) => {
-        window.__SANDBOX_DEBUG__?.setCameraView([cameraView.pos[0], cameraView.pos[1], cameraView.pos[2]], [cameraView.target[0], cameraView.target[1], cameraView.target[2]]);
-      },
-      { pos: view.pos, target: view.target },
-    );
-    await page.waitForTimeout(CAMERA_SETTLE_MS);
-    const shot = await page.screenshot({ path: view.path, fullPage: false });
-    const decoded = decodePng(shot);
-    expect(decoded.width).toBeGreaterThanOrEqual(MIN_CANVAS_WIDTH);
-    expect(decoded.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
-    const uniqueColors = countUniqueColors(decoded);
-    console.log(`PILOT_${view.name.toUpperCase()}_UNIQUE_COLORS`, String(uniqueColors));
-    expect(uniqueColors).toBeGreaterThan(view.minColors);
-  }
+
+  // Morning 09:30 oblique QA shot.
+  await page.evaluate(
+    (cameraView) => {
+      window.__SANDBOX_DEBUG__?.setTimeOfDay(9.5);
+      window.__SANDBOX_DEBUG__?.setCameraView(
+        [cameraView.pos[0], cameraView.pos[1], cameraView.pos[2]],
+        [cameraView.target[0], cameraView.target[1], cameraView.target[2]],
+      );
+    },
+    { pos: PILOT_OBLIQUE_POS, target: PILOT_OBLIQUE_TARGET },
+  );
+  await page.waitForTimeout(CAMERA_SETTLE_MS);
+  const morningShot = await page.screenshot({
+    path: PILOT_MORNING_SCREENSHOT_PATH,
+    fullPage: false,
+  });
+  const morningPng = decodePng(morningShot);
+  const morningColors = countUniqueColors(morningPng);
+  const morningWarmth = meanRedToBlueRatio(morningPng);
+  console.log("PILOT_MORNING_UNIQUE_COLORS", String(morningColors));
+  console.log("PILOT_MORNING_WARMTH", morningWarmth.toFixed(4));
+  expect(morningPng.width).toBeGreaterThanOrEqual(MIN_CANVAS_WIDTH);
+  expect(morningPng.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
+  expect(morningColors).toBeGreaterThan(MIN_PILOT_UNIQUE_COLORS);
+
+  // Click the Golden Hour preset: HUD clock and debug time must update.
+  await page.locator('[data-preset="golden"]').click();
+  await expect(page.locator('[data-field="time-of-day"]')).toHaveText("17:15 PHT");
+  await expect(page.locator('[data-preset="golden"]')).toHaveClass(/is-active/);
+  await expect
+    .poll(async () => page.evaluate(() => window.__SANDBOX_DEBUG__?.timeOfDayHours ?? -1))
+    .toBe(17.25);
+  await page.waitForTimeout(CAMERA_SETTLE_MS);
+  const goldenShot = await page.screenshot({
+    path: PILOT_GOLDEN_SCREENSHOT_PATH,
+    fullPage: false,
+  });
+  const goldenPng = decodePng(goldenShot);
+  const goldenColors = countUniqueColors(goldenPng);
+  const goldenWarmth = meanRedToBlueRatio(goldenPng);
+  console.log("PILOT_GOLDEN_UNIQUE_COLORS", String(goldenColors));
+  console.log("PILOT_GOLDEN_WARMTH", goldenWarmth.toFixed(4));
+  expect(goldenPng.width).toBeGreaterThanOrEqual(MIN_CANVAS_WIDTH);
+  expect(goldenPng.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
+  expect(goldenColors).toBeGreaterThan(MIN_PILOT_UNIQUE_COLORS);
+  expect(goldenWarmth).toBeGreaterThan(morningWarmth + GOLDEN_WARMTH_MARGIN);
+
+  // Midday top-down alignment QA shot.
+  await page.evaluate(
+    (cameraView) => {
+      window.__SANDBOX_DEBUG__?.setTimeOfDay(12.5);
+      window.__SANDBOX_DEBUG__?.setCameraView(
+        [cameraView.pos[0], cameraView.pos[1], cameraView.pos[2]],
+        [cameraView.target[0], cameraView.target[1], cameraView.target[2]],
+      );
+    },
+    { pos: PILOT_TOPDOWN_POS, target: PILOT_TOPDOWN_TARGET },
+  );
+  await page.waitForTimeout(CAMERA_SETTLE_MS);
+  const topdownShot = await page.screenshot({
+    path: PILOT_TOPDOWN_SCREENSHOT_PATH,
+    fullPage: false,
+  });
+  const topdownPng = decodePng(topdownShot);
+  const topdownColors = countUniqueColors(topdownPng);
+  console.log("PILOT_TOPDOWN_UNIQUE_COLORS", String(topdownColors));
+  expect(topdownPng.width).toBeGreaterThanOrEqual(MIN_CANVAS_WIDTH);
+  expect(topdownPng.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
+  expect(topdownColors).toBeGreaterThan(MIN_PILOT_UNIQUE_COLORS);
 
   expect(consoleErrors).toEqual([]);
   expect(pageErrors).toEqual([]);
