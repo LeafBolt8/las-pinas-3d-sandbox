@@ -19,7 +19,7 @@ import {
   loadWorldManifest,
   resolveWorldId,
 } from "../world/loader";
-import { createLasPinasFacadeAtlas, createPitchedRoofTexture } from "./facade-atlas";
+import { createLasPinasFacadeTextureSet, createPitchedRoofTextureSet } from "./facade-atlas";
 import { buildChunkBuildingBatches, createChunkBuildingMeshes } from "./buildings";
 import { createTerrainMesh } from "./terrain";
 import type {
@@ -310,22 +310,35 @@ export async function mountSandboxApp(
     options.onWorldName?.(manifest.name);
     frameCameraForWorld(camera, controls, manifest);
 
-    const facadeAtlasTexture = createLasPinasFacadeAtlas();
-    const pitchedRoofTexture = createPitchedRoofTexture();
-    textures.push(facadeAtlasTexture, pitchedRoofTexture);
+    const facadeTextureSet = createLasPinasFacadeTextureSet();
+    const pitchedRoofTextureSet = createPitchedRoofTextureSet();
+    textures.push(
+      facadeTextureSet.map,
+      facadeTextureSet.bumpMap,
+      facadeTextureSet.roughnessMap,
+      pitchedRoofTextureSet.map,
+      pitchedRoofTextureSet.bumpMap,
+      pitchedRoofTextureSet.roughnessMap,
+    );
     const wallsMaterial = new THREE.MeshStandardMaterial({
-      map: facadeAtlasTexture,
-      vertexColors: true,
-      roughness: BUILDING_CONSTANTS.WALLS_ROUGHNESS,
+      map: facadeTextureSet.map,
+      bumpMap: facadeTextureSet.bumpMap,
+      bumpScale: BUILDING_CONSTANTS.WALLS_BUMP_SCALE,
+      roughnessMap: facadeTextureSet.roughnessMap,
+      roughness: BUILDING_CONSTANTS.WALLS_ROUGHNESS_MULTIPLIER,
       metalness: BUILDING_CONSTANTS.WALLS_METALNESS,
+      vertexColors: true,
       side: THREE.FrontSide,
     });
     wallsMaterial.name = "building-walls-material";
     const pitchedRoofsMaterial = new THREE.MeshStandardMaterial({
-      map: pitchedRoofTexture,
-      vertexColors: true,
-      roughness: BUILDING_CONSTANTS.PITCHED_ROOFS_ROUGHNESS,
+      map: pitchedRoofTextureSet.map,
+      bumpMap: pitchedRoofTextureSet.bumpMap,
+      bumpScale: BUILDING_CONSTANTS.PITCHED_ROOFS_BUMP_SCALE,
+      roughnessMap: pitchedRoofTextureSet.roughnessMap,
+      roughness: BUILDING_CONSTANTS.PITCHED_ROOFS_ROUGHNESS_MULTIPLIER,
       metalness: BUILDING_CONSTANTS.PITCHED_ROOFS_METALNESS,
+      vertexColors: true,
       side: THREE.FrontSide,
     });
     pitchedRoofsMaterial.name = "building-pitched-roofs-material";

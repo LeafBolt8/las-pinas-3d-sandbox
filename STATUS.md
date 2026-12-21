@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Current pass | Pass 3.1 COMPLETE |
-| Next pass | Pass 4 NOT STARTED (`127.0.0.1:3006`) |
+| Current pass | Pass 3.2 COMPLETE |
+| Next pass | Pass 4 NOT STARTED (`127.0.0.1:3007`) |
 | Package manager | `npm` (viewer) + `.venv` pip (baker) |
 | Repository root | `C:\Projects\las-pinas-3d-sandbox` |
 | Last updated | 2026-12-21 |
@@ -18,9 +18,10 @@
 | Pass 2.1 | `3003` | Decimal patch: direct Overture Maps GeoParquet S3/Azure fetch via DuckDB + pilot re-bake | Direct anonymous S3/Azure GeoParquet fetch through DuckDB `httpfs`/`spatial` with `bbox` pushdown and `.bake-cache/` per-bbox cache; WKB concave/hole footprint parsing; OSM-primary IoU merge; re-baked pilot world | Red-before-green offline test; offline `pytest` green; pilot re-bake merged Overture + OSM with `maxSeamDiffM = 0.0` and compact size; all viewer checks green; port teardown `http=000` |
 | Pass 3 | `3004` | Procedural building engine & facade atlas | Chunk-merged `BufferGeometry` (`<= 3` draws/chunk); concave polygons with holes; 4 archetypes; pitched + flat satellite roofs; facade atlas; AO; foundation skirts | All 4 archetypes render; building draw calls within budget; `tsc`/`vitest`/`eslint`/`build` green; port teardown `http=000` |
 | Pass 3.1 | `3005` | Decimal patch: urban bare-earth terrain smoothing, seamless world-UV mall roofs & large-building polish | `smooth_urban_dem` + merged flat pad leveling on the continuous region DEM; OSM outline/part relation dedupe; large non-residential reclassification; mall height `16–22 m`; crisp light condo palette; world-composite satellite atlas for flat roofs; rooftop HVAC boxes at zero extra draw calls; HUD contrast | Red-before-green tests; `pytest` green; pilot re-bake with `maxSeamDiffM = 0.0` and SM Southmall pad relief `<= 0.5 m`; `tsc`/`vitest`/`eslint`/`build` green; port `3005` torn down (`http=000`) |
-| Pass 4 | `3006` | Vegetation instancing, water & atmosphere | 3 tree `InstancedMesh` kinds; animated water shader; sky dome; sun + shadows; Time-of-Day slider and presets; `FogExp2`; `ACESFilmicToneMapping` | Trees instanced; water animates; presets change lighting; total draw calls `<= 65`; checks green; port teardown `http=000` |
-| Pass 5 | `3007` | Dual camera controls, complete HUD & visual alignment | Orbit `MapControls` + `FreeFlyController`; 4 landmark presets; layer toggles; telemetry drawer; `start-las-pinas-sandbox.bat`; Playwright top-down + 45° screenshots | Visual alignment confirmed by Xavi; zero console errors; telemetry live; `.bat` works; all checks green; port teardown `http=000` |
-| Pass 6 | `3008` | Full Las Piñas City streaming (unlocked after Pass 5 sign-off) | ~33 km² dynamic chunk streamer with LRU GPU disposal; CAVITEX/river bridges; streetlamps; rooftop HVAC/water tanks; night glowing windows | Draw calls and GPU memory bounded; LRU disposal verified; checks green; port teardown `http=000` |
+| Pass 3.2 | `3006` | PBR building realism: facade/roof maps, eaves, awnings, penthouses | 2048 px facade PBR set (map/bump/roughness) with Band 4 trim swatches; 1024 px pitched-roof PBR set; overhanging pitched roofs with fascia, soffit, gable stucco and ridge caps; parapet coping; commercial strip awnings; condo penthouses and water tanks; mall rooftop HVAC clusters; ±5% house tint | Zero raw hex; tests green; pilot `drawCalls <= 36`, `triangles <= 650000` and `> 199215`; 5 close-up screenshots reviewed; port `3006` torn down (`http=000`) |
+| Pass 4 | `3007` | Vegetation instancing, water & atmosphere | 3 tree `InstancedMesh` kinds; animated water shader; sky dome; sun + shadows; Time-of-Day slider and presets; `FogExp2`; `ACESFilmicToneMapping` | Trees instanced; water animates; presets change lighting; total draw calls `<= 65`; checks green; port teardown `http=000` |
+| Pass 5 | `3008` | Dual camera controls, complete HUD & visual alignment | Orbit `MapControls` + `FreeFlyController`; 4 landmark presets; layer toggles; telemetry drawer; `start-las-pinas-sandbox.bat`; Playwright top-down + 45° screenshots | Visual alignment confirmed by Xavi; zero console errors; telemetry live; `.bat` works; all checks green; port teardown `http=000` |
+| Pass 6 | `3009` | Full Las Piñas City streaming (unlocked after Pass 5 sign-off) | ~33 km² dynamic chunk streamer with LRU GPU disposal; CAVITEX/river bridges; streetlamps; rooftop HVAC/water tanks; night glowing windows | Draw calls and GPU memory bounded; LRU disposal verified; checks green; port teardown `http=000` |
 
 ## Section 2 — Pass Log
 
@@ -33,9 +34,10 @@
 | Pass 2.1 | COMPLETE | 2026-12-20 | `3003` | Decimal patch: direct Overture GeoParquet S3 fetch via DuckDB; offline pytest 40/40; pilot re-bake `1687 -> 5342` buildings (`overture(2026-12-16.0)+osm-overpass`, `7.26 MB`, `maxSeamDiffM = 0.0`); port torn down |
 | Pass 3 | COMPLETE | 2026-12-21 | `3004` | MSFS procedural building engine, Las Piñas facade atlas, chunk batching; vitest 37/37; pilot `5342` buildings, `drawCalls = 36`, `triangles = 194028`; port torn down |
 | Pass 3.1 | COMPLETE | 2026-12-21 | `3005` | Urban bare-earth smoothing + merged pad leveling; OSM outline/part dedupe; mall height `18 m` (`flat_satellite`); world-UV flat roofs; HUD contrast; pytest `45/45`; vitest `38/38`; pilot `5340` buildings, `drawCalls = 36`, `triangles = 199215`; port torn down |
-| Pass 4 | NOT STARTED | — | `3006` | Pending Pass 3.1 sign-off |
-| Pass 5 | NOT STARTED | — | `3007` | Pending Pass 4 sign-off |
-| Pass 6 | NOT STARTED | — | `3008` | Pending Pass 5 sign-off |
+| Pass 3.2 | COMPLETE | 2026-12-21 | `3006` | PBR facade/roof sets, overhanging eaves/soffits/ridge caps, parapet coping, strip awnings, condo penthouses/tanks, mall rooftop HVAC; pytest `45/45`; vitest `43/43`; pilot `5340` buildings, `drawCalls = 36`, `triangles = 371063`; port torn down |
+| Pass 4 | NOT STARTED | — | `3007` | Pending Pass 3.2 sign-off |
+| Pass 5 | NOT STARTED | — | `3008` | Pending Pass 4 sign-off |
+| Pass 6 | NOT STARTED | — | `3009` | Pending Pass 5 sign-off |
 
 ## Section 3 — Pass 0 Verification Evidence
 
@@ -195,3 +197,25 @@ Recorded from verifier runs on 2026-12-21 in `/c/Projects/las-pinas-3d-sandbox`.
 | Commit | Commit on `main`, message `fix(pass-3.1): smooth urban terrain, seamless world-uv mall roofs, and polish large buildings` | Created; see `git log -n 5 --oneline` |
 
 Pass 3.1 is complete and ready for Xavi sign-off. Pass 4 moves to `127.0.0.1:3006` and is locked until sign-off.
+
+## Section 9 — Pass 3.2 Verification Evidence
+
+Recorded from verifier runs on 2026-12-21 in `/c/Projects/las-pinas-3d-sandbox`. Pass 3 and Pass 3.1 COMPLETE rows remain unchanged.
+
+| Gate | Check | Result |
+|---|---|---|
+| Gate 1 | `npx tsc --noEmit` | exit `0` |
+| Gate 1 | `npm run lint` (`eslint --max-warnings=0`) | exit `0` |
+| Gate 1 | `npm test` (`vitest run`) | 4 files, `43/43` tests passed, exit `0` |
+| Gate 1 | `./.venv/Scripts/python.exe -m pytest baker/tests -q` | `45 passed in 6.80s`, exit `0` |
+| Gate 2 | `npm run build` (`tsc --noEmit && vite build`) | exit `0`; `dist/index.html` + CSS + JS emitted |
+| Gate 3 | `npm run test:e2e` (Playwright Chromium, `127.0.0.1:3006`) | `2/2` passed, exit `0`; fixture `buildingsTotal=2`, `drawCalls=4`, `triangles=2224`; pilot `buildingsTotal=5340`, `buildingsByArchetype={residential_house:4674,commercial_strip:527,commercial_large:129,midrise_condo:10}`, `drawCalls=36`, `triangles=371063`, all 9 chunks active; zero console/page errors |
+| Gate 3 | Visual QA screenshots | `test-results/pass3-2-overview.png` (`3304` unique colors): whole-pilot oblique with varied roofs, ridge caps, mall solar roof and rooftop boxes; `test-results/pass3-2-houses-closeup.png` (`3158` unique colors): crisp gable ends, soffits, corrugated roofs, window trim and warehouse HVAC; `test-results/pass3-2-southmall-closeup.png` (`2992` unique colors): SM Southmall solar roof, edge HVAC clusters, banded precast facade, clear solar center; `test-results/pass3-2-condos-closeup.png` (`3338` unique colors): condo tower piers, balconies, parapet coping, rooftop penthouses and tanks; `test-results/pass3-2-strip-warehouses.png` (`1707` unique colors): street-level shophouse storefronts, awnings, rolling shutters and parapet coping |
+| Gate 4 | Raw hex sweep in `src/` outside `theme.ts` | `HEX_SWEEP_CLEAN` |
+| Gate 4 | Lowercase `public/**` | `BAD_PUBLIC_CASE: []` |
+| Gate 4 | Temp artifacts `.tmp-*` / `*.tmp.*` | none found |
+| Gate 4 | Lockfile hygiene | `LOCKFILE_HYGIENE_OK` (`package-lock.json` only) |
+| Gate 5 | Ports `127.0.0.1:3001`..`3006` teardown | `http=000` for all six ports |
+| Commit | Commit on `main`, message `feat(pass-3.2): upgrade building micro-detail, pbr facade and roof maps, eaves, awnings, and penthouses` | Created; see `git log -n 6 --oneline` |
+
+Pass 3.2 is complete and ready for Xavi sign-off. Pass 4 moves to `127.0.0.1:3007` and is locked until sign-off.

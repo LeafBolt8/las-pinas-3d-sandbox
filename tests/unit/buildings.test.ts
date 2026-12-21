@@ -1,10 +1,16 @@
 import * as THREE from "three";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { BUILDING_CONSTANTS } from "../../src/lib/constants/world";
 import {
   buildChunkBuildingBatches,
   createChunkBuildingMeshes,
 } from "../../src/lib/scene/buildings";
+import {
+  createLasPinasFacadeTextureSet,
+  createPitchedRoofTextureSet,
+  trimSwatchUv,
+} from "../../src/lib/scene/facade-atlas";
+import type { TrimSwatch } from "../../src/lib/scene/facade-atlas";
 import type { ChunkBoundsRect } from "../../src/lib/scene/buildings";
 import type {
   BakedBuilding,
@@ -103,6 +109,20 @@ function hasVertexNear(
   return false;
 }
 
+const TRIM_SWATCHES: readonly TrimSwatch[] = ["stucco", "concrete", "hvac_metal", "soffit_dark"];
+
+function inRect(
+  u: number,
+  v: number,
+  rect: readonly [number, number, number, number],
+): boolean {
+  return u >= rect[0] - 1e-6 && u <= rect[2] + 1e-6 && v >= rect[1] - 1e-6 && v <= rect[3] + 1e-6;
+}
+
+function inAnyTrimSwatch(u: number, v: number): boolean {
+  return TRIM_SWATCHES.some((swatch) => inRect(u, v, trimSwatchUv(swatch)));
+}
+
 const RECTANGLE: readonly (readonly [number, number])[] = [
   [10, 10],
   [22, 10],
@@ -137,30 +157,75 @@ describe("buildChunkBuildingBatches — gabled residential house", () => {
 
     const wallPosition = walls.getAttribute("position");
     const wallNormal = walls.getAttribute("normal");
-    const centerX = 16;
-    const centerZ = 14;
-    for (let index = 0; index < wallPosition.count; index += 1) {
-      const dx = wallPosition.getX(index) - centerX;
-      const dz = wallPosition.getZ(index) - centerZ;
-      const outward = wallNormal.getX(index) * dx + wallNormal.getZ(index) * dz;
-      expect(outward).toBeGreaterThan(0);
-    }
-
-    const roofNormal = roofs.getAttribute("normal");
-    expect(roofNormal.count).toBeGreaterThan(0);
-    for (let index = 0; index < roofNormal.count; index += 1) {
-      expect(roofNormal.getY(index)).toBeGreaterThan(0.5);
-    }
-    expect(count(roofs)).toBe(4);
-
     const wallUv = walls.getAttribute("uv");
-    const bandLow = 0.75 + 2 / 1024;
-    const bandHigh = 1 - 2 / 1024;
-    for (let index = 0; index < wallUv.count; index += 1) {
+    const atlasSize = BUILDING_CONSTANTS.FACADE_ATLAS_SIZE_PX;
+    const bandSize = BUILDING_CONSTANTS.FACADE_BAND_HEIGHT_PX / atlasSize;
+    const uvMargin = BUILDING_CONSTANTS.FACADE_UV_MARGIN_PX / atlasSize;
+    const bandLow = 1 - bandSize + uvMargin;
+    const bandHigh = 1 - uvMargin;
+    const trimTopV = 1 - BUILDING_CONSTANTS.TRIM_BAND_TOP_Y_PX / atlasSize;
+    const stucco = trimSwatchUv("stucco");
+    const soffit = trimSwatchUv("soffit_dark");
+    let wallBandVertices = 0;
+    let trimVertices = 0;
+    for (let index = 0; index < wallPosition.count; index += 1) {
+      const u = wallUv.getX(index);
       const v = wallUv.getY(index);
-      expect(v).toBeGreaterThanOrEqual(bandLow - 1e-6);
-      expect(v).toBeLessThanOrEqual(bandHigh + 1e-6);
+      const inWallBand = v >= bandLow - 1e-6 && v <= bandHigh + 1e-6;
+      const inTrimBand = v >= 0 && v <= trimTopV + 1e-6;
+      expect(inWallBand || inTrimBand).toBe(true);
+      if (inWallBand) {
+        wallBandVertices += 1;
+        expect(v).toBeGreaterThanOrEqual(bandLow - 1e-6);
+        expect(v).toBeLessThanOrEqual(bandHigh + 1e-6);
+        const dx = wallPosition.getX(index) - 16;
+        const dz = wallPosition.getZ(index) - 14;
+        const outward = wallNormal.getX(index) * dx + wallNormal.getZ(index) * dz;
+        expect(outward).toBeGreaterThan(0);
+      } else {
+        trimVertices += 1;
+        expect(inAnyTrimSwatch(u, v)).toBe(true);
+      }
     }
+    expect(wallBandVertices).toBeGreaterThan(0);
+    expect(trimVertices).toBeGreaterThan(0);
+    const roofPoints = readPositions(roofs);
+    const overhang = BUILDING_CONSTANTS.ROOF_EAVE_OVERHANG_METERS;
+    expect(Math.min(...roofPoints.map((point) => point[0]))).toBeLessThanOrEqual(10 - overhang + 1e-3);
+    expect(Math.max(...roofPoints.map((point) => point[0]))).toBeGreaterThanOrEqual(22 + overhang - 1e-3);
+    expect(Math.min(...roofPoints.map((point) => point[2]))).toBeLessThanOrEqual(10 - overhang + 1e-3);
+    expect(Math.max(...roofPoints.map((point) => point[2]))).toBeGreaterThanOrEqual(18 + overhang - 1e-3);
+    const ridgeHeight = Math.min(
+      Math.max(8 * BUILDING_CONSTANTS.GABLE_SLOPE_RATIO, BUILDING_CONSTANTS.MIN_ROOF_RIDGE_METERS),
+      BUILDING_CONSTANTS.MAX_GABLE_RIDGE_METERS,
+    );
+    const ridgeY = eaveY + ridgeHeight;
+    expect(Math.max(...roofPoints.map((point) => point[1]))).toBeGreaterThanOrEqual(ridgeY + BUILDING_CONSTANTS.ROOF_RIDGE_CAP_HEIGHT_METERS - 1e-3);
+    const roofNormal = roofs.getAttribute("normal");
+    let upwardRoofNormals = 0;
+    for (let index = 0; index < roofNormal.count; index += 1) {
+      expect(Number.isFinite(roofNormal.getY(index))).toBe(true);
+      if (roofNormal.getY(index) > 0.5) {
+        upwardRoofNormals += 1;
+      }
+    }
+    expect(upwardRoofNormals).toBeGreaterThanOrEqual(8);
+    let stuccoTriangles = 0;
+    let soffitTriangles = 0;
+    for (let index = 0; index + 2 < wallPosition.count; index += 3) {
+      const uvs = [0, 1, 2].map((offset) => ({ u: wallUv.getX(index + offset), v: wallUv.getY(index + offset) }));
+      if (uvs.every((uv) => inRect(uv.u, uv.v, stucco))) {
+        stuccoTriangles += 1;
+      }
+      if (uvs.every((uv) => inRect(uv.u, uv.v, soffit))) {
+        soffitTriangles += 1;
+        for (let offset = 0; offset < 3; offset += 1) {
+          expect(wallNormal.getY(index + offset)).toBeLessThan(-0.5);
+        }
+      }
+    }
+    expect(stuccoTriangles).toBe(2);
+    expect(soffitTriangles).toBeGreaterThan(0);
   });
 });
 
@@ -173,11 +238,15 @@ describe("buildChunkBuildingBatches — hipped roof and concave footprints", () 
     if (roofs === null) {
       return;
     }
-    expect(count(roofs)).toBe(6);
+    expect(count(roofs)).toBeGreaterThanOrEqual(6);
     const normal = roofs.getAttribute("normal");
     for (let index = 0; index < normal.count; index += 1) {
       expect(normal.getY(index)).toBeGreaterThan(0.5);
     }
+    const roofPoints = readPositions(roofs);
+    const overhang = BUILDING_CONSTANTS.ROOF_EAVE_OVERHANG_METERS;
+    expect(Math.min(...roofPoints.map((point) => point[0]))).toBeLessThanOrEqual(10 - overhang + 1e-3);
+    expect(Math.max(...roofPoints.map((point) => point[2]))).toBeGreaterThanOrEqual(18 + overhang - 1e-3);
     const walls = batches.wallsGeometry;
     if (walls !== null) {
       const maxWallY = Math.max(...readPositions(walls).map((point) => point[1]));
@@ -501,5 +570,285 @@ describe("buildChunkBuildingBatches — world-composite satellite roof UVs", () 
     }
     // Footprint spans x=-100..600 across a chunk seam: u must span a wide world range, not clamp.
     expect(maxU - minU).toBeGreaterThan(0.4);
+  });
+});
+
+function withStubCanvasDocument(run: (info: { canvases: { width: number; height: number }[]; fillCalls: () => number }) => void): void {
+  const canvases: { width: number; height: number }[] = [];
+  let fillCalls = 0;
+  const gradient = { addColorStop: () => undefined };
+  vi.stubGlobal("document", {
+    createElement: (tag: string) => {
+      if (tag !== "canvas") {
+        return {};
+      }
+      const context = {
+        fillStyle: "",
+        globalAlpha: 1,
+        fillRect: () => {
+          fillCalls += 1;
+        },
+        createLinearGradient: () => gradient,
+      };
+      const canvas = {
+        width: 0,
+        height: 0,
+        getContext: (kind: string) => (kind === "2d" ? context : null),
+      };
+      canvases.push(canvas);
+      return canvas;
+    },
+  });
+  try {
+    run({ canvases, fillCalls: () => fillCalls });
+  } finally {
+    vi.unstubAllGlobals();
+  }
+}
+
+describe("Pass 3.2 trim swatches and PBR texture sets", () => {
+  it("returns four disjoint inset band-4 swatches clear of window bands", () => {
+    const size = BUILDING_CONSTANTS.FACADE_ATLAS_SIZE_PX;
+    const bandTopV = 1 - BUILDING_CONSTANTS.TRIM_BAND_TOP_Y_PX / size;
+    const rects = TRIM_SWATCHES.map((swatch) => trimSwatchUv(swatch));
+    for (const rect of rects) {
+      expect(rect[0]).toBeGreaterThanOrEqual(0);
+      expect(rect[1]).toBeGreaterThanOrEqual(0);
+      expect(rect[2]).toBeLessThanOrEqual(1);
+      expect(rect[3]).toBeLessThanOrEqual(bandTopV);
+      expect(rect[2] - rect[0]).toBeGreaterThan(0.2);
+      expect(rect[3] - rect[1]).toBeGreaterThan(0.1);
+      expect(rect[3]).toBeLessThan(bandTopV - 2 / size);
+    }
+    for (let i = 0; i < rects.length; i += 1) {
+      for (let j = i + 1; j < rects.length; j += 1) {
+        const a = rects[i];
+        const b = rects[j];
+        if (a === undefined || b === undefined) {
+          continue;
+        }
+        expect(a[2]).toBeLessThan(b[0]);
+      }
+    }
+  });
+
+  it("builds 2048 facade and 1024 roof PBR texture sets with bump and roughness maps", () => {
+    withStubCanvasDocument((info) => {
+      const facade = createLasPinasFacadeTextureSet();
+      const roof = createPitchedRoofTextureSet();
+      expect(info.canvases.slice(0, 3).map((canvas) => canvas.width)).toEqual([2048, 2048, 2048]);
+      expect(info.canvases.slice(3, 6).map((canvas) => canvas.width)).toEqual([1024, 1024, 1024]);
+      expect(info.fillCalls()).toBeGreaterThan(1000);
+      for (const set of [facade, roof]) {
+        expect(set.map).toBeInstanceOf(THREE.CanvasTexture);
+        expect(set.bumpMap).toBeInstanceOf(THREE.CanvasTexture);
+        expect(set.roughnessMap).toBeInstanceOf(THREE.CanvasTexture);
+        expect(set.bumpMap.image).not.toBe(set.map.image);
+        expect(set.roughnessMap.image).not.toBe(set.map.image);
+        expect(set.map.colorSpace).toBe(THREE.SRGBColorSpace);
+        expect(set.bumpMap.colorSpace).toBe(THREE.NoColorSpace);
+        expect(set.roughnessMap.colorSpace).toBe(THREE.NoColorSpace);
+        expect(set.map.anisotropy).toBeGreaterThanOrEqual(4);
+        for (const value of [set.map.anisotropy, set.bumpMap.anisotropy, set.roughnessMap.anisotropy]) {
+          expect(Number.isFinite(value)).toBe(true);
+        }
+      }
+      expect((facade.map.image as HTMLCanvasElement).width).toBe(2048);
+      expect((facade.bumpMap.image as HTMLCanvasElement).width).toBe(2048);
+      expect(facade.map.wrapS).toBe(THREE.RepeatWrapping);
+      expect(facade.map.wrapT).toBe(THREE.ClampToEdgeWrapping);
+      expect(roof.map.wrapS).toBe(THREE.RepeatWrapping);
+      expect(roof.map.wrapT).toBe(THREE.RepeatWrapping);
+      expect((roof.map.image as HTMLCanvasElement).width).toBe(1024);
+    });
+  });
+});
+
+describe("Pass 3.2 commercial strip awning and coping", () => {
+  it("projects a ground-floor awning beyond walls and crowns the parapet with concrete coping", () => {
+    const building = makeBuilding({
+      footprint: [
+        [10, 10],
+        [40, 10],
+        [40, 22],
+        [10, 22],
+      ],
+      archetype: "commercial_strip",
+      roofStyle: "flat_satellite",
+      heightMeters: 6.5,
+    });
+    const batches = buildChunkBuildingBatches([building], CHUNK_BOUNDS, flatElevation(5));
+    assertFiniteGeometry(batches.wallsGeometry);
+    const walls = batches.wallsGeometry;
+    if (walls === null) {
+      throw new Error("wallsGeometry missing");
+    }
+    const eaveY = building.baseElevationMeters + building.heightMeters;
+    const awningY = building.baseElevationMeters + BUILDING_CONSTANTS.COMMERCIAL_AWNING_HEIGHT_METERS;
+    const topY = eaveY + BUILDING_CONSTANTS.PARAPET_HEIGHT_METERS;
+    const concrete = trimSwatchUv("concrete");
+    const metal = trimSwatchUv("hvac_metal");
+    const position = walls.getAttribute("position");
+    const uv = walls.getAttribute("uv");
+    let awningFound = false;
+    let awningMetalFound = false;
+    let copingFound = false;
+    for (let index = 0; index < position.count; index += 1) {
+      const x = position.getX(index);
+      const y = position.getY(index);
+      const u = uv.getX(index);
+      const v = uv.getY(index);
+      const overhang = BUILDING_CONSTANTS.COMMERCIAL_AWNING_OVERHANG_METERS;
+      if (x >= 40 + overhang - 0.15 && y >= awningY - 1e-3 && y <= awningY + BUILDING_CONSTANTS.COMMERCIAL_AWNING_THICKNESS_METERS + 1e-3) {
+        awningFound = true;
+        if (inRect(u, v, metal)) {
+          awningMetalFound = true;
+        }
+      }
+      if (inRect(u, v, concrete) && Math.abs(y - topY) <= 1e-3) {
+        copingFound = true;
+      }
+    }
+    expect(awningFound).toBe(true);
+    expect(awningMetalFound).toBe(true);
+    expect(copingFound).toBe(true);
+  });
+});
+
+describe("Pass 3.2 architectural rooftops", () => {
+  it("adds a condo elevator penthouse, screen wall and water tanks above the roof deck", () => {
+    const building = makeBuilding({
+      footprint: [
+        [10, 10],
+        [40, 10],
+        [40, 30],
+        [10, 30],
+      ],
+      archetype: "midrise_condo",
+      roofStyle: "flat_parapet",
+      heightMeters: 21,
+    });
+    const batches = buildChunkBuildingBatches([building], CHUNK_BOUNDS, flatElevation(5));
+    assertFiniteGeometry(batches.wallsGeometry);
+    assertFiniteGeometry(batches.pitchedRoofsGeometry);
+    const pitched = batches.pitchedRoofsGeometry;
+    if (pitched === null) {
+      throw new Error("condo rooftop geometry missing");
+    }
+    const eaveY = building.baseElevationMeters + building.heightMeters;
+    const position = pitched.getAttribute("position");
+    const uv = pitched.getAttribute("uv");
+    const concrete = trimSwatchUv("concrete");
+    const metal = trimSwatchUv("hvac_metal");
+    const soffit = trimSwatchUv("soffit_dark");
+    let concreteCount = 0;
+    let metalCount = 0;
+    let soffitCount = 0;
+    let maxY = Number.NEGATIVE_INFINITY;
+    for (let index = 0; index < position.count; index += 1) {
+      const x = position.getX(index);
+      const y = position.getY(index);
+      const z = position.getZ(index);
+      const u = uv.getX(index);
+      const v = uv.getY(index);
+      expect(inAnyTrimSwatch(u, v)).toBe(true);
+      expect(x).toBeGreaterThanOrEqual(10 - 1e-3);
+      expect(x).toBeLessThanOrEqual(40 + 1e-3);
+      expect(z).toBeGreaterThanOrEqual(10 - 1e-3);
+      expect(z).toBeLessThanOrEqual(30 + 1e-3);
+      expect(y).toBeGreaterThanOrEqual(eaveY - 1e-3);
+      if (inRect(u, v, concrete)) {
+        concreteCount += 1;
+      } else if (inRect(u, v, metal)) {
+        metalCount += 1;
+      } else if (inRect(u, v, soffit)) {
+        soffitCount += 1;
+      }
+      maxY = Math.max(maxY, y);
+    }
+    expect(concreteCount).toBeGreaterThan(0);
+    expect(metalCount).toBeGreaterThan(0);
+    expect(soffitCount).toBeGreaterThan(0);
+    expect(maxY).toBeGreaterThanOrEqual(eaveY + BUILDING_CONSTANTS.CONDO_PENTHOUSE_HEIGHT_MIN + BUILDING_CONSTANTS.CONDO_UPPER_TIER_HEIGHT_METERS - 1e-3);
+    const walls = batches.wallsGeometry;
+    if (walls === null) {
+      throw new Error("condo walls missing");
+    }
+    const wallUv = walls.getAttribute("uv");
+    const wallPos = walls.getAttribute("position");
+    let copingFound = false;
+    for (let index = 0; index < wallPos.count; index += 1) {
+      if (inRect(wallUv.getX(index), wallUv.getY(index), concrete) && Math.abs(wallPos.getY(index) - (eaveY + BUILDING_CONSTANTS.PARAPET_HEIGHT_METERS)) <= 1e-3) {
+        copingFound = true;
+        break;
+      }
+    }
+    expect(copingFound).toBe(true);
+  });
+
+  it("adds mall mechanical HVAC clusters inside the footprint using band-4 swatches", () => {
+    const building = makeBuilding({
+      footprint: [
+        [10, 10],
+        [50, 10],
+        [50, 40],
+        [10, 40],
+      ],
+      archetype: "commercial_large",
+      roofStyle: "flat_satellite",
+      heightMeters: 12,
+    });
+    const batches = buildChunkBuildingBatches([building], CHUNK_BOUNDS, flatElevation(5));
+    assertFiniteGeometry(batches.wallsGeometry);
+    assertFiniteGeometry(batches.pitchedRoofsGeometry);
+    const pitched = batches.pitchedRoofsGeometry;
+    if (pitched === null) {
+      throw new Error("mall rooftop geometry missing");
+    }
+    const eaveY = building.baseElevationMeters + building.heightMeters;
+    const position = pitched.getAttribute("position");
+    const uv = pitched.getAttribute("uv");
+    const hvac = trimSwatchUv("hvac_metal");
+    const concrete = trimSwatchUv("concrete");
+    let hvacCount = 0;
+    let concreteCount = 0;
+    let maxY = Number.NEGATIVE_INFINITY;
+    for (let index = 0; index < position.count; index += 1) {
+      const x = position.getX(index);
+      const y = position.getY(index);
+      const z = position.getZ(index);
+      const u = uv.getX(index);
+      const v = uv.getY(index);
+      expect(inAnyTrimSwatch(u, v)).toBe(true);
+      expect(x).toBeGreaterThanOrEqual(10 - 1e-3);
+      expect(x).toBeLessThanOrEqual(50 + 1e-3);
+      expect(z).toBeGreaterThanOrEqual(10 - 1e-3);
+      expect(z).toBeLessThanOrEqual(40 + 1e-3);
+      expect(y).toBeGreaterThanOrEqual(eaveY - 1e-3);
+      if (inRect(u, v, hvac)) {
+        hvacCount += 1;
+      }
+      if (inRect(u, v, concrete)) {
+        concreteCount += 1;
+      }
+      maxY = Math.max(maxY, y);
+    }
+    expect(hvacCount).toBeGreaterThan(0);
+    expect(concreteCount).toBeGreaterThan(0);
+    expect(maxY).toBeGreaterThanOrEqual(eaveY + BUILDING_CONSTANTS.MALL_MECH_CHILLER_HEIGHT_MIN - 1e-3);
+
+    const small = makeBuilding({
+      footprint: [
+        [10, 10],
+        [30, 10],
+        [30, 28],
+        [10, 28],
+      ],
+      archetype: "commercial_large",
+      roofStyle: "flat_satellite",
+      heightMeters: 9,
+    });
+    const smallBatches = buildChunkBuildingBatches([small], CHUNK_BOUNDS, flatElevation(5));
+    expect(smallBatches.pitchedRoofsGeometry).toBeNull();
   });
 });

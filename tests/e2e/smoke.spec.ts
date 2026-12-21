@@ -1,11 +1,14 @@
 import { expect, test } from "@playwright/test";
+import { BUILDING_CONSTANTS } from "../../src/lib/constants/world";
 import { mkdirSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 
 const FIXTURE_SCREENSHOT_PATH = "test-results/pass3-fixture-buildings.png";
-const PILOT_OBLIQUE_SCREENSHOT_PATH = "test-results/pass3-1-southmall-oblique.png";
-const PILOT_STREET_SCREENSHOT_PATH = "test-results/pass3-1-southmall-street.png";
-const PILOT_TOPDOWN_SCREENSHOT_PATH = "test-results/pass3-1-pilot-topdown.png";
+const PILOT_OVERVIEW_SCREENSHOT_PATH = "test-results/pass3-2-overview.png";
+const PILOT_HOUSES_SCREENSHOT_PATH = "test-results/pass3-2-houses-closeup.png";
+const PILOT_SOUTHMALL_SCREENSHOT_PATH = "test-results/pass3-2-southmall-closeup.png";
+const PILOT_CONDOS_SCREENSHOT_PATH = "test-results/pass3-2-condos-closeup.png";
+const PILOT_STRIP_SCREENSHOT_PATH = "test-results/pass3-2-strip-warehouses.png";
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const MIN_CANVAS_WIDTH = 800;
 const MIN_CANVAS_HEIGHT = 500;
@@ -30,13 +33,51 @@ const PILOT_CHUNK_IDS = [
 const PILOT_BUILDINGS_TOTAL = 5340;
 const PILOT_MIN_DRAW_CALLS = 10;
 const PILOT_MAX_DRAW_CALLS = 36;
-const PILOT_MIN_TRIANGLES = 100_000;
-const OBLIQUE_CAMERA_POS: [number, number, number] = [340, 300, 520];
-const OBLIQUE_CAMERA_TARGET: [number, number, number] = [-20, 5, -80];
-const STREET_CAMERA_POS: [number, number, number] = [360, 46, 430];
-const STREET_CAMERA_TARGET: [number, number, number] = [250, 16, 20];
-const TOPDOWN_CAMERA_POS: [number, number, number] = [0, 950, 1];
-const TOPDOWN_CAMERA_TARGET: [number, number, number] = [0, 0, 0];
+const PILOT_MIN_TRIANGLES = 199_216;
+const PILOT_MAX_TRIANGLES = BUILDING_CONSTANTS.PILOT_PASS3_2_TRIANGLE_BUDGET;
+const PILOT_VIEWS = [
+  {
+    name: "overview",
+    path: PILOT_OVERVIEW_SCREENSHOT_PATH,
+    pos: [340, 300, 520],
+    target: [-20, 5, -80],
+    minColors: MIN_PILOT_UNIQUE_COLORS,
+  },
+  {
+    name: "houses",
+    path: PILOT_HOUSES_SCREENSHOT_PATH,
+    pos: [-95, 44, 148],
+    target: [-167, 17, 76],
+    minColors: MIN_PILOT_UNIQUE_COLORS,
+  },
+  {
+    name: "southmall",
+    path: PILOT_SOUTHMALL_SCREENSHOT_PATH,
+    pos: [470, 95, 100],
+    target: [255, 20, -95],
+    minColors: MIN_PILOT_UNIQUE_COLORS,
+  },
+  {
+    name: "condos",
+    path: PILOT_CONDOS_SCREENSHOT_PATH,
+    pos: [315, 120, 365],
+    target: [140, 46, 188],
+    minColors: MIN_PILOT_UNIQUE_COLORS,
+  },
+  {
+    name: "strip",
+    path: PILOT_STRIP_SCREENSHOT_PATH,
+    pos: [-498, 6.2, -362],
+    target: [-533, 1, -335],
+    minColors: MIN_PILOT_UNIQUE_COLORS,
+  },
+] as const satisfies readonly {
+  readonly name: string;
+  readonly path: string;
+  readonly pos: readonly [number, number, number];
+  readonly target: readonly [number, number, number];
+  readonly minColors: number;
+}[];
 const CAMERA_SETTLE_MS = 300;
 
 interface DecodedPng {
@@ -281,6 +322,7 @@ test("real Las Piñas pilot world renders all buildings, nine chunks and aligned
   expect(debug.drawCalls).toBeGreaterThanOrEqual(PILOT_MIN_DRAW_CALLS);
   expect(debug.drawCalls).toBeLessThanOrEqual(PILOT_MAX_DRAW_CALLS);
   expect(debug.triangles).toBeGreaterThanOrEqual(PILOT_MIN_TRIANGLES);
+  expect(debug.triangles).toBeLessThanOrEqual(PILOT_MAX_TRIANGLES);
   expect(Number(debug.threeRevision)).toBeGreaterThanOrEqual(THREE_MIN_REVISION);
 
   const hud = page.locator(".hud-root");
@@ -301,59 +343,22 @@ test("real Las Piñas pilot world renders all buildings, nine chunks and aligned
   expect(canvasSize.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
 
   mkdirSync("test-results", { recursive: true });
-  await page.evaluate(
-    (view) => {
-      window.__SANDBOX_DEBUG__?.setCameraView(view.pos, view.target);
-    },
-    { pos: OBLIQUE_CAMERA_POS, target: OBLIQUE_CAMERA_TARGET },
-  );
-  await page.waitForTimeout(CAMERA_SETTLE_MS);
-  const obliqueScreenshot = await page.screenshot({
-    path: PILOT_OBLIQUE_SCREENSHOT_PATH,
-    fullPage: false,
-  });
-  const obliqueDecoded = decodePng(obliqueScreenshot);
-  expect(obliqueDecoded.width).toBeGreaterThanOrEqual(MIN_CANVAS_WIDTH);
-  expect(obliqueDecoded.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
-  const obliqueUniqueColors = countUniqueColors(obliqueDecoded);
-  console.log("PILOT_OBLIQUE_UNIQUE_COLORS", String(obliqueUniqueColors));
-  expect(obliqueUniqueColors).toBeGreaterThan(MIN_PILOT_UNIQUE_COLORS);
-
-  await page.evaluate(
-    (view) => {
-      window.__SANDBOX_DEBUG__?.setCameraView(view.pos, view.target);
-    },
-    { pos: STREET_CAMERA_POS, target: STREET_CAMERA_TARGET },
-  );
-  await page.waitForTimeout(CAMERA_SETTLE_MS);
-  const streetScreenshot = await page.screenshot({
-    path: PILOT_STREET_SCREENSHOT_PATH,
-    fullPage: false,
-  });
-  const streetDecoded = decodePng(streetScreenshot);
-  expect(streetDecoded.width).toBeGreaterThanOrEqual(MIN_CANVAS_WIDTH);
-  expect(streetDecoded.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
-  const streetUniqueColors = countUniqueColors(streetDecoded);
-  console.log("PILOT_STREET_UNIQUE_COLORS", String(streetUniqueColors));
-  expect(streetUniqueColors).toBeGreaterThan(MIN_PILOT_UNIQUE_COLORS);
-
-  await page.evaluate(
-    (view) => {
-      window.__SANDBOX_DEBUG__?.setCameraView(view.pos, view.target);
-    },
-    { pos: TOPDOWN_CAMERA_POS, target: TOPDOWN_CAMERA_TARGET },
-  );
-  await page.waitForTimeout(CAMERA_SETTLE_MS);
-  const topdownScreenshot = await page.screenshot({
-    path: PILOT_TOPDOWN_SCREENSHOT_PATH,
-    fullPage: false,
-  });
-  const topdownDecoded = decodePng(topdownScreenshot);
-  expect(topdownDecoded.width).toBeGreaterThanOrEqual(MIN_CANVAS_WIDTH);
-  expect(topdownDecoded.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
-  const topdownUniqueColors = countUniqueColors(topdownDecoded);
-  console.log("PILOT_TOPDOWN_UNIQUE_COLORS", String(topdownUniqueColors));
-  expect(topdownUniqueColors).toBeGreaterThan(MIN_UNIQUE_COLORS);
+  for (const view of PILOT_VIEWS) {
+    await page.evaluate(
+      (cameraView) => {
+        window.__SANDBOX_DEBUG__?.setCameraView([cameraView.pos[0], cameraView.pos[1], cameraView.pos[2]], [cameraView.target[0], cameraView.target[1], cameraView.target[2]]);
+      },
+      { pos: view.pos, target: view.target },
+    );
+    await page.waitForTimeout(CAMERA_SETTLE_MS);
+    const shot = await page.screenshot({ path: view.path, fullPage: false });
+    const decoded = decodePng(shot);
+    expect(decoded.width).toBeGreaterThanOrEqual(MIN_CANVAS_WIDTH);
+    expect(decoded.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
+    const uniqueColors = countUniqueColors(decoded);
+    console.log(`PILOT_${view.name.toUpperCase()}_UNIQUE_COLORS`, String(uniqueColors));
+    expect(uniqueColors).toBeGreaterThan(view.minColors);
+  }
 
   expect(consoleErrors).toEqual([]);
   expect(pageErrors).toEqual([]);

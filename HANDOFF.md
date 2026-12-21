@@ -73,7 +73,7 @@ The 14 verified folders under `.agents/skills/` (identical set under `.claude/sk
 
 Anti-collision lock: `cesartevisual/threejs-skills` contributed ONLY `threejs-spatial-data`. Never install any other skill from that repo.
 
-## 4. Sequential Dev Port Table (Passes 1–6, with Pass 2.1 and Pass 3.1)
+## 4. Sequential Dev Port Table (Passes 1–6, with Pass 2.1, Pass 3.1 and Pass 3.2)
 
 Only one pass port is active at a time. Start a server only on the port of the current pass. Before closing the pass, stop the server and run the teardown command.
 
@@ -83,10 +83,11 @@ Only one pass port is active at a time. Start a server only on the port of the c
 | Pass 2 | `127.0.0.1:3002` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3002` | `http=000` |
 | Pass 3 | `127.0.0.1:3004` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3004` | `http=000` |
 | Pass 3.1 | `127.0.0.1:3005` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3005` | `http=000` |
+| Pass 3.2 | `127.0.0.1:3006` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3006` | `http=000` |
 | Pass 2.1 | `127.0.0.1:3003` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3003` | `http=000` |
-| Pass 4 | `127.0.0.1:3006` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3006` | `http=000` |
-| Pass 5 | `127.0.0.1:3007` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3007` | `http=000` |
-| Pass 6 | `127.0.0.1:3008` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3008` | `http=000` |
+| Pass 4 | `127.0.0.1:3007` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3007` | `http=000` |
+| Pass 5 | `127.0.0.1:3008` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3008` | `http=000` |
+| Pass 6 | `127.0.0.1:3009` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3009` | `http=000` |
 
 - Pass 0 has no port.
 - A pass cannot be signed off while its teardown check returns anything other than `http=000`.
@@ -195,3 +196,16 @@ Only one pass port is active at a time. Start a server only on the port of the c
 - Verification: `pytest` `45/45`, exit `0`; `tsc --noEmit` exit `0`; `lint` exit `0`; `vitest` `38/38` exit `0`; `build` exit `0`; `test:e2e` `2/2` exit `0` (`drawCalls = 36`, `triangles = 199215`, zero console/page errors); hex sweep clean; `public/**` lowercase; no temp files; lockfile hygiene OK; ports `3001`..`3005` all `http=000`.
 - Commit message: `fix(pass-3.1): smooth urban terrain, seamless world-uv mall roofs, and polish large buildings`. No amend after commit.
 - Next pass: Pass 4 on `127.0.0.1:3006`, not started.
+
+## Pass 3.2 — COMPLETE (2026-12-21)
+
+- Port `127.0.0.1:3006` (`package.json`, `vite.config.ts`, `playwright.config.ts`, `strictPort: true`).
+- `src/lib/constants/world.ts`: Pass 3.2 constants for the 2048 px facade PBR atlas, 1024 px pitched-roof PBR atlas, Band 4 trim swatches, overhang/fascia/soffit/ridge-cap dimensions, parapet coping, commercial awnings, condo penthouse/tank sizing, mall mechanical cluster limits, house tint range and the `650_000` pilot triangle budget.
+- `src/lib/constants/theme.ts`: added numeric RGB tuples for trim stucco/concrete/hvac metal/soffit, roof fastener/rust streaks and roof bump/roughness palettes; zero raw hex outside `theme.ts`.
+- `src/lib/scene/facade-atlas.ts`: `createLasPinasFacadeTextureSet()` builds a 2048 px map + bump + roughness set (4 archetype bands plus a window-free Band 4 trim band with 4 inset swatches); `createPitchedRoofTextureSet()` builds a 1024 px corrugated GI map + bump + roughness set; `trimSwatchUv()` maps trim geometry into Band 4; legacy wrappers retained.
+- `src/lib/scene/buildings.ts`: pitched gable/hip roofs overhang `0.38 m` with fascia, soffit, stucco gable ends and ridge caps; parapet coping with overhang lips; commercial strip awnings; condo penthouses, screen walls and cylinder water tanks; mall rooftop HVAC clusters kept clear of the SM Southmall solar center; ±5% house wall tint; all trim merges into the existing `walls`/`pitchedRoofs` accumulators (max 3 meshes per chunk, zero extra draw calls).
+- `src/lib/scene/sandbox-app.ts`: shared walls material uses facade map/bumpMap/roughnessMap; pitched roof material uses roof map/bumpMap/roughnessMap; all six textures are tracked for disposal.
+- Tests: `tests/unit/buildings.test.ts` extended with trim-swatch/PBR texture set, strip awning/coping, condo rooftop and mall HVAC cluster tests (`vitest` `43/43`); `tests/e2e/smoke.spec.ts` asserts `199215 < triangles <= 650000` and captures 5 Pass 3.2 screenshots.
+- Verification: `pytest` `45/45` exit `0`; `tsc --noEmit` exit `0`; `lint` exit `0`; `vitest` `43/43` exit `0`; `build` exit `0`; `test:e2e` `2/2` exit `0` on `127.0.0.1:3006` with pilot `buildingsTotal = 5340`, `drawCalls = 36`, `triangles = 371063`; screenshots `test-results/pass3-2-overview.png`, `pass3-2-houses-closeup.png`, `pass3-2-southmall-closeup.png`, `pass3-2-condos-closeup.png`, `pass3-2-strip-warehouses.png` reviewed; zero console/page errors; hex sweep clean; `public/**` lowercase; no temp files; lockfile hygiene OK; ports `3001`..`3006` all `http=000`.
+- Commit message: `feat(pass-3.2): upgrade building micro-detail, pbr facade and roof maps, eaves, awnings, and penthouses`. No amend after commit.
+- Next pass: Pass 4 on `127.0.0.1:3007`, not started.

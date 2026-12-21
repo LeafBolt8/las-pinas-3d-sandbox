@@ -4,22 +4,67 @@ import { BUILDING_CONSTANTS } from "../constants/world";
 
 type RgbTuple = readonly [number, number, number];
 
+export type TrimSwatch = "stucco" | "concrete" | "hvac_metal" | "soffit_dark";
+
+export interface FacadeTextureSet {
+  readonly map: THREE.CanvasTexture;
+  readonly bumpMap: THREE.CanvasTexture;
+  readonly roughnessMap: THREE.CanvasTexture;
+}
+
+export interface PitchedRoofTextureSet {
+  readonly map: THREE.CanvasTexture;
+  readonly bumpMap: THREE.CanvasTexture;
+  readonly roughnessMap: THREE.CanvasTexture;
+}
+
 interface Canvas2D {
   readonly context: CanvasRenderingContext2D;
   readonly canvas: HTMLCanvasElement;
 }
 
+interface BandContexts {
+  readonly map: CanvasRenderingContext2D;
+  readonly bump: CanvasRenderingContext2D;
+  readonly rough: CanvasRenderingContext2D;
+}
+
+const BC = BUILDING_CONSTANTS;
 const PRNG_MULTIPLIER = 1_664_525;
 const PRNG_INCREMENT = 1_013_904_223;
 const PRNG_MODULUS = 4_294_967_296;
 const FACADE_TEXTURE_SEED = 0x4c50_3301;
 const ROOF_TEXTURE_SEED = 0x4c50_3302;
+const TRIM_SWATCH_INDEX: Readonly<Record<TrimSwatch, number>> = {
+  stucco: 0,
+  concrete: 1,
+  hvac_metal: 2,
+  soffit_dark: 3,
+};
+
+export function trimSwatchUv(swatch: TrimSwatch): readonly [number, number, number, number] {
+  const size = BC.FACADE_ATLAS_SIZE_PX;
+  const tileWidth = BC.TRIM_SWATCH_WIDTH_PX / size;
+  const inset = BC.TRIM_SWATCH_INSET_PX / size;
+  const index = TRIM_SWATCH_INDEX[swatch];
+  const u0 = index * tileWidth + inset;
+  const u1 = (index + 1) * tileWidth - inset;
+  const topV = 1 - BC.TRIM_BAND_TOP_Y_PX / size;
+  const v0 = inset;
+  const v1 = topV - inset;
+  return [u0, v0, u1, v1] as const;
+}
 
 function rgba(color: RgbTuple, alpha = 1): string {
   const red = Math.round(color[0]);
   const green = Math.round(color[1]);
   const blue = Math.round(color[2]);
   return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
+}
+
+function gray(value: number): string {
+  const channel = Math.round(Math.min(Math.max(value, 0), 1) * 255);
+  return `rgb(${channel}, ${channel}, ${channel})`;
 }
 
 function createSeededRandom(seed: number): () => number {
@@ -54,8 +99,25 @@ function fillRect(
   ctx.fillRect(x, y, width, height);
 }
 
+function fillGray(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  value: number,
+  alpha = 1,
+): void {
+  ctx.fillStyle = gray(value);
+  ctx.globalAlpha = alpha;
+  ctx.fillRect(x, y, width, height);
+  ctx.globalAlpha = 1;
+}
+
 function drawSpeckle(
   ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
   width: number,
   height: number,
   count: number,
@@ -64,229 +126,609 @@ function drawSpeckle(
   random: () => number,
 ): void {
   for (let index = 0; index < count; index += 1) {
-    const x = random() * width;
-    const y = random() * height;
-    const size = 1 + random() * 2;
-    fillRect(ctx, x, y, size, size, color, random() * maxAlpha);
+    const px = x + random() * width;
+    const py = y + random() * height;
+    const size = 1 + random() * 2.2;
+    fillRect(ctx, px, py, size, size, color, random() * maxAlpha);
   }
 }
 
-function drawWindow(
+function drawGraySpeckle(
   ctx: CanvasRenderingContext2D,
   x: number,
   y: number,
   width: number,
   height: number,
-  frame: RgbTuple,
-  glass: RgbTuple,
-  glassLight: RgbTuple,
+  count: number,
+  low: number,
+  high: number,
+  random: () => number,
 ): void {
-  fillRect(ctx, x - 6, y - 6, width + 12, height + 12, frame);
-  fillRect(ctx, x, y, width, height, glass);
-  const gradient = ctx.createLinearGradient(x, y, x + width, y + height);
-  gradient.addColorStop(0, rgba(glassLight, 0.75));
-  gradient.addColorStop(0.45, rgba(glass, 0.2));
-  gradient.addColorStop(1, rgba(glass, 0.05));
-  ctx.fillStyle = gradient;
-  ctx.fillRect(x, y, width, height);
-  fillRect(ctx, x + width / 2 - 2, y, 4, height, frame);
-  fillRect(ctx, x, y + height / 2 - 2, width, 4, frame);
-}
-
-function drawResidentialBand(ctx: CanvasRenderingContext2D, top: number, random: () => number): void {
-  const bandHeight = BUILDING_CONSTANTS.FACADE_BAND_HEIGHT_PX;
-  const palette = FACADE_ATLAS_PALETTE;
-  fillRect(ctx, 0, top, 1024, bandHeight, palette.stuccoBase);
-  drawSpeckle(ctx, 1024, bandHeight, 900, palette.stuccoShade, 0.35, random);
-  drawSpeckle(ctx, 1024, bandHeight, 420, palette.stuccoLight, 0.4, random);
-  for (let x = 0; x < 1024; x += 256) {
-    ctx.save();
-    ctx.translate(0, top);
-    fillRect(ctx, x, 0, 3, bandHeight, palette.stuccoShade, 0.55);
-    fillRect(ctx, x + 3, 0, 2, bandHeight, palette.stuccoLight, 0.6);
-    ctx.restore();
-  }
-  fillRect(ctx, 0, top, 1024, 12, palette.slabBand);
-  fillRect(ctx, 0, top + 12, 1024, 3, palette.stuccoLight, 0.7);
-  fillRect(ctx, 0, top + bandHeight - 20, 1024, 20, palette.stuccoShade);
-  const windowTop = top + 66;
-  for (const offset of [96, 568]) {
-    drawWindow(ctx, offset, windowTop, 224, 104, palette.windowFrame, palette.windowGlass, palette.windowGlassLight);
-  }
-  const louverX = 876;
-  fillRect(ctx, louverX - 5, windowTop - 5, 108, 114, palette.windowFrame);
-  fillRect(ctx, louverX, windowTop, 98, 104, palette.louver);
-  for (let slat = 0; slat < 13; slat += 1) {
-    fillRect(ctx, louverX + 4, windowTop + 4 + slat * 8, 90, 3, palette.windowFrame, 0.8);
-    fillRect(ctx, louverX + 4, windowTop + 7 + slat * 8, 90, 3, palette.windowGlass, 0.35);
+  for (let index = 0; index < count; index += 1) {
+    const px = x + random() * width;
+    const py = y + random() * height;
+    const size = 1 + random() * 2;
+    fillGray(ctx, px, py, size, size, low + (high - low) * random(), 0.5);
   }
 }
 
-function drawCommercialStripBand(ctx: CanvasRenderingContext2D, top: number, random: () => number): void {
-  const bandHeight = BUILDING_CONSTANTS.FACADE_BAND_HEIGHT_PX;
-  const palette = FACADE_ATLAS_PALETTE;
-  fillRect(ctx, 0, top, 1024, bandHeight, palette.concreteBase);
-  drawSpeckle(ctx, 1024, bandHeight, 700, palette.concreteJoint, 0.18, random);
-  // Ground storefront half (canvas y from top + 140 to top + bandHeight).
-  const storeTop = top + 140;
-  fillRect(ctx, 0, storeTop, 1024, bandHeight - 140, palette.stuccoShade);
-  // Steel roll-up shutter.
-  fillRect(ctx, 40, storeTop + 18, 360, bandHeight - 172, palette.rollupShutter);
-  for (let y = storeTop + 24; y < storeTop + bandHeight - 44; y += 10) {
-    fillRect(ctx, 46, y, 348, 3, palette.rollupShutterDark, 0.85);
-    fillRect(ctx, 46, y + 3, 348, 3, palette.stuccoLight, 0.35);
-  }
-  // Storefront glass with mullions.
-  fillRect(ctx, 448, storeTop + 18, 336, bandHeight - 172, palette.storefrontGlass);
-  const glassGlow = ctx.createLinearGradient(448, storeTop + 18, 784, storeTop + bandHeight - 40);
-  glassGlow.addColorStop(0, rgba(palette.storefrontReflection, 0.85));
-  glassGlow.addColorStop(0.5, rgba(palette.storefrontGlass, 0.15));
-  glassGlow.addColorStop(1, rgba(palette.storefrontReflection, 0.35));
-  ctx.fillStyle = glassGlow;
-  ctx.fillRect(448, storeTop + 18, 336, bandHeight - 172);
-  for (const mullion of [560, 672]) {
-    fillRect(ctx, mullion - 4, storeTop + 18, 8, bandHeight - 172, palette.rollupShutter);
-  }
-  fillRect(ctx, 820, storeTop + 18, 150, bandHeight - 172, palette.storefrontGlass);
-  fillRect(ctx, 812, storeTop + 18, 8, bandHeight - 172, palette.rollupShutter);
-  // Shaded awning band above the storefront.
-  fillRect(ctx, 0, top + 112, 1024, 32, palette.awning);
-  fillRect(ctx, 0, top + 132, 1024, 12, palette.awningShade);
-  for (let stripe = 0; stripe < 1024; stripe += 64) {
-    fillRect(ctx, stripe, top + 112, 32, 20, palette.awningShade, 0.5);
-  }
-  // Concrete pilasters and upper-floor windows.
-  fillRect(ctx, 0, top, 40, bandHeight, palette.concreteLight);
-  fillRect(ctx, 984, top, 40, bandHeight, palette.concreteLight);
-  fillRect(ctx, 40, top, 4, bandHeight, palette.concreteJoint);
-  fillRect(ctx, 980, top, 4, bandHeight, palette.concreteJoint);
-  for (const offset of [96, 380, 664]) {
-    drawWindow(ctx, offset, top + 30, 208, 66, palette.windowFrame, palette.windowGlass, palette.windowGlassLight);
-  }
-  fillRect(ctx, 0, top, 1024, 10, palette.concreteLight);
-}
-
-function drawCommercialLargeBand(ctx: CanvasRenderingContext2D, top: number, random: () => number): void {
-  const bandHeight = BUILDING_CONSTANTS.FACADE_BAND_HEIGHT_PX;
-  const palette = FACADE_ATLAS_PALETTE;
-  fillRect(ctx, 0, top, 1024, bandHeight, palette.concreteBase);
-  drawSpeckle(ctx, 1024, bandHeight, 600, palette.concreteJoint, 0.15, random);
-  // Large precast concrete panels with crisp vertical joints.
-  for (let x = 0; x < 1024; x += 128) {
-    fillRect(ctx, x, top, 4, bandHeight, palette.concreteJoint);
-    fillRect(ctx, x + 4, top, 3, bandHeight, palette.concreteLight, 0.85);
-    fillRect(ctx, x + 10, top + 8, 108, 6, palette.concreteLight, 0.35);
-  }
-  // Horizontal accent trim and joint line.
-  fillRect(ctx, 0, top + 100, 1024, 16, palette.concreteTrim);
-  fillRect(ctx, 0, top + 116, 1024, 4, palette.concreteJoint);
-  // High clerestory glass band.
-  fillRect(ctx, 0, top + 28, 1024, 44, palette.clerestoryGlass);
-  for (let x = 0; x < 1024; x += 64) {
-    fillRect(ctx, x, top + 28, 6, 44, palette.concreteLight);
-    fillRect(ctx, x + 10, top + 34, 44, 6, palette.concreteLight, 0.22);
-  }
-  fillRect(ctx, 0, top, 1024, 12, palette.concreteLight);
-  // Street-level glass arcade and mall entrance bays on the lower floor.
-  const arcadeTop = top + 164;
-  const arcadeHeight = bandHeight - 164 - 34;
-  fillRect(ctx, 0, arcadeTop, 1024, arcadeHeight, palette.storefrontGlass);
-  for (let x = 0; x < 1024; x += 128) {
-    fillRect(ctx, x, arcadeTop, 10, arcadeHeight, palette.concreteLight);
-    fillRect(ctx, x + 18, arcadeTop + 7, 96, arcadeHeight - 14, palette.storefrontReflection, 0.38);
-    fillRect(ctx, x + 66, arcadeTop, 4, arcadeHeight, palette.concreteJoint);
-  }
-  fillRect(ctx, 0, arcadeTop - 12, 1024, 12, palette.concreteLight);
-  fillRect(ctx, 0, arcadeTop - 15, 1024, 4, palette.concreteJoint);
-  fillRect(ctx, 0, top + bandHeight - 22, 1024, 22, palette.concreteTrim);
-  fillRect(ctx, 0, top + bandHeight - 26, 1024, 4, palette.concreteJoint);
-}
-
-function drawMidriseCondoBand(ctx: CanvasRenderingContext2D, top: number, random: () => number): void {
-  const bandHeight = BUILDING_CONSTANTS.FACADE_BAND_HEIGHT_PX;
-  const palette = FACADE_ATLAS_PALETTE;
-  fillRect(ctx, 0, top, 1024, bandHeight, palette.stuccoBase);
-  drawSpeckle(ctx, 1024, bandHeight, 700, palette.stuccoShade, 0.25, random);
-  for (let bay = 0; bay < 1024; bay += 256) {
-    drawWindow(ctx, bay + 34, top + 30, 82, 92, palette.windowFrame, palette.condoGlass, palette.condoGlassLight);
-    drawWindow(ctx, bay + 140, top + 30, 82, 92, palette.windowFrame, palette.condoGlass, palette.condoGlassLight);
-    // Recessed balcony shadow band (kept light and airy, never crushed dark).
-    fillRect(ctx, bay, top + 132, 256, 44, palette.balconyShadow, 0.72);
-    fillRect(ctx, bay, top + 176, 256, 10, palette.balconySlab);
-    // Railing bars.
-    fillRect(ctx, bay, top + 186, 256, 26, palette.balconyShadow, 0.5);
-    for (let bar = bay + 8; bar < bay + 256; bar += 24) {
-      fillRect(ctx, bar, top + 184, 5, 28, palette.railingLight);
+function drawGlazedWindow(
+  contexts: BandContexts,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  options: {
+    readonly frame: RgbTuple;
+    readonly glass: RgbTuple;
+    readonly glassLight: RgbTuple;
+    readonly glassRough: number;
+    readonly frameRough: number;
+    readonly bumpWindow: number;
+    readonly bumpFrame: number;
+    readonly panes: number;
+    readonly blinds: boolean;
+  },
+): void {
+  const { map, bump, rough } = contexts;
+  const frameThickness = 10;
+  fillRect(map, x - frameThickness, y - frameThickness, width + frameThickness * 2, height + frameThickness * 2, options.frame);
+  fillRect(map, x, y, width, height, options.glass);
+  const gradient = map.createLinearGradient(x, y, x + width, y + height);
+  gradient.addColorStop(0, rgba(options.glassLight, 0.8));
+  gradient.addColorStop(0.45, rgba(options.glass, 0.2));
+  gradient.addColorStop(1, rgba(options.glass, 0.06));
+  map.fillStyle = gradient;
+  map.fillRect(x, y, width, height);
+  if (options.blinds) {
+    const palette = FACADE_ATLAS_PALETTE;
+    for (let blind = 0; blind < 5; blind += 1) {
+      fillRect(map, x + 6, y + 10 + blind * 16, width - 12, 5, palette.windowBlind, 0.34);
     }
-    fillRect(ctx, bay, top + 184, 256, 5, palette.railingLight);
-    // Slab edge and divider pilaster.
-    fillRect(ctx, bay, top + 212, 256, 14, palette.balconySlab);
-    fillRect(ctx, bay, top, 6, bandHeight, palette.concreteJoint, 0.6);
-    fillRect(ctx, bay + 6, top, 4, bandHeight, palette.stuccoLight, 0.65);
   }
-  fillRect(ctx, 0, top + 226, 1024, 30, palette.stuccoShade);
-  fillRect(ctx, 0, top, 1024, 10, palette.balconySlab);
+  const mullionStep = width / options.panes;
+  for (let pane = 1; pane < options.panes; pane += 1) {
+    fillRect(map, x + pane * mullionStep - 3, y, 6, height, options.frame);
+  }
+  fillRect(map, x, y + height / 2 - 2.5, width, 5, options.frame);
+  // Bump: recessed glass, raised frame and mullions.
+  fillGray(bump, x - frameThickness, y - frameThickness, width + frameThickness * 2, height + frameThickness * 2, options.bumpFrame);
+  fillGray(bump, x, y, width, height, options.bumpWindow);
+  for (let pane = 1; pane < options.panes; pane += 1) {
+    fillGray(bump, x + pane * mullionStep - 3, y, 6, height, options.bumpFrame);
+  }
+  fillGray(bump, x, y + height / 2 - 2.5, width, 5, options.bumpFrame);
+  // Roughness: glossy panes, semi-satin frames.
+  fillGray(rough, x - frameThickness, y - frameThickness, width + frameThickness * 2, height + frameThickness * 2, options.frameRough);
+  fillGray(rough, x, y, width, height, options.glassRough);
+  for (let pane = 1; pane < options.panes; pane += 1) {
+    fillGray(rough, x + pane * mullionStep - 3, y, 6, height, options.frameRough);
+  }
+  fillGray(rough, x, y + height / 2 - 2.5, width, 5, options.frameRough);
 }
 
-/** Builds the deterministic 1024 x 1024 Las Piñas facade atlas (4 horizontal bands). */
-export function createLasPinasFacadeAtlas(): THREE.CanvasTexture {
-  const size = BUILDING_CONSTANTS.FACADE_ATLAS_SIZE_PX;
-  const bandHeight = BUILDING_CONSTANTS.FACADE_BAND_HEIGHT_PX;
-  const { context, canvas } = createCanvas(size, size, "Las Piñas facade atlas");
-  const random = createSeededRandom(FACADE_TEXTURE_SEED);
-  drawResidentialBand(context, 0, random);
-  drawCommercialStripBand(context, bandHeight, random);
-  drawCommercialLargeBand(context, bandHeight * 2, random);
-  drawMidriseCondoBand(context, bandHeight * 3, random);
+function drawResidentialBand(contexts: BandContexts, top: number, random: () => number): void {
+  const { map, bump, rough } = contexts;
+  const palette = FACADE_ATLAS_PALETTE;
+  const width = BC.FACADE_ATLAS_SIZE_PX;
+  const bandHeight = BC.FACADE_BAND_HEIGHT_PX;
+  const innerTop = top + BC.FACADE_UV_MARGIN_PX + 2;
+  const innerHeight = bandHeight - (BC.FACADE_UV_MARGIN_PX + 2) * 2;
+  fillRect(map, 0, top, width, bandHeight, palette.stuccoBase);
+  drawSpeckle(map, 0, innerTop, width, innerHeight, 2600, palette.stuccoShade, 0.32, random);
+  drawSpeckle(map, 0, innerTop, width, innerHeight, 1200, palette.stuccoLight, 0.36, random);
+  fillGray(bump, 0, top, width, bandHeight, 0.5);
+  drawGraySpeckle(bump, 0, innerTop, width, innerHeight, 2200, 0.44, 0.56, random);
+  fillGray(rough, 0, top, width, bandHeight, 0.92);
+  // Floor slab seam at the top and clean base shade at the bottom.
+  fillRect(map, 0, top, width, 11, palette.slabBand);
+  fillRect(map, 0, top + 11, width, 3, palette.stuccoLight, 0.75);
+  fillGray(bump, 0, top, width, 11, 0.82);
+  fillGray(rough, 0, top, width, 11, 0.86);
+  fillRect(map, 0, top + bandHeight - 16, width, 16, palette.stuccoShade, 0.85);
+  fillGray(rough, 0, top + bandHeight - 16, width, 16, 0.9);
+  const windowTop = top + 96;
+  const windowHeight = 118;
+  for (const offset of [96, 608, 1120, 1632]) {
+    const windowWidth = 256;
+    fillRect(map, offset - 16, windowTop - 22, windowWidth + 32, 14, palette.lintelConcrete);
+    fillRect(map, offset - 18, windowTop + windowHeight + 10, windowWidth + 36, 16, palette.lintelConcrete);
+    fillRect(map, offset - 18, windowTop + windowHeight + 26, windowWidth + 36, 4, palette.stuccoShade, 0.7);
+    fillGray(bump, offset - 16, windowTop - 22, windowWidth + 32, 14, 0.86);
+    fillGray(bump, offset - 18, windowTop + windowHeight + 10, windowWidth + 36, 16, 0.88);
+    drawGlazedWindow(contexts, offset, windowTop, windowWidth, windowHeight, {
+      frame: palette.aluminumFrame,
+      glass: palette.windowGlass,
+      glassLight: palette.windowGlassLight,
+      glassRough: 0.16,
+      frameRough: 0.38,
+      bumpWindow: 0.2,
+      bumpFrame: 0.82,
+      panes: 2,
+      blinds: true,
+    });
+    // Subtle rainwater drip streaks under each sill.
+    for (let drip = 0; drip < 5; drip += 1) {
+      const dripX = offset - 6 + drip * 56 + random() * 12;
+      const dripLength = 26 + random() * 62;
+      fillRect(map, dripX, windowTop + windowHeight + 30, 3 + random() * 2, dripLength, palette.stuccoDrip, 0.18);
+    }
+  }
+  // Small louvered bath/stair vent.
+  const ventX = 1912;
+  const ventY = top + 112;
+  const ventWidth = 92;
+  const ventHeight = 92;
+  fillRect(map, ventX - 6, ventY - 6, ventWidth + 12, ventHeight + 12, palette.aluminumFrame);
+  fillRect(map, ventX, ventY, ventWidth, ventHeight, palette.louver);
+  fillGray(bump, ventX - 6, ventY - 6, ventWidth + 12, ventHeight + 12, 0.8);
+  fillGray(rough, ventX - 6, ventY - 6, ventWidth + 12, ventHeight + 12, 0.42);
+  for (let slat = 0; slat < 10; slat += 1) {
+    fillRect(map, ventX + 4, ventY + 5 + slat * 9, ventWidth - 8, 4, palette.windowFrame, 0.8);
+    fillGray(bump, ventX + 4, ventY + 5 + slat * 9, ventWidth - 8, 4, 0.78);
+    fillGray(bump, ventX + 4, ventY + 9 + slat * 9, ventWidth - 8, 3, 0.28);
+  }
+}
+
+function drawCommercialStripBand(contexts: BandContexts, top: number, random: () => number): void {
+  const { map, bump, rough } = contexts;
+  const palette = FACADE_ATLAS_PALETTE;
+  const width = BC.FACADE_ATLAS_SIZE_PX;
+  const bandHeight = BC.FACADE_BAND_HEIGHT_PX;
+  fillRect(map, 0, top, width, bandHeight, palette.concreteBase);
+  drawSpeckle(map, 0, top + 8, width, bandHeight - 16, 1900, palette.concreteJoint, 0.18, random);
+  fillGray(bump, 0, top, width, bandHeight, 0.5);
+  drawGraySpeckle(bump, 0, top + 8, width, bandHeight - 16, 1400, 0.45, 0.55, random);
+  fillGray(rough, 0, top, width, bandHeight, 0.9);
+  // Upper floor: concrete column ribs, tinted windows and AC louver units.
+  const columnXs = [0, 640, 1280, 1920];
+  for (const columnX of columnXs) {
+    fillRect(map, columnX, top, 52, bandHeight, palette.concreteLight);
+    fillRect(map, columnX + 44, top, 4, bandHeight, palette.concreteJoint);
+    fillRect(map, columnX + 48, top, 3, bandHeight, palette.stuccoShade, 0.5);
+    fillGray(bump, columnX, top, 48, bandHeight, 0.86);
+    fillGray(rough, columnX, top, 48, bandHeight, 0.86);
+  }
+  for (const columnX of columnXs) {
+    const windowX = columnX + 104;
+    fillRect(map, windowX - 8, top + 38, 292, 84, palette.concreteLight);
+    drawGlazedWindow(contexts, windowX, top + 46, 276, 68, {
+      frame: palette.windowFrame,
+      glass: palette.windowGlass,
+      glassLight: palette.windowGlassLight,
+      glassRough: 0.18,
+      frameRough: 0.4,
+      bumpWindow: 0.22,
+      bumpFrame: 0.8,
+      panes: 3,
+      blinds: false,
+    });
+    const acX = columnX + 444;
+    const acY = top + 66;
+    fillRect(map, acX - 4, acY - 4, 98, 56, palette.aluminumFrame);
+    fillRect(map, acX, acY, 90, 48, palette.acLouver);
+    fillGray(bump, acX, acY, 90, 48, 0.78);
+    fillGray(rough, acX, acY, 90, 48, 0.45);
+    for (let slat = 0; slat < 6; slat += 1) {
+      fillRect(map, acX + 4, acY + 4 + slat * 7, 82, 3, palette.windowFrame, 0.75);
+      fillGray(bump, acX + 4, acY + 6 + slat * 7, 82, 3, 0.3);
+    }
+  }
+  // Neutral shop signage header bar.
+  fillRect(map, 0, top + 162, width, 46, palette.signageHeader);
+  fillRect(map, 0, top + 208, width, 6, palette.concreteJoint);
+  fillGray(bump, 0, top + 162, width, 46, 0.74);
+  fillGray(rough, 0, top + 162, width, 46, 0.7);
+  for (let signX = 70; signX < width; signX += 320) {
+    fillRect(map, signX, top + 176, 190, 18, palette.concreteLight, 0.45);
+  }
+  // Ground storefront zone with roll-up shutters and recessed glass display bays.
+  const storeTop = top + 214;
+  const storeHeight = bandHeight - 214 - 10;
+  fillRect(map, 0, storeTop, width, storeHeight, palette.stuccoShade);
+  fillGray(rough, 0, storeTop, width, storeHeight, 0.86);
+  const shutterBays = [70, 1590];
+  for (const shutterX of shutterBays) {
+    const shutterWidth = 500;
+    fillRect(map, shutterX, storeTop + 8, shutterWidth, storeHeight - 16, palette.rollupShutter);
+    fillGray(bump, shutterX, storeTop + 8, shutterWidth, storeHeight - 16, 0.55);
+    fillGray(rough, shutterX, storeTop + 8, shutterWidth, storeHeight - 16, 0.5);
+    for (let slatY = storeTop + 14; slatY < storeTop + storeHeight - 18; slatY += 9) {
+      fillRect(map, shutterX + 6, slatY, shutterWidth - 12, 3, palette.rollupShutterDark, 0.8);
+      fillGray(bump, shutterX + 6, slatY, shutterWidth - 12, 3, 0.74);
+      fillGray(bump, shutterX + 6, slatY + 3, shutterWidth - 12, 4, 0.36);
+    }
+  }
+  const glassBays: readonly (readonly [number, number])[] = [
+    [622, 590],
+    [1320, 196],
+  ];
+  for (const bay of glassBays) {
+    const bayX = bay[0];
+    const bayWidth = bay[1];
+    fillRect(map, bayX - 8, storeTop + 4, bayWidth + 16, storeHeight - 8, palette.aluminumFrame);
+    fillRect(map, bayX, storeTop + 10, bayWidth, storeHeight - 20, palette.storefrontGlass);
+    const glow = map.createLinearGradient(bayX, storeTop + 10, bayX + bayWidth, storeTop + storeHeight - 10);
+    glow.addColorStop(0, rgba(palette.storefrontReflection, 0.75));
+    glow.addColorStop(0.5, rgba(palette.storefrontGlass, 0.18));
+    glow.addColorStop(1, rgba(palette.storefrontReflection, 0.32));
+    map.fillStyle = glow;
+    map.fillRect(bayX, storeTop + 10, bayWidth, storeHeight - 20);
+    fillGray(bump, bayX, storeTop + 10, bayWidth, storeHeight - 20, 0.2);
+    fillGray(rough, bayX, storeTop + 10, bayWidth, storeHeight - 20, 0.18);
+    const mullions = Math.max(2, Math.round(bayWidth / 140));
+    for (let mullion = 1; mullion < mullions; mullion += 1) {
+      const mullionX = bayX + (bayWidth * mullion) / mullions;
+      fillRect(map, mullionX - 4, storeTop + 10, 8, storeHeight - 20, palette.aluminumFrame);
+      fillGray(bump, mullionX - 4, storeTop + 10, 8, storeHeight - 20, 0.8);
+      fillGray(rough, mullionX - 4, storeTop + 10, 8, storeHeight - 20, 0.42);
+    }
+  }
+  // Storefront concrete pilasters across the ground zone.
+  for (const pierX of [0, 586, 1290, 1536, 2004]) {
+    fillRect(map, pierX, storeTop - 4, 28, storeHeight + 4, palette.concreteLight);
+    fillGray(bump, pierX, storeTop - 4, 28, storeHeight + 4, 0.85);
+    fillGray(rough, pierX, storeTop - 4, 28, storeHeight + 4, 0.88);
+  }
+}
+
+function drawCommercialLargeBand(contexts: BandContexts, top: number, random: () => number): void {
+  const { map, bump, rough } = contexts;
+  const palette = FACADE_ATLAS_PALETTE;
+  const width = BC.FACADE_ATLAS_SIZE_PX;
+  const bandHeight = BC.FACADE_BAND_HEIGHT_PX;
+  fillRect(map, 0, top, width, bandHeight, palette.precastBase);
+  drawSpeckle(map, 0, top + 8, width, bandHeight - 16, 1900, palette.precastJoint, 0.14, random);
+  fillGray(bump, 0, top, width, bandHeight, 0.5);
+  drawGraySpeckle(bump, 0, top + 8, width, bandHeight - 16, 1200, 0.45, 0.55, random);
+  fillGray(rough, 0, top, width, bandHeight, 0.88);
+  // Horizontal reveal seams.
+  for (const seamY of [top + 12, top + 120, top + 236, top + 412]) {
+    fillRect(map, 0, seamY, width, 4, palette.precastJoint, 0.85);
+    fillRect(map, 0, seamY + 4, width, 3, palette.precastLight, 0.7);
+    fillGray(bump, 0, seamY, width, 4, 0.26);
+    fillGray(rough, 0, seamY, width, 4, 0.7);
+  }
+  // Precast panel grid with raised vertical architectural fins every bay.
+  for (let x = 0; x < width; x += 256) {
+    fillRect(map, x, top, 4, bandHeight, palette.precastJoint, 0.6);
+    fillRect(map, x + 4, top, 3, bandHeight, palette.precastLight, 0.6);
+    const finWidth = 30;
+    fillRect(map, x - 2, top, finWidth, bandHeight, palette.precastWarm);
+    fillRect(map, x + finWidth - 4, top, 4, bandHeight, palette.precastJoint);
+    fillRect(map, x + 2, top, 5, bandHeight, palette.precastLight, 0.75);
+    fillGray(bump, x - 2, top, finWidth, bandHeight, 0.86);
+    fillGray(rough, x, top, finWidth, bandHeight, 0.86);
+  }
+  // High clerestory ribbon windows along the upper wall.
+  const clerestoryTop = top + 40;
+  const clerestoryHeight = 58;
+  for (let x = 0; x < width; x += 256) {
+    const glassX = x + 42;
+    const glassWidth = 196;
+    fillRect(map, glassX - 6, clerestoryTop - 6, glassWidth + 12, clerestoryHeight + 12, palette.aluminumFrame);
+    fillRect(map, glassX, clerestoryTop, glassWidth, clerestoryHeight, palette.arcadeGlass);
+    const glow = map.createLinearGradient(glassX, clerestoryTop, glassX, clerestoryTop + clerestoryHeight);
+    glow.addColorStop(0, rgba(palette.arcadeGlassLight, 0.72));
+    glow.addColorStop(0.55, rgba(palette.arcadeGlass, 0.22));
+    glow.addColorStop(1, rgba(palette.arcadeGlass, 0.08));
+    map.fillStyle = glow;
+    map.fillRect(glassX, clerestoryTop, glassWidth, clerestoryHeight);
+    fillRect(map, glassX + glassWidth / 2 - 2.5, clerestoryTop, 5, clerestoryHeight, palette.aluminumFrame);
+    fillGray(bump, glassX, clerestoryTop, glassWidth, clerestoryHeight, 0.18);
+    fillGray(bump, glassX - 6, clerestoryTop - 6, glassWidth + 12, 6, 0.8);
+    fillGray(bump, glassX - 6, clerestoryTop + clerestoryHeight, glassWidth + 12, 6, 0.8);
+    fillGray(rough, glassX, clerestoryTop, glassWidth, clerestoryHeight, 0.15);
+    fillGray(rough, glassX - 6, clerestoryTop - 6, glassWidth + 12, clerestoryHeight + 12, 0.36);
+  }
+  // Warm horizontal accent band and blank precast panel row.
+  fillRect(map, 0, top + 130, width, 20, palette.precastWarm);
+  fillRect(map, 0, top + 150, width, 4, palette.precastJoint, 0.8);
+  fillGray(bump, 0, top + 130, width, 20, 0.76);
+  fillGray(rough, 0, top + 130, width, 20, 0.82);
+  for (let x = 0; x < width; x += 512) {
+    fillRect(map, x + 40, top + 176, 400, 5, palette.precastJoint, 0.45);
+  }
+  // Sleek blue-gray tinted glass entrance arcade along the lower edge.
+  const arcadeTop = top + 268;
+  const arcadeHeight = 128;
+  fillRect(map, 0, arcadeTop - 14, width, 14, palette.aluminumFrame);
+  fillRect(map, 0, arcadeTop - 16, width, 4, palette.precastJoint);
+  fillGray(bump, 0, arcadeTop - 14, width, 14, 0.84);
+  fillGray(rough, 0, arcadeTop - 14, width, 14, 0.36);
+  for (let x = 0; x < width; x += 256) {
+    const bayX = x + 38;
+    const bayWidth = 188;
+    fillRect(map, bayX - 4, arcadeTop, bayWidth + 8, arcadeHeight, palette.aluminumFrame);
+    fillRect(map, bayX, arcadeTop + 4, bayWidth, arcadeHeight - 8, palette.arcadeGlass);
+    const glow = map.createLinearGradient(bayX, arcadeTop, bayX, arcadeTop + arcadeHeight);
+    glow.addColorStop(0, rgba(palette.arcadeGlassLight, 0.82));
+    glow.addColorStop(0.4, rgba(palette.arcadeGlass, 0.2));
+    glow.addColorStop(1, rgba(palette.arcadeGlass, 0.08));
+    map.fillStyle = glow;
+    map.fillRect(bayX, arcadeTop + 4, bayWidth, arcadeHeight - 8);
+    fillRect(map, bayX + bayWidth / 2 - 2.5, arcadeTop + 4, 5, arcadeHeight - 8, palette.aluminumFrame);
+    fillGray(bump, bayX, arcadeTop + 4, bayWidth, arcadeHeight - 8, 0.16);
+    fillGray(rough, bayX, arcadeTop + 4, bayWidth, arcadeHeight - 8, 0.15);
+  }
+  fillRect(map, 0, top + bandHeight - 18, width, 18, palette.precastWarm);
+  fillGray(bump, 0, top + bandHeight - 18, width, 18, 0.72);
+  fillGray(rough, 0, top + bandHeight - 18, width, 18, 0.86);
+  // Subtle corner/pilaster tone accent runs inside the fins.
+  for (let x = 0; x < width; x += 256) {
+    fillRect(map, x + 8, top + 4, 5, bandHeight - 8, palette.precastLight, 0.5);
+  }
+}
+
+function drawMidriseCondoBand(contexts: BandContexts, top: number, random: () => number): void {
+  const { map, bump, rough } = contexts;
+  const palette = FACADE_ATLAS_PALETTE;
+  const width = BC.FACADE_ATLAS_SIZE_PX;
+  const bandHeight = BC.FACADE_BAND_HEIGHT_PX;
+  const towerBottom = top + Math.round(bandHeight * (1 - BC.CONDO_LOBBY_BAND_FRACTION));
+  fillRect(map, 0, top, width, bandHeight, palette.stuccoBase);
+  drawSpeckle(map, 0, top + 8, width, towerBottom - top - 8, 1300, palette.stuccoShade, 0.2, random);
+  fillGray(bump, 0, top, width, bandHeight, 0.5);
+  fillGray(rough, 0, top, width, bandHeight, 0.88);
+  // Tower floors: strong vertical shear-wall piers, paired bed windows and recessed glass balconies.
+  const bayWidth = 512;
+  for (let bay = 0; bay < width; bay += bayWidth) {
+    const pierWidth = 68;
+    fillRect(map, bay, top, pierWidth, towerBottom - top, palette.shearWallPier);
+    fillRect(map, bay + pierWidth - 6, top, 6, towerBottom - top, palette.concreteJoint, 0.75);
+    fillRect(map, bay + 6, top, 5, towerBottom - top, palette.railingLight, 0.6);
+    fillGray(bump, bay, top, pierWidth, towerBottom - top, 0.88);
+    fillGray(rough, bay, top, pierWidth, towerBottom - top, 0.86);
+    const innerX = bay + pierWidth + 18;
+    const innerWidth = bayWidth - pierWidth - 36;
+    const windowTop = top + 30;
+    const windowHeight = 84;
+    const gap = 18;
+    const singleWidth = (innerWidth - gap) / 2;
+    for (let pair = 0; pair < 2; pair += 1) {
+      const windowX = innerX + pair * (singleWidth + gap);
+      drawGlazedWindow(contexts, windowX + 6, windowTop, singleWidth - 12, windowHeight, {
+        frame: palette.aluminumFrame,
+        glass: palette.condoGlass,
+        glassLight: palette.condoGlassLight,
+        glassRough: 0.16,
+        frameRough: 0.38,
+        bumpWindow: 0.18,
+        bumpFrame: 0.78,
+        panes: 2,
+        blinds: false,
+      });
+    }
+    // Recessed balcony cavity with glass railing, floor slab edge and AC ledge accent.
+    const balconyTop = top + 142;
+    const balconyHeight = 126;
+    fillRect(map, innerX, balconyTop, innerWidth, balconyHeight, palette.balconyShadow, 0.75);
+    fillGray(bump, innerX, balconyTop, innerWidth, balconyHeight, 0.14);
+    const railTop = balconyTop + 46;
+    const railHeight = balconyHeight - 46 - 22;
+    fillRect(map, innerX, railTop, innerWidth, railHeight, palette.condoGlassLight, 0.42);
+    fillRect(map, innerX, railTop, innerWidth, 5, palette.railingLight);
+    for (let bar = innerX + 12; bar < innerX + innerWidth; bar += 36) {
+      fillRect(map, bar, railTop, 4, railHeight, palette.railingLight, 0.9);
+      fillGray(bump, bar, railTop, 4, railHeight, 0.64);
+    }
+    fillGray(bump, innerX, railTop, innerWidth, railHeight, 0.36);
+    fillGray(rough, innerX, railTop, innerWidth, railHeight, 0.18);
+    const acLedgeY = top + 248;
+    fillRect(map, innerX, acLedgeY, innerWidth, 20, palette.acLedgeDark);
+    for (let slat = innerX + 6; slat < innerX + innerWidth - 6; slat += 18) {
+      fillRect(map, slat, acLedgeY + 4, 10, 12, palette.balconyShadow, 0.8);
+      fillGray(bump, slat, acLedgeY + 4, 10, 12, 0.42);
+    }
+    fillGray(bump, innerX, acLedgeY, innerWidth, 20, 0.72);
+    // Light-cream floor slab edges.
+    fillRect(map, bay, top, bayWidth, 12, palette.balconySlab);
+    fillRect(map, bay, towerBottom - 24, bayWidth, 20, palette.balconySlab);
+    fillRect(map, bay, towerBottom - 28, bayWidth, 4, palette.concreteJoint, 0.6);
+    fillGray(bump, bay, top, bayWidth, 12, 0.72);
+    fillGray(bump, bay, towerBottom - 24, bayWidth, 20, 0.74);
+  }
+  // Ground-floor lobby glazing base.
+  const lobbyTop = towerBottom;
+  const lobbyHeight = top + bandHeight - towerBottom;
+  fillRect(map, 0, lobbyTop, width, 14, palette.precastLight);
+  fillRect(map, 0, lobbyTop + 14, width, lobbyHeight - 14, palette.lobbyGlass);
+  const lobbyGlow = map.createLinearGradient(0, lobbyTop + 14, width, lobbyTop + lobbyHeight);
+  lobbyGlow.addColorStop(0, rgba(palette.lobbyGlassLight, 0.6));
+  lobbyGlow.addColorStop(0.5, rgba(palette.lobbyGlass, 0.2));
+  lobbyGlow.addColorStop(1, rgba(palette.lobbyGlassLight, 0.34));
+  map.fillStyle = lobbyGlow;
+  map.fillRect(0, lobbyTop + 14, width, lobbyHeight - 26);
+  fillGray(bump, 0, lobbyTop + 14, width, lobbyHeight - 14, 0.12);
+  fillGray(rough, 0, lobbyTop + 14, width, lobbyHeight - 14, 0.16);
+  for (let mullion = 0; mullion <= width; mullion += 128) {
+    fillRect(map, mullion - 4, lobbyTop + 14, 8, lobbyHeight - 14, palette.aluminumFrame);
+    fillGray(bump, mullion - 4, lobbyTop + 14, 8, lobbyHeight - 14, 0.8);
+    fillGray(rough, mullion - 4, lobbyTop + 14, 8, lobbyHeight - 14, 0.38);
+  }
+  fillRect(map, 0, lobbyTop + lobbyHeight - 12, width, 12, palette.concreteJoint);
+  fillGray(bump, 0, lobbyTop + lobbyHeight - 12, width, 12, 0.7);
+  fillGray(rough, 0, lobbyTop + lobbyHeight - 12, width, 12, 0.86);
+  fillRect(map, 0, lobbyTop - 4, width, 4, palette.precastLight, 0.8);
+}
+
+function drawTrimBand(contexts: BandContexts, random: () => number): void {
+  const { map, bump, rough } = contexts;
+  const palette = FACADE_ATLAS_PALETTE;
+  const top = BC.TRIM_BAND_TOP_Y_PX;
+  const height = BC.TRIM_BAND_HEIGHT_PX;
+  const tileWidth = BC.TRIM_SWATCH_WIDTH_PX;
+  const inset = BC.TRIM_SWATCH_INSET_PX + 4;
+  const innerHeight = height - inset * 2;
+  const tiles: readonly TrimSwatch[] = ["stucco", "concrete", "hvac_metal", "soffit_dark"];
+  for (const swatch of tiles) {
+    const tileX = TRIM_SWATCH_INDEX[swatch] * tileWidth;
+    const x = tileX + inset;
+    const y = top + inset;
+    const w = tileWidth - inset * 2;
+    fillGray(bump, tileX, top, tileWidth, height, 0.5);
+    fillGray(rough, tileX, top, tileWidth, height, 0.88);
+    if (swatch === "stucco") {
+      fillRect(map, x, y, w, innerHeight, palette.trimStucco);
+      drawSpeckle(map, x, y, w, innerHeight, 900, palette.stuccoShade, 0.3, random);
+      drawSpeckle(map, x, y, w, innerHeight, 420, palette.stuccoLight, 0.36, random);
+      drawGraySpeckle(bump, x, y, w, innerHeight, 700, 0.44, 0.56, random);
+      fillGray(rough, x, y, w, innerHeight, 0.92);
+      fillRect(map, x + w - 10, y, 4, innerHeight, palette.stuccoShade, 0.4);
+    } else if (swatch === "concrete") {
+      fillRect(map, x, y, w, innerHeight, palette.trimConcrete);
+      drawSpeckle(map, x, y, w, innerHeight, 760, palette.trimConcreteJoint, 0.2, random);
+      drawSpeckle(map, x, y, w, innerHeight, 320, palette.trimConcreteLight, 0.3, random);
+      drawGraySpeckle(bump, x, y, w, innerHeight, 600, 0.45, 0.55, random);
+      fillGray(rough, x, y, w, innerHeight, 0.88);
+      for (let line = 1; line < 4; line += 1) {
+        const lineY = y + (innerHeight * line) / 4;
+        fillRect(map, x, lineY, w, 3, palette.trimConcreteJoint, 0.35);
+        fillGray(bump, x, lineY, w, 3, 0.32);
+        fillGray(rough, x, lineY, w, 3, 0.72);
+      }
+      fillRect(map, x, y, 10, innerHeight, palette.trimConcreteLight, 0.5);
+    } else if (swatch === "hvac_metal") {
+      fillRect(map, x, y, w, innerHeight, palette.trimMetalBase);
+      for (let streak = 0; streak < 260; streak += 1) {
+        const streakX = x + random() * w;
+        const streakWidth = 1 + random() * 2.5;
+        const streakHeight = 20 + random() * 110;
+        const streakY = y + random() * (innerHeight - 20);
+        fillRect(map, streakX, streakY, streakWidth, streakHeight, random() > 0.5 ? palette.trimMetalLight : palette.trimMetalDark, 0.16);
+      }
+      for (let slatY = y + 8; slatY < y + innerHeight - 10; slatY += 20) {
+        fillRect(map, x, slatY, w, 4, palette.trimMetalLouverShadow, 0.75);
+        fillRect(map, x, slatY + 4, w, 3, palette.trimMetalLight, 0.55);
+        fillGray(bump, x, slatY, w, 4, 0.2);
+        fillGray(bump, x, slatY + 4, w, 4, 0.82);
+        fillGray(rough, x, slatY, w, 4, 0.68);
+        fillGray(rough, x, slatY + 4, w, 4, 0.42);
+      }
+      fillGray(bump, x, y, 8, innerHeight, 0.78);
+      fillGray(rough, x, y, w, 6, 0.45);
+    } else {
+      fillRect(map, x, y, w, innerHeight, palette.trimSoffitBase);
+      fillRect(map, x, y + innerHeight - 26, w, 26, palette.trimSoffitDark, 0.65);
+      drawSpeckle(map, x, y, w, innerHeight, 420, palette.trimSoffitDark, 0.35, random);
+      fillGray(rough, x, y, w, innerHeight, 0.86);
+      for (let slatY = y + 10; slatY < y + innerHeight - 12; slatY += 16) {
+        fillRect(map, x, slatY, w, 4, palette.trimSoffitDark, 0.85);
+        fillRect(map, x, slatY + 4, w, 3, palette.trimSoffitLouver, 0.65);
+        fillGray(bump, x, slatY, w, 4, 0.16);
+        fillGray(bump, x, slatY + 4, w, 4, 0.74);
+        fillGray(rough, x, slatY, w, 4, 0.74);
+        fillGray(rough, x, slatY + 4, w, 4, 0.58);
+      }
+    }
+  }
+}
+
+function finalizeTexture(
+  canvas: HTMLCanvasElement,
+  name: string,
+  colorSpace: THREE.ColorSpace,
+  wrapS: THREE.Wrapping,
+  wrapT: THREE.Wrapping,
+): THREE.CanvasTexture {
   const texture = new THREE.CanvasTexture(canvas);
-  texture.name = "las-pinas-facade-atlas";
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.wrapS = THREE.RepeatWrapping;
-  texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.name = name;
+  texture.colorSpace = colorSpace;
+  texture.wrapS = wrapS;
+  texture.wrapT = wrapT;
   texture.generateMipmaps = true;
   texture.minFilter = THREE.LinearMipmapLinearFilter;
   texture.magFilter = THREE.LinearFilter;
-  texture.anisotropy = BUILDING_CONSTANTS.FACADE_ANISOTROPY;
+  texture.anisotropy = BC.FACADE_ANISOTROPY;
   texture.needsUpdate = true;
   return texture;
 }
 
-/** Builds the deterministic 512 x 512 neutral corrugated GI roof texture. */
-export function createPitchedRoofTexture(): THREE.CanvasTexture {
-  const size = BUILDING_CONSTANTS.ROOF_TEXTURE_SIZE_PX;
-  const { context, canvas } = createCanvas(size, size, "corrugated roof texture");
+export function createLasPinasFacadeTextureSet(): FacadeTextureSet {
+  const size = BC.FACADE_ATLAS_SIZE_PX;
+  const bandHeight = BC.FACADE_BAND_HEIGHT_PX;
+  const mapCanvas = createCanvas(size, size, "Las Piñas facade map");
+  const bumpCanvas = createCanvas(size, size, "Las Piñas facade bump");
+  const roughCanvas = createCanvas(size, size, "Las Piñas facade roughness");
+  const contexts: BandContexts = {
+    map: mapCanvas.context,
+    bump: bumpCanvas.context,
+    rough: roughCanvas.context,
+  };
+  const random = createSeededRandom(FACADE_TEXTURE_SEED);
+  drawResidentialBand(contexts, 0, random);
+  drawCommercialStripBand(contexts, bandHeight, random);
+  drawCommercialLargeBand(contexts, bandHeight * 2, random);
+  drawMidriseCondoBand(contexts, bandHeight * 3, random);
+  drawTrimBand(contexts, random);
+  return {
+    map: finalizeTexture(mapCanvas.canvas, "las-pinas-facade-map", THREE.SRGBColorSpace, THREE.RepeatWrapping, THREE.ClampToEdgeWrapping),
+    bumpMap: finalizeTexture(bumpCanvas.canvas, "las-pinas-facade-bump", THREE.NoColorSpace, THREE.RepeatWrapping, THREE.ClampToEdgeWrapping),
+    roughnessMap: finalizeTexture(roughCanvas.canvas, "las-pinas-facade-roughness", THREE.NoColorSpace, THREE.RepeatWrapping, THREE.ClampToEdgeWrapping),
+  };
+}
+
+export function createLasPinasFacadeAtlas(): THREE.CanvasTexture {
+  return createLasPinasFacadeTextureSet().map;
+}
+
+export function createPitchedRoofTextureSet(): PitchedRoofTextureSet {
+  const size = BC.ROOF_TEXTURE_SIZE_PX;
+  const mapCanvas = createCanvas(size, size, "corrugated roof map");
+  const bumpCanvas = createCanvas(size, size, "corrugated roof bump");
+  const roughCanvas = createCanvas(size, size, "corrugated roof roughness");
+  const map = mapCanvas.context;
+  const bump = bumpCanvas.context;
+  const rough = roughCanvas.context;
   const palette = PITCHED_ROOF_PALETTE;
   const random = createSeededRandom(ROOF_TEXTURE_SEED);
-  const ribPeriod = 16;
-  const lapPeriod = 128;
-  fillRect(context, 0, 0, size, size, palette.base);
+  const ribPeriod = 32;
+  const lapPeriod = 256;
+  fillRect(map, 0, 0, size, size, palette.base);
+  fillGray(bump, 0, 0, size, size, 0.5);
+  fillGray(rough, 0, 0, size, size, 0.62);
   for (let x = 0; x < size; x += ribPeriod) {
-    fillRect(context, x, 0, 4, size, palette.ribHighlight);
-    fillRect(context, x + 4, 0, 5, size, palette.base);
-    fillRect(context, x + 9, 0, 4, size, palette.ribShadow);
-    fillRect(context, x + 13, 0, 3, size, palette.base);
+    fillRect(map, x, 0, 6, size, palette.ribHighlight);
+    fillRect(map, x + 6, 0, 8, size, palette.base);
+    fillRect(map, x + 14, 0, 11, size, palette.ribShadow);
+    fillRect(map, x + 25, 0, 7, size, palette.base);
+    fillGray(bump, x, 0, 7, size, 0.88);
+    fillGray(bump, x + 7, 0, 7, size, 0.58);
+    fillGray(bump, x + 14, 0, 11, size, 0.2);
+    fillGray(bump, x + 25, 0, 7, size, 0.42);
+    fillGray(rough, x, 0, 7, size, 0.5);
+    fillGray(rough, x + 7, 0, 7, size, 0.56);
+    fillGray(rough, x + 14, 0, 11, size, 0.64);
+    fillGray(rough, x + 25, 0, 7, size, 0.6);
   }
   for (let y = 0; y < size; y += lapPeriod) {
-    fillRect(context, 0, y, size, 3, palette.lapSeam, 0.9);
-    fillRect(context, 0, y + 3, size, 2, palette.ribHighlight, 0.55);
-    fillRect(context, 0, y + 5, size, 4, palette.ribShadow, 0.35);
+    fillRect(map, 0, y, size, 4, palette.lapSeam, 0.92);
+    fillRect(map, 0, y + 4, size, 3, palette.ribHighlight, 0.55);
+    fillRect(map, 0, y + 7, size, 5, palette.ribShadow, 0.4);
+    fillGray(bump, 0, y, size, 4, 0.16);
+    fillGray(bump, 0, y + 4, size, 3, 0.7);
+    fillGray(rough, 0, y, size, 4, 0.68);
+    fillGray(rough, 0, y + 4, size, 3, 0.54);
+    for (let fx = 16; fx < size; fx += ribPeriod) {
+      fillRect(map, fx, y + 2, 6, 6, palette.fastener, 0.85);
+      fillGray(bump, fx, y + 2, 6, 6, 0.86);
+      fillGray(rough, fx, y + 2, 6, 6, 0.42);
+    }
   }
-  for (let streak = 0; streak < 110; streak += 1) {
+  for (let streak = 0; streak < 260; streak += 1) {
     const x = random() * size;
     const y = random() * size;
     const width = 2 + random() * 4;
-    const height = 16 + random() * 56;
-    fillRect(context, x, y, width, height, palette.weathering, 0.08 + random() * 0.12);
+    const height = 18 + random() * 70;
+    fillRect(map, x, y, width, height, random() > 0.82 ? palette.rustStreak : palette.weathering, 0.07 + random() * 0.12);
   }
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.name = "pitched-roof-corrugated";
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.wrapS = THREE.RepeatWrapping;
-  texture.wrapT = THREE.RepeatWrapping;
-  texture.generateMipmaps = true;
-  texture.minFilter = THREE.LinearMipmapLinearFilter;
-  texture.magFilter = THREE.LinearFilter;
-  texture.anisotropy = BUILDING_CONSTANTS.FACADE_ANISOTROPY;
-  texture.needsUpdate = true;
-  return texture;
+  return {
+    map: finalizeTexture(mapCanvas.canvas, "pitched-roof-corrugated-map", THREE.SRGBColorSpace, THREE.RepeatWrapping, THREE.RepeatWrapping),
+    bumpMap: finalizeTexture(bumpCanvas.canvas, "pitched-roof-corrugated-bump", THREE.NoColorSpace, THREE.RepeatWrapping, THREE.RepeatWrapping),
+    roughnessMap: finalizeTexture(roughCanvas.canvas, "pitched-roof-corrugated-roughness", THREE.NoColorSpace, THREE.RepeatWrapping, THREE.RepeatWrapping),
+  };
+}
+
+export function createPitchedRoofTexture(): THREE.CanvasTexture {
+  return createPitchedRoofTextureSet().map;
 }
