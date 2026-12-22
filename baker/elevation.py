@@ -12,6 +12,8 @@ from PIL import Image
 
 from .constants import (
     CHUNK_ID_TEMPLATE,
+    CREEK_CARVE_BANK_BLEND_METERS,
+    CREEK_CARVE_DEPTH_METERS,
     ELEVATION_DATUM_DECIMALS,
     ELEVATION_DATUM_PERCENTILE,
     ELEVATION_DECIMALS,
@@ -252,6 +254,113 @@ def smooth_urban_dem(
         heights = np.clip(heights, low, high)
         sigma_px = sigma_meters / max(meters_per_pixel(field.zoom, origin_lat), 1e-6)
         heights = _gaussian_blur_2d(heights, sigma_px)
+    return ElevationField(
+        heights=heights,
+        zoom=field.zoom,
+        origin_px_x=field.origin_px_x,
+        origin_px_y=field.origin_px_y,
+    )
+
+
+def carve_water_channels(
+    field: ElevationField,
+    water_polygons: list[Any],
+    origin_lat: float,
+    origin_lon: float,
+    depth_meters: float = CREEK_CARVE_DEPTH_METERS,
+    blend_meters: float = CREEK_CARVE_BANK_BLEND_METERS,
+    pad_polygons: list[Any] | None = None,
+) -> ElevationField:
+    """Depresses the continuous region DEM inside water polygons with a cosine bank feather.
+
+    Runs before chunk slicing so every chunk seam stays bit-identical. Building pads are
+    excluded from carving so leveled pads are never cut by a channel.
+    """
+    usable = [
+        polygon
+        for polygon in water_polygons
+        if polygon is not None and not polygon.is_empty and polygon.geom_type == "Polygon"
+    ]
+    if not usable:
+        return field
+    import shapely
+    from shapely.geometry import Polygon, MultiPolygon
+    from shapely.ops import unary_union
+
+    from .geo import lat_lon_to_pixel, local_to_lat_lon
+
+    heights = np.asarray(field.heights, dtype=np.float64).copy()
+    rows, cols = heights.shape
+    mpp = max(meters_per_pixel(field.zoom, origin_lat), 1e-6)
+    blend_px = blend_meters / mpp
+    pad_union = None
+    if pad_polygons:
+        usable_pads = [pad for pad in pad_polygons if pad is not None and not pad.is_empty]
+        if usable_pads:
+            try:
+                pad_union = unary_union(usable_pads)
+            except Exception:  # noqa: BLE001 - untrusted geometry
+                pad_union = None
+
+    def _pixel_ring(ring: Any) -> list[tuple[float, float]]:
+        pixels: list[tuple[float, float]] = []
+        for x, z in ring.coords:
+            coord = local_to_lat_lon(float(x), float(z), origin_lat, origin_lon)
+            px, py = lat_lon_to_pixel(coord.lat, coord.lon, field.zoom)
+            pixels.append((px - field.origin_px_x - 0.5, py - field.origin_px_y - 0.5))
+        return pixels
+
+    regions: list[Polygon] = []
+    for water in usable:
+        region = water
+        if pad_union is not None and not pad_union.is_empty:
+            try:
+                region = water.difference(pad_union)
+            except Exception:  # noqa: BLE001 - untrusted geometry
+                region = water
+        if region is None or region.is_empty:
+            continue
+        if isinstance(region, Polygon):
+            regions.append(region)
+        elif isinstance(region, MultiPolygon):
+            regions.extend(region.geoms)
+        else:
+            regions.extend(
+                geom for geom in getattr(region, "geoms", []) if isinstance(geom, Polygon)
+            )
+
+    for region in regions:
+        outer = _pixel_ring(region.exterior)
+        if len(outer) < 3:
+            continue
+        holes = [_pixel_ring(interior) for interior in region.interiors]
+        try:
+            polygon_px = Polygon(outer, holes)
+        except Exception:  # noqa: BLE001 - untrusted geometry
+            continue
+        if polygon_px.is_empty or polygon_px.area <= 0.0:
+            continue
+        min_x, min_y, max_x, max_y = polygon_px.bounds
+        col0 = max(0, int(math.floor(min_x - blend_px)))
+        col1 = min(cols - 1, int(math.ceil(max_x + blend_px)))
+        row0 = max(0, int(math.floor(min_y - blend_px)))
+        row1 = min(rows - 1, int(math.ceil(max_y + blend_px)))
+        if col1 < col0 or row1 < row0:
+            continue
+        grid_cols, grid_rows = np.meshgrid(
+            np.arange(col0, col1 + 1, dtype=np.float64),
+            np.arange(row0, row1 + 1, dtype=np.float64),
+        )
+        points = shapely.points(grid_cols.ravel(), grid_rows.ravel())
+        distance_m = shapely.distance(points, polygon_px).reshape(grid_cols.shape) * mpp
+        weight = np.zeros_like(distance_m)
+        weight[distance_m <= 0.0] = 1.0
+        feather = (distance_m > 0.0) & (distance_m < blend_meters)
+        weight[feather] = 0.5 * (
+            1.0 + np.cos(np.pi * distance_m[feather] / blend_meters)
+        )
+        block = heights[row0 : row1 + 1, col0 : col1 + 1]
+        heights[row0 : row1 + 1, col0 : col1 + 1] = block - depth_meters * weight
     return ElevationField(
         heights=heights,
         zoom=field.zoom,

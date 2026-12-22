@@ -2,15 +2,16 @@ import { expect, test } from "@playwright/test";
 import {
   FIXTURE_PASS4_DRAW_CALL_BUDGET,
   PILOT_DRAW_CALL_BUDGET,
-  PILOT_PASS4_TRIANGLE_BUDGET,
+  PILOT_PASS4_1_TRIANGLE_BUDGET,
 } from "../../src/lib/constants/world";
 import { mkdirSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 
 const FIXTURE_SCREENSHOT_PATH = "test-results/pass4-fixture-full.png";
-const PILOT_MORNING_SCREENSHOT_PATH = "test-results/pass4-pilot-morning.png";
-const PILOT_GOLDEN_SCREENSHOT_PATH = "test-results/pass4-pilot-golden.png";
-const PILOT_TOPDOWN_SCREENSHOT_PATH = "test-results/pass4-pilot-topdown.png";
+const PILOT_OVERVIEW_SCREENSHOT_PATH = "test-results/pass4-1-pilot-overview.png";
+const PILOT_GROVES_SCREENSHOT_PATH = "test-results/pass4-1-groves-closeup.png";
+const PILOT_CREEK_SCREENSHOT_PATH = "test-results/pass4-1-creek-closeup.png";
+const PILOT_GOLDEN_SCREENSHOT_PATH = "test-results/pass4-1-pilot-golden.png";
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const MIN_CANVAS_WIDTH = 800;
 const MIN_CANVAS_HEIGHT = 500;
@@ -39,21 +40,24 @@ const PILOT_CHUNK_IDS = [
   "c_2_2",
 ] as const;
 const PILOT_BUILDINGS_TOTAL = 5340;
-const PILOT_TREES_TOTAL = 2594;
+const PILOT_TREES_TOTAL = 13996;
+const PILOT_MIN_GROVE_TREES = 6000;
 const PILOT_TREES_BY_KIND = {
-  tropical_broadleaf: 1989,
-  palm: 481,
-  mangrove_cluster: 124,
+  tropical_broadleaf: 11925,
+  palm: 1259,
+  mangrove_cluster: 812,
 } as const;
 const PILOT_WATER_POLYGONS_TOTAL = 20;
 const PILOT_MIN_DRAW_CALLS = 10;
 const PILOT_MAX_DRAW_CALLS = PILOT_DRAW_CALL_BUDGET;
 const PILOT_MIN_TRIANGLES = 199_216;
-const PILOT_MAX_TRIANGLES = PILOT_PASS4_TRIANGLE_BUDGET;
-const PILOT_OBLIQUE_POS = [430, 280, 560] as const;
-const PILOT_OBLIQUE_TARGET = [30, 8, 10] as const;
-const PILOT_TOPDOWN_POS = [0, 880, 120] as const;
-const PILOT_TOPDOWN_TARGET = [0, 0, 0] as const;
+const PILOT_MAX_TRIANGLES = PILOT_PASS4_1_TRIANGLE_BUDGET;
+const PILOT_OBLIQUE_POS = [470, 320, 610] as const;
+const PILOT_OBLIQUE_TARGET = [-50, 8, -10] as const;
+const PILOT_GROVES_POS = [-150, 78, -160] as const;
+const PILOT_GROVES_TARGET = [-60, 27, -350] as const;
+const PILOT_CREEK_POS = [-40, 54, 160] as const;
+const PILOT_CREEK_TARGET = [-142, 28, 36] as const;
 const CAMERA_SETTLE_MS = 450;
 const GOLDEN_WARMTH_MARGIN = 0.03;
 
@@ -328,6 +332,7 @@ test("real Las Piñas pilot world renders vegetation, water, shadows and time of
     midrise_condo: 10,
   });
   expect(debug.treesTotal).toBe(PILOT_TREES_TOTAL);
+  expect(debug.treesTotal).toBeGreaterThanOrEqual(PILOT_MIN_GROVE_TREES);
   expect(debug.treesByKind).toEqual(PILOT_TREES_BY_KIND);
   expect(debug.waterPolygonsTotal).toBe(PILOT_WATER_POLYGONS_TOTAL);
   expect(debug.timeOfDayHours).toBe(9.5);
@@ -342,10 +347,10 @@ test("real Las Piñas pilot world renders vegetation, water, shadows and time of
   await expect.poll(async () => hud.innerText()).toContain("READY");
   await expect(page.locator('[data-field="active-chunks"]')).toHaveText("9 / 9 chunks");
   await expect(page.locator('[data-field="buildings"]')).toHaveText("5,340");
-  await expect(page.locator('[data-field="trees"]')).toHaveText("2,594");
+  await expect(page.locator('[data-field="trees"]')).toHaveText("13,996");
   await expect(page.locator('[data-field="water"]')).toHaveText("20");
   await expect(page.locator('[data-field="draw-calls"]')).toHaveText(/^(1[0-9]|[2-5][0-9]|6[0-5])$/);
-  await expect(page.locator('[data-field="triangles"]')).toHaveText(/^\d{6}$/);
+  await expect(page.locator('[data-field="triangles"]')).toHaveText(/^\d{6,7}$/);
   await expect(page.locator('[data-field="time-of-day"]')).toHaveText("09:30 PHT");
 
   const canvas = page.locator("canvas");
@@ -359,32 +364,53 @@ test("real Las Piñas pilot world renders vegetation, water, shadows and time of
 
   mkdirSync("test-results", { recursive: true });
 
-  // Morning 09:30 oblique QA shot.
-  await page.evaluate(
-    (cameraView) => {
-      window.__SANDBOX_DEBUG__?.setTimeOfDay(9.5);
-      window.__SANDBOX_DEBUG__?.setCameraView(
-        [cameraView.pos[0], cameraView.pos[1], cameraView.pos[2]],
-        [cameraView.target[0], cameraView.target[1], cameraView.target[2]],
-      );
-    },
-    { pos: PILOT_OBLIQUE_POS, target: PILOT_OBLIQUE_TARGET },
-  );
-  await page.waitForTimeout(CAMERA_SETTLE_MS);
-  const morningShot = await page.screenshot({
-    path: PILOT_MORNING_SCREENSHOT_PATH,
-    fullPage: false,
-  });
-  const morningPng = decodePng(morningShot);
-  const morningColors = countUniqueColors(morningPng);
-  const morningWarmth = meanRedToBlueRatio(morningPng);
-  console.log("PILOT_MORNING_UNIQUE_COLORS", String(morningColors));
-  console.log("PILOT_MORNING_WARMTH", morningWarmth.toFixed(4));
-  expect(morningPng.width).toBeGreaterThanOrEqual(MIN_CANVAS_WIDTH);
-  expect(morningPng.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
-  expect(morningColors).toBeGreaterThan(MIN_PILOT_UNIQUE_COLORS);
+  const setPilotView = async (
+    hours: number,
+    pos: readonly [number, number, number],
+    target: readonly [number, number, number],
+  ): Promise<void> => {
+    await page.evaluate(
+      (cameraView) => {
+        window.__SANDBOX_DEBUG__?.setTimeOfDay(cameraView.hours);
+        window.__SANDBOX_DEBUG__?.setCameraView(
+          [cameraView.pos[0], cameraView.pos[1], cameraView.pos[2]],
+          [cameraView.target[0], cameraView.target[1], cameraView.target[2]],
+        );
+      },
+      { hours, pos, target },
+    );
+    await page.waitForTimeout(CAMERA_SETTLE_MS);
+  };
+  const captureShot = async (
+    path: string,
+    label: string,
+  ): Promise<{ colors: number; warmth: number }> => {
+    const shot = await page.screenshot({ path, fullPage: false });
+    const png = decodePng(shot);
+    const colors = countUniqueColors(png);
+    const warmth = meanRedToBlueRatio(png);
+    console.log(label, "UNIQUE_COLORS", String(colors));
+    console.log(label, "WARMTH", warmth.toFixed(4));
+    expect(png.width).toBeGreaterThanOrEqual(MIN_CANVAS_WIDTH);
+    expect(png.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
+    expect(colors).toBeGreaterThan(MIN_PILOT_UNIQUE_COLORS);
+    return { colors, warmth };
+  };
 
-  // Click the Golden Hour preset: HUD clock and debug time must update.
+  // 1. Morning 09:30 wide oblique overview over the pilot slice.
+  await setPilotView(9.5, PILOT_OBLIQUE_POS, PILOT_OBLIQUE_TARGET);
+  const overview = await captureShot(PILOT_OVERVIEW_SCREENSHOT_PATH, "PILOT_OVERVIEW");
+
+  // 2. Low-mid oblique across dense wooded groves and open grassy lots.
+  await setPilotView(9.5, PILOT_GROVES_POS, PILOT_GROVES_TARGET);
+  await captureShot(PILOT_GROVES_SCREENSHOT_PATH, "PILOT_GROVES");
+
+  // 3. Low oblique over the main carved creek corridor with visible water.
+  await setPilotView(12.5, PILOT_CREEK_POS, PILOT_CREEK_TARGET);
+  await captureShot(PILOT_CREEK_SCREENSHOT_PATH, "PILOT_CREEK");
+
+  // 4. Golden Hour: click the preset, confirm HUD/debug updates, capture warmth.
+  await setPilotView(9.5, PILOT_OBLIQUE_POS, PILOT_OBLIQUE_TARGET);
   await page.locator('[data-preset="golden"]').click();
   await expect(page.locator('[data-field="time-of-day"]')).toHaveText("17:15 PHT");
   await expect(page.locator('[data-preset="golden"]')).toHaveClass(/is-active/);
@@ -392,42 +418,8 @@ test("real Las Piñas pilot world renders vegetation, water, shadows and time of
     .poll(async () => page.evaluate(() => window.__SANDBOX_DEBUG__?.timeOfDayHours ?? -1))
     .toBe(17.25);
   await page.waitForTimeout(CAMERA_SETTLE_MS);
-  const goldenShot = await page.screenshot({
-    path: PILOT_GOLDEN_SCREENSHOT_PATH,
-    fullPage: false,
-  });
-  const goldenPng = decodePng(goldenShot);
-  const goldenColors = countUniqueColors(goldenPng);
-  const goldenWarmth = meanRedToBlueRatio(goldenPng);
-  console.log("PILOT_GOLDEN_UNIQUE_COLORS", String(goldenColors));
-  console.log("PILOT_GOLDEN_WARMTH", goldenWarmth.toFixed(4));
-  expect(goldenPng.width).toBeGreaterThanOrEqual(MIN_CANVAS_WIDTH);
-  expect(goldenPng.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
-  expect(goldenColors).toBeGreaterThan(MIN_PILOT_UNIQUE_COLORS);
-  expect(goldenWarmth).toBeGreaterThan(morningWarmth + GOLDEN_WARMTH_MARGIN);
-
-  // Midday top-down alignment QA shot.
-  await page.evaluate(
-    (cameraView) => {
-      window.__SANDBOX_DEBUG__?.setTimeOfDay(12.5);
-      window.__SANDBOX_DEBUG__?.setCameraView(
-        [cameraView.pos[0], cameraView.pos[1], cameraView.pos[2]],
-        [cameraView.target[0], cameraView.target[1], cameraView.target[2]],
-      );
-    },
-    { pos: PILOT_TOPDOWN_POS, target: PILOT_TOPDOWN_TARGET },
-  );
-  await page.waitForTimeout(CAMERA_SETTLE_MS);
-  const topdownShot = await page.screenshot({
-    path: PILOT_TOPDOWN_SCREENSHOT_PATH,
-    fullPage: false,
-  });
-  const topdownPng = decodePng(topdownShot);
-  const topdownColors = countUniqueColors(topdownPng);
-  console.log("PILOT_TOPDOWN_UNIQUE_COLORS", String(topdownColors));
-  expect(topdownPng.width).toBeGreaterThanOrEqual(MIN_CANVAS_WIDTH);
-  expect(topdownPng.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
-  expect(topdownColors).toBeGreaterThan(MIN_PILOT_UNIQUE_COLORS);
+  const golden = await captureShot(PILOT_GOLDEN_SCREENSHOT_PATH, "PILOT_GOLDEN");
+  expect(golden.warmth).toBeGreaterThan(overview.warmth + GOLDEN_WARMTH_MARGIN);
 
   expect(consoleErrors).toEqual([]);
   expect(pageErrors).toEqual([]);

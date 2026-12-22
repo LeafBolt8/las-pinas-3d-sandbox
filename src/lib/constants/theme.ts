@@ -146,21 +146,21 @@ export const FACADE_ATLAS_PALETTE = {
 /** Procedural corrugated galvanized-iron roof texture colors. */
 /** Pass 4 low-poly tropical vegetation colors (numeric sRGB tuples). */
 export const VEGETATION_PALETTE = {
-  broadleafTrunk: [104, 76, 52],
-  broadleafTrunkDark: [82, 60, 42],
-  broadleafCanopy: [62, 116, 50],
-  broadleafCanopyLight: [94, 146, 60],
-  broadleafCanopyDark: [40, 82, 42],
-  palmTrunk: [132, 112, 84],
-  palmTrunkDark: [104, 88, 64],
-  palmFrond: [58, 118, 48],
-  palmFrondLight: [92, 146, 60],
-  palmFrondDark: [38, 84, 42],
-  mangroveRoot: [88, 66, 50],
-  mangroveRootDark: [64, 48, 38],
-  mangroveCanopy: [48, 94, 56],
-  mangroveCanopyLight: [78, 122, 68],
-  mangroveCanopyDark: [32, 66, 44],
+  broadleafTrunk: [88, 64, 44],
+  broadleafTrunkDark: [66, 48, 34],
+  broadleafCanopy: [46, 84, 34],
+  broadleafCanopyLight: [72, 108, 44],
+  broadleafCanopyDark: [26, 54, 26],
+  palmTrunk: [112, 96, 72],
+  palmTrunkDark: [86, 74, 56],
+  palmFrond: [42, 92, 36],
+  palmFrondLight: [70, 116, 46],
+  palmFrondDark: [26, 62, 32],
+  mangroveRoot: [76, 58, 44],
+  mangroveRootDark: [54, 42, 34],
+  mangroveCanopy: [34, 72, 44],
+  mangroveCanopyLight: [58, 98, 54],
+  mangroveCanopyDark: [22, 48, 34],
 } as const satisfies Readonly<Record<string, RgbTuple>>;
 
 /** Pass 4 tropical river and creek water colors (numeric sRGB tuples). */

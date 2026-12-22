@@ -171,6 +171,9 @@ export function createWaterMaterial(initialAtmosphere: AtmosphereState): THREE.S
     transparent: false,
     depthWrite: true,
     fog: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
   });
   updateWaterAtmosphere(material, initialAtmosphere);
   return material;

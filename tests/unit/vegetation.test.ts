@@ -131,4 +131,57 @@ describe("createVegetationInstancedGroup", () => {
     });
     vegetation.dispose();
   });
+
+  it("keeps all three templates <= 84 triangles with full canopy spread", () => {
+    const broadleaf = buildTropicalBroadleafGeometry();
+    const palm = buildPalmTreeGeometry();
+    const mangrove = buildMangroveClusterGeometry();
+    expect(triangleCount(broadleaf)).toBeLessThanOrEqual(84);
+    expect(triangleCount(palm)).toBeLessThanOrEqual(80);
+    expect(triangleCount(mangrove)).toBeLessThanOrEqual(84);
+
+    const broadleafBox = broadleaf.boundingBox;
+    expect(broadleafBox).not.toBeNull();
+    if (broadleafBox !== null) {
+      const spread = Math.max(
+        Math.abs(broadleafBox.min.x),
+        Math.abs(broadleafBox.max.x),
+        Math.abs(broadleafBox.min.z),
+        Math.abs(broadleafBox.max.z),
+      );
+      expect(spread).toBeGreaterThanOrEqual(0.92);
+      expect(broadleafBox.min.y).toBeLessThanOrEqual(0.0);
+      expect(broadleafBox.max.y).toBeLessThanOrEqual(1.06);
+    }
+
+    const mangroveBox = mangrove.boundingBox;
+    expect(mangroveBox).not.toBeNull();
+    if (mangroveBox !== null) {
+      const spread = Math.max(
+        Math.abs(mangroveBox.min.x),
+        Math.abs(mangroveBox.max.x),
+        Math.abs(mangroveBox.min.z),
+        Math.abs(mangroveBox.max.z),
+      );
+      expect(spread).toBeGreaterThanOrEqual(1.0);
+      expect(mangroveBox.min.y).toBeLessThanOrEqual(0.0);
+    }
+
+    const palmBox = palm.boundingBox;
+    expect(palmBox).not.toBeNull();
+    if (palmBox !== null) {
+      const spread = Math.max(
+        Math.abs(palmBox.min.x),
+        Math.abs(palmBox.max.x),
+        Math.abs(palmBox.min.z),
+        Math.abs(palmBox.max.z),
+      );
+      expect(spread).toBeGreaterThanOrEqual(0.85);
+      expect(palmBox.min.y).toBeLessThanOrEqual(0.0);
+    }
+
+    broadleaf.dispose();
+    palm.dispose();
+    mangrove.dispose();
+  });
 });

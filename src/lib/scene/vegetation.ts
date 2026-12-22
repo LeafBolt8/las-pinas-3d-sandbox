@@ -96,12 +96,16 @@ function finalizeGeometry(accumulator: GeometryAccumulator, name: string): THREE
   return geometry;
 }
 
-/** Low-poly tropical broadleaf (acacia / narra / mango) template, unit height 1 and unit radius 1. */
+/**
+ * Low-poly tropical broadleaf (acacia / narra / mango) template, unit height 1 and unit radius 1.
+ * Three overlapping wide domes span the full radius with a low skirt (y ~0.24) so groves interlock.
+ * 12 trunk + 60 canopy = 72 triangles (<= 84 budget).
+ */
 export function buildTropicalBroadleafGeometry(): THREE.BufferGeometry {
   const acc = createAccumulator();
   appendPart(
     acc,
-    new THREE.CylinderGeometry(0.055, 0.095, 0.5, 6, 1, true),
+    new THREE.CylinderGeometry(0.06, 0.1, 0.5, 6, 1, true),
     makeMatrix([0, 0.25, 0], [0, 0, 0], [1, 1, 1]),
     VEGETATION_PALETTE.broadleafTrunk,
     0.7,
@@ -110,41 +114,33 @@ export function buildTropicalBroadleafGeometry(): THREE.BufferGeometry {
   appendPart(
     acc,
     new THREE.IcosahedronGeometry(1, 0),
-    makeMatrix([0, 0.72, 0], [0, 0.3, 0], [0.46, 0.27, 0.46]),
-    VEGETATION_PALETTE.broadleafCanopy,
-    0.7,
+    makeMatrix([0.02, 0.68, 0.04], [0, 0.4, 0], [0.64, 0.32, 0.64]),
+    VEGETATION_PALETTE.broadleafCanopyLight,
+    0.66,
     1.12,
   );
   appendPart(
     acc,
     new THREE.IcosahedronGeometry(1, 0),
-    makeMatrix([-0.32, 0.66, 0.08], [0.2, 1.1, 0], [0.34, 0.22, 0.34]),
+    makeMatrix([-0.43, 0.58, 0.12], [0.16, 1.0, 0.05], [0.58, 0.3, 0.58]),
     VEGETATION_PALETTE.broadleafCanopyDark,
-    0.72,
+    0.62,
+    1.04,
+  );
+  appendPart(
+    acc,
+    new THREE.IcosahedronGeometry(1, 0),
+    makeMatrix([0.4, 0.58, -0.14], [0.1, 2.1, 0.12], [0.64, 0.3, 0.64]),
+    VEGETATION_PALETTE.broadleafCanopy,
+    0.66,
     1.08,
-  );
-  appendPart(
-    acc,
-    new THREE.IcosahedronGeometry(1, 0),
-    makeMatrix([0.3, 0.68, -0.12], [0.1, 2.2, 0.2], [0.36, 0.23, 0.36]),
-    VEGETATION_PALETTE.broadleafCanopyLight,
-    0.74,
-    1.12,
-  );
-  appendPart(
-    acc,
-    new THREE.IcosahedronGeometry(1, 0),
-    makeMatrix([0.04, 0.86, 0.06], [0, 0.8, 0], [0.3, 0.14, 0.3]),
-    VEGETATION_PALETTE.broadleafCanopyLight,
-    0.78,
-    1.14,
   );
   return finalizeGeometry(acc, "tropical-broadleaf-template");
 }
 
 function buildPalmTrunkGeometry(): THREE.BufferGeometry {
   const sides = 5;
-  const segments = 4;
+  const segments = 3;
   const positions: number[] = [];
   const indices: number[] = [];
   for (let segment = 0; segment <= segments; segment += 1) {
@@ -175,15 +171,15 @@ function buildPalmTrunkGeometry(): THREE.BufferGeometry {
 }
 
 function buildPalmFrondGeometry(): THREE.BufferGeometry {
-  const segments = 3;
-  const length = 0.7;
+  const segments = 2;
+  const length = 0.9;
   const positions: number[] = [];
   const indices: number[] = [];
   for (let index = 0; index <= segments; index += 1) {
     const t = index / segments;
     const x = t * length;
-    const y = 0.86 + 0.08 * t - 0.3 * t * t;
-    const halfWidth = 0.08 * Math.sin(Math.PI * Math.pow(t, 0.7)) + 0.006;
+    const y = 0.86 + 0.05 * t - 0.32 * t * t;
+    const halfWidth = 0.11 * Math.sin(Math.PI * Math.pow(t, 0.7)) + 0.008;
     positions.push(x, y, -halfWidth, x, y, halfWidth);
     if (index < segments) {
       const a = index * 2;
@@ -197,7 +193,7 @@ function buildPalmFrondGeometry(): THREE.BufferGeometry {
   return geometry;
 }
 
-/** Low-poly coconut / royal palm template with a curved trunk and 7 arched drooping fronds. */
+/** Low-poly coconut / royal palm template: curved trunk (30 tris) + 7 wide fronds (28 tris) = 58 tris. */
 export function buildPalmTreeGeometry(): THREE.BufferGeometry {
   const acc = createAccumulator();
   appendPart(
@@ -234,10 +230,10 @@ export function buildPalmTreeGeometry(): THREE.BufferGeometry {
 /** Low, wide mangrove cluster template with prop roots and four dense foliage mounds. */
 export function buildMangroveClusterGeometry(): THREE.BufferGeometry {
   const acc = createAccumulator();
-  const rootCount = 5;
+  const rootCount = 4;
   for (let index = 0; index < rootCount; index += 1) {
     const angle = (index / rootCount) * Math.PI * 2 + 0.35;
-    const baseRadius = 0.34;
+    const baseRadius = 0.36;
     const height = 0.5 + (index % 2) * 0.1;
     const start = new THREE.Vector3(Math.cos(angle) * baseRadius, 0.0, Math.sin(angle) * baseRadius);
     const end = new THREE.Vector3(Math.cos(angle) * 0.06, height, Math.sin(angle) * 0.06);
@@ -268,33 +264,33 @@ export function buildMangroveClusterGeometry(): THREE.BufferGeometry {
   appendPart(
     acc,
     new THREE.OctahedronGeometry(1, 0),
-    makeMatrix([0, 0.62, 0], [0, 0.4, 0], [0.46, 0.24, 0.46]),
+    makeMatrix([0, 0.56, 0], [0, 0.4, 0], [0.58, 0.26, 0.58]),
     VEGETATION_PALETTE.mangroveCanopy,
-    0.72,
+    0.68,
     1.1,
   );
   appendPart(
     acc,
     new THREE.OctahedronGeometry(1, 0),
-    makeMatrix([-0.3, 0.52, 0.14], [0.2, 1.3, 0], [0.32, 0.19, 0.32]),
+    makeMatrix([-0.44, 0.46, 0.14], [0, 1.3, 0], [0.58, 0.24, 0.58]),
     VEGETATION_PALETTE.mangroveCanopyDark,
-    0.72,
-    1.06,
+    0.66,
+    1.04,
   );
   appendPart(
     acc,
     new THREE.OctahedronGeometry(1, 0),
-    makeMatrix([0.28, 0.54, -0.12], [0.1, 2.1, 0.2], [0.34, 0.2, 0.34]),
+    makeMatrix([0.44, 0.48, -0.16], [0, 2.1, 0], [0.65, 0.25, 0.65]),
     VEGETATION_PALETTE.mangroveCanopyLight,
-    0.74,
-    1.1,
+    0.7,
+    1.08,
   );
   appendPart(
     acc,
     new THREE.OctahedronGeometry(1, 0),
-    makeMatrix([0.02, 0.74, 0.1], [0, 0.7, 0], [0.28, 0.15, 0.28]),
+    makeMatrix([0.02, 0.72, 0.08], [0, 0.7, 0], [0.36, 0.28, 0.36]),
     VEGETATION_PALETTE.mangroveCanopy,
-    0.76,
+    0.72,
     1.12,
   );
   return finalizeGeometry(acc, "mangrove-cluster-template");
@@ -382,12 +378,14 @@ export function createVegetationInstancedGroup(trees: readonly BakedTree[]): Veg
         tree.elevationMeters - VEGETATION_CONSTANTS.ROOT_ANCHOR_SINK_METERS,
         tree.z,
       );
+      const aspectX = 0.88 + nextFraction(seed + 41) * 0.26;
+      const aspectZ = 0.88 + nextFraction(seed + 43) * 0.26;
       dummy.rotation.set(tiltX, yaw, tiltZ);
-      dummy.scale.set(radius, height, radius);
+      dummy.scale.set(radius * aspectX, height, radius * aspectZ);
       dummy.updateMatrix();
       mesh.setMatrixAt(index, dummy.matrix);
 
-      const brightness = 0.86 + nextFraction(seed + 53) * 0.26;
+      const brightness = 0.82 + nextFraction(seed + 53) * 0.28;
       const greenShift = (nextFraction(seed + 71) - 0.5) * 0.08;
       const redShift = (nextFraction(seed + 97) - 0.5) * 0.05;
       color.setRGB(

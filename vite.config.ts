@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 
 const LOOPBACK_HOST = "127.0.0.1";
-const PASS_PORT = 3007;
+const PASS_PORT = 3008;
 
 export default defineConfig({
   server: {

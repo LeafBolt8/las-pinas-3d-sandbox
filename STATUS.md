@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Current pass | Pass 4 COMPLETE |
-| Next pass | Pass 5 NOT STARTED (`127.0.0.1:3008`) |
+| Current pass | Pass 4.1 COMPLETE |
+| Next pass | Pass 5 NOT STARTED (`127.0.0.1:3009`) |
 | Package manager | `npm` (viewer) + `.venv` pip (baker) |
 | Repository root | `C:\Projects\las-pinas-3d-sandbox` |
-| Last updated | 2026-12-21 |
+| Last updated | 2026-12-22 |
 
 ## Section 1 — Roadmap and Port Allocation
 
@@ -20,8 +20,9 @@
 | Pass 3.1 | `3005` | Decimal patch: urban bare-earth terrain smoothing, seamless world-UV mall roofs & large-building polish | `smooth_urban_dem` + merged flat pad leveling on the continuous region DEM; OSM outline/part relation dedupe; large non-residential reclassification; mall height `16–22 m`; crisp light condo palette; world-composite satellite atlas for flat roofs; rooftop HVAC boxes at zero extra draw calls; HUD contrast | Red-before-green tests; `pytest` green; pilot re-bake with `maxSeamDiffM = 0.0` and SM Southmall pad relief `<= 0.5 m`; `tsc`/`vitest`/`eslint`/`build` green; port `3005` torn down (`http=000`) |
 | Pass 3.2 | `3006` | PBR building realism: facade/roof maps, eaves, awnings, penthouses | 2048 px facade PBR set (map/bump/roughness) with Band 4 trim swatches; 1024 px pitched-roof PBR set; overhanging pitched roofs with fascia, soffit, gable stucco and ridge caps; parapet coping; commercial strip awnings; condo penthouses and water tanks; mall rooftop HVAC clusters; ±5% house tint | Zero raw hex; tests green; pilot `drawCalls <= 36`, `triangles <= 650000` and `> 199215`; 5 close-up screenshots reviewed; port `3006` torn down (`http=000`) |
 | Pass 4 | `3007` | Vegetation instancing, water & atmosphere | 3 tree `InstancedMesh` kinds; animated water shader; sky dome; sun + shadows; Time-of-Day slider and presets; `FogExp2`; `ACESFilmicToneMapping` | Trees instanced; water animates; presets change lighting; total draw calls `<= 65`; checks green; port teardown `http=000` |
-| Pass 5 | `3008` | Dual camera controls, complete HUD & visual alignment | Orbit `MapControls` + `FreeFlyController`; 4 landmark presets; layer toggles; telemetry drawer; `start-las-pinas-sandbox.bat`; Playwright top-down + 45° screenshots | Visual alignment confirmed by Xavi; zero console errors; telemetry live; `.bat` works; all checks green; port teardown `http=000` |
-| Pass 6 | `3009` | Full Las Piñas City streaming (unlocked after Pass 5 sign-off) | ~33 km² dynamic chunk streamer with LRU GPU disposal; CAVITEX/river bridges; streetlamps; rooftop HVAC/water tanks; night glowing windows | Draw calls and GPU memory bounded; LRU disposal verified; checks green; port teardown `http=000` |
+| Pass 4.1 | `3008` | Decimal patch: natural dense tropical canopy groves, fuller lean tree meshes & visible carved creeks | Textured canopy vs. flat-grass rejection; density-clumped grove Poisson placement; carved continuous-DEM creek channels with visible water levels; fuller lean `<= 84` tri tree templates; deeper tropical palette | Red-before-green tests; `pytest`/`vitest`/`tsc`/`lint`/`build` green; pilot `treesTotal >= 6000`, `20` water polygons visible above carved beds, `drawCalls <= 65`, `triangles <= 1450000`; 4 screenshots reviewed; port `3008` torn down (`http=000`) |
+| Pass 5 | `3009` | Dual camera controls, complete HUD & visual alignment | Orbit `MapControls` + `FreeFlyController`; 4 landmark presets; layer toggles; telemetry drawer; `start-las-pinas-sandbox.bat`; Playwright top-down + 45° screenshots | Visual alignment confirmed by Xavi; zero console errors; telemetry live; `.bat` works; all checks green; port teardown `http=000` |
+| Pass 6 | `3010` | Full Las Piñas City streaming (unlocked after Pass 5 sign-off) | ~33 km² dynamic chunk streamer with LRU GPU disposal; CAVITEX/river bridges; streetlamps; rooftop HVAC/water tanks; night glowing windows | Draw calls and GPU memory bounded; LRU disposal verified; checks green; port teardown `http=000` |
 
 ## Section 2 — Pass Log
 
@@ -36,8 +37,9 @@
 | Pass 3.1 | COMPLETE | 2026-12-21 | `3005` | Urban bare-earth smoothing + merged pad leveling; OSM outline/part dedupe; mall height `18 m` (`flat_satellite`); world-UV flat roofs; HUD contrast; pytest `45/45`; vitest `38/38`; pilot `5340` buildings, `drawCalls = 36`, `triangles = 199215`; port torn down |
 | Pass 3.2 | COMPLETE | 2026-12-21 | `3006` | PBR facade/roof sets, overhanging eaves/soffits/ridge caps, parapet coping, strip awnings, condo penthouses/tanks, mall rooftop HVAC; pytest `45/45`; vitest `43/43`; pilot `5340` buildings, `drawCalls = 36`, `triangles = 371063`; port torn down |
 | Pass 4 | COMPLETE | 2026-12-21 | `3007` | Instanced tropical vegetation (`3` `InstancedMesh` kinds, `2594` trees), animated reflective water GLSL shader, Philippine solar-arc atmosphere, procedural sky dome, texel-snapped PCF shadows, `FogExp2`, Time-of-Day slider and `4` presets; pytest `45/45`; vitest `58/58`; pilot `5340` buildings, `2594` trees, `20` water polygons, `drawCalls = 47`, `triangles = 606130`; port torn down |
-| Pass 5 | NOT STARTED | — | `3008` | Pending Pass 4 sign-off |
-| Pass 6 | NOT STARTED | — | `3009` | Pending Pass 5 sign-off |
+| Pass 4.1 | COMPLETE | 2026-12-22 | `3008` | Decimal patch: textured canopy vs. flat-grass mask, density-clumped grove placement, carved continuous-DEM creeks; pilot re-bake `13996` trees (`11925 / 1259 / 812`), `5340` buildings, `20` water polygons (`20/20` visible above carved terrain beds), `maxSeamDiffM = 0.0`, `10.39 MB`; tree templates `72 / 58 / 74` tris (`<= 84`); pytest `47/47`; vitest `59/59`; pilot `drawCalls = 47`, `triangles = 1365242` (`<= 1450000`); 4 screenshots reviewed; port torn down |
+| Pass 5 | NOT STARTED | — | `3009` | Pending Pass 4.1 sign-off |
+| Pass 6 | NOT STARTED | — | `3010` | Pending Pass 5 sign-off |
 
 ## Section 3 — Pass 0 Verification Evidence
 
@@ -253,3 +255,39 @@ Recorded from verifier runs on 2026-12-21 in `/c/Projects/las-pinas-3d-sandbox`.
 - Known data limitation (not changed in Pass 4): all `20` baked pilot water polygons lie `0.21–3.73 m` below the Pass 3.1 smoothed terrain grid (`waterLevelMeters + 0.14` is under every outer-ring vertex). The `7` pilot water meshes exist and are drawn (included in the `47` draw calls), but their surfaces are occluded from above by the terrain; only the fixture creek is visibly exposed. A future bake should recompute pilot `waterLevelMeters` against the smoothed DEM; `public/world/pilot/**` is protected in Pass 4.
 
 Pass 4 is complete and ready for Xavi sign-off. Pass 5 moves to `127.0.0.1:3008` and is locked until sign-off.
+
+## Section 11 — Pass 4.1 Verification Evidence
+
+Recorded from verifier runs on 2026-12-22 in `/c/Projects/las-pinas-3d-sandbox`. The Pass 4 COMPLETE row above is unchanged and remains complete.
+
+| Gate | Check | Result |
+|---|---|---|
+| Red | `./.venv/Scripts/python.exe -m pytest baker/tests/test_vegetation_water.py -v` (before patch) | `2 failed, 8 passed`, exit 1 (`grove only produced 1 trees`; `ImportError: CREEK_CARVE_BANK_BLEND_METERS`) |
+| Red | `npx vitest run tests/unit/vegetation.test.ts` (before patch) | `1 failed | 5 passed`, exit 1 (`expected 92 to be less than or equal to 84`) |
+| Gate 1 | `./.venv/Scripts/python.exe -m pytest baker/tests -q` | `47 passed in 9.55s`, exit 0 |
+| Gate 1 | `npx tsc --noEmit` | exit 0 |
+| Gate 1 | `npm run lint` (`eslint --max-warnings=0`) | exit 0 |
+| Gate 1 | `npm test` (`vitest run`) | 7 files, `59/59` tests passed, exit 0 |
+| Gate 1 | `npm run build` (`tsc --noEmit && vite build`) | exit 0; existing `>500 kB` chunk advisory only |
+| Gate 2 | Pilot re-bake (`baker.bake --region pilot ... --out public/world/pilot --zoom 18 --cache-dir .bake-cache`) | exit 0; `buildingsTotal = 5340` (`4674 / 527 / 129 / 10`), `treesTotal = 13996` (`11925 / 1259 / 812`), `waterPolygons = 20`, `baseElevationMeters = 25.5`, elevation `-3.95..14.99 m`, `totalMB = 10.39`, `maxSeamDiffM = 0.0` |
+| Gate 2 | Pilot audit (visible water check) | `20/20` water polygons have `waterLevelMeters > carved_interior_terrain_min` (minimum clearance `0.29 m`) |
+| Gate 3 | `npm run test:e2e` (Playwright Chromium, `127.0.0.1:3008`) | `2/2` passed, exit 0; zero console/page errors |
+| Gate 3 | Fixture telemetry (`/?world=fixture-dev`) | `buildingsTotal = 2`, `treesTotal = 4` (`2 / 1 / 1`), `waterPolygonsTotal = 1`, `drawCalls = 9`, `triangles = 3524` |
+| Gate 3 | Pilot telemetry (`/`) | `buildingsTotal = 5340`, `treesTotal = 13996`, `waterPolygonsTotal = 20`, `drawCalls = 47` (`<= 65`), `triangles = 1365242` (`<= 1450000`), all 9 chunks active |
+| Gate 3 | Golden Hour preset click | HUD clock `17:15 PHT`, preset active class set, `timeOfDayHours = 17.25`; warmth R/B `0.9690` (morning overview) -> `1.3430` (golden) |
+| Gate 3 | Screenshot colour + visual QA | `test-results/pass4-1-pilot-overview.png` (`3240` colors), `pass4-1-groves-closeup.png` (`2985`), `pass4-1-creek-closeup.png` (`2965`), `pass4-1-pilot-golden.png` (`3186`); all four reviewed |
+| Gate 4 | Raw hex sweep in `src/` outside `theme.ts` | `HEX_SWEEP_CLEAN` |
+| Gate 4 | Lowercase `public/**` | `BAD_PUBLIC_CASE: []` |
+| Gate 4 | Temp artifacts `.tmp-*` / `*.tmp.*` | none found |
+| Gate 4 | Lockfile hygiene | `LOCKFILE_HYGIENE_OK` (`package-lock.json` only) |
+| Gate 5 | Ports `127.0.0.1:3001`..`3008` teardown | all `http=000` |
+| Commit | Commit on `main`, message `feat(pass-4.1): natural dense tropical canopy groves, fuller lean tree meshes, and visible carved creeks` | Created; see `git log -n 5 --oneline` |
+
+### Pass 4.1 visual QA notes
+
+- Overview (`09:30`): wide oblique over the pilot slice shows dense dark-green woodland groves across the left and mid-left neighborhoods, SM Southmall solar roof, midrise condos and BF Resort houses; groves read as continuous overlapping canopy clusters rather than isolated pin-dots.
+- Groves close-up: low-mid oblique shows an interlocking dark-green woodland grove in the foreground/right with varied crown sizes and heights; flat residential lawns and open lots stay clean green without stray trees.
+- Creek close-up (`12:30`): bright rippling reflective water is visibly exposed inside its carved banks between buildings, with riparian mangrove clusters along the channel; no z-fighting seen on the water surface.
+- Golden Hour (`17:15`): warm orange sky/haze and warm-lit facades with tree shadows; Golden Hour preset highlighted and clock at `17:15 PHT`.
+
+Pass 4.1 is complete and ready for Xavi sign-off. Pass 5 moves to `127.0.0.1:3009` and is locked until sign-off.

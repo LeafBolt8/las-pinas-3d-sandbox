@@ -189,7 +189,7 @@
           ]
         ]
       ],
-      "waterLevelMeters": 0.92
+      "waterLevelMeters": -0.32
     },
     {
       "id": "w_0002",
@@ -562,7 +562,7 @@
           ]
         ]
       ],
-      "waterLevelMeters": 0.41
+      "waterLevelMeters": -0.33
     },
     {
       "id": "w_0003",
@@ -1027,7 +1027,7 @@
           ]
         ]
       ],
-      "waterLevelMeters": 3.24
+      "waterLevelMeters": 1.96
     },
     {
       "id": "w_0004",
@@ -1508,7 +1508,7 @@
           ]
         ]
       ],
-      "waterLevelMeters": 2.65
+      "waterLevelMeters": 1.87
     },
     {
       "id": "w_0005",
@@ -1729,7 +1729,7 @@
           ]
         ]
       ],
-      "waterLevelMeters": 2.56
+      "waterLevelMeters": 1.26
     },
     {
       "id": "w_0006",
@@ -2146,7 +2146,7 @@
           ]
         ]
       ],
-      "waterLevelMeters": 0.95
+      "waterLevelMeters": 1.61
     },
     {
       "id": "w_0007",
@@ -2435,7 +2435,7 @@
           ]
         ]
       ],
-      "waterLevelMeters": 2.67
+      "waterLevelMeters": 1.86
     }
   ]
 }

@@ -141,8 +141,23 @@ def _write_fixture(fixture_dir: Path) -> None:
     for row in range(0, size, 64):
         image[row : row + 6, :] = (120, 112, 104)
     image[60:150, 60:150] = (188, 96, 72)  # terracotta roof
-    image[300:420, 300:420] = (64, 132, 58)  # tree canopy
-    image[340:470, 40:150] = (60, 138, 54)  # tree canopy
+
+    def canopy_patch(row0: int, row1: int, col0: int, col1: int, seed: int) -> None:
+        rr, cc = np.mgrid[row0:row1, col0:col1]
+        rng = np.random.default_rng(seed)
+        texture = (
+            42.0 * np.sin(cc * 1.05)
+            + 30.0 * np.cos(rr * 0.95)
+            + 14.0 * np.sin((rr + cc) * 0.6)
+            + rng.normal(0.0, 3.0, size=rr.shape)
+        )
+        red = np.clip(36.0 + 0.30 * texture, 12.0, 120.0)
+        green = np.clip(72.0 + 0.72 * texture, 22.0, 160.0)
+        blue = np.clip(30.0 + 0.25 * texture, 10.0, 90.0)
+        image[row0:row1, col0:col1] = np.stack([red, green, blue], axis=-1).astype(np.uint8)
+
+    canopy_patch(300, 420, 300, 420, 7)  # textured tropical tree canopy
+    canopy_patch(340, 470, 40, 150, 8)  # textured tropical tree canopy
     Image.fromarray(image, mode="RGB").save(fixture_dir / "satellite.png", format="PNG")
 
     # Synthetic Terrarium tile with gentle relief.

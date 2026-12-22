@@ -357,7 +357,7 @@
           ]
         ]
       ],
-      "waterLevelMeters": 3.73
+      "waterLevelMeters": 2.93
     },
     {
       "id": "w_0002",
@@ -694,7 +694,7 @@
           ]
         ]
       ],
-      "waterLevelMeters": 3.06
+      "waterLevelMeters": 3.26
     },
     {
       "id": "w_0003",
@@ -1271,7 +1271,7 @@
           ]
         ]
       ],
-      "waterLevelMeters": 3.73
+      "waterLevelMeters": 3.91
     }
   ]
 }

@@ -6,7 +6,7 @@
   "origin": {
     "originLat": 14.4328,
     "originLon": 121.0085,
-    "baseElevationMeters": 25.7
+    "baseElevationMeters": 25.5
   },
   "bounds": {
     "minLat": 14.42606,
@@ -213,7 +213,7 @@
     "overtureStatus": "overture(2026-12-16.0)+osm-overpass",
     "imagerySource": "esri-world-imagery",
     "elevationSource": "aws-terrarium",
-    "vegetationSource": "satellite-excess-green",
+    "vegetationSource": "satellite-canopy-texture",
     "waterSource": "osm-overpass",
     "offlineFixture": false,
     "satelliteZoom": 18

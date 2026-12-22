@@ -34,6 +34,7 @@ from .constants import (
 from .elevation import (
     build_elevation_chunks,
     build_elevation_field,
+    carve_water_channels,
     level_large_building_pads,
     smooth_urban_dem,
 )
@@ -185,6 +186,18 @@ def run_bake(args: argparse.Namespace) -> int:
             elevation_field = level_large_building_pads(
                 elevation_field, pad_polygons, origin_lat, origin_lon
             )
+
+        # 4. Water polygons: carved into the continuous DEM before chunk slicing so creek
+        #    banks stay seam-identical and water surfaces sit visibly above the bed.
+        water_overpass = load_water_payload(fetcher, bounds)
+        water_features = parse_overpass_water(water_overpass, origin_lat, origin_lon)
+        elevation_field = carve_water_channels(
+            elevation_field,
+            [feature.geometry for feature in water_features],
+            origin_lat,
+            origin_lon,
+            pad_polygons=pad_polygons,
+        )
         base_elevation, elevation_payloads = build_elevation_chunks(
             elevation_field, cells, origin_lat, origin_lon, chunk_size
         )
@@ -199,15 +212,17 @@ def run_bake(args: argparse.Namespace) -> int:
             origin_lon,
             chunk_size,
         )
-
-        # 4. Water: OSM Overpass water polygons and buffered linear waterways.
-        water_overpass = load_water_payload(fetcher, bounds)
-        water_features = parse_overpass_water(water_overpass, origin_lat, origin_lon)
         water_lists = clip_water_to_chunks(
-            water_features, cells, elevation_field, base_elevation, origin_lat, origin_lon
+            water_features,
+            cells,
+            elevation_field,
+            base_elevation,
+            origin_lat,
+            origin_lon,
+            terrain_payloads=elevation_payloads,
         )
 
-        # 5. Vegetation: Excess-Green canopy detector with building/water/road exclusions.
+        # 5. Vegetation: textured canopy grove detector with building/water/road exclusions.
         trees_lists: dict[str, list[dict[str, object]]] = {}
         for cell in cells:
             from shapely.geometry import Polygon
@@ -298,7 +313,7 @@ def run_bake(args: argparse.Namespace) -> int:
                 "overtureStatus": building_source_status,
                 "imagerySource": "esri-world-imagery",
                 "elevationSource": "aws-terrarium",
-                "vegetationSource": "satellite-excess-green",
+                "vegetationSource": "satellite-canopy-texture",
                 "waterSource": "osm-overpass",
                 "offlineFixture": bool(args.offline_fixture),
                 "satelliteZoom": int(args.zoom),

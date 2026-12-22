@@ -1,4 +1,4 @@
-"""Excess-Green canopy detection, optional canopy raster hook and tree extraction."""
+"""Textured canopy detection, natural grove sampling and per-chunk tree extraction."""
 
 from __future__ import annotations
 
@@ -9,44 +9,82 @@ from typing import Any, Iterable
 
 import numpy as np
 from PIL import Image, ImageDraw
-from shapely.geometry import Point, Polygon
-from shapely.prepared import prep
+from shapely.geometry import Polygon
 
 from .constants import (
-    BROADLEAF_HEIGHT_FACTOR,
-    BROADLEAF_HEIGHT_JITTER_METERS,
-    BROADLEAF_HEIGHT_MAX_METERS,
-    BROADLEAF_HEIGHT_MIN_METERS,
     BUILDING_EXCLUSION_BUFFER_METERS,
     CANOPY_BLOCK_FRACTION_MIN,
     CANOPY_BLOCK_PX,
+    CANOPY_CANDIDATE_STRIDE_METERS,
+    CANOPY_DARK_DENSE_MAX_LUMINANCE,
+    CANOPY_DARK_EXG_MIN,
+    CANOPY_DARK_GREEN_RATIO_MIN,
+    CANOPY_DENSITY_BLUR_METERS,
     CANOPY_DOWNSAMPLE_TARGET_PX,
+    CANOPY_EDGE_DENSITY_MIN,
+    CANOPY_EDGE_MAX_SPACING_METERS,
+    CANOPY_EDGE_MIN_SPACING_METERS,
+    CANOPY_FLAT_GRASS_MAX_STD,
+    CANOPY_FLAT_GRASS_MIN_LUMINANCE,
+    CANOPY_GROVE_DENSITY_MIN,
+    CANOPY_GROVE_MAX_SPACING_METERS,
+    CANOPY_GROVE_MIN_SPACING_METERS,
     CANOPY_LUMA_MAX,
     CANOPY_LUMA_MIN,
+    CANOPY_MAX_LUMINANCE,
+    CANOPY_MIN_DENSITY,
+    CANOPY_MIN_LUMINANCE,
     CANOPY_RASTER_METERS_PER_LEVEL,
     CANOPY_RASTER_MIN_HEIGHT_METERS,
     CANOPY_RASTER_RADIUS_MAX_METERS,
     CANOPY_RASTER_RADIUS_MIN_METERS,
+    CANOPY_SOLO_MIN_SPACING_METERS,
+    CANOPY_TEXTURE_MIN_STD,
+    CANOPY_TEXTURE_RADIUS_PX,
     COORDINATE_DECIMALS,
+    EDGE_HEIGHT_MIN,
+    EDGE_HEIGHT_SPAN,
+    EDGE_RADIUS_MIN,
+    EDGE_RADIUS_SPAN,
     EXG_MIN,
     GREEN_RATIO_MIN,
+    GROVE_MATURE_HEIGHT_MIN,
+    GROVE_MATURE_HEIGHT_SPAN,
+    GROVE_MATURE_RADIUS_MIN,
+    GROVE_MATURE_RADIUS_SPAN,
+    GROVE_MATURE_TIER_MAX,
+    GROVE_MID_HEIGHT_MIN,
+    GROVE_MID_HEIGHT_SPAN,
+    GROVE_MID_RADIUS_MIN,
+    GROVE_MID_RADIUS_SPAN,
+    GROVE_MID_TIER_MAX,
+    GROVE_UNDERSTORY_HEIGHT_MIN,
+    GROVE_UNDERSTORY_HEIGHT_SPAN,
+    GROVE_UNDERSTORY_RADIUS_MIN,
+    GROVE_UNDERSTORY_RADIUS_SPAN,
     MANGROVE_HEIGHT_BASE_METERS,
     MANGROVE_HEIGHT_JITTER_METERS,
-    MANGROVE_RADIUS_SCALE,
-    MANGROVE_WATER_DISTANCE_METERS,
+    MANGROVE_RADIUS_MAX_METERS,
+    MANGROVE_RADIUS_MIN_METERS,
     MAX_TREES_PER_CHUNK,
     OVERPASS_TIMEOUT_SECONDS,
-    PALM_HASH_MODULUS,
+    PALM_EDGE_PROBABILITY,
+    PALM_GROVE_PROBABILITY,
     PALM_HEIGHT_BASE_METERS,
     PALM_HEIGHT_JITTER_METERS,
     PALM_RADIUS_MAX_METERS,
     PALM_RADIUS_MIN_METERS,
-    PALM_RADIUS_SCALE,
+    PALM_ROAD_BUFFER_METERS,
+    PALM_ROAD_EDGE_PROBABILITY,
+    PALM_SOLO_PROBABILITY,
+    RIPARIAN_MIN_SPACING_METERS,
+    RIPARIAN_WATER_DISTANCE_METERS,
     ROAD_EXCLUSION_BUFFER_METERS,
     SCHEMA_VERSION,
-    TREE_RADIUS_AREA_FACTOR,
-    TREE_RADIUS_MAX_METERS,
-    TREE_RADIUS_MIN_METERS,
+    SOLO_HEIGHT_MIN,
+    SOLO_HEIGHT_SPAN,
+    SOLO_RADIUS_MIN,
+    SOLO_RADIUS_SPAN,
     WATER_EXCLUSION_BUFFER_METERS,
 )
 from .elevation import ElevationField
@@ -87,6 +125,59 @@ def excess_green_mask(image_array: np.ndarray) -> np.ndarray:
         & (luma >= CANOPY_LUMA_MIN)
         & (luma <= CANOPY_LUMA_MAX)
     )
+
+
+def _box_mean(values: np.ndarray, radius: int) -> np.ndarray:
+    """Fast edge-padded box filter using an integral image."""
+    if radius <= 0:
+        return values.astype(np.float64, copy=True)
+    padded = np.pad(values.astype(np.float64), ((radius, radius), (radius, radius)), mode="edge")
+    integral = np.zeros((padded.shape[0] + 1, padded.shape[1] + 1), dtype=np.float64)
+    integral[1:, 1:] = np.cumsum(np.cumsum(padded, axis=0), axis=1)
+    window = 2 * radius + 1
+    span = 2 * radius + 1
+    total = (
+        integral[span:, span:]
+        - integral[:-span, span:]
+        - integral[span:, :-span]
+        + integral[:-span, :-span]
+    )
+    return total / float(window * window)
+
+
+def _box_std(values: np.ndarray, radius: int) -> np.ndarray:
+    mean = _box_mean(values, radius)
+    mean_square = _box_mean(values * values, radius)
+    return np.sqrt(np.maximum(mean_square - mean * mean, 0.0))
+
+
+def compute_canopy_mask(image_array: np.ndarray) -> np.ndarray:
+    """Detects textured tropical tree canopy while rejecting smooth bright flat grass."""
+    rgb = image_array.astype(np.float32)
+    red = rgb[..., 0]
+    green = rgb[..., 1]
+    blue = rgb[..., 2]
+    total = red + green + blue + 1.0
+    green_ratio = green / total
+    exg = 2.0 * green - red - blue
+    luminance = 0.299 * red + 0.587 * green + 0.114 * blue
+    green_chroma = (green > red) & (green >= blue - 4.0)
+    local_std = _box_std(luminance.astype(np.float64), CANOPY_TEXTURE_RADIUS_PX)
+    textured = (
+        (local_std >= CANOPY_TEXTURE_MIN_STD)
+        & (luminance >= CANOPY_MIN_LUMINANCE)
+        & (luminance <= CANOPY_MAX_LUMINANCE)
+    )
+    dark_dense = (
+        (luminance <= CANOPY_DARK_DENSE_MAX_LUMINANCE)
+        & (luminance >= CANOPY_MIN_LUMINANCE)
+        & (green_ratio >= CANOPY_DARK_GREEN_RATIO_MIN)
+        & (exg >= CANOPY_DARK_EXG_MIN)
+    )
+    flat_grass = (luminance > CANOPY_FLAT_GRASS_MIN_LUMINANCE) & (
+        local_std < CANOPY_FLAT_GRASS_MAX_STD
+    )
+    return green_chroma & (textured | dark_dense) & ~flat_grass
 
 
 def _rasterize_exclusions(
@@ -295,6 +386,54 @@ def _sample_tree_rgb(
     )
 
 
+def _tree_size(
+    kind: str,
+    density: float,
+    near_road: bool,
+    key: str,
+) -> tuple[float, float]:
+    """Returns (height_meters, canopy_radius_meters) for a placed tree."""
+    h_height = _hash_unit(key, "height")
+    h_radius = _hash_unit(key, "radius")
+    tier = _hash_unit(key, "tier")
+    if kind == "palm":
+        height = PALM_HEIGHT_BASE_METERS + PALM_HEIGHT_JITTER_METERS * h_height
+        radius = PALM_RADIUS_MIN_METERS + (
+            PALM_RADIUS_MAX_METERS - PALM_RADIUS_MIN_METERS
+        ) * h_radius
+        return height, radius
+    if kind == "mangrove_cluster":
+        height = MANGROVE_HEIGHT_BASE_METERS + MANGROVE_HEIGHT_JITTER_METERS * h_height
+        radius = MANGROVE_RADIUS_MIN_METERS + (
+            MANGROVE_RADIUS_MAX_METERS - MANGROVE_RADIUS_MIN_METERS
+        ) * h_radius
+        return height, radius
+    if density >= CANOPY_GROVE_DENSITY_MIN and not near_road:
+        if tier < GROVE_MATURE_TIER_MAX:
+            return (
+                GROVE_MATURE_HEIGHT_MIN + GROVE_MATURE_HEIGHT_SPAN * h_height,
+                GROVE_MATURE_RADIUS_MIN + GROVE_MATURE_RADIUS_SPAN * h_radius,
+            )
+        if tier < GROVE_MID_TIER_MAX:
+            return (
+                GROVE_MID_HEIGHT_MIN + GROVE_MID_HEIGHT_SPAN * h_height,
+                GROVE_MID_RADIUS_MIN + GROVE_MID_RADIUS_SPAN * h_radius,
+            )
+        return (
+            GROVE_UNDERSTORY_HEIGHT_MIN + GROVE_UNDERSTORY_HEIGHT_SPAN * h_height,
+            GROVE_UNDERSTORY_RADIUS_MIN + GROVE_UNDERSTORY_RADIUS_SPAN * h_radius,
+        )
+    if density >= CANOPY_EDGE_DENSITY_MIN:
+        return (
+            EDGE_HEIGHT_MIN + EDGE_HEIGHT_SPAN * h_height,
+            EDGE_RADIUS_MIN + EDGE_RADIUS_SPAN * h_radius,
+        )
+    return (
+        SOLO_HEIGHT_MIN + SOLO_HEIGHT_SPAN * h_height,
+        SOLO_RADIUS_MIN + SOLO_RADIUS_SPAN * h_radius,
+    )
+
+
 def extract_trees_for_chunk(
     chunk_id: str,
     image_array: np.ndarray,
@@ -309,10 +448,11 @@ def extract_trees_for_chunk(
     origin_lon: float,
     canopy_raster: np.ndarray | None = None,
 ) -> list[dict[str, object]]:
-    """Detects tree crowns, excludes roofs/water/roads and returns vegetation payload entries."""
+    """Detects textured canopy, samples natural groves with Poisson spacing and returns trees."""
     height_px, width_px = image_array.shape[:2]
     size_px = width_px
-    green = excess_green_mask(image_array)
+    mpp = chunk_size_meters / max(width_px - 1, 1)
+    canopy = compute_canopy_mask(image_array)
 
     building_mask = _rasterize_exclusions(
         building_polygons,
@@ -335,85 +475,147 @@ def extract_trees_for_chunk(
         size_px,
         ROAD_EXCLUSION_BUFFER_METERS,
     )
-    allowed = green & ~building_mask & ~water_mask & ~road_mask
-    blobs = detect_canopy_blobs(allowed, chunk_size_meters, cell)
+    riparian_mask = _rasterize_exclusions(
+        water_polygons,
+        cell,
+        chunk_size_meters,
+        size_px,
+        RIPARIAN_WATER_DISTANCE_METERS,
+    )
+    road_band_mask = _rasterize_lines(
+        road_lines,
+        cell,
+        chunk_size_meters,
+        size_px,
+        PALM_ROAD_BUFFER_METERS,
+    )
+    allowed = canopy & ~building_mask & ~water_mask & ~road_mask
     if canopy_raster is not None:
-        blobs.extend(detect_canopy_from_raster(canopy_raster, cell, chunk_size_meters))
+        raster_blobs = detect_canopy_from_raster(canopy_raster, cell, chunk_size_meters)
+        for blob in raster_blobs:
+            col = int(round((blob.x - cell.min_x) / chunk_size_meters * (size_px - 1)))
+            row = int(round((blob.z - cell.min_z) / chunk_size_meters * (size_px - 1)))
+            if 0 <= row < height_px and 0 <= col < width_px:
+                if not building_mask[row, col] and not water_mask[row, col] and not road_mask[row, col]:
+                    allowed[row, col] = True
 
-    # Drop blobs whose center lands on an excluded surface.
-    building_union = unary_union_safe(building_polygons)
-    building_prepared = prep(building_union) if building_union is not None else None
-    water_union = unary_union_safe(water_polygons)
-    water_prepared = prep(water_union) if water_union is not None else None
+    density_radius_px = max(1, int(round(CANOPY_DENSITY_BLUR_METERS / mpp)))
+    density = _box_mean(allowed.astype(np.float64), density_radius_px)
+    luminance = (
+        0.299 * image_array[..., 0].astype(np.float64)
+        + 0.587 * image_array[..., 1].astype(np.float64)
+        + 0.114 * image_array[..., 2].astype(np.float64)
+    )
 
-    filtered: list[CanopyBlob] = []
-    for blob in blobs:
-        point = Point(blob.x, blob.z)
-        if building_prepared is not None and building_prepared.contains(point):
+    stride_px = max(1, int(round(CANOPY_CANDIDATE_STRIDE_METERS / mpp)))
+    row_indices = np.arange(stride_px // 2, height_px, stride_px)
+    col_indices = np.arange(stride_px // 2, width_px, stride_px)
+    sub_allowed = allowed[np.ix_(row_indices, col_indices)]
+    sub_density = density[np.ix_(row_indices, col_indices)]
+    valid = sub_allowed & (sub_density >= CANOPY_MIN_DENSITY)
+    candidate_rows, candidate_cols = np.nonzero(valid)
+
+    candidates: list[tuple[float, float, float, int, int, float]] = []
+    for r_index, c_index in zip(candidate_rows.tolist(), candidate_cols.tolist()):
+        row0 = int(row_indices[r_index])
+        col0 = int(col_indices[c_index])
+        key = f"{chunk_id}:{row0}:{col0}"
+        jitter_col = (_hash_unit(key, "jx") - 0.5) * stride_px * 0.95
+        jitter_row = (_hash_unit(key, "jz") - 0.5) * stride_px * 0.95
+        col_px = min(max(col0 + jitter_col, 0.0), float(width_px - 1))
+        row_px = min(max(row0 + jitter_row, 0.0), float(height_px - 1))
+        nearest_col = int(round(col_px))
+        nearest_row = int(round(row_px))
+        if (
+            building_mask[nearest_row, nearest_col]
+            or water_mask[nearest_row, nearest_col]
+            or road_mask[nearest_row, nearest_col]
+        ):
             continue
-        if water_prepared is not None and water_prepared.contains(point):
-            continue
-        filtered.append(blob)
+        density_value = float(sub_density[r_index, c_index])
+        score = (
+            density_value * 2.4
+            + (float(luminance[row0, col0]) / 255.0) * 0.25
+            + _hash_unit(key, "score") * 0.35
+        )
+        x = cell.min_x + col_px / max(width_px - 1, 1) * chunk_size_meters
+        z = cell.min_z + row_px / max(height_px - 1, 1) * chunk_size_meters
+        candidates.append((score, x, z, nearest_row, nearest_col, density_value))
+    candidates.sort(key=lambda candidate: -candidate[0])
 
-    filtered.sort(key=lambda blob: (-blob.area_m2, blob.z, blob.x))
-    filtered = filtered[:MAX_TREES_PER_CHUNK]
+    cell_size = CANOPY_GROVE_MIN_SPACING_METERS
+    spatial_grid: dict[tuple[int, int], list[tuple[float, float]]] = {}
+    placed: list[tuple[float, float, int, int, float]] = []
+    for _score, x, z, nearest_row, nearest_col, density_value in candidates:
+        key = f"{chunk_id}:{round(x, 2)}:{round(z, 2)}"
+        near_water = bool(riparian_mask[nearest_row, nearest_col])
+        near_road = bool(road_band_mask[nearest_row, nearest_col])
+        spacing_unit = _hash_unit(key, "spacing")
+        spacing_bias = spacing_unit * spacing_unit
+        if density_value >= CANOPY_GROVE_DENSITY_MIN:
+            spacing = CANOPY_GROVE_MAX_SPACING_METERS - (
+                CANOPY_GROVE_MAX_SPACING_METERS - CANOPY_GROVE_MIN_SPACING_METERS
+            ) * spacing_bias
+        elif density_value >= CANOPY_EDGE_DENSITY_MIN:
+            spacing = CANOPY_EDGE_MAX_SPACING_METERS - (
+                CANOPY_EDGE_MAX_SPACING_METERS - CANOPY_EDGE_MIN_SPACING_METERS
+            ) * spacing_bias
+        else:
+            spacing = CANOPY_SOLO_MIN_SPACING_METERS
+        if near_water:
+            spacing = min(spacing, RIPARIAN_MIN_SPACING_METERS)
+
+        grid_x = int((x - cell.min_x) // cell_size)
+        grid_z = int((z - cell.min_z) // cell_size)
+        too_close = False
+        for dx in (-2, -1, 0, 1, 2):
+            for dz in (-2, -1, 0, 1, 2):
+                for other_x, other_z in spatial_grid.get((grid_x + dx, grid_z + dz), ()):
+                    if (other_x - x) ** 2 + (other_z - z) ** 2 < spacing * spacing:
+                        too_close = True
+                        break
+                if too_close:
+                    break
+            if too_close:
+                break
+        if too_close:
+            continue
+        placed.append((x, z, nearest_row, nearest_col, density_value))
+        spatial_grid.setdefault((grid_x, grid_z), []).append((x, z))
+        if len(placed) >= MAX_TREES_PER_CHUNK:
+            break
 
     trees: list[dict[str, object]] = []
-    for blob in filtered:
-        key = f"{chunk_id}:{round(blob.x, 2)}:{round(blob.z, 2)}"
-        kind = "tropical_broadleaf"
-        near_water = False
-        if water_union is not None and not water_union.is_empty:
-            near_water = float(water_union.distance(Point(blob.x, blob.z))) <= MANGROVE_WATER_DISTANCE_METERS
+    for x, z, row_px, col_px, density_value in placed:
+        key = f"{chunk_id}:{round(x, 2)}:{round(z, 2)}"
+        near_water = bool(riparian_mask[row_px, col_px])
+        near_road = bool(road_band_mask[row_px, col_px])
         if near_water:
             kind = "mangrove_cluster"
-        elif _hash_int(key, "palm") % PALM_HASH_MODULUS == 0:
-            kind = "palm"
-
-        base_radius = math.sqrt(max(blob.area_m2, 1.0) / math.pi) * TREE_RADIUS_AREA_FACTOR
-        base_radius = min(max(base_radius, TREE_RADIUS_MIN_METERS), TREE_RADIUS_MAX_METERS)
-        jitter = _hash_unit(key, "size")
-
-        if kind == "palm":
-            radius = min(
-                max(base_radius * PALM_RADIUS_SCALE, PALM_RADIUS_MIN_METERS),
-                PALM_RADIUS_MAX_METERS,
-            )
-            height = PALM_HEIGHT_BASE_METERS + PALM_HEIGHT_JITTER_METERS * jitter
-            if blob.height_meters is not None:
-                height = max(blob.height_meters, PALM_HEIGHT_BASE_METERS)
-        elif kind == "mangrove_cluster":
-            radius = max(1.8, base_radius * MANGROVE_RADIUS_SCALE)
-            height = MANGROVE_HEIGHT_BASE_METERS + MANGROVE_HEIGHT_JITTER_METERS * jitter
         else:
-            radius = base_radius
-            height = min(
-                max(
-                    radius * BROADLEAF_HEIGHT_FACTOR + BROADLEAF_HEIGHT_JITTER_METERS * jitter,
-                    BROADLEAF_HEIGHT_MIN_METERS,
-                ),
-                BROADLEAF_HEIGHT_MAX_METERS,
-            )
-            if blob.height_meters is not None:
-                height = min(
-                    max(blob.height_meters, BROADLEAF_HEIGHT_MIN_METERS),
-                    BROADLEAF_HEIGHT_MAX_METERS,
-                )
-
+            if near_road:
+                palm_probability = PALM_ROAD_EDGE_PROBABILITY
+            elif density_value >= CANOPY_GROVE_DENSITY_MIN:
+                palm_probability = PALM_GROVE_PROBABILITY
+            elif density_value >= CANOPY_EDGE_DENSITY_MIN:
+                palm_probability = PALM_EDGE_PROBABILITY
+            else:
+                palm_probability = PALM_SOLO_PROBABILITY
+            kind = "palm" if _hash_unit(key, "palm") < palm_probability else "tropical_broadleaf"
+        height, radius = _tree_size(kind, density_value, near_road, key)
         elevation = round(
-            field.sample_local(blob.x, blob.z, origin_lat, origin_lon) - base_elevation,
+            field.sample_local(x, z, origin_lat, origin_lon) - base_elevation,
             COORDINATE_DECIMALS,
         )
-        rgb = _sample_tree_rgb(image_array, cell, blob.x, blob.z, chunk_size_meters)
-        # Brighten very dark canopy pixels toward a tropical green.
+        rgb = _sample_tree_rgb(image_array, cell, x, z, chunk_size_meters)
         if sum(rgb) < 120:
             rgb = (min(255, rgb[0] + 24), min(255, rgb[1] + 36), min(255, rgb[2] + 18))
         trees.append(
             {
                 "id": "",
                 "kind": kind,
-                "x": round(blob.x, COORDINATE_DECIMALS),
-                "z": round(blob.z, COORDINATE_DECIMALS),
+                "x": round(x, COORDINATE_DECIMALS),
+                "z": round(z, COORDINATE_DECIMALS),
                 "elevationMeters": 0.0 if elevation == 0.0 else elevation,
                 "heightMeters": round(height, COORDINATE_DECIMALS),
                 "canopyRadiusMeters": round(radius, COORDINATE_DECIMALS),

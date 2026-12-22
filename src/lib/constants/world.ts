@@ -216,10 +216,10 @@ export const VEGETATION_CONSTANTS = {
   MAX_TREE_HEIGHT: 22.0,
   MIN_CANOPY_RADIUS: 1.0,
   MAX_CANOPY_RADIUS: 10.0,
-  MAX_TEMPLATE_TRIANGLES: 160,
+  MAX_TEMPLATE_TRIANGLES: 84,
 } as const;
 export const WATER_CONSTANTS = {
-  SURFACE_OFFSET_METERS: 0.14,
+  SURFACE_OFFSET_METERS: 0.18,
   RIPPLE_SPEED: 0.65,
   RIPPLE_SCALE: 0.14,
 } as const;
@@ -227,6 +227,7 @@ export const SKY_DOME_RADIUS_METERS = 4200;
 export const SKY_DOME_SEGMENTS = { width: 32, height: 16 } as const;
 export const FIXTURE_PASS4_DRAW_CALL_BUDGET = 10;
 export const PILOT_PASS4_TRIANGLE_BUDGET = 950_000;
+export const PILOT_PASS4_1_TRIANGLE_BUDGET = 1_450_000;
 
 export type BuildingArchetypeBandIndex = 0 | 1 | 2 | 3;
 

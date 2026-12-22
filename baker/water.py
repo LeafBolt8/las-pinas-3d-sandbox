@@ -2,19 +2,28 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from typing import Any, Iterable
 
-from shapely.geometry import GeometryCollection, LineString, MultiPolygon, Polygon, box
+from shapely.geometry import GeometryCollection, LineString, MultiPolygon, Point, Polygon, box
 from shapely.ops import unary_union
+from shapely.prepared import prep
 from shapely.validation import make_valid
 
 from .constants import (
     COORDINATE_DECIMALS,
+    CREEK_CARVE_BANK_BLEND_METERS,
+    CREEK_CARVE_DEPTH_METERS,
     MIN_WATER_POLYGON_AREA_M2,
     SCHEMA_VERSION,
     WATERWAY_BUFFER_WIDTHS,
+    WATER_BANK_CLEARANCE_METERS,
+    WATER_BANK_PROBE_MARGIN_METERS,
+    WATER_CARVED_MIN_RELIEF_METERS,
     WATER_LEVEL_BELOW_BANK_METERS,
+    WATER_SURFACE_ABOVE_BED_METERS,
+    WATER_VISIBLE_CLEARANCE_METERS,
 )
 from .elevation import ElevationField
 from .geo import ChunkCell, lat_lon_to_local
@@ -189,12 +198,58 @@ def _round_ring(ring: Iterable[tuple[float, float]]) -> list[list[float]]:
     return rounded
 
 
+def _sample_payload_height(
+    payload: dict[str, object], cell: ChunkCell, x: float, z: float
+) -> float:
+    """Bilinear sample of a chunk elevation payload (heights are relative to base)."""
+    grid = int(payload["gridSize"])
+    heights = payload["heightsMeters"]
+    assert isinstance(heights, list)
+    span_x = max(cell.max_x - cell.min_x, 1e-6)
+    span_z = max(cell.max_z - cell.min_z, 1e-6)
+    u = min(max((x - cell.min_x) / span_x * (grid - 1), 0.0), float(grid - 1))
+    v = min(max((z - cell.min_z) / span_z * (grid - 1), 0.0), float(grid - 1))
+    c0 = min(int(math.floor(u)), grid - 2)
+    r0 = min(int(math.floor(v)), grid - 2)
+    du = u - c0
+    dv = v - r0
+    top = float(heights[r0 * grid + c0]) * (1.0 - du) + float(heights[r0 * grid + c0 + 1]) * du
+    bottom = float(heights[(r0 + 1) * grid + c0]) * (1.0 - du) + float(
+        heights[(r0 + 1) * grid + c0 + 1]
+    ) * du
+    return float(top * (1.0 - dv) + bottom * dv)
+
+
+def _rendered_min_bed(
+    geometry: Polygon,
+    payload: dict[str, object],
+    cell: ChunkCell,
+) -> float:
+    """Lowest rendered terrain-mesh height sampled inside a clipped water polygon."""
+    samples = [
+        _sample_payload_height(payload, cell, float(x), float(z))
+        for x, z in geometry.exterior.coords
+    ]
+    point = geometry.representative_point()
+    samples.append(_sample_payload_height(payload, cell, point.x, point.y))
+    min_x, min_z, max_x, max_z = geometry.bounds
+    for i in range(1, 8):
+        for j in range(1, 8):
+            gx = min_x + (max_x - min_x) * i / 8.0
+            gz = min_z + (max_z - min_z) * j / 8.0
+            if geometry.contains(Point(gx, gz)):
+                samples.append(_sample_payload_height(payload, cell, gx, gz))
+    return min(samples)
+
+
 def _water_level(
     feature: WaterFeature,
     field: ElevationField,
     base_elevation: float,
     origin_lat: float,
     origin_lon: float,
+    water_union: Any = None,
+    rendered_min_bed: float | None = None,
 ) -> float:
     geometry = feature.geometry
     samples: list[float] = []
@@ -214,6 +269,65 @@ def _water_level(
         )
     if not samples:
         return round(-WATER_LEVEL_BELOW_BANK_METERS, COORDINATE_DECIMALS)
+    bed_min = min(samples)
+    ordered = sorted(samples)
+    bed_median = ordered[len(ordered) // 2]
+
+    # Probe the surrounding bank just beyond the carve blend apron; ignore probe
+    # points that still fall inside a neighbouring carved channel segment.
+    bank_samples: list[float] = []
+    if isinstance(geometry, Polygon):
+        probe = geometry.buffer(
+            CREEK_CARVE_BANK_BLEND_METERS + WATER_BANK_PROBE_MARGIN_METERS
+        )
+        prepared_water = None
+        if water_union is not None and not water_union.is_empty:
+            prepared_water = prep(water_union)
+        if not probe.is_empty:
+            probe_parts = (
+                [probe]
+                if isinstance(probe, Polygon)
+                else [geom for geom in getattr(probe, "geoms", []) if isinstance(geom, Polygon)]
+            )
+            for probe_polygon in probe_parts:
+                ring_x, ring_z = probe_polygon.exterior.xy
+                for x, z in zip(ring_x, ring_z):
+                    probe_point = Point(x, z)
+                    # Keep only true outer-bank probes: outside every water segment and
+                    # beyond the carve feather apron so the bed never masquerades as bank.
+                    if prepared_water is not None:
+                        if prepared_water.covers(probe_point):
+                            continue
+                        if (
+                            water_union.distance(probe_point)
+                            < CREEK_CARVE_BANK_BLEND_METERS
+                        ):
+                            continue
+                    bank_samples.append(
+                        field.sample_local(float(x), float(z), origin_lat, origin_lon)
+                        - base_elevation
+                    )
+    bank_pool = bank_samples
+    if not bank_pool:
+        # Dense water clusters can cover the entire outer probe; approximate the bank
+        # from the carved bed plus the channel depth so the channel stays visible.
+        bank_pool = [bed_median + CREEK_CARVE_DEPTH_METERS]
+    bank_pool_sorted = sorted(bank_pool)
+    bank_elevation = bank_pool_sorted[len(bank_pool_sorted) // 2]
+    carved_relief = bank_elevation - bed_median
+    if carved_relief > WATER_CARVED_MIN_RELIEF_METERS:
+        candidate = bed_median + WATER_SURFACE_ABOVE_BED_METERS
+        visible_bed_floor = bed_min
+        if rendered_min_bed is not None:
+            visible_bed_floor = max(visible_bed_floor, rendered_min_bed)
+        lower = visible_bed_floor + WATER_VISIBLE_CLEARANCE_METERS
+        upper = bank_elevation - WATER_BANK_CLEARANCE_METERS
+        if upper >= lower:
+            level = min(max(candidate, lower), upper)
+        else:
+            level = lower
+        return round(level, COORDINATE_DECIMALS)
+
     bank_min = min(samples)
     return round(bank_min - WATER_LEVEL_BELOW_BANK_METERS, COORDINATE_DECIMALS)
 
@@ -225,9 +339,16 @@ def clip_water_to_chunks(
     base_elevation: float,
     origin_lat: float,
     origin_lon: float,
+    terrain_payloads: dict[str, dict[str, object]] | None = None,
 ) -> dict[str, list[dict[str, object]]]:
     """Clips water features to each chunk and returns water.json polygon payloads."""
     result: dict[str, list[dict[str, object]]] = {cell.chunk_id: [] for cell in cells}
+    usable_geometries = [
+        feature.geometry
+        for feature in features
+        if feature.geometry is not None and not feature.geometry.is_empty
+    ]
+    water_union = unary_union(usable_geometries) if usable_geometries else None
     for cell in cells:
         cell_box = box(cell.min_x, cell.min_z, cell.max_x, cell.max_z)
         entries: list[tuple[str, str, Polygon, float]] = []
@@ -255,12 +376,19 @@ def clip_water_to_chunks(
             for part in merged_parts:
                 if part.is_empty or part.area < MIN_WATER_POLYGON_AREA_M2:
                     continue
+                rendered_min: float | None = None
+                if terrain_payloads is not None and cell.chunk_id in terrain_payloads:
+                    rendered_min = _rendered_min_bed(
+                        part, terrain_payloads[cell.chunk_id], cell
+                    )
                 level = _water_level(
                     WaterFeature(feature.source_id, feature.kind, part, feature.linear),
                     field,
                     base_elevation,
                     origin_lat,
                     origin_lon,
+                    water_union=water_union,
+                    rendered_min_bed=rendered_min,
                 )
                 entries.append((feature.source_id, feature.kind, part, level))
         entries.sort(key=lambda item: (item[0], item[1]))

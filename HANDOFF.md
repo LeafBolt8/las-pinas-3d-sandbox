@@ -86,8 +86,9 @@ Only one pass port is active at a time. Start a server only on the port of the c
 | Pass 3.2 | `127.0.0.1:3006` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3006` | `http=000` |
 | Pass 2.1 | `127.0.0.1:3003` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3003` | `http=000` |
 | Pass 4 | `127.0.0.1:3007` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3007` | `http=000` |
-| Pass 5 | `127.0.0.1:3008` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3008` | `http=000` |
-| Pass 6 | `127.0.0.1:3009` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3009` | `http=000` |
+| Pass 4.1 | `127.0.0.1:3008` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3008` | `http=000` |
+| Pass 5 | `127.0.0.1:3009` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3009` | `http=000` |
+| Pass 6 | `127.0.0.1:3010` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3010` | `http=000` |
 
 - Pass 0 has no port.
 - A pass cannot be signed off while its teardown check returns anything other than `http=000`.
@@ -227,3 +228,18 @@ Only one pass port is active at a time. Start a server only on the port of the c
 - Observation: all `20` baked pilot water polygons sit `0.21–3.73 m` below the Pass 3.1 smoothed terrain grid, so the `7` pilot water meshes are drawn but occluded from above; the fixture creek renders visibly. `public/world/pilot/**` was not modified in Pass 4.
 - Commit message: `feat(pass-4): add instanced tropical vegetation, animated water shader, and philippine atmosphere`. No amend after commit.
 - Next pass: Pass 5 on `127.0.0.1:3008`, not started.
+
+## Pass 4.1 — COMPLETE (2026-12-22)
+
+- Port `127.0.0.1:3008` (`package.json`, `vite.config.ts`, `playwright.config.ts`, `strictPort: true`). Pass 4's COMPLETE row in `STATUS.md` is unchanged.
+- Red-before-green: added failing canopy-vs-grass and creek-carving tests in `baker/tests/test_vegetation_water.py` plus tree-template triangle/spread test in `tests/unit/vegetation.test.ts`. Red output: pytest `2 failed, 8 passed` exit `1` (`grove only produced 1 trees`; `ImportError: CREEK_CARVE_BANK_BLEND_METERS`), vitest `1 failed | 5 passed` exit `1` (`expected 92 to be less than or equal to 84`).
+- `baker/constants.py`: `MAX_TREES_PER_CHUNK = 2200`, `CANOPY_MIN_LUMINANCE = 16.0`, `CANOPY_MAX_LUMINANCE = 148.0`, `CANOPY_TEXTURE_MIN_STD = 11.5`, `CANOPY_GROVE_MIN_SPACING_METERS = 4.6`, `CANOPY_SOLO_MIN_SPACING_METERS = 7.5`, `CREEK_CARVE_DEPTH_METERS = 1.35`, `CREEK_CARVE_BANK_BLEND_METERS = 12.0`, `WATER_SURFACE_ABOVE_BED_METERS = 0.55`, plus named density/blur, dark-canopy, flat-grass rejection, spacing, palm probability, tier size and water-clearance constants.
+- `baker/vegetation.py`: pure-numpy 5x5 box-filtered luminance texture mask with green/olive chromaticity, dark dense canopy rule and flat bright grass rejection; 12 m density blur; deterministic jittered Poisson placement with groves (`>= 0.45` density, tall/mid/understory tiers), edge clusters, palm accents near roads, riparian mangrove thickets within 14 m of water, and rejection of low-density noise (`< 0.14`).
+- `baker/elevation.py`: `carve_water_channels` depresses the continuous region DEM inside water polygons with a cosine bank feather before chunk slicing, excluding leveled pads, so seams stay `0.0`.
+- `baker/water.py`: `_water_level` probes true outer-bank samples beyond the carve apron (handling MultiPolygon probes and dense water clusters), uses `bed_median + 0.55 m` clamped above the rendered chunk-grid bed and below the bank, with legacy fallback only for uncarved flat test fields; `clip_water_to_chunks` accepts `terrain_payloads` for rendered-mesh visibility clamping. `baker/bake.py` now loads water polygons before final DEM carving/chunk elevation and passes `elevation_payloads` to water clipping.
+- Re-bake (cache-backed, same command shape as Pass 4.1 task): exit `0`, `buildingsTotal = 5340`, `treesTotal = 13996` (`tropical_broadleaf 11925`, `palm 1259`, `mangrove_cluster 812`), `waterPolygons = 20`, `baseElevationMeters = 25.5`, elevation `-3.95..14.99 m`, `totalMB = 10.39`, `maxSeamDiffM = 0.0`; audit shows `20/20` water polygons visibly above their carved rendered bed (min clearance `0.29 m`).
+- Viewer: `VEGETATION_CONSTANTS.MAX_TEMPLATE_TRIANGLES = 84`, `PILOT_PASS4_1_TRIANGLE_BUDGET = 1_450_000`, `WATER_CONSTANTS.SURFACE_OFFSET_METERS = 0.18`, water material `polygonOffset` `-1/-1`; deepened `VEGETATION_PALETTE`; fuller lean templates (`tropical_broadleaf 72` tris wide 3-dome canopy, `palm 58` tris with 7 wide fronds, `mangrove_cluster 74` tris with 4 wide mounds); per-instance X/Z aspect `0.88..1.14` and crown tint `0.82..1.10`.
+- Tests/E2E: `vitest` `59/59`; `pytest` `47/47`; `smoke.spec.ts` on `127.0.0.1:3008` asserts pilot telemetry (`treesTotal = 13996 >= 6000`, `drawCalls = 47 <= 65`, `triangles = 1365242 <= 1450000`), Golden Hour click/warmth (`0.9690 -> 1.3430`), and captures + reviews 4 screenshots (`pass4-1-pilot-overview.png`, `pass4-1-groves-closeup.png`, `pass4-1-creek-closeup.png`, `pass4-1-pilot-golden.png`). Two E2E fixes were test-only: HUD triangle regex widened from 6 to 6–7 digits for the `1,365,242` count.
+- Verification: `pytest` `47/47` exit `0`; `tsc --noEmit` exit `0`; `lint` exit `0`; `vitest` `59/59` exit `0`; `build` exit `0`; `test:e2e` `2/2` exit `0`; hex sweep clean; `public/**` lowercase; no temp files; lockfile hygiene OK; ports `3001`..`3008` all `http=000`.
+- Commit message: `feat(pass-4.1): natural dense tropical canopy groves, fuller lean tree meshes, and visible carved creeks`. No amend after commit.
+- Next pass: Pass 5 on `127.0.0.1:3009`, not started.
