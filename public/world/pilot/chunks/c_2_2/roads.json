@@ -1,0 +1,2914 @@
+{
+  "schemaVersion": "1.0.0",
+  "chunkId": "c_2_2",
+  "roads": [
+    {
+      "source_id": "way/1105563825",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Pilar Road",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          463.08,
+          722.8
+        ],
+        [
+          459.01,
+          750.0
+        ]
+      ],
+      "elevationMeters": [
+        13.43,
+        13.4
+      ],
+      "id": "r_0001"
+    },
+    {
+      "source_id": "way/1263146604",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Saint Joseph Avenue",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          661.56,
+          521.42
+        ],
+        [
+          700.65,
+          520.39
+        ]
+      ],
+      "elevationMeters": [
+        8.74,
+        8.83
+      ],
+      "id": "r_0002"
+    },
+    {
+      "source_id": "way/1279430167",
+      "part_index": 0,
+      "class": "tertiary",
+      "name": "Pilar Road",
+      "widthMeters": 9.5,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          463.22,
+          701.1
+        ],
+        [
+          463.09,
+          707.56
+        ],
+        [
+          464.09,
+          716.09
+        ]
+      ],
+      "elevationMeters": [
+        13.43,
+        13.44,
+        13.43
+      ],
+      "id": "r_0003"
+    },
+    {
+      "source_id": "way/1279710412",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          683.79,
+          307.54
+        ],
+        [
+          678.37,
+          300.17
+        ]
+      ],
+      "elevationMeters": [
+        8.89,
+        8.86
+      ],
+      "id": "r_0004"
+    },
+    {
+      "source_id": "way/1279710413",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          662.99,
+          312.91
+        ],
+        [
+          668.7,
+          320.31
+        ]
+      ],
+      "elevationMeters": [
+        8.94,
+        8.98
+      ],
+      "id": "r_0005"
+    },
+    {
+      "source_id": "way/1462003365",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Zodiac Avenue",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          352.38,
+          341.66
+        ],
+        [
+          353.96,
+          321.41
+        ]
+      ],
+      "elevationMeters": [
+        10.21,
+        10.48
+      ],
+      "id": "r_0006"
+    },
+    {
+      "source_id": "way/153300038",
+      "part_index": 0,
+      "class": "residential",
+      "name": "P. Lovina Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          741.65,
+          643.39
+        ],
+        [
+          750.0,
+          643.27
+        ]
+      ],
+      "elevationMeters": [
+        10.05,
+        11.24
+      ],
+      "id": "r_0007"
+    },
+    {
+      "source_id": "way/153303573",
+      "part_index": 0,
+      "class": "tertiary",
+      "name": "Pilar Road",
+      "widthMeters": 9.5,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          524.72,
+          250.0
+        ],
+        [
+          524.07,
+          251.27
+        ],
+        [
+          484.34,
+          333.43
+        ],
+        [
+          480.81,
+          349.67
+        ],
+        [
+          483.74,
+          422.23
+        ],
+        [
+          487.89,
+          485.56
+        ],
+        [
+          496.86,
+          515.04
+        ],
+        [
+          498.32,
+          526.08
+        ],
+        [
+          486.37,
+          595.41
+        ]
+      ],
+      "elevationMeters": [
+        10.46,
+        10.48,
+        11.82,
+        11.87,
+        11.42,
+        11.7,
+        12.1,
+        12.26,
+        12.92
+      ],
+      "id": "r_0008"
+    },
+    {
+      "source_id": "way/153303574",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Skylark Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          660.81,
+          250.0
+        ],
+        [
+          606.82,
+          300.5
+        ],
+        [
+          590.75,
+          318.48
+        ],
+        [
+          581.54,
+          332.07
+        ],
+        [
+          573.12,
+          348.32
+        ],
+        [
+          561.7,
+          379.72
+        ],
+        [
+          551.0,
+          423.27
+        ],
+        [
+          543.73,
+          481.13
+        ]
+      ],
+      "elevationMeters": [
+        8.51,
+        9.08,
+        9.43,
+        9.69,
+        9.96,
+        10.23,
+        10.25,
+        10.71
+      ],
+      "id": "r_0009"
+    },
+    {
+      "source_id": "way/153303576",
+      "part_index": 0,
+      "class": "tertiary",
+      "name": "CRM Avenue",
+      "widthMeters": 9.5,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          736.36,
+          250.0
+        ],
+        [
+          734.84,
+          251.15
+        ],
+        [
+          701.21,
+          281.36
+        ],
+        [
+          662.99,
+          312.91
+        ],
+        [
+          654.45,
+          320.72
+        ],
+        [
+          650.94,
+          328.23
+        ]
+      ],
+      "elevationMeters": [
+        7.62,
+        7.67,
+        8.59,
+        8.94,
+        8.98,
+        9.02
+      ],
+      "id": "r_0010"
+    },
+    {
+      "source_id": "way/153303577",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Faith Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          534.51,
+          637.2
+        ],
+        [
+          478.18,
+          636.93
+        ]
+      ],
+      "elevationMeters": [
+        12.45,
+        13.12
+      ],
+      "id": "r_0011"
+    },
+    {
+      "source_id": "way/153303578",
+      "part_index": 0,
+      "class": "residential",
+      "name": "",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          606.82,
+          300.5
+        ],
+        [
+          638.07,
+          337.12
+        ]
+      ],
+      "elevationMeters": [
+        9.08,
+        9.07
+      ],
+      "id": "r_0012"
+    },
+    {
+      "source_id": "way/153303581",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Gemini Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          363.62,
+          255.3
+        ],
+        [
+          331.5,
+          252.77
+        ],
+        [
+          250.0,
+          260.3
+        ]
+      ],
+      "elevationMeters": [
+        11.18,
+        10.56,
+        9.88
+      ],
+      "id": "r_0013"
+    },
+    {
+      "source_id": "way/153303582",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Libra Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          359.65,
+          288.76
+        ],
+        [
+          320.38,
+          290.9
+        ],
+        [
+          250.0,
+          297.14
+        ]
+      ],
+      "elevationMeters": [
+        10.96,
+        10.2,
+        9.71
+      ],
+      "id": "r_0014"
+    },
+    {
+      "source_id": "way/153303584",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Baltimore Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          656.45,
+          437.26
+        ],
+        [
+          649.24,
+          438.7
+        ],
+        [
+          600.2,
+          441.18
+        ],
+        [
+          548.49,
+          440.79
+        ]
+      ],
+      "elevationMeters": [
+        8.31,
+        8.34,
+        9.05,
+        10.27
+      ],
+      "id": "r_0015"
+    },
+    {
+      "source_id": "way/153303585",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Paradise Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          729.31,
+          661.35
+        ],
+        [
+          708.46,
+          665.84
+        ],
+        [
+          667.98,
+          667.95
+        ]
+      ],
+      "elevationMeters": [
+        10.17,
+        10.55,
+        11.2
+      ],
+      "id": "r_0016"
+    },
+    {
+      "source_id": "way/153303586",
+      "part_index": 0,
+      "class": "residential",
+      "name": "",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          421.96,
+          250.0
+        ],
+        [
+          415.19,
+          264.2
+        ]
+      ],
+      "elevationMeters": [
+        11.77,
+        11.86
+      ],
+      "id": "r_0017"
+    },
+    {
+      "source_id": "way/153303587",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Falcon Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          530.94,
+          482.05
+        ],
+        [
+          543.73,
+          481.13
+        ],
+        [
+          658.79,
+          478.65
+        ]
+      ],
+      "elevationMeters": [
+        11.01,
+        10.71,
+        8.16
+      ],
+      "id": "r_0018"
+    },
+    {
+      "source_id": "way/153303588",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Arden Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          618.28,
+          523.68
+        ],
+        [
+          621.62,
+          675.18
+        ],
+        [
+          627.15,
+          750.0
+        ]
+      ],
+      "elevationMeters": [
+        9.42,
+        11.46,
+        11.46
+      ],
+      "id": "r_0019"
+    },
+    {
+      "source_id": "way/153303589",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Cardinal Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          687.79,
+          265.08
+        ],
+        [
+          740.14,
+          328.07
+        ],
+        [
+          750.0,
+          338.92
+        ]
+      ],
+      "elevationMeters": [
+        8.48,
+        8.71,
+        8.68
+      ],
+      "id": "r_0020"
+    },
+    {
+      "source_id": "way/153303590",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          537.13,
+          679.09
+        ],
+        [
+          579.3,
+          676.17
+        ],
+        [
+          667.99,
+          673.92
+        ]
+      ],
+      "elevationMeters": [
+        12.47,
+        11.86,
+        11.25
+      ],
+      "id": "r_0021"
+    },
+    {
+      "source_id": "way/153303591",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Taurus Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          250.0,
+          329.92
+        ],
+        [
+          255.37,
+          339.31
+        ],
+        [
+          275.42,
+          330.2
+        ],
+        [
+          353.96,
+          321.41
+        ],
+        [
+          390.71,
+          325.11
+        ],
+        [
+          435.29,
+          330.81
+        ]
+      ],
+      "elevationMeters": [
+        9.67,
+        9.64,
+        9.6,
+        10.48,
+        11.3,
+        11.99
+      ],
+      "id": "r_0022"
+    },
+    {
+      "source_id": "way/153303592",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Love Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          581.19,
+          750.0
+        ],
+        [
+          580.23,
+          722.14
+        ],
+        [
+          577.32,
+          525.42
+        ]
+      ],
+      "elevationMeters": [
+        11.75,
+        11.82,
+        10.58
+      ],
+      "id": "r_0023"
+    },
+    {
+      "source_id": "way/153303594",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Saint Joseph Avenue",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          498.32,
+          526.08
+        ],
+        [
+          533.63,
+          526.31
+        ],
+        [
+          577.32,
+          525.42
+        ],
+        [
+          661.56,
+          521.42
+        ]
+      ],
+      "elevationMeters": [
+        12.26,
+        11.73,
+        10.58,
+        8.74
+      ],
+      "id": "r_0024"
+    },
+    {
+      "source_id": "way/153303595",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Hope Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          533.63,
+          526.31
+        ],
+        [
+          534.51,
+          637.2
+        ],
+        [
+          537.13,
+          679.09
+        ],
+        [
+          538.63,
+          750.0
+        ]
+      ],
+      "elevationMeters": [
+        11.73,
+        12.45,
+        12.47,
+        12.43
+      ],
+      "id": "r_0025"
+    },
+    {
+      "source_id": "way/153303596",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Pioneer Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          600.2,
+          441.18
+        ],
+        [
+          603.69,
+          414.9
+        ],
+        [
+          611.06,
+          385.98
+        ],
+        [
+          620.46,
+          364.55
+        ],
+        [
+          632.16,
+          345.38
+        ],
+        [
+          638.07,
+          337.12
+        ],
+        [
+          643.76,
+          331.71
+        ],
+        [
+          650.94,
+          328.23
+        ]
+      ],
+      "elevationMeters": [
+        9.05,
+        9.14,
+        9.23,
+        9.2,
+        9.12,
+        9.07,
+        9.04,
+        9.02
+      ],
+      "id": "r_0026"
+    },
+    {
+      "source_id": "way/153303598",
+      "part_index": 0,
+      "class": "residential",
+      "name": "San Francisco Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          473.16,
+          250.0
+        ],
+        [
+          464.77,
+          274.46
+        ],
+        [
+          464.3,
+          281.61
+        ]
+      ],
+      "elevationMeters": [
+        11.43,
+        11.77,
+        11.84
+      ],
+      "id": "r_0027"
+    },
+    {
+      "source_id": "way/153309623",
+      "part_index": 0,
+      "class": "tertiary",
+      "name": "Rose Avenue",
+      "widthMeters": 9.5,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          250.0,
+          694.51
+        ],
+        [
+          316.09,
+          704.24
+        ],
+        [
+          463.08,
+          722.8
+        ]
+      ],
+      "elevationMeters": [
+        12.23,
+        13.46,
+        13.43
+      ],
+      "id": "r_0028"
+    },
+    {
+      "source_id": "way/153309627",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Wisdom Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          438.05,
+          503.87
+        ],
+        [
+          424.9,
+          449.98
+        ]
+      ],
+      "elevationMeters": [
+        11.91,
+        11.46
+      ],
+      "id": "r_0029"
+    },
+    {
+      "source_id": "way/153309628",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          377.0,
+          574.93
+        ],
+        [
+          370.03,
+          646.69
+        ]
+      ],
+      "elevationMeters": [
+        11.54,
+        11.82
+      ],
+      "id": "r_0030"
+    },
+    {
+      "source_id": "way/153309629",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Daffodil Road",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          250.0,
+          749.2
+        ],
+        [
+          256.54,
+          750.0
+        ]
+      ],
+      "elevationMeters": [
+        13.0,
+        13.17
+      ],
+      "id": "r_0031"
+    },
+    {
+      "source_id": "way/153309650",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Divine Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          440.44,
+          582.72
+        ],
+        [
+          444.96,
+          557.64
+        ],
+        [
+          456.99,
+          510.58
+        ]
+      ],
+      "elevationMeters": [
+        12.58,
+        12.48,
+        12.13
+      ],
+      "id": "r_0032"
+    },
+    {
+      "source_id": "way/153309652",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Lazo Court",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          318.58,
+          404.12
+        ],
+        [
+          483.74,
+          422.23
+        ]
+      ],
+      "elevationMeters": [
+        9.21,
+        11.42
+      ],
+      "id": "r_0033"
+    },
+    {
+      "source_id": "way/153309655",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Joy Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          321.05,
+          443.74
+        ],
+        [
+          336.96,
+          504.8
+        ],
+        [
+          343.26,
+          516.91
+        ],
+        [
+          357.89,
+          525.4
+        ],
+        [
+          444.96,
+          557.64
+        ]
+      ],
+      "elevationMeters": [
+        9.1,
+        9.5,
+        9.73,
+        10.19,
+        12.48
+      ],
+      "id": "r_0034"
+    },
+    {
+      "source_id": "way/153309660",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Saint Joseph Avenue",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          369.08,
+          438.77
+        ],
+        [
+          380.81,
+          476.97
+        ],
+        [
+          392.35,
+          485.77
+        ],
+        [
+          438.05,
+          503.87
+        ],
+        [
+          498.32,
+          526.08
+        ]
+      ],
+      "elevationMeters": [
+        10.23,
+        10.63,
+        10.97,
+        11.91,
+        12.26
+      ],
+      "id": "r_0035"
+    },
+    {
+      "source_id": "way/153309661",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Cadena de Amor Road",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          409.28,
+          715.52
+        ],
+        [
+          402.47,
+          750.0
+        ]
+      ],
+      "elevationMeters": [
+        13.63,
+        13.67
+      ],
+      "id": "r_0036"
+    },
+    {
+      "source_id": "way/153309664",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          473.63,
+          660.65
+        ],
+        [
+          370.03,
+          646.69
+        ],
+        [
+          361.31,
+          647.5
+        ],
+        [
+          310.46,
+          637.81
+        ],
+        [
+          307.9,
+          634.03
+        ],
+        [
+          307.75,
+          628.69
+        ],
+        [
+          319.36,
+          567.12
+        ],
+        [
+          377.0,
+          574.93
+        ],
+        [
+          396.82,
+          580.37
+        ]
+      ],
+      "elevationMeters": [
+        13.26,
+        11.82,
+        11.51,
+        11.06,
+        11.01,
+        10.95,
+        10.58,
+        11.54,
+        11.9
+      ],
+      "id": "r_0037"
+    },
+    {
+      "source_id": "way/153310472",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Waling-Waling Road",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          250.0,
+          442.3
+        ],
+        [
+          258.14,
+          454.55
+        ]
+      ],
+      "elevationMeters": [
+        9.18,
+        9.01
+      ],
+      "id": "r_0038"
+    },
+    {
+      "source_id": "way/243454680",
+      "part_index": 0,
+      "class": "tertiary",
+      "name": "Pilar Road",
+      "widthMeters": 9.5,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          471.42,
+          672.21
+        ],
+        [
+          486.37,
+          595.41
+        ]
+      ],
+      "elevationMeters": [
+        13.32,
+        12.92
+      ],
+      "id": "r_0039"
+    },
+    {
+      "source_id": "way/243454688",
+      "part_index": 0,
+      "class": "tertiary",
+      "name": "CRM Avenue",
+      "widthMeters": 9.5,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          668.43,
+          688.5
+        ],
+        [
+          671.82,
+          750.0
+        ]
+      ],
+      "elevationMeters": [
+        10.96,
+        10.69
+      ],
+      "id": "r_0040"
+    },
+    {
+      "source_id": "way/278988977",
+      "part_index": 0,
+      "class": "tertiary",
+      "name": "CRM Avenue",
+      "widthMeters": 9.5,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          650.94,
+          328.23
+        ],
+        [
+          661.56,
+          521.42
+        ],
+        [
+          668.43,
+          688.5
+        ]
+      ],
+      "elevationMeters": [
+        9.02,
+        8.74,
+        10.96
+      ],
+      "id": "r_0041"
+    },
+    {
+      "source_id": "way/279000812",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Aries Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          435.29,
+          330.81
+        ],
+        [
+          440.13,
+          297.7
+        ],
+        [
+          398.35,
+          281.52
+        ],
+        [
+          390.71,
+          325.11
+        ]
+      ],
+      "elevationMeters": [
+        11.99,
+        12.05,
+        11.73,
+        11.3
+      ],
+      "id": "r_0042"
+    },
+    {
+      "source_id": "way/351619474",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          422.87,
+          653.67
+        ],
+        [
+          409.28,
+          715.52
+        ]
+      ],
+      "elevationMeters": [
+        13.0,
+        13.63
+      ],
+      "id": "r_0043"
+    },
+    {
+      "source_id": "way/516837723",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          514.79,
+          672.52
+        ],
+        [
+          507.85,
+          698.4
+        ],
+        [
+          472.05,
+          691.24
+        ]
+      ],
+      "elevationMeters": [
+        12.82,
+        12.95,
+        13.36
+      ],
+      "id": "r_0044"
+    },
+    {
+      "source_id": "way/582194847",
+      "part_index": 0,
+      "class": "residential",
+      "name": "San Francisco Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          464.3,
+          281.61
+        ],
+        [
+          466.92,
+          286.56
+        ],
+        [
+          471.13,
+          289.97
+        ],
+        [
+          499.44,
+          302.07
+        ]
+      ],
+      "elevationMeters": [
+        11.84,
+        11.84,
+        11.81,
+        11.4
+      ],
+      "id": "r_0045"
+    },
+    {
+      "source_id": "way/64659415",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Paradise Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          708.46,
+          665.84
+        ],
+        [
+          706.27,
+          534.05
+        ]
+      ],
+      "elevationMeters": [
+        10.55,
+        9.15
+      ],
+      "id": "r_0046"
+    },
+    {
+      "source_id": "way/715310055",
+      "part_index": 0,
+      "class": "tertiary",
+      "name": "Pilar Road",
+      "widthMeters": 9.5,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          471.42,
+          672.21
+        ],
+        [
+          465.05,
+          689.99
+        ],
+        [
+          463.22,
+          701.1
+        ]
+      ],
+      "elevationMeters": [
+        13.32,
+        13.41,
+        13.43
+      ],
+      "id": "r_0047"
+    },
+    {
+      "source_id": "way/715310056",
+      "part_index": 0,
+      "class": "tertiary",
+      "name": "Pilar Road",
+      "widthMeters": 9.5,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          464.09,
+          716.09
+        ],
+        [
+          468.38,
+          708.28
+        ],
+        [
+          470.35,
+          702.12
+        ],
+        [
+          472.05,
+          691.24
+        ],
+        [
+          471.42,
+          672.21
+        ]
+      ],
+      "elevationMeters": [
+        13.43,
+        13.4,
+        13.38,
+        13.36,
+        13.32
+      ],
+      "id": "r_0048"
+    },
+    {
+      "source_id": "way/73931856",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Zodiac Avenue",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          353.96,
+          321.41
+        ],
+        [
+          359.65,
+          288.76
+        ],
+        [
+          363.62,
+          255.3
+        ],
+        [
+          364.44,
+          250.0
+        ]
+      ],
+      "elevationMeters": [
+        10.48,
+        10.96,
+        11.18,
+        11.19
+      ],
+      "id": "r_0049"
+    },
+    {
+      "source_id": "way/862677977",
+      "part_index": 0,
+      "class": "residential",
+      "name": "C. Zalamea Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          750.0,
+          706.05
+        ],
+        [
+          720.83,
+          711.26
+        ],
+        [
+          715.24,
+          713.98
+        ],
+        [
+          710.4,
+          719.93
+        ],
+        [
+          708.73,
+          726.44
+        ],
+        [
+          709.21,
+          734.53
+        ],
+        [
+          711.45,
+          750.0
+        ]
+      ],
+      "elevationMeters": [
+        12.63,
+        12.18,
+        12.14,
+        12.15,
+        12.22,
+        12.33,
+        12.57
+      ],
+      "id": "r_0050"
+    },
+    {
+      "source_id": "way/896995038",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          361.31,
+          647.5
+        ],
+        [
+          347.36,
+          664.26
+        ],
+        [
+          330.7,
+          676.04
+        ],
+        [
+          320.77,
+          691.39
+        ],
+        [
+          316.09,
+          704.24
+        ]
+      ],
+      "elevationMeters": [
+        11.51,
+        12.56,
+        12.82,
+        13.2,
+        13.46
+      ],
+      "id": "r_0051"
+    },
+    {
+      "source_id": "way/899111687",
+      "part_index": 0,
+      "class": "tertiary",
+      "name": "Pilar Road",
+      "widthMeters": 9.5,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          464.09,
+          716.09
+        ],
+        [
+          463.08,
+          722.8
+        ]
+      ],
+      "elevationMeters": [
+        13.43,
+        13.43
+      ],
+      "id": "r_0052"
+    },
+    {
+      "source_id": "way/899146997",
+      "part_index": 0,
+      "class": "residential",
+      "name": "",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          385.69,
+          411.1
+        ],
+        [
+          389.15,
+          351.38
+        ]
+      ],
+      "elevationMeters": [
+        10.7,
+        11.04
+      ],
+      "id": "r_0053"
+    },
+    {
+      "source_id": "way/899146998",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          408.76,
+          413.82
+        ],
+        [
+          411.34,
+          377.33
+        ]
+      ],
+      "elevationMeters": [
+        11.24,
+        11.41
+      ],
+      "id": "r_0054"
+    },
+    {
+      "source_id": "way/902549981",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Irene Matias Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          435.12,
+          364.39
+        ],
+        [
+          433.35,
+          416.73
+        ]
+      ],
+      "elevationMeters": [
+        11.84,
+        11.57
+      ],
+      "id": "r_0055"
+    },
+    {
+      "source_id": "way/909580926",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          671.46,
+          323.57
+        ],
+        [
+          686.55,
+          310.82
+        ],
+        [
+          683.79,
+          307.54
+        ]
+      ],
+      "elevationMeters": [
+        8.99,
+        8.91,
+        8.89
+      ],
+      "id": "r_0056"
+    },
+    {
+      "source_id": "way/909580927",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          668.7,
+          320.31
+        ],
+        [
+          683.88,
+          338.25
+        ]
+      ],
+      "elevationMeters": [
+        8.98,
+        9.01
+      ],
+      "id": "r_0057"
+    },
+    {
+      "source_id": "way/933236973",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          402.04,
+          650.92
+        ],
+        [
+          405.63,
+          636.93
+        ],
+        [
+          416.33,
+          622.47
+        ],
+        [
+          423.12,
+          619.44
+        ]
+      ],
+      "elevationMeters": [
+        12.04,
+        11.98,
+        12.19,
+        12.45
+      ],
+      "id": "r_0058"
+    }
+  ],
+  "trafficLanes": [
+    {
+      "id": "l_r_0003_f1",
+      "roadId": "r_0003",
+      "class": "tertiary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          460.85,
+          701.05,
+          13.43
+        ],
+        [
+          460.72,
+          707.67,
+          13.44
+        ],
+        [
+          461.73,
+          716.37,
+          13.43
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0003_r1",
+      "roadId": "r_0003",
+      "class": "tertiary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          466.45,
+          715.81,
+          13.43
+        ],
+        [
+          465.46,
+          707.45,
+          13.44
+        ],
+        [
+          465.59,
+          701.15,
+          13.43
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0008_f1",
+      "roadId": "r_0008",
+      "class": "tertiary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          522.61,
+          248.92,
+          10.46
+        ],
+        [
+          521.94,
+          250.21,
+          10.48
+        ],
+        [
+          482.09,
+          332.66,
+          11.82
+        ],
+        [
+          478.44,
+          349.46,
+          11.87
+        ],
+        [
+          481.37,
+          422.36,
+          11.42
+        ],
+        [
+          485.55,
+          485.99,
+          11.7
+        ],
+        [
+          494.54,
+          515.54,
+          12.1
+        ],
+        [
+          495.95,
+          526.03,
+          12.26
+        ],
+        [
+          484.03,
+          595.01,
+          12.92
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0008_r1",
+      "roadId": "r_0008",
+      "class": "tertiary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          488.71,
+          595.81,
+          12.92
+        ],
+        [
+          500.69,
+          526.13,
+          12.26
+        ],
+        [
+          499.18,
+          514.54,
+          12.1
+        ],
+        [
+          490.23,
+          485.13,
+          11.7
+        ],
+        [
+          486.11,
+          422.1,
+          11.42
+        ],
+        [
+          483.18,
+          349.88,
+          11.87
+        ],
+        [
+          486.59,
+          334.2,
+          11.82
+        ],
+        [
+          526.2,
+          252.33,
+          10.48
+        ],
+        [
+          526.83,
+          251.08,
+          10.46
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0010_f1",
+      "roadId": "r_0010",
+      "class": "tertiary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          734.93,
+          248.11,
+          7.62
+        ],
+        [
+          733.33,
+          249.32,
+          7.67
+        ],
+        [
+          699.66,
+          279.56,
+          8.59
+        ],
+        [
+          661.43,
+          311.12,
+          8.94
+        ],
+        [
+          652.54,
+          319.31,
+          8.98
+        ],
+        [
+          648.79,
+          327.22,
+          9.02
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0010_r1",
+      "roadId": "r_0010",
+      "class": "tertiary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          653.09,
+          329.24,
+          9.02
+        ],
+        [
+          656.36,
+          322.13,
+          8.98
+        ],
+        [
+          664.55,
+          314.7,
+          8.94
+        ],
+        [
+          702.76,
+          283.16,
+          8.59
+        ],
+        [
+          736.35,
+          252.98,
+          7.67
+        ],
+        [
+          737.79,
+          251.89,
+          7.62
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0028_f1",
+      "roadId": "r_0028",
+      "class": "tertiary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          249.65,
+          696.86,
+          12.23
+        ],
+        [
+          315.77,
+          706.59,
+          13.46
+        ],
+        [
+          462.78,
+          725.16,
+          13.43
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0028_r1",
+      "roadId": "r_0028",
+      "class": "tertiary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          463.38,
+          720.44,
+          13.43
+        ],
+        [
+          316.41,
+          701.89,
+          13.46
+        ],
+        [
+          250.35,
+          692.16,
+          12.23
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0039_f1",
+      "roadId": "r_0039",
+      "class": "tertiary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          473.75,
+          672.66,
+          13.32
+        ],
+        [
+          488.7,
+          595.86,
+          12.92
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0039_r1",
+      "roadId": "r_0039",
+      "class": "tertiary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          484.04,
+          594.96,
+          12.92
+        ],
+        [
+          469.09,
+          671.76,
+          13.32
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0040_f1",
+      "roadId": "r_0040",
+      "class": "tertiary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          666.06,
+          688.63,
+          10.96
+        ],
+        [
+          669.45,
+          750.13,
+          10.69
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0040_r1",
+      "roadId": "r_0040",
+      "class": "tertiary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          674.19,
+          749.87,
+          10.69
+        ],
+        [
+          670.8,
+          688.37,
+          10.96
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0041_f1",
+      "roadId": "r_0041",
+      "class": "tertiary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          648.57,
+          328.36,
+          9.02
+        ],
+        [
+          659.19,
+          521.53,
+          8.74
+        ],
+        [
+          666.06,
+          688.6,
+          10.96
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0041_r1",
+      "roadId": "r_0041",
+      "class": "tertiary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          670.8,
+          688.4,
+          10.96
+        ],
+        [
+          663.93,
+          521.31,
+          8.74
+        ],
+        [
+          653.31,
+          328.1,
+          9.02
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0047_f1",
+      "roadId": "r_0047",
+      "class": "tertiary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          469.18,
+          671.41,
+          13.32
+        ],
+        [
+          462.75,
+          689.39,
+          13.41
+        ],
+        [
+          460.88,
+          700.71,
+          13.43
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0047_r1",
+      "roadId": "r_0047",
+      "class": "tertiary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          465.56,
+          701.49,
+          13.43
+        ],
+        [
+          467.35,
+          690.59,
+          13.41
+        ],
+        [
+          473.66,
+          673.01,
+          13.32
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0048_f1",
+      "roadId": "r_0048",
+      "class": "tertiary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          466.17,
+          717.23,
+          13.43
+        ],
+        [
+          470.56,
+          709.22,
+          13.4
+        ],
+        [
+          472.66,
+          702.67,
+          13.38
+        ],
+        [
+          474.42,
+          691.38,
+          13.36
+        ],
+        [
+          473.79,
+          672.13,
+          13.32
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0048_r1",
+      "roadId": "r_0048",
+      "class": "tertiary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          469.05,
+          672.29,
+          13.32
+        ],
+        [
+          469.68,
+          691.1,
+          13.36
+        ],
+        [
+          468.04,
+          701.57,
+          13.38
+        ],
+        [
+          466.2,
+          707.34,
+          13.4
+        ],
+        [
+          462.01,
+          714.95,
+          13.43
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0052_f1",
+      "roadId": "r_0052",
+      "class": "tertiary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          461.74,
+          715.74,
+          13.43
+        ],
+        [
+          460.73,
+          722.45,
+          13.43
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0052_r1",
+      "roadId": "r_0052",
+      "class": "tertiary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          465.43,
+          723.15,
+          13.43
+        ],
+        [
+          466.44,
+          716.44,
+          13.43
+        ]
+      ]
+    }
+  ],
+  "intersections": [
+    {
+      "id": "i_0001",
+      "x": 650.94,
+      "z": 328.23,
+      "y": 9.02,
+      "hasTrafficSignal": true,
+      "radiusMeters": 4.75,
+      "roadClasses": [
+        "tertiary"
+      ]
+    },
+    {
+      "id": "i_0002",
+      "x": 486.37,
+      "z": 595.41,
+      "y": 12.92,
+      "hasTrafficSignal": true,
+      "radiusMeters": 4.75,
+      "roadClasses": [
+        "tertiary"
+      ]
+    },
+    {
+      "id": "i_0003",
+      "x": 471.42,
+      "z": 672.21,
+      "y": 13.32,
+      "hasTrafficSignal": true,
+      "radiusMeters": 4.75,
+      "roadClasses": [
+        "tertiary"
+      ]
+    },
+    {
+      "id": "i_0004",
+      "x": 668.43,
+      "z": 688.5,
+      "y": 10.96,
+      "hasTrafficSignal": true,
+      "radiusMeters": 4.75,
+      "roadClasses": [
+        "tertiary"
+      ]
+    },
+    {
+      "id": "i_0005",
+      "x": 463.71,
+      "z": 714.43,
+      "y": 13.43,
+      "hasTrafficSignal": true,
+      "radiusMeters": 4.75,
+      "roadClasses": [
+        "tertiary"
+      ]
+    }
+  ],
+  "crosswalks": [
+    {
+      "id": "c_0001",
+      "roadId": "r_0003",
+      "roadSourceId": "way/1279430167",
+      "x": 462.78,
+      "z": 706.44,
+      "y": 13.44,
+      "yawRad": 3.0258,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0002",
+      "roadId": "r_0003",
+      "roadSourceId": "way/1279430167",
+      "x": 464.64,
+      "z": 722.43,
+      "y": 13.41,
+      "yawRad": 3.0258,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0003",
+      "roadId": "r_0008",
+      "roadSourceId": "way/153303573",
+      "x": 487.74,
+      "z": 587.47,
+      "y": 12.88,
+      "yawRad": 3.3122,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0004",
+      "roadId": "r_0008",
+      "roadSourceId": "way/153303573",
+      "x": 485.0,
+      "z": 603.34,
+      "y": 12.96,
+      "yawRad": 3.3122,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0005",
+      "roadId": "r_0010",
+      "roadSourceId": "way/153303576",
+      "x": 654.35,
+      "z": 320.94,
+      "y": 8.98,
+      "yawRad": 3.5797,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0006",
+      "roadId": "r_0010",
+      "roadSourceId": "way/153303576",
+      "x": 647.52,
+      "z": 335.52,
+      "y": 9.04,
+      "yawRad": 3.5797,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0007",
+      "roadId": "r_0028",
+      "roadSourceId": "way/153309623",
+      "x": 455.73,
+      "z": 713.43,
+      "y": 13.48,
+      "yawRad": 1.6964,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0008",
+      "roadId": "r_0028",
+      "roadSourceId": "way/153309623",
+      "x": 471.7,
+      "z": 715.44,
+      "y": 13.37,
+      "yawRad": 1.6964,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0009",
+      "roadId": "r_0039",
+      "roadSourceId": "way/243454680",
+      "x": 487.91,
+      "z": 587.5,
+      "y": 12.88,
+      "yawRad": 0.1923,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0010",
+      "roadId": "r_0039",
+      "roadSourceId": "way/243454680",
+      "x": 484.83,
+      "z": 603.31,
+      "y": 12.96,
+      "yawRad": 0.1923,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0011",
+      "roadId": "r_0039",
+      "roadSourceId": "way/243454680",
+      "x": 472.96,
+      "z": 664.3,
+      "y": 13.28,
+      "yawRad": 0.1923,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0012",
+      "roadId": "r_0039",
+      "roadSourceId": "way/243454680",
+      "x": 469.88,
+      "z": 680.11,
+      "y": 13.35,
+      "yawRad": 0.1923,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0013",
+      "roadId": "r_0040",
+      "roadSourceId": "way/243454688",
+      "x": 667.99,
+      "z": 680.47,
+      "y": 11.23,
+      "yawRad": 3.0865,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0014",
+      "roadId": "r_0040",
+      "roadSourceId": "way/243454688",
+      "x": 668.88,
+      "z": 696.54,
+      "y": 10.56,
+      "yawRad": 3.0865,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0015",
+      "roadId": "r_0041",
+      "roadSourceId": "way/278988977",
+      "x": 650.5,
+      "z": 320.19,
+      "y": 8.99,
+      "yawRad": 3.0867,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0016",
+      "roadId": "r_0041",
+      "roadSourceId": "way/278988977",
+      "x": 651.38,
+      "z": 336.26,
+      "y": 9.04,
+      "yawRad": 3.0867,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0017",
+      "roadId": "r_0041",
+      "roadSourceId": "way/278988977",
+      "x": 668.1,
+      "z": 680.46,
+      "y": 11.22,
+      "yawRad": 3.1004,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0018",
+      "roadId": "r_0041",
+      "roadSourceId": "way/278988977",
+      "x": 668.77,
+      "z": 696.55,
+      "y": 10.58,
+      "yawRad": 3.1004,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0019",
+      "roadId": "r_0047",
+      "roadSourceId": "way/715310055",
+      "x": 474.13,
+      "z": 664.63,
+      "y": 13.27,
+      "yawRad": 3.4855,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0020",
+      "roadId": "r_0047",
+      "roadSourceId": "way/715310055",
+      "x": 468.7,
+      "z": 679.78,
+      "y": 13.36,
+      "yawRad": 3.4855,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0021",
+      "roadId": "r_0047",
+      "roadSourceId": "way/715310055",
+      "x": 465.02,
+      "z": 706.49,
+      "y": 13.42,
+      "yawRad": 3.3041,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0022",
+      "roadId": "r_0047",
+      "roadSourceId": "way/715310055",
+      "x": 462.41,
+      "z": 722.38,
+      "y": 13.43,
+      "yawRad": 3.3041,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0023",
+      "roadId": "r_0048",
+      "roadSourceId": "way/715310056",
+      "x": 471.15,
+      "z": 664.16,
+      "y": 13.29,
+      "yawRad": -0.0334,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0024",
+      "roadId": "r_0048",
+      "roadSourceId": "way/715310056",
+      "x": 471.69,
+      "z": 680.25,
+      "y": 13.34,
+      "yawRad": -0.0334,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0025",
+      "roadId": "r_0048",
+      "roadSourceId": "way/715310056",
+      "x": 467.59,
+      "z": 707.38,
+      "y": 13.41,
+      "yawRad": 0.5027,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0026",
+      "roadId": "r_0048",
+      "roadSourceId": "way/715310056",
+      "x": 459.84,
+      "z": 721.49,
+      "y": 13.45,
+      "yawRad": 0.5027,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0027",
+      "roadId": "r_0052",
+      "roadSourceId": "way/899111687",
+      "x": 464.9,
+      "z": 706.47,
+      "y": 13.42,
+      "yawRad": 3.2899,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0028",
+      "roadId": "r_0052",
+      "roadSourceId": "way/899111687",
+      "x": 462.52,
+      "z": 722.4,
+      "y": 13.43,
+      "yawRad": 3.2899,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    }
+  ],
+  "parkingAreas": [
+    {
+      "id": "pa_0001",
+      "kind": "apron",
+      "sourceId": "apron:b_0534#0",
+      "areaM2": 1941.89,
+      "rings": [
+        [
+          [
+            381.96,
+            573.15
+          ],
+          [
+            321.66,
+            562.32
+          ],
+          [
+            308.21,
+            637.23
+          ],
+          [
+            368.51,
+            648.06
+          ]
+        ],
+        [
+          [
+            372.67,
+            579.61
+          ],
+          [
+            362.05,
+            638.77
+          ],
+          [
+            317.5,
+            630.77
+          ],
+          [
+            328.12,
+            571.61
+          ]
+        ]
+      ]
+    }
+  ]
+}

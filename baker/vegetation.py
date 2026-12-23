@@ -12,6 +12,17 @@ from PIL import Image, ImageDraw
 from shapely.geometry import Polygon
 
 from .constants import (
+    AVENUE_TREE_HEIGHT_MIN_METERS,
+    AVENUE_TREE_HEIGHT_SPAN_METERS,
+    AVENUE_TREE_MAX_PER_CHUNK,
+    AVENUE_TREE_RADIUS_MIN_METERS,
+    AVENUE_TREE_RADIUS_SPAN_METERS,
+    AVENUE_TREE_RGB_BASE,
+    AVENUE_TREE_RGB_VARIATION,
+    AVENUE_TREE_ROAD_CLASSES,
+    AVENUE_TREE_SETBACK_MAX_METERS,
+    AVENUE_TREE_SETBACK_MIN_METERS,
+    AVENUE_TREE_SPACING_METERS,
     BUILDING_EXCLUSION_BUFFER_METERS,
     CANOPY_BLOCK_FRACTION_MIN,
     CANOPY_BLOCK_PX,
@@ -47,6 +58,9 @@ from .constants import (
     EDGE_RADIUS_MIN,
     EDGE_RADIUS_SPAN,
     EXG_MIN,
+    FLAME_TREE_GROVE_PROBABILITY,
+    FLAME_TREE_HEIGHT_MULTIPLIER,
+    FLAME_TREE_RADIUS_MULTIPLIER,
     GREEN_RATIO_MIN,
     GROVE_MATURE_HEIGHT_MIN,
     GROVE_MATURE_HEIGHT_SPAN,
@@ -77,6 +91,7 @@ from .constants import (
     PALM_ROAD_BUFFER_METERS,
     PALM_ROAD_EDGE_PROBABILITY,
     PALM_SOLO_PROBABILITY,
+    RAIN_TREE_RADIUS_MULTIPLIER,
     RIPARIAN_MIN_SPACING_METERS,
     RIPARIAN_WATER_DISTANCE_METERS,
     ROAD_EXCLUSION_BUFFER_METERS,
@@ -85,6 +100,9 @@ from .constants import (
     SOLO_HEIGHT_SPAN,
     SOLO_RADIUS_MIN,
     SOLO_RADIUS_SPAN,
+    TREE_SPECIES_RAIN_BOULEVARD_PROBABILITY,
+    TREE_SPECIES_RAIN_GROVE_PROBABILITY,
+    TREE_SPECIES_ROYAL_PALM_PROBABILITY,
     WATER_EXCLUSION_BUFFER_METERS,
 )
 from .elevation import ElevationField
@@ -603,6 +621,34 @@ def extract_trees_for_chunk(
                 palm_probability = PALM_SOLO_PROBABILITY
             kind = "palm" if _hash_unit(key, "palm") < palm_probability else "tropical_broadleaf"
         height, radius = _tree_size(kind, density_value, near_road, key)
+        mature_grove = (
+            density_value >= CANOPY_GROVE_DENSITY_MIN and not near_road and not near_water
+        )
+        if kind == "mangrove_cluster":
+            species = "mangrove"
+        elif kind == "palm":
+            species = (
+                "royal_palm"
+                if _hash_unit(key, "royal-palm") < TREE_SPECIES_ROYAL_PALM_PROBABILITY
+                else "coconut_palm"
+            )
+        elif mature_grove and _hash_unit(key, "flame") < FLAME_TREE_GROVE_PROBABILITY:
+            species = "flame_tree"
+            height *= FLAME_TREE_HEIGHT_MULTIPLIER
+            radius *= FLAME_TREE_RADIUS_MULTIPLIER
+        elif near_road or mature_grove:
+            rain_probability = (
+                TREE_SPECIES_RAIN_BOULEVARD_PROBABILITY
+                if near_road
+                else TREE_SPECIES_RAIN_GROVE_PROBABILITY
+            )
+            if _hash_unit(key, "rain-tree") < rain_probability:
+                species = "rain_tree"
+                radius *= RAIN_TREE_RADIUS_MULTIPLIER
+            else:
+                species = "mango_narra"
+        else:
+            species = "mango_narra"
         elevation = round(
             field.sample_local(x, z, origin_lat, origin_lon) - base_elevation,
             COORDINATE_DECIMALS,
@@ -614,6 +660,7 @@ def extract_trees_for_chunk(
             {
                 "id": "",
                 "kind": kind,
+                "species": species,
                 "x": round(x, COORDINATE_DECIMALS),
                 "z": round(z, COORDINATE_DECIMALS),
                 "elevationMeters": 0.0 if elevation == 0.0 else elevation,
@@ -626,6 +673,135 @@ def extract_trees_for_chunk(
     trees.sort(key=lambda tree: (float(tree["z"]), float(tree["x"])))
     for index, tree in enumerate(trees, start=1):
         tree["id"] = f"t_{index:04d}"
+    return trees
+
+
+def _avenue_samples(road: dict[str, object], spacing: float, phase: float) -> list[tuple[float, float, float, float]]:
+    from shapely.geometry import LineString
+
+    points = [(float(p[0]), float(p[1])) for p in road.get("points", []) if isinstance(p, (list, tuple))]
+    if len(points) < 2 or spacing <= 0.0:
+        return []
+    line = LineString(points)
+    total = float(line.length)
+    if total < spacing * 0.5:
+        return []
+    samples: list[tuple[float, float, float, float]] = []
+    distance = phase % spacing
+    while distance <= total and len(samples) < AVENUE_TREE_MAX_PER_CHUNK * 2:
+        p0 = line.interpolate(max(distance - 0.5, 0.0))
+        p1 = line.interpolate(min(distance + 0.5, total))
+        tx = float(p1.x - p0.x)
+        tz = float(p1.y - p0.y)
+        length = math.hypot(tx, tz)
+        if length > 1e-9:
+            tx /= length
+            tz /= length
+        centre = line.interpolate(distance)
+        samples.append((float(centre.x), float(centre.y), tx, tz))
+        distance += spacing
+    return samples
+
+
+def generate_avenue_trees(
+    chunk_id: str,
+    cell: ChunkCell,
+    roads_payload: dict[str, Any],
+    building_polygons: list[Any],
+    water_polygons: list[Any],
+    field: ElevationField,
+    base_elevation: float,
+    origin_lat: float,
+    origin_lon: float,
+    image_array: np.ndarray | None = None,
+) -> list[dict[str, object]]:
+    """Plants spaced rain trees along primary/secondary/tertiary road shoulders."""
+    from shapely.geometry import Point
+    from shapely.ops import unary_union
+    from shapely.prepared import prep
+
+    usable_buildings = [p for p in building_polygons if p is not None and not p.is_empty]
+    building_union = unary_union(usable_buildings) if usable_buildings else None
+    building_mask = (
+        building_union.buffer(BUILDING_EXCLUSION_BUFFER_METERS)
+        if building_union is not None and not building_union.is_empty
+        else None
+    )
+    building_prepared = prep(building_mask) if building_mask is not None else None
+    usable_water = [p for p in water_polygons if p is not None and not p.is_empty]
+    water_union = unary_union(usable_water) if usable_water else None
+    water_mask = (
+        water_union.buffer(WATER_EXCLUSION_BUFFER_METERS)
+        if water_union is not None and not water_union.is_empty
+        else None
+    )
+    water_prepared = prep(water_mask) if water_mask is not None else None
+
+    trees: list[dict[str, object]] = []
+    seen: set[tuple[int, int]] = set()
+    for road in roads_payload.get("roads", []):
+        if str(road.get("class", "")) not in AVENUE_TREE_ROAD_CLASSES:
+            continue
+        road_id = str(road.get("id", "road"))
+        width = float(road.get("widthMeters", 9.0))
+        spacing = AVENUE_TREE_SPACING_METERS
+        phase = _hash_unit(road_id, "avenue-phase") * spacing
+        for index, (x, z, tx, tz) in enumerate(_avenue_samples(road, spacing, phase)):
+            if len(trees) >= AVENUE_TREE_MAX_PER_CHUNK:
+                break
+            side = 1.0 if index % 2 == 0 else -1.0
+            nx, nz = -tz * side, tx * side
+            setback_unit = _hash_unit(f"{road_id}:{index}", "avenue-setback")
+            setback = AVENUE_TREE_SETBACK_MIN_METERS + (
+                AVENUE_TREE_SETBACK_MAX_METERS - AVENUE_TREE_SETBACK_MIN_METERS
+            ) * setback_unit
+            px = x + nx * (width * 0.5 + setback)
+            pz = z + nz * (width * 0.5 + setback)
+            if not (cell.min_x <= px <= cell.max_x and cell.min_z <= pz <= cell.max_z):
+                continue
+            key = f"{chunk_id}:{round(px * 2.0)}:{round(pz * 2.0)}"
+            grid_key = (round(px * 2.0), round(pz * 2.0))
+            if grid_key in seen:
+                continue
+            point = Point(px, pz)
+            if building_prepared is not None and building_prepared.covers(point):
+                continue
+            if water_prepared is not None and water_prepared.covers(point):
+                continue
+            seen.add(grid_key)
+            height = AVENUE_TREE_HEIGHT_MIN_METERS + AVENUE_TREE_HEIGHT_SPAN_METERS * _hash_unit(
+                key, "avenue-height"
+            )
+            radius = AVENUE_TREE_RADIUS_MIN_METERS + AVENUE_TREE_RADIUS_SPAN_METERS * _hash_unit(
+                key, "avenue-radius"
+            )
+            elevation = round(
+                field.sample_local(px, pz, origin_lat, origin_lon) - base_elevation,
+                COORDINATE_DECIMALS,
+            )
+            if image_array is not None:
+                rgb = _sample_tree_rgb(image_array, cell, px, pz, 500.0)
+            else:
+                jitter = int(round((_hash_unit(key, "avenue-rgb") - 0.5) * 2.0 * AVENUE_TREE_RGB_VARIATION))
+                rgb = (
+                    min(max(AVENUE_TREE_RGB_BASE[0] + jitter, 0), 255),
+                    min(max(AVENUE_TREE_RGB_BASE[1] + jitter, 0), 255),
+                    min(max(AVENUE_TREE_RGB_BASE[2] + jitter, 0), 255),
+                )
+            trees.append(
+                {
+                    "id": "",
+                    "kind": "tropical_broadleaf",
+                    "species": "rain_tree",
+                    "x": round(px, COORDINATE_DECIMALS),
+                    "z": round(pz, COORDINATE_DECIMALS),
+                    "elevationMeters": 0.0 if elevation == 0.0 else elevation,
+                    "heightMeters": round(height, COORDINATE_DECIMALS),
+                    "canopyRadiusMeters": round(radius, COORDINATE_DECIMALS),
+                    "rotationDeg": float(_hash_int(key, "rotation") % 360),
+                    "rgb": [rgb[0], rgb[1], rgb[2]],
+                }
+            )
     return trees
 
 

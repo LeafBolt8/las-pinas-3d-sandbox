@@ -40,10 +40,10 @@ const PILOT_CHUNK_IDS = [
   "c_2_2",
 ] as const;
 const PILOT_BUILDINGS_TOTAL = 5340;
-const PILOT_TREES_TOTAL = 13996;
+const PILOT_TREES_TOTAL = 14138;
 const PILOT_MIN_GROVE_TREES = 6000;
 const PILOT_TREES_BY_KIND = {
-  tropical_broadleaf: 11925,
+  tropical_broadleaf: 12067,
   palm: 1259,
   mangrove_cluster: 812,
 } as const;
@@ -347,7 +347,7 @@ test("real Las Piñas pilot world renders vegetation, water, shadows and time of
   await expect.poll(async () => hud.innerText()).toContain("READY");
   await expect(page.locator('[data-field="active-chunks"]')).toHaveText("9 / 9 chunks");
   await expect(page.locator('[data-field="buildings"]')).toHaveText("5,340");
-  await expect(page.locator('[data-field="trees"]')).toHaveText("13,996");
+  await expect(page.locator('[data-field="trees"]')).toHaveText("14,138");
   await expect(page.locator('[data-field="water"]')).toHaveText("20");
   await expect(page.locator('[data-field="draw-calls"]')).toHaveText(/^(1[0-9]|[2-5][0-9]|6[0-5])$/);
   await expect(page.locator('[data-field="triangles"]')).toHaveText(/^\d{6,7}$/);

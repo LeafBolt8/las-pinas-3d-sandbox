@@ -17,6 +17,8 @@ from .constants import (
     HTTP_TIMEOUT_SECONDS,
     HTTP_USER_AGENT,
     OVERPASS_ENDPOINTS,
+    OVERPASS_ROADS_POIS_CACHE_PREFIX,
+    OVERPASS_TIMEOUT_SECONDS,
     OVERTURE_AZURE_BUILDING_TEMPLATE,
     OVERTURE_BBOX_CACHE_DECIMALS,
     OVERTURE_S3_BUILDING_TEMPLATE,
@@ -210,6 +212,46 @@ class OfflineFixtureFetcher:
     def fetch_text(self, url: str, *, cache_key: str | None = None) -> str:
         del cache_key
         return self._resolve(url).read_bytes().decode("utf-8")
+
+
+def overpass_roads_pois_query(bounds: Any) -> str:
+    """Overpass query for every OSM highway class plus fuel, parking and pitch POIs."""
+    bbox = f"{bounds.min_lat},{bounds.min_lon},{bounds.max_lat},{bounds.max_lon}"
+    return (
+        f"[out:json][timeout:{OVERPASS_TIMEOUT_SECONDS}];"
+        "("
+        f'way["highway"]({bbox});'
+        f'relation["highway"]({bbox});'
+        f'node["highway"="traffic_signals"]({bbox});'
+        f'way["amenity"="fuel"]({bbox});'
+        f'node["amenity"="fuel"]({bbox});'
+        f'relation["amenity"="fuel"]({bbox});'
+        f'way["amenity"="parking"]({bbox});'
+        f'relation["amenity"="parking"]({bbox});'
+        f'way["leisure"="pitch"]({bbox});'
+        f'relation["leisure"="pitch"]({bbox});'
+        f'node["leisure"="pitch"]({bbox});'
+        ");"
+        "out body geom;"
+    )
+
+
+def fetch_osm_roads_and_pois(fetcher: DataFetcher, bounds: Any) -> dict[str, Any]:
+    """Fetches and caches the separate roads/POIs Overpass payload without touching tile caches."""
+    query = overpass_roads_pois_query(bounds)
+    digest = hashlib.sha256(query.encode("utf-8")).hexdigest()[:16]
+    cache_name = f"{OVERPASS_ROADS_POIS_CACHE_PREFIX}{digest}.json"
+    cache_dir = getattr(fetcher, "cache_dir", None)
+    force = bool(getattr(fetcher, "force", False))
+    cache_path = Path(cache_dir) / cache_name if cache_dir is not None else None
+    if cache_path is not None and not force and cache_path.exists() and cache_path.stat().st_size > 0:
+        cached = json.loads(cache_path.read_text(encoding="utf-8"))
+        if isinstance(cached, dict) and isinstance(cached.get("elements"), list):
+            return cached
+    payload = fetch_overpass_json(fetcher, query)
+    if cache_path is not None:
+        write_json_atomic(cache_path, payload)
+    return payload
 
 
 def fetch_overpass_json(

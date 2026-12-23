@@ -31,7 +31,9 @@
         "elevation": "chunks/c_0_0/elevation.json",
         "buildings": "chunks/c_0_0/buildings.json",
         "vegetation": "chunks/c_0_0/vegetation.json",
-        "water": "chunks/c_0_0/water.json"
+        "water": "chunks/c_0_0/water.json",
+        "roads": "chunks/c_0_0/roads.json",
+        "props": "chunks/c_0_0/props.json"
       }
     },
     {
@@ -47,7 +49,9 @@
         "elevation": "chunks/c_1_0/elevation.json",
         "buildings": "chunks/c_1_0/buildings.json",
         "vegetation": "chunks/c_1_0/vegetation.json",
-        "water": "chunks/c_1_0/water.json"
+        "water": "chunks/c_1_0/water.json",
+        "roads": "chunks/c_1_0/roads.json",
+        "props": "chunks/c_1_0/props.json"
       }
     },
     {
@@ -63,7 +67,9 @@
         "elevation": "chunks/c_2_0/elevation.json",
         "buildings": "chunks/c_2_0/buildings.json",
         "vegetation": "chunks/c_2_0/vegetation.json",
-        "water": "chunks/c_2_0/water.json"
+        "water": "chunks/c_2_0/water.json",
+        "roads": "chunks/c_2_0/roads.json",
+        "props": "chunks/c_2_0/props.json"
       }
     },
     {
@@ -79,7 +85,9 @@
         "elevation": "chunks/c_0_1/elevation.json",
         "buildings": "chunks/c_0_1/buildings.json",
         "vegetation": "chunks/c_0_1/vegetation.json",
-        "water": "chunks/c_0_1/water.json"
+        "water": "chunks/c_0_1/water.json",
+        "roads": "chunks/c_0_1/roads.json",
+        "props": "chunks/c_0_1/props.json"
       }
     },
     {
@@ -95,7 +103,9 @@
         "elevation": "chunks/c_1_1/elevation.json",
         "buildings": "chunks/c_1_1/buildings.json",
         "vegetation": "chunks/c_1_1/vegetation.json",
-        "water": "chunks/c_1_1/water.json"
+        "water": "chunks/c_1_1/water.json",
+        "roads": "chunks/c_1_1/roads.json",
+        "props": "chunks/c_1_1/props.json"
       }
     },
     {
@@ -111,7 +121,9 @@
         "elevation": "chunks/c_2_1/elevation.json",
         "buildings": "chunks/c_2_1/buildings.json",
         "vegetation": "chunks/c_2_1/vegetation.json",
-        "water": "chunks/c_2_1/water.json"
+        "water": "chunks/c_2_1/water.json",
+        "roads": "chunks/c_2_1/roads.json",
+        "props": "chunks/c_2_1/props.json"
       }
     },
     {
@@ -127,7 +139,9 @@
         "elevation": "chunks/c_0_2/elevation.json",
         "buildings": "chunks/c_0_2/buildings.json",
         "vegetation": "chunks/c_0_2/vegetation.json",
-        "water": "chunks/c_0_2/water.json"
+        "water": "chunks/c_0_2/water.json",
+        "roads": "chunks/c_0_2/roads.json",
+        "props": "chunks/c_0_2/props.json"
       }
     },
     {
@@ -143,7 +157,9 @@
         "elevation": "chunks/c_1_2/elevation.json",
         "buildings": "chunks/c_1_2/buildings.json",
         "vegetation": "chunks/c_1_2/vegetation.json",
-        "water": "chunks/c_1_2/water.json"
+        "water": "chunks/c_1_2/water.json",
+        "roads": "chunks/c_1_2/roads.json",
+        "props": "chunks/c_1_2/props.json"
       }
     },
     {
@@ -159,7 +175,9 @@
         "elevation": "chunks/c_2_2/elevation.json",
         "buildings": "chunks/c_2_2/buildings.json",
         "vegetation": "chunks/c_2_2/vegetation.json",
-        "water": "chunks/c_2_2/water.json"
+        "water": "chunks/c_2_2/water.json",
+        "roads": "chunks/c_2_2/roads.json",
+        "props": "chunks/c_2_2/props.json"
       }
     }
   ],
@@ -215,7 +233,29 @@
     "elevationSource": "aws-terrarium",
     "vegetationSource": "satellite-canopy-texture",
     "waterSource": "osm-overpass",
+    "roadsSource": "osm-overpass",
+    "propsSource": "deterministic-osm-roads-buildings",
     "offlineFixture": false,
     "satelliteZoom": 18
+  },
+  "bakerV2": {
+    "schemaVersion": "2.0.0",
+    "roadsTotal": 676,
+    "roadLengthKm": 52.47,
+    "intersectionsTotal": 42,
+    "trafficSignalsTotal": 23,
+    "crosswalksTotal": 196,
+    "parkingAreasTotal": 45,
+    "propsByKind": {
+      "billboard": 9,
+      "gas_station_canopy": 7,
+      "parked_car": 1725,
+      "storefront_sign": 656,
+      "streetlight": 275,
+      "traffic_light": 67,
+      "utility_pole": 62,
+      "covered_court": 2
+    },
+    "totalMB": 13.47
   }
 }

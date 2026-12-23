@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Current pass | Pass 4.1 COMPLETE |
-| Next pass | Pass 5 NOT STARTED (`127.0.0.1:3009`) |
+| Current pass | Pass 4.2 COMPLETE |
+| Next pass | Pass 4.3 NOT STARTED (`127.0.0.1:3010`) |
 | Package manager | `npm` (viewer) + `.venv` pip (baker) |
 | Repository root | `C:\Projects\las-pinas-3d-sandbox` |
-| Last updated | 2026-12-22 |
+| Last updated | 2026-12-23 |
 
 ## Section 1 — Roadmap and Port Allocation
 
@@ -21,8 +21,11 @@
 | Pass 3.2 | `3006` | PBR building realism: facade/roof maps, eaves, awnings, penthouses | 2048 px facade PBR set (map/bump/roughness) with Band 4 trim swatches; 1024 px pitched-roof PBR set; overhanging pitched roofs with fascia, soffit, gable stucco and ridge caps; parapet coping; commercial strip awnings; condo penthouses and water tanks; mall rooftop HVAC clusters; ±5% house tint | Zero raw hex; tests green; pilot `drawCalls <= 36`, `triangles <= 650000` and `> 199215`; 5 close-up screenshots reviewed; port `3006` torn down (`http=000`) |
 | Pass 4 | `3007` | Vegetation instancing, water & atmosphere | 3 tree `InstancedMesh` kinds; animated water shader; sky dome; sun + shadows; Time-of-Day slider and presets; `FogExp2`; `ACESFilmicToneMapping` | Trees instanced; water animates; presets change lighting; total draw calls `<= 65`; checks green; port teardown `http=000` |
 | Pass 4.1 | `3008` | Decimal patch: natural dense tropical canopy groves, fuller lean tree meshes & visible carved creeks | Textured canopy vs. flat-grass rejection; density-clumped grove Poisson placement; carved continuous-DEM creek channels with visible water levels; fuller lean `<= 84` tri tree templates; deeper tropical palette | Red-before-green tests; `pytest`/`vitest`/`tsc`/`lint`/`build` green; pilot `treesTotal >= 6000`, `20` water polygons visible above carved beds, `drawCalls <= 65`, `triangles <= 1450000`; 4 screenshots reviewed; port `3008` torn down (`http=000`) |
-| Pass 5 | `3009` | Dual camera controls, complete HUD & visual alignment | Orbit `MapControls` + `FreeFlyController`; 4 landmark presets; layer toggles; telemetry drawer; `start-las-pinas-sandbox.bat`; Playwright top-down + 45° screenshots | Visual alignment confirmed by Xavi; zero console errors; telemetry live; `.bat` works; all checks green; port teardown `http=000` |
-| Pass 6 | `3010` | Full Las Piñas City streaming (unlocked after Pass 5 sign-off) | ~33 km² dynamic chunk streamer with LRU GPU disposal; CAVITEX/river bridges; streetlamps; rooftop HVAC/water tanks; night glowing windows | Draw calls and GPU memory bounded; LRU disposal verified; checks green; port teardown `http=000` |
+| Pass 4.2 | `3009` | Citywide Baker Standard V2: OSM roads, intersections, street props, parked cars, signage & traffic anchors, weathered building metadata, flame trees & avenue trees | `baker/roads.py` (OSM road classes/widths/lanes/sidewalks/medians, chunk clipping, intersections, signals, crosswalks, RHT lane splines, parking lots) and `baker/props.py` (collision-free streetlights, traffic lights, utility poles, parked cars, billboards, storefront signs, court/canopy markers); additive `buildings.json` metadata (`roofVariant`, `roofCondition`, `wallTone`, flags) and `vegetation.json` `species` (sparse `flame_tree` in mature groves, avenue `rain_tree`); re-baked pilot with `roads.json` + `props.json` and additive `manifest.bakerV2` stats | Red-before-green tests; `pytest`/`vitest`/`tsc`/`lint`/`build` green; pilot zero prop collisions, `20/20` water visible, `maxSeamDiffM = 0.0`, total `<= 18 MB`; E2E Pass 4.1 backwards compatible on `3009`; port `3009` torn down (`http=000`) |
+| Pass 4.3 | `3010` | Visual Overhaul A: Roads + Overhauled Buildings + Trees | Render baked `roads.json` asphalt/markings/sidewalks/medians/crosswalks, unlock `roofVariant`/`roofCondition`/`wallTone`/rooftop flags in the building engine, render `flame_tree` orange canopies and wide avenue `rain_tree` silhouettes | Visual review by Xavi; draw calls `<= 65`; all checks green; port `3010` torn down (`http=000`) |
+| Pass 4.4 | `3011` | Visual Overhaul B: Props + Parked Cars + Traffic + Signages + Clouds | Instanced `props.json` streetlights, traffic lights, utility poles, parked cars, billboards, storefront signs, covered courts and gas canopies; live moving traffic along `trafficLanes[]`; procedural clouds | Visual review by Xavi; draw calls and GPU budget bounded; all checks green; port `3011` torn down (`http=000`) |
+| Pass 5 | `3012` | Dual camera controls, complete HUD & visual alignment | Orbit `MapControls` + `FreeFlyController`; 4 landmark presets; layer toggles; telemetry drawer; `start-las-pinas-sandbox.bat`; Playwright top-down + 45° screenshots | Visual alignment confirmed by Xavi; zero console errors; telemetry live; `.bat` works; all checks green; port teardown `http=000` |
+| Pass 6 | `3013` | Full Las Piñas City streaming (unlocked after Pass 5 sign-off) | ~33 km² dynamic chunk streamer with LRU GPU disposal; CAVITEX/river bridges; streetlamps; rooftop HVAC/water tanks; night glowing windows | Draw calls and GPU memory bounded; LRU disposal verified; checks green; port teardown `http=000` |
 
 ## Section 2 — Pass Log
 
@@ -38,8 +41,11 @@
 | Pass 3.2 | COMPLETE | 2026-12-21 | `3006` | PBR facade/roof sets, overhanging eaves/soffits/ridge caps, parapet coping, strip awnings, condo penthouses/tanks, mall rooftop HVAC; pytest `45/45`; vitest `43/43`; pilot `5340` buildings, `drawCalls = 36`, `triangles = 371063`; port torn down |
 | Pass 4 | COMPLETE | 2026-12-21 | `3007` | Instanced tropical vegetation (`3` `InstancedMesh` kinds, `2594` trees), animated reflective water GLSL shader, Philippine solar-arc atmosphere, procedural sky dome, texel-snapped PCF shadows, `FogExp2`, Time-of-Day slider and `4` presets; pytest `45/45`; vitest `58/58`; pilot `5340` buildings, `2594` trees, `20` water polygons, `drawCalls = 47`, `triangles = 606130`; port torn down |
 | Pass 4.1 | COMPLETE | 2026-12-22 | `3008` | Decimal patch: textured canopy vs. flat-grass mask, density-clumped grove placement, carved continuous-DEM creeks; pilot re-bake `13996` trees (`11925 / 1259 / 812`), `5340` buildings, `20` water polygons (`20/20` visible above carved terrain beds), `maxSeamDiffM = 0.0`, `10.39 MB`; tree templates `72 / 58 / 74` tris (`<= 84`); pytest `47/47`; vitest `59/59`; pilot `drawCalls = 47`, `triangles = 1365242` (`<= 1450000`); 4 screenshots reviewed; port torn down |
-| Pass 5 | NOT STARTED | — | `3009` | Pending Pass 4.1 sign-off |
-| Pass 6 | NOT STARTED | — | `3010` | Pending Pass 5 sign-off |
+| Pass 4.2 | COMPLETE | 2026-12-23 | `3009` | Citywide Baker Standard V2: `baker/roads.py` (676 clipped roads, `52.47 km`, 42 intersections, 23 signals, 196 crosswalks, 45 parking areas, RHT lane splines) and `baker/props.py` (2,803 collision-free props: 1,725 parked cars, 656 storefront signs, 275 streetlights, 67 traffic lights, 62 utility poles, 9 billboards, 2 courts, 7 gas canopies); additive building metadata (`roofVariant`, `roofCondition`, `wallTone`, flags) and tree `species` (181 flame trees, 3,453 rain trees, 14,138 total trees); pilot re-bake `5340` buildings, `20/20` water visible, `maxSeamDiffM = 0.0`, `13.47 MB`; pytest `52/52`, vitest `59/59`, E2E `2/2` on `3009`; port torn down |
+| Pass 4.3 | NOT STARTED | — | `3010` | Pending Pass 4.2 sign-off |
+| Pass 4.4 | NOT STARTED | — | `3011` | Pending Pass 4.3 sign-off |
+| Pass 5 | NOT STARTED | — | `3012` | Pending Pass 4.4 sign-off |
+| Pass 6 | NOT STARTED | — | `3013` | Pending Pass 5 sign-off |
 
 ## Section 3 — Pass 0 Verification Evidence
 
@@ -291,3 +297,38 @@ Recorded from verifier runs on 2026-12-22 in `/c/Projects/las-pinas-3d-sandbox`.
 - Golden Hour (`17:15`): warm orange sky/haze and warm-lit facades with tree shadows; Golden Hour preset highlighted and clock at `17:15 PHT`.
 
 Pass 4.1 is complete and ready for Xavi sign-off. Pass 5 moves to `127.0.0.1:3009` and is locked until sign-off.
+
+## Section 12 — Pass 4.2 Verification Evidence
+
+Recorded from verifier runs on 2026-12-23 in `/c/Projects/las-pinas-3d-sandbox`. The Pass 4.1 COMPLETE row above is unchanged and remains complete.
+
+| Gate | Check | Result |
+|---|---|---|
+| Red | `./.venv/Scripts/python.exe -m pytest baker/tests/test_roads_props.py -v` (before patch) | `1 error in 1.66s`, exit 2 (`ImportError: cannot import name 'AVENUE_TREE_SPACING_METERS' from 'baker.constants'`) |
+| Gate 1 | `./.venv/Scripts/python.exe -m pytest baker/tests -q` | `52 passed in 10.38s`, exit `0` (47 existing + 5 new V2 tests) |
+| Gate 1 | `npx tsc --noEmit` | exit `0` |
+| Gate 1 | `npm run lint` (`eslint --max-warnings=0`) | exit `0` |
+| Gate 1 | `npm test` (`vitest run`) | 7 files, `59/59` tests passed, exit `0` |
+| Gate 1 | `npm run build` (`tsc --noEmit && vite build`) | exit `0`; existing `>500 kB` chunk advisory only |
+| Gate 2 | Pilot re-bake (`baker.bake --region pilot ... --out public/world/pilot --zoom 18 --cache-dir .bake-cache`, no `--force`) | exit `0`; `buildingsTotal = 5340`, `treesTotal = 14138` (`12067 / 1259 / 812`), `waterPolygons = 20`, `roadsTotal = 676`, `roadLengthKm = 52.47`, `intersectionsTotal = 42`, `trafficSignalsTotal = 23`, `crosswalksTotal = 196`, `parkingAreasTotal = 45`, `totalMB = 13.47`, cache `osm_roads_pois_661252e12ca0bd16.json` |
+| Gate 2 | Pilot V2 audit | `buildingsByRoofVariant = {gabled 2953, flat_deck 1096, hipped 919, multi_wing 149, shed 122, warehouse_bay 101}`; `buildingsByRoofCondition = {fresh 3565, weathered 1354, rusted 421}`; `treesBySpecies = {mango_narra 8433, rain_tree 3453, coconut_palm 887, mangrove 812, royal_palm 372, flame_tree 181}`; `propsByKind = {parked_car 1725, storefront_sign 656, streetlight 275, traffic_light 67, utility_pole 62, billboard 9, gas_station_canopy 7, covered_court 2}`; `propCollisionCheck = 0 inside buildings / 0 inside water`; `visibleWaterPolygons = 20/20` (min clearance `0.294 m`); `maxSeamDiffM = 0.0`; `nonFiniteValues = 0` |
+| Gate 3 | `npm run test:e2e` (Playwright Chromium, `127.0.0.1:3009`) | `2/2` passed, exit `0`; zero console/page errors |
+| Gate 3 | Fixture telemetry (`/?world=fixture-dev`) | `buildingsTotal = 2`, `treesTotal = 4` (`2 / 1 / 1`), `waterPolygonsTotal = 1`, `drawCalls = 9`, `triangles = 3524` (unchanged static fixture) |
+| Gate 3 | Pilot telemetry (`/`) | `buildingsTotal = 5340`, `treesTotal = 14138` (`12067 / 1259 / 812`), `waterPolygonsTotal = 20`, `drawCalls = 47` (`<= 65`), `triangles = 1375466` (`<= 1450000`), all 9 chunks active |
+| Gate 3 | Backwards compatibility + warmth | Golden Hour click `17:15 PHT`, preset active, `timeOfDayHours = 17.25`; warmth R/B `0.9691` -> `1.3425`; screenshots regenerate cleanly |
+| Gate 4 | Raw hex sweep in `src/` outside `theme.ts` | `HEX_SWEEP_CLEAN` |
+| Gate 4 | Lowercase `public/**` | `BAD_PUBLIC_CASE: []` |
+| Gate 4 | Temp artifacts `.tmp-*` / `*.tmp.*` | none found |
+| Gate 4 | Lockfile hygiene | `LOCKFILE_HYGIENE_OK` (`package-lock.json` only) |
+| Gate 5 | Ports `127.0.0.1:3001`..`3009` teardown | all `http=000` |
+| Commit | Commit on `main`, message `feat(pass-4.2): add citywide baker v2 standard with osm roads, props, weathered buildings, and flame trees` | Created; see `git log -n 6 --oneline` |
+
+### Pass 4.2 notes
+
+- `baker/roads.py` parses every OSM highway class into canonical Las Piñas cross-sections from `ROAD_SPECS`, clips cleanly at chunk boundaries, samples the final carved DEM plus `ROAD_SURFACE_OFFSET_METERS = 0.06`, emits RHT directional `trafficLanes[]`, clusters arterial intersections with signal detection and perpendicular crosswalk anchors, and clips OSM parking plus commercial apron lots.
+- `baker/props.py` places all eight prop kinds deterministically with building `0.8 m` clearance and water clearance, skips stacked poles/lights, and keeps all six road/street prop kinds plus court/canopy markers outside every building footprint and water polygon.
+- `buildings.json` keeps all Pass 4.1 fields and enums intact and adds `roofVariant`, `roofCondition`, `wallTone`, `hasRooftopWaterTank`, `hasSolarHeater`, `hasPerimeterFence`, `isFuelCanopy`, `isCoveredCourt`. `vegetation.json` keeps `kind` in the three existing viewer enums and adds `species`; the pilot added `142` avenue `rain_tree` broadleaf trees (`13996 -> 14138`) and `181` sparse `flame_tree` accents.
+- Offline fixture schema assertions in `baker/tests/test_cli_atomic.py` were extended for the additive building/tree fields plus `roads.json`/`props.json`; no existing assertion was weakened, skipped or deleted. `smoke.spec.ts` tracks the new pilot `treesTotal = 14138` and `tropical_broadleaf = 12067` (all other pilot constants unchanged).
+- `public/world/pilot/` total size is `13.47 MB` (`<= 18 MB`), 64 lowercase files including new `roads.json` and `props.json` in every chunk.
+
+Pass 4.2 is complete and ready for Xavi sign-off. Pass 4.3 moves to `127.0.0.1:3010` and is locked until sign-off.

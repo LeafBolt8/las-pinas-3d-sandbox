@@ -1,0 +1,2131 @@
+{
+  "schemaVersion": "1.0.0",
+  "chunkId": "c_2_0",
+  "roads": [
+    {
+      "source_id": "way/1155712528",
+      "part_index": 0,
+      "class": "residential",
+      "name": "",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          587.42,
+          -571.97
+        ],
+        [
+          587.07,
+          -576.99
+        ]
+      ],
+      "elevationMeters": [
+        3.16,
+        3.07
+      ],
+      "id": "r_0001"
+    },
+    {
+      "source_id": "way/1155723351",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          602.11,
+          -314.12
+        ],
+        [
+          597.27,
+          -278.92
+        ]
+      ],
+      "elevationMeters": [
+        6.89,
+        7.27
+      ],
+      "id": "r_0002"
+    },
+    {
+      "source_id": "way/1155723352",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          583.25,
+          -316.73
+        ],
+        [
+          602.11,
+          -314.12
+        ]
+      ],
+      "elevationMeters": [
+        6.92,
+        6.89
+      ],
+      "id": "r_0003"
+    },
+    {
+      "source_id": "way/1155723353",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          583.25,
+          -316.73
+        ],
+        [
+          543.86,
+          -321.97
+        ]
+      ],
+      "elevationMeters": [
+        6.92,
+        7.1
+      ],
+      "id": "r_0004"
+    },
+    {
+      "source_id": "way/1155723354",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          562.0,
+          -296.12
+        ],
+        [
+          541.82,
+          -302.63
+        ]
+      ],
+      "elevationMeters": [
+        7.22,
+        7.29
+      ],
+      "id": "r_0005"
+    },
+    {
+      "source_id": "way/1155723355",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          570.22,
+          -272.26
+        ],
+        [
+          578.25,
+          -273.07
+        ]
+      ],
+      "elevationMeters": [
+        7.39,
+        7.36
+      ],
+      "id": "r_0006"
+    },
+    {
+      "source_id": "way/1162366357",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Tanguile Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          744.36,
+          -427.87
+        ],
+        [
+          750.0,
+          -447.44
+        ]
+      ],
+      "elevationMeters": [
+        4.83,
+        4.67
+      ],
+      "id": "r_0007"
+    },
+    {
+      "source_id": "way/1275356898",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          352.2,
+          -437.59
+        ],
+        [
+          343.77,
+          -436.73
+        ]
+      ],
+      "elevationMeters": [
+        7.39,
+        7.32
+      ],
+      "id": "r_0008"
+    },
+    {
+      "source_id": "way/1275356899",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          351.75,
+          -390.41
+        ],
+        [
+          358.3,
+          -393.84
+        ]
+      ],
+      "elevationMeters": [
+        7.85,
+        7.9
+      ],
+      "id": "r_0009"
+    },
+    {
+      "source_id": "way/1275356900",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          358.3,
+          -393.84
+        ],
+        [
+          361.24,
+          -395.38
+        ],
+        [
+          364.57,
+          -400.01
+        ],
+        [
+          365.86,
+          -408.97
+        ],
+        [
+          360.67,
+          -433.69
+        ],
+        [
+          358.93,
+          -436.15
+        ],
+        [
+          355.17,
+          -437.89
+        ],
+        [
+          352.2,
+          -437.59
+        ]
+      ],
+      "elevationMeters": [
+        7.9,
+        7.93,
+        7.92,
+        7.83,
+        7.5,
+        7.46,
+        7.41,
+        7.39
+      ],
+      "id": "r_0010"
+    },
+    {
+      "source_id": "way/1275356901",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          337.89,
+          -455.38
+        ],
+        [
+          340.53,
+          -455.57
+        ]
+      ],
+      "elevationMeters": [
+        7.2,
+        7.21
+      ],
+      "id": "r_0011"
+    },
+    {
+      "source_id": "way/1341288134",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          583.25,
+          -316.73
+        ],
+        [
+          585.59,
+          -335.76
+        ]
+      ],
+      "elevationMeters": [
+        6.92,
+        6.71
+      ],
+      "id": "r_0012"
+    },
+    {
+      "source_id": "way/156919236",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Banaba Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          750.0,
+          -480.6
+        ],
+        [
+          641.04,
+          -517.13
+        ],
+        [
+          638.52,
+          -568.85
+        ],
+        [
+          636.91,
+          -632.19
+        ],
+        [
+          721.85,
+          -684.94
+        ]
+      ],
+      "elevationMeters": [
+        4.35,
+        3.58,
+        2.38,
+        1.59,
+        0.91
+      ],
+      "id": "r_0013"
+    },
+    {
+      "source_id": "way/156919237",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Calle Clavel",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          750.0,
+          -425.6
+        ],
+        [
+          726.34,
+          -435.12
+        ],
+        [
+          656.88,
+          -447.47
+        ],
+        [
+          626.03,
+          -450.06
+        ]
+      ],
+      "elevationMeters": [
+        4.76,
+        5.01,
+        5.19,
+        5.84
+      ],
+      "id": "r_0014"
+    },
+    {
+      "source_id": "way/156919261",
+      "part_index": 0,
+      "class": "residential",
+      "name": "",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          590.33,
+          -622.69
+        ],
+        [
+          583.75,
+          -624.24
+        ],
+        [
+          474.41,
+          -620.54
+        ],
+        [
+          426.89,
+          -603.78
+        ],
+        [
+          434.06,
+          -563.1
+        ],
+        [
+          437.23,
+          -559.19
+        ],
+        [
+          441.35,
+          -551.97
+        ],
+        [
+          457.39,
+          -535.25
+        ]
+      ],
+      "elevationMeters": [
+        2.42,
+        2.51,
+        2.91,
+        3.25,
+        4.35,
+        4.47,
+        4.7,
+        5.26
+      ],
+      "id": "r_0015"
+    },
+    {
+      "source_id": "way/23297269",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Saint Dominic Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          370.88,
+          -633.61
+        ],
+        [
+          418.46,
+          -654.14
+        ],
+        [
+          440.04,
+          -662.26
+        ],
+        [
+          469.69,
+          -667.09
+        ],
+        [
+          520.42,
+          -667.53
+        ],
+        [
+          569.35,
+          -671.96
+        ],
+        [
+          603.64,
+          -676.0
+        ],
+        [
+          636.03,
+          -686.19
+        ],
+        [
+          672.11,
+          -707.46
+        ],
+        [
+          698.94,
+          -732.45
+        ],
+        [
+          710.8,
+          -750.0
+        ]
+      ],
+      "elevationMeters": [
+        2.87,
+        2.6,
+        2.58,
+        2.58,
+        2.64,
+        2.56,
+        2.13,
+        1.56,
+        1.01,
+        0.74,
+        0.68
+      ],
+      "id": "r_0016"
+    },
+    {
+      "source_id": "way/23297271",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Saint Charles Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          569.35,
+          -671.96
+        ],
+        [
+          563.18,
+          -720.3
+        ],
+        [
+          560.02,
+          -750.0
+        ]
+      ],
+      "elevationMeters": [
+        2.56,
+        2.82,
+        2.89
+      ],
+      "id": "r_0017"
+    },
+    {
+      "source_id": "way/23297274",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Saint Elmo Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          563.18,
+          -720.3
+        ],
+        [
+          592.91,
+          -725.37
+        ],
+        [
+          615.07,
+          -732.51
+        ],
+        [
+          641.23,
+          -748.4
+        ],
+        [
+          643.06,
+          -750.0
+        ]
+      ],
+      "elevationMeters": [
+        2.82,
+        2.52,
+        2.13,
+        1.6,
+        1.56
+      ],
+      "id": "r_0018"
+    },
+    {
+      "source_id": "way/23297276",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Saint Benedict Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          509.35,
+          -750.0
+        ],
+        [
+          520.42,
+          -667.53
+        ]
+      ],
+      "elevationMeters": [
+        2.82,
+        2.64
+      ],
+      "id": "r_0019"
+    },
+    {
+      "source_id": "way/23297279",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Saint Andrew Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          469.69,
+          -667.09
+        ],
+        [
+          456.96,
+          -750.0
+        ]
+      ],
+      "elevationMeters": [
+        2.58,
+        2.7
+      ],
+      "id": "r_0020"
+    },
+    {
+      "source_id": "way/23297280",
+      "part_index": 0,
+      "class": "residential",
+      "name": "",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          418.46,
+          -654.14
+        ],
+        [
+          405.65,
+          -750.0
+        ]
+      ],
+      "elevationMeters": [
+        2.6,
+        2.9
+      ],
+      "id": "r_0021"
+    },
+    {
+      "source_id": "way/23297282",
+      "part_index": 0,
+      "class": "residential",
+      "name": "",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          354.17,
+          -750.0
+        ],
+        [
+          370.88,
+          -633.61
+        ],
+        [
+          393.68,
+          -493.49
+        ]
+      ],
+      "elevationMeters": [
+        3.15,
+        2.87,
+        6.68
+      ],
+      "id": "r_0022"
+    },
+    {
+      "source_id": "way/23297283",
+      "part_index": 0,
+      "class": "residential",
+      "name": "",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          281.08,
+          -475.73
+        ],
+        [
+          268.42,
+          -549.22
+        ],
+        [
+          250.0,
+          -676.79
+        ]
+      ],
+      "elevationMeters": [
+        7.08,
+        5.98,
+        2.59
+      ],
+      "id": "r_0023"
+    },
+    {
+      "source_id": "way/23297285",
+      "part_index": 0,
+      "class": "residential",
+      "name": "L. Hernandez Avenue",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          296.03,
+          -750.0
+        ],
+        [
+          335.54,
+          -484.55
+        ]
+      ],
+      "elevationMeters": [
+        3.11,
+        7.1
+      ],
+      "id": "r_0024"
+    },
+    {
+      "source_id": "way/23297286",
+      "part_index": 0,
+      "class": "residential",
+      "name": "",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          323.7,
+          -385.49
+        ],
+        [
+          291.47,
+          -381.47
+        ],
+        [
+          282.73,
+          -378.03
+        ],
+        [
+          276.37,
+          -371.71
+        ],
+        [
+          271.49,
+          -362.83
+        ],
+        [
+          250.0,
+          -301.21
+        ]
+      ],
+      "elevationMeters": [
+        7.53,
+        7.22,
+        7.19,
+        7.19,
+        7.24,
+        7.77
+      ],
+      "id": "r_0025"
+    },
+    {
+      "source_id": "way/242856816",
+      "part_index": 0,
+      "class": "residential",
+      "name": "L. Hernandez Avenue",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          314.69,
+          -250.0
+        ],
+        [
+          340.1,
+          -302.43
+        ],
+        [
+          348.86,
+          -325.93
+        ],
+        [
+          353.01,
+          -339.49
+        ],
+        [
+          355.46,
+          -360.82
+        ],
+        [
+          351.75,
+          -390.41
+        ],
+        [
+          335.54,
+          -484.55
+        ]
+      ],
+      "elevationMeters": [
+        8.74,
+        8.52,
+        8.44,
+        8.42,
+        8.35,
+        7.85,
+        7.1
+      ],
+      "id": "r_0026"
+    },
+    {
+      "source_id": "way/279664071",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Ipil Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          736.49,
+          -649.99
+        ],
+        [
+          680.76,
+          -608.63
+        ]
+      ],
+      "elevationMeters": [
+        1.4,
+        1.57
+      ],
+      "id": "r_0027"
+    },
+    {
+      "source_id": "way/29244000",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Manila Doctors Drive",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          610.31,
+          -576.87
+        ],
+        [
+          638.52,
+          -568.85
+        ]
+      ],
+      "elevationMeters": [
+        2.64,
+        2.38
+      ],
+      "id": "r_0028"
+    },
+    {
+      "source_id": "way/29244002",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Manila Doctors Drive",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          428.3,
+          -250.0
+        ],
+        [
+          450.06,
+          -283.0
+        ],
+        [
+          470.84,
+          -321.36
+        ],
+        [
+          465.2,
+          -405.55
+        ],
+        [
+          459.31,
+          -522.1
+        ],
+        [
+          457.39,
+          -535.25
+        ],
+        [
+          458.7,
+          -553.77
+        ],
+        [
+          463.44,
+          -563.0
+        ],
+        [
+          473.7,
+          -570.69
+        ],
+        [
+          484.71,
+          -574.8
+        ],
+        [
+          587.07,
+          -576.99
+        ]
+      ],
+      "elevationMeters": [
+        8.53,
+        8.11,
+        7.91,
+        7.8,
+        5.71,
+        5.26,
+        4.62,
+        4.31,
+        4.07,
+        3.95,
+        3.07
+      ],
+      "id": "r_0029"
+    },
+    {
+      "source_id": "way/29244020",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Tanguile Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          750.0,
+          -640.33
+        ],
+        [
+          736.49,
+          -649.99
+        ],
+        [
+          729.17,
+          -656.08
+        ],
+        [
+          721.85,
+          -684.94
+        ]
+      ],
+      "elevationMeters": [
+        1.65,
+        1.4,
+        1.25,
+        0.91
+      ],
+      "id": "r_0030"
+    },
+    {
+      "source_id": "way/29244023",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Kamagong Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          637.5,
+          -621.15
+        ],
+        [
+          750.0,
+          -588.61
+        ]
+      ],
+      "elevationMeters": [
+        1.67,
+        2.47
+      ],
+      "id": "r_0031"
+    },
+    {
+      "source_id": "way/29244077",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Calle Amarillo",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          750.0,
+          -254.35
+        ],
+        [
+          707.29,
+          -309.47
+        ],
+        [
+          689.62,
+          -319.73
+        ],
+        [
+          640.17,
+          -328.78
+        ],
+        [
+          510.11,
+          -345.27
+        ]
+      ],
+      "elevationMeters": [
+        5.95,
+        6.21,
+        6.35,
+        6.62,
+        7.31
+      ],
+      "id": "r_0032"
+    },
+    {
+      "source_id": "way/29244082",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Calle Rojo",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          750.0,
+          -355.2
+        ],
+        [
+          749.62,
+          -355.59
+        ],
+        [
+          727.21,
+          -371.98
+        ],
+        [
+          705.19,
+          -380.31
+        ],
+        [
+          690.63,
+          -382.86
+        ],
+        [
+          647.44,
+          -387.02
+        ]
+      ],
+      "elevationMeters": [
+        4.89,
+        4.9,
+        5.27,
+        5.56,
+        5.7,
+        5.96
+      ],
+      "id": "r_0033"
+    },
+    {
+      "source_id": "way/29244084",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Calle Azul",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          656.88,
+          -447.47
+        ],
+        [
+          647.44,
+          -387.02
+        ],
+        [
+          640.17,
+          -328.78
+        ]
+      ],
+      "elevationMeters": [
+        5.19,
+        5.96,
+        6.62
+      ],
+      "id": "r_0034"
+    },
+    {
+      "source_id": "way/29244105",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Calle Verde",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          545.88,
+          -340.85
+        ],
+        [
+          541.82,
+          -302.63
+        ],
+        [
+          545.04,
+          -294.7
+        ],
+        [
+          570.22,
+          -272.26
+        ]
+      ],
+      "elevationMeters": [
+        6.92,
+        7.29,
+        7.33,
+        7.39
+      ],
+      "id": "r_0035"
+    },
+    {
+      "source_id": "way/29244107",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Calle Verde",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          533.46,
+          -250.0
+        ],
+        [
+          517.52,
+          -260.83
+        ],
+        [
+          508.74,
+          -271.88
+        ],
+        [
+          511.61,
+          -298.0
+        ],
+        [
+          516.61,
+          -302.63
+        ]
+      ],
+      "elevationMeters": [
+        7.72,
+        7.76,
+        7.76,
+        7.59,
+        7.51
+      ],
+      "id": "r_0036"
+    },
+    {
+      "source_id": "way/29244118",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Sampaguita Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          662.07,
+          -301.54
+        ],
+        [
+          668.27,
+          -250.0
+        ]
+      ],
+      "elevationMeters": [
+        6.8,
+        7.11
+      ],
+      "id": "r_0037"
+    },
+    {
+      "source_id": "way/29244123",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Rosal Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          658.7,
+          -250.0
+        ],
+        [
+          628.49,
+          -277.9
+        ]
+      ],
+      "elevationMeters": [
+        7.21,
+        7.2
+      ],
+      "id": "r_0038"
+    },
+    {
+      "source_id": "way/555042857",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          520.72,
+          -407.45
+        ],
+        [
+          527.37,
+          -406.07
+        ],
+        [
+          536.54,
+          -399.86
+        ],
+        [
+          595.09,
+          -391.76
+        ]
+      ],
+      "elevationMeters": [
+        6.7,
+        6.38,
+        6.2,
+        6.15
+      ],
+      "id": "r_0039"
+    },
+    {
+      "source_id": "way/555042860",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          509.94,
+          -408.39
+        ],
+        [
+          511.03,
+          -502.08
+        ]
+      ],
+      "elevationMeters": [
+        7.11,
+        5.96
+      ],
+      "id": "r_0040"
+    },
+    {
+      "source_id": "way/556904118",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          450.06,
+          -283.0
+        ],
+        [
+          499.35,
+          -250.0
+        ]
+      ],
+      "elevationMeters": [
+        8.11,
+        7.97
+      ],
+      "id": "r_0041"
+    },
+    {
+      "source_id": "way/556904119",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          495.7,
+          -250.0
+        ],
+        [
+          496.82,
+          -251.69
+        ]
+      ],
+      "elevationMeters": [
+        7.99,
+        7.97
+      ],
+      "id": "r_0042"
+    },
+    {
+      "source_id": "way/556904120",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          465.2,
+          -405.55
+        ],
+        [
+          509.94,
+          -408.39
+        ]
+      ],
+      "elevationMeters": [
+        7.8,
+        7.11
+      ],
+      "id": "r_0043"
+    },
+    {
+      "source_id": "way/556904121",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          509.94,
+          -408.39
+        ],
+        [
+          520.72,
+          -407.45
+        ]
+      ],
+      "elevationMeters": [
+        7.11,
+        6.7
+      ],
+      "id": "r_0044"
+    },
+    {
+      "source_id": "way/556904122",
+      "part_index": 0,
+      "class": "residential",
+      "name": "",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          458.7,
+          -553.77
+        ],
+        [
+          454.14,
+          -557.95
+        ],
+        [
+          447.48,
+          -560.63
+        ],
+        [
+          437.23,
+          -559.19
+        ]
+      ],
+      "elevationMeters": [
+        4.62,
+        4.48,
+        4.4,
+        4.47
+      ],
+      "id": "r_0045"
+    },
+    {
+      "source_id": "way/556904123",
+      "part_index": 0,
+      "class": "residential",
+      "name": "",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          426.89,
+          -603.78
+        ],
+        [
+          421.82,
+          -605.59
+        ]
+      ],
+      "elevationMeters": [
+        3.25,
+        3.22
+      ],
+      "id": "r_0046"
+    },
+    {
+      "source_id": "way/556904124",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          585.11,
+          -528.11
+        ],
+        [
+          596.9,
+          -525.21
+        ]
+      ],
+      "elevationMeters": [
+        4.21,
+        4.03
+      ],
+      "id": "r_0047"
+    },
+    {
+      "source_id": "way/556904125",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          590.33,
+          -622.69
+        ],
+        [
+          596.62,
+          -629.59
+        ]
+      ],
+      "elevationMeters": [
+        2.42,
+        2.28
+      ],
+      "id": "r_0048"
+    },
+    {
+      "source_id": "way/556904126",
+      "part_index": 0,
+      "class": "residential",
+      "name": "",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          585.11,
+          -528.11
+        ],
+        [
+          589.97,
+          -534.31
+        ],
+        [
+          587.42,
+          -571.97
+        ]
+      ],
+      "elevationMeters": [
+        4.21,
+        3.95,
+        3.16
+      ],
+      "id": "r_0049"
+    },
+    {
+      "source_id": "way/556904127",
+      "part_index": 0,
+      "class": "residential",
+      "name": "",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          459.31,
+          -522.1
+        ],
+        [
+          528.78,
+          -529.76
+        ],
+        [
+          579.85,
+          -526.22
+        ],
+        [
+          585.11,
+          -528.11
+        ]
+      ],
+      "elevationMeters": [
+        5.71,
+        5.23,
+        4.38,
+        4.21
+      ],
+      "id": "r_0050"
+    },
+    {
+      "source_id": "way/556904128",
+      "part_index": 0,
+      "class": "residential",
+      "name": "",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          393.68,
+          -493.49
+        ],
+        [
+          335.54,
+          -484.55
+        ]
+      ],
+      "elevationMeters": [
+        6.68,
+        7.1
+      ],
+      "id": "r_0051"
+    },
+    {
+      "source_id": "way/556904129",
+      "part_index": 0,
+      "class": "residential",
+      "name": "",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          335.54,
+          -484.55
+        ],
+        [
+          281.08,
+          -475.73
+        ]
+      ],
+      "elevationMeters": [
+        7.1,
+        7.08
+      ],
+      "id": "r_0052"
+    },
+    {
+      "source_id": "way/556904133",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Calle Verde",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          516.61,
+          -302.63
+        ],
+        [
+          541.82,
+          -302.63
+        ]
+      ],
+      "elevationMeters": [
+        7.51,
+        7.29
+      ],
+      "id": "r_0053"
+    },
+    {
+      "source_id": "way/556904134",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Calle Verde",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          570.22,
+          -272.26
+        ],
+        [
+          550.93,
+          -250.0
+        ]
+      ],
+      "elevationMeters": [
+        7.39,
+        7.63
+      ],
+      "id": "r_0054"
+    },
+    {
+      "source_id": "way/556904135",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          510.66,
+          -472.8
+        ],
+        [
+          611.44,
+          -470.93
+        ]
+      ],
+      "elevationMeters": [
+        6.12,
+        5.68
+      ],
+      "id": "r_0055"
+    },
+    {
+      "source_id": "way/894158518",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          578.25,
+          -273.07
+        ],
+        [
+          581.15,
+          -298.08
+        ],
+        [
+          583.57,
+          -303.94
+        ],
+        [
+          583.25,
+          -316.73
+        ]
+      ],
+      "elevationMeters": [
+        7.36,
+        7.12,
+        7.05,
+        6.92
+      ],
+      "id": "r_0056"
+    },
+    {
+      "source_id": "way/894603883",
+      "part_index": 0,
+      "class": "residential",
+      "name": "",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          250.0,
+          -569.64
+        ],
+        [
+          253.53,
+          -565.41
+        ],
+        [
+          260.5,
+          -559.67
+        ],
+        [
+          267.13,
+          -558.07
+        ]
+      ],
+      "elevationMeters": [
+        5.14,
+        5.32,
+        5.57,
+        5.66
+      ],
+      "id": "r_0057"
+    },
+    {
+      "source_id": "way/931312108",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Calle Azul",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          618.67,
+          -297.65
+        ],
+        [
+          634.79,
+          -311.81
+        ],
+        [
+          638.4,
+          -320.78
+        ],
+        [
+          640.17,
+          -328.78
+        ]
+      ],
+      "elevationMeters": [
+        7.04,
+        6.84,
+        6.72,
+        6.62
+      ],
+      "id": "r_0058"
+    },
+    {
+      "source_id": "way/932268328",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Manila Doctors Drive",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          587.07,
+          -576.99
+        ],
+        [
+          610.31,
+          -576.87
+        ]
+      ],
+      "elevationMeters": [
+        3.07,
+        2.64
+      ],
+      "id": "r_0059"
+    },
+    {
+      "source_id": "way/932268329",
+      "part_index": 0,
+      "class": "residential",
+      "name": "",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          587.07,
+          -576.99
+        ],
+        [
+          590.33,
+          -622.69
+        ]
+      ],
+      "elevationMeters": [
+        3.07,
+        2.42
+      ],
+      "id": "r_0060"
+    },
+    {
+      "source_id": "way/934254792",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          268.14,
+          -445.55
+        ],
+        [
+          337.89,
+          -455.38
+        ]
+      ],
+      "elevationMeters": [
+        6.81,
+        7.2
+      ],
+      "id": "r_0061"
+    },
+    {
+      "source_id": "way/934630560",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Tanguile Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          721.85,
+          -684.94
+        ],
+        [
+          717.92,
+          -702.16
+        ]
+      ],
+      "elevationMeters": [
+        0.91,
+        0.78
+      ],
+      "id": "r_0062"
+    },
+    {
+      "source_id": "way/934630562",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Acacia Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          638.52,
+          -568.85
+        ],
+        [
+          750.0,
+          -536.02
+        ]
+      ],
+      "elevationMeters": [
+        2.38,
+        3.43
+      ],
+      "id": "r_0063"
+    }
+  ],
+  "trafficLanes": [],
+  "intersections": [],
+  "crosswalks": [],
+  "parkingAreas": [
+    {
+      "id": "pa_0001",
+      "kind": "apron",
+      "sourceId": "apron:b_0422#0",
+      "areaM2": 2387.0,
+      "rings": [
+        [
+          [
+            363.92,
+            -338.05
+          ],
+          [
+            313.9,
+            -250.0
+          ],
+          [
+            323.1,
+            -250.0
+          ],
+          [
+            374.34,
+            -340.19
+          ],
+          [
+            363.13,
+            -348.68
+          ],
+          [
+            369.12,
+            -353.13
+          ],
+          [
+            414.92,
+            -348.78
+          ],
+          [
+            416.05,
+            -332.92
+          ],
+          [
+            369.09,
+            -250.0
+          ],
+          [
+            378.29,
+            -250.0
+          ],
+          [
+            424.2,
+            -331.08
+          ],
+          [
+            422.42,
+            -356.1
+          ],
+          [
+            366.82,
+            -361.38
+          ],
+          [
+            349.8,
+            -348.74
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "pa_0002",
+      "kind": "osm",
+      "sourceId": "way/329988920#0",
+      "areaM2": 1318.96,
+      "rings": [
+        [
+          [
+            417.76,
+            -473.72
+          ],
+          [
+            419.59,
+            -434.35
+          ],
+          [
+            453.03,
+            -435.91
+          ],
+          [
+            451.19,
+            -475.27
+          ]
+        ]
+      ]
+    }
+  ]
+}

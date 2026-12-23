@@ -1,0 +1,4702 @@
+{
+  "schemaVersion": "1.0.0",
+  "chunkId": "c_0_0",
+  "roads": [
+    {
+      "source_id": "way/107678499",
+      "part_index": 0,
+      "class": "residential",
+      "name": "San Antonio Valley Road",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          -652.82,
+          -581.26
+        ],
+        [
+          -615.15,
+          -617.24
+        ],
+        [
+          -594.36,
+          -643.96
+        ],
+        [
+          -576.42,
+          -675.26
+        ]
+      ],
+      "elevationMeters": [
+        -2.25,
+        0.03,
+        1.09,
+        1.53
+      ],
+      "id": "r_0001"
+    },
+    {
+      "source_id": "way/107678501",
+      "part_index": 0,
+      "class": "residential",
+      "name": "San Antonio Valley Road",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          -672.48,
+          -563.44
+        ],
+        [
+          -652.82,
+          -581.26
+        ]
+      ],
+      "elevationMeters": [
+        -3.94,
+        -2.25
+      ],
+      "id": "r_0002"
+    },
+    {
+      "source_id": "way/1153119744",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -544.4,
+          -699.02
+        ],
+        [
+          -516.04,
+          -750.0
+        ]
+      ],
+      "elevationMeters": [
+        1.71,
+        1.77
+      ],
+      "id": "r_0003"
+    },
+    {
+      "source_id": "way/1193261774",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -423.68,
+          -549.53
+        ],
+        [
+          -406.73,
+          -580.89
+        ]
+      ],
+      "elevationMeters": [
+        2.09,
+        2.21
+      ],
+      "id": "r_0004"
+    },
+    {
+      "source_id": "way/122345442",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Pilar Jimenez Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          -250.0,
+          -515.88
+        ],
+        [
+          -263.67,
+          -501.7
+        ]
+      ],
+      "elevationMeters": [
+        3.7,
+        3.2
+      ],
+      "id": "r_0005"
+    },
+    {
+      "source_id": "way/122345444",
+      "part_index": 0,
+      "class": "residential",
+      "name": "",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          -250.0,
+          -613.44
+        ],
+        [
+          -287.59,
+          -562.6
+        ]
+      ],
+      "elevationMeters": [
+        4.5,
+        4.13
+      ],
+      "id": "r_0006"
+    },
+    {
+      "source_id": "way/1276161387",
+      "part_index": 0,
+      "class": "tertiary",
+      "name": "",
+      "widthMeters": 9.5,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -738.71,
+          -583.45
+        ],
+        [
+          -749.47,
+          -593.2
+        ]
+      ],
+      "elevationMeters": [
+        -2.22,
+        -2.21
+      ],
+      "id": "r_0007"
+    },
+    {
+      "source_id": "way/1278825024",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -701.78,
+          -733.14
+        ],
+        [
+          -747.4,
+          -656.05
+        ]
+      ],
+      "elevationMeters": [
+        -0.14,
+        -1.76
+      ],
+      "id": "r_0008"
+    },
+    {
+      "source_id": "way/1278836121",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -611.69,
+          -621.69
+        ],
+        [
+          -600.8,
+          -611.81
+        ]
+      ],
+      "elevationMeters": [
+        0.24,
+        0.61
+      ],
+      "id": "r_0009"
+    },
+    {
+      "source_id": "way/1279124031",
+      "part_index": 0,
+      "class": "residential",
+      "name": "",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          -287.59,
+          -562.6
+        ],
+        [
+          -311.3,
+          -528.25
+        ]
+      ],
+      "elevationMeters": [
+        4.13,
+        3.23
+      ],
+      "id": "r_0010"
+    },
+    {
+      "source_id": "way/1279126159",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -277.04,
+          -271.16
+        ],
+        [
+          -257.4,
+          -264.32
+        ]
+      ],
+      "elevationMeters": [
+        -0.2,
+        0.02
+      ],
+      "id": "r_0011"
+    },
+    {
+      "source_id": "way/1279126163",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -291.25,
+          -259.67
+        ],
+        [
+          -285.28,
+          -256.58
+        ]
+      ],
+      "elevationMeters": [
+        -0.13,
+        -0.08
+      ],
+      "id": "r_0012"
+    },
+    {
+      "source_id": "way/1279126167",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -279.39,
+          -305.74
+        ],
+        [
+          -279.61,
+          -291.17
+        ]
+      ],
+      "elevationMeters": [
+        -1.54,
+        -0.96
+      ],
+      "id": "r_0013"
+    },
+    {
+      "source_id": "way/1279126168",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -268.77,
+          -288.32
+        ],
+        [
+          -285.97,
+          -292.58
+        ]
+      ],
+      "elevationMeters": [
+        -2.23,
+        -0.36
+      ],
+      "id": "r_0014"
+    },
+    {
+      "source_id": "way/1421939564",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Paradise Drive",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          -692.99,
+          -541.98
+        ],
+        [
+          -672.48,
+          -563.44
+        ]
+      ],
+      "elevationMeters": [
+        -2.75,
+        -3.94
+      ],
+      "id": "r_0015"
+    },
+    {
+      "source_id": "way/157206899",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Adam",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          -750.0,
+          -384.01
+        ],
+        [
+          -652.64,
+          -468.87
+        ]
+      ],
+      "elevationMeters": [
+        -0.41,
+        -2.47
+      ],
+      "id": "r_0016"
+    },
+    {
+      "source_id": "way/157206903",
+      "part_index": 0,
+      "class": "tertiary",
+      "name": "Balaraw Street",
+      "widthMeters": 9.5,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -488.56,
+          -333.47
+        ],
+        [
+          -368.9,
+          -403.77
+        ],
+        [
+          -359.85,
+          -412.15
+        ],
+        [
+          -352.06,
+          -422.15
+        ]
+      ],
+      "elevationMeters": [
+        -0.65,
+        -0.01,
+        -0.3,
+        -1.15
+      ],
+      "id": "r_0017"
+    },
+    {
+      "source_id": "way/157206924",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Enos",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          -750.0,
+          -325.09
+        ],
+        [
+          -738.26,
+          -335.17
+        ],
+        [
+          -608.69,
+          -451.99
+        ]
+      ],
+      "elevationMeters": [
+        0.7,
+        0.38,
+        -1.6
+      ],
+      "id": "r_0018"
+    },
+    {
+      "source_id": "way/157206925",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Eve",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          -750.0,
+          -349.01
+        ],
+        [
+          -738.26,
+          -335.17
+        ]
+      ],
+      "elevationMeters": [
+        0.24,
+        0.38
+      ],
+      "id": "r_0019"
+    },
+    {
+      "source_id": "way/157206930",
+      "part_index": 0,
+      "class": "tertiary",
+      "name": "Seth Street",
+      "widthMeters": 9.5,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -590.55,
+          -443.14
+        ],
+        [
+          -557.82,
+          -422.41
+        ],
+        [
+          -525.25,
+          -390.43
+        ],
+        [
+          -512.61,
+          -376.55
+        ],
+        [
+          -488.56,
+          -333.47
+        ]
+      ],
+      "elevationMeters": [
+        -1.24,
+        -0.9,
+        -0.89,
+        -0.88,
+        -0.65
+      ],
+      "id": "r_0020"
+    },
+    {
+      "source_id": "way/157206943",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Paraiso Drive",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          -750.0,
+          -441.33
+        ],
+        [
+          -746.01,
+          -444.75
+        ],
+        [
+          -697.97,
+          -535.97
+        ],
+        [
+          -692.99,
+          -541.98
+        ]
+      ],
+      "elevationMeters": [
+        -1.32,
+        -1.42,
+        -2.72,
+        -2.75
+      ],
+      "id": "r_0021"
+    },
+    {
+      "source_id": "way/157206945",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Periwinkle Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          -673.94,
+          -326.7
+        ],
+        [
+          -644.13,
+          -298.53
+        ],
+        [
+          -615.73,
+          -269.03
+        ],
+        [
+          -599.12,
+          -250.0
+        ]
+      ],
+      "elevationMeters": [
+        0.13,
+        0.59,
+        0.93,
+        1.19
+      ],
+      "id": "r_0022"
+    },
+    {
+      "source_id": "way/157206946",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Poinsettia Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          -556.39,
+          -262.85
+        ],
+        [
+          -543.66,
+          -250.0
+        ]
+      ],
+      "elevationMeters": [
+        0.76,
+        1.07
+      ],
+      "id": "r_0023"
+    },
+    {
+      "source_id": "way/157206948",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Prime Rose Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          -737.51,
+          -272.03
+        ],
+        [
+          -717.14,
+          -250.0
+        ]
+      ],
+      "elevationMeters": [
+        1.51,
+        1.76
+      ],
+      "id": "r_0024"
+    },
+    {
+      "source_id": "way/157206953",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Sunflower Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          -750.0,
+          -260.55
+        ],
+        [
+          -705.24,
+          -300.45
+        ],
+        [
+          -673.94,
+          -326.7
+        ],
+        [
+          -627.05,
+          -375.06
+        ],
+        [
+          -573.73,
+          -432.71
+        ]
+      ],
+      "elevationMeters": [
+        1.72,
+        0.89,
+        0.13,
+        -1.08,
+        -1.02
+      ],
+      "id": "r_0025"
+    },
+    {
+      "source_id": "way/157206973",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Sweet Sultan Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          -512.61,
+          -376.55
+        ],
+        [
+          -615.73,
+          -269.03
+        ]
+      ],
+      "elevationMeters": [
+        -0.88,
+        0.93
+      ],
+      "id": "r_0026"
+    },
+    {
+      "source_id": "way/157206974",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -745.71,
+          -529.35
+        ],
+        [
+          -750.0,
+          -532.13
+        ]
+      ],
+      "elevationMeters": [
+        -2.12,
+        -2.09
+      ],
+      "id": "r_0027"
+    },
+    {
+      "source_id": "way/157206976",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Summer Cypress Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          -644.13,
+          -298.53
+        ],
+        [
+          -542.4,
+          -407.53
+        ]
+      ],
+      "elevationMeters": [
+        0.59,
+        -0.89
+      ],
+      "id": "r_0028"
+    },
+    {
+      "source_id": "way/157207001",
+      "part_index": 0,
+      "class": "tertiary",
+      "name": "",
+      "widthMeters": 9.5,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -692.99,
+          -541.98
+        ],
+        [
+          -738.71,
+          -583.45
+        ]
+      ],
+      "elevationMeters": [
+        -2.75,
+        -2.22
+      ],
+      "id": "r_0029"
+    },
+    {
+      "source_id": "way/157207012",
+      "part_index": 0,
+      "class": "tertiary",
+      "name": "",
+      "widthMeters": 9.5,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -749.47,
+          -593.2
+        ],
+        [
+          -750.0,
+          -592.55
+        ]
+      ],
+      "elevationMeters": [
+        -2.21,
+        -2.21
+      ],
+      "id": "r_0030"
+    },
+    {
+      "source_id": "way/166119449",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -450.03,
+          -604.5
+        ],
+        [
+          -429.78,
+          -643.41
+        ],
+        [
+          -445.37,
+          -652.87
+        ],
+        [
+          -466.42,
+          -613.79
+        ]
+      ],
+      "elevationMeters": [
+        2.43,
+        2.01,
+        1.94,
+        2.48
+      ],
+      "id": "r_0031"
+    },
+    {
+      "source_id": "way/169568669",
+      "part_index": 0,
+      "class": "tertiary",
+      "name": "Rose of Heaven Drive",
+      "widthMeters": 9.5,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -567.94,
+          -250.0
+        ],
+        [
+          -556.39,
+          -262.85
+        ],
+        [
+          -497.13,
+          -325.83
+        ],
+        [
+          -488.56,
+          -333.47
+        ]
+      ],
+      "elevationMeters": [
+        1.09,
+        0.76,
+        -0.63,
+        -0.65
+      ],
+      "id": "r_0032"
+    },
+    {
+      "source_id": "way/169568674",
+      "part_index": 0,
+      "class": "tertiary",
+      "name": "Seth Street",
+      "widthMeters": 9.5,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -590.55,
+          -443.14
+        ],
+        [
+          -608.69,
+          -451.99
+        ],
+        [
+          -652.64,
+          -468.87
+        ],
+        [
+          -677.1,
+          -517.46
+        ],
+        [
+          -683.51,
+          -531.81
+        ],
+        [
+          -692.99,
+          -541.98
+        ]
+      ],
+      "elevationMeters": [
+        -1.24,
+        -1.6,
+        -2.47,
+        -2.9,
+        -2.85,
+        -2.75
+      ],
+      "id": "r_0033"
+    },
+    {
+      "source_id": "way/169568676",
+      "part_index": 0,
+      "class": "residential",
+      "name": "",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          -749.47,
+          -593.2
+        ],
+        [
+          -748.19,
+          -596.66
+        ],
+        [
+          -748.75,
+          -600.5
+        ],
+        [
+          -750.0,
+          -601.55
+        ]
+      ],
+      "elevationMeters": [
+        -2.21,
+        -2.2,
+        -2.19,
+        -2.19
+      ],
+      "id": "r_0034"
+    },
+    {
+      "source_id": "way/237492165",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Marigold Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          -488.56,
+          -333.47
+        ],
+        [
+          -475.3,
+          -308.63
+        ],
+        [
+          -473.13,
+          -300.82
+        ],
+        [
+          -473.62,
+          -291.32
+        ],
+        [
+          -475.53,
+          -279.16
+        ],
+        [
+          -488.73,
+          -250.0
+        ]
+      ],
+      "elevationMeters": [
+        -0.65,
+        -0.27,
+        -0.12,
+        0.06,
+        0.32,
+        1.04
+      ],
+      "id": "r_0035"
+    },
+    {
+      "source_id": "way/242860250",
+      "part_index": 0,
+      "class": "secondary",
+      "name": "Marcos Alvarez Avenue",
+      "widthMeters": 13.0,
+      "lanes": 4,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 11.1,
+      "points": [
+        [
+          -267.38,
+          -290.68
+        ],
+        [
+          -277.04,
+          -271.16
+        ],
+        [
+          -285.28,
+          -256.58
+        ],
+        [
+          -288.42,
+          -250.0
+        ]
+      ],
+      "elevationMeters": [
+        -2.79,
+        -0.2,
+        -0.08,
+        0.03
+      ],
+      "id": "r_0036"
+    },
+    {
+      "source_id": "way/29352377",
+      "part_index": 0,
+      "class": "residential",
+      "name": "Princess Plum Street",
+      "widthMeters": 6.4,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 6.9,
+      "points": [
+        [
+          -657.47,
+          -250.0
+        ],
+        [
+          -705.24,
+          -300.45
+        ]
+      ],
+      "elevationMeters": [
+        1.6,
+        0.89
+      ],
+      "id": "r_0037"
+    },
+    {
+      "source_id": "way/40723166",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -394.63,
+          -589.72
+        ],
+        [
+          -367.64,
+          -638.18
+        ],
+        [
+          -400.04,
+          -656.11
+        ],
+        [
+          -427.13,
+          -607.44
+        ]
+      ],
+      "elevationMeters": [
+        2.33,
+        2.7,
+        2.59,
+        2.11
+      ],
+      "id": "r_0038"
+    },
+    {
+      "source_id": "way/51191822",
+      "part_index": 0,
+      "class": "service",
+      "name": "Polo Grounds Access Road",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -498.5,
+          -653.86
+        ],
+        [
+          -438.67,
+          -750.0
+        ]
+      ],
+      "elevationMeters": [
+        2.09,
+        2.14
+      ],
+      "id": "r_0039"
+    },
+    {
+      "source_id": "way/513106306",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -250.0,
+          -699.38
+        ],
+        [
+          -258.47,
+          -704.76
+        ]
+      ],
+      "elevationMeters": [
+        3.91,
+        3.74
+      ],
+      "id": "r_0040"
+    },
+    {
+      "source_id": "way/51804623",
+      "part_index": 0,
+      "class": "trunk",
+      "name": "Alabang-Zapote Road",
+      "widthMeters": 18.0,
+      "lanes": 4,
+      "hasMedian": true,
+      "hasSidewalk": true,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -711.16,
+          -750.0
+        ],
+        [
+          -528.57,
+          -648.78
+        ]
+      ],
+      "elevationMeters": [
+        -0.12,
+        2.26
+      ],
+      "id": "r_0041"
+    },
+    {
+      "source_id": "way/637447788",
+      "part_index": 0,
+      "class": "tertiary",
+      "name": "Palace Street",
+      "widthMeters": 9.5,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -425.27,
+          -750.0
+        ],
+        [
+          -445.41,
+          -716.08
+        ],
+        [
+          -498.88,
+          -632.44
+        ]
+      ],
+      "elevationMeters": [
+        2.28,
+        1.97,
+        2.42
+      ],
+      "id": "r_0042"
+    },
+    {
+      "source_id": "way/652446854",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -250.0,
+          -363.64
+        ],
+        [
+          -266.77,
+          -374.77
+        ],
+        [
+          -280.11,
+          -389.31
+        ],
+        [
+          -286.04,
+          -407.09
+        ],
+        [
+          -289.36,
+          -412.87
+        ],
+        [
+          -300.5,
+          -424.54
+        ],
+        [
+          -339.01,
+          -446.68
+        ]
+      ],
+      "elevationMeters": [
+        0.71,
+        0.47,
+        0.93,
+        1.41,
+        1.24,
+        0.94,
+        0.46
+      ],
+      "id": "r_0043"
+    },
+    {
+      "source_id": "way/662062046",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -375.94,
+          -623.2
+        ],
+        [
+          -408.33,
+          -641.14
+        ]
+      ],
+      "elevationMeters": [
+        2.55,
+        2.16
+      ],
+      "id": "r_0044"
+    },
+    {
+      "source_id": "way/662062047",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -382.84,
+          -610.75
+        ],
+        [
+          -415.23,
+          -628.67
+        ]
+      ],
+      "elevationMeters": [
+        2.47,
+        2.11
+      ],
+      "id": "r_0045"
+    },
+    {
+      "source_id": "way/662062048",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -389.74,
+          -598.03
+        ],
+        [
+          -422.14,
+          -615.96
+        ]
+      ],
+      "elevationMeters": [
+        2.39,
+        2.1
+      ],
+      "id": "r_0046"
+    },
+    {
+      "source_id": "way/662554880",
+      "part_index": 0,
+      "class": "secondary",
+      "name": "Marcos Alvarez Avenue",
+      "widthMeters": 13.0,
+      "lanes": 4,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 11.1,
+      "points": [
+        [
+          -260.59,
+          -303.86
+        ],
+        [
+          -250.0,
+          -323.38
+        ]
+      ],
+      "elevationMeters": [
+        -2.65,
+        0.87
+      ],
+      "id": "r_0047"
+    },
+    {
+      "source_id": "way/662554882",
+      "part_index": 0,
+      "class": "secondary",
+      "name": "Marcos Alvarez Avenue",
+      "widthMeters": 13.0,
+      "lanes": 4,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 11.1,
+      "points": [
+        [
+          -267.38,
+          -290.68
+        ],
+        [
+          -260.59,
+          -303.86
+        ]
+      ],
+      "elevationMeters": [
+        -2.79,
+        -2.65
+      ],
+      "id": "r_0048"
+    },
+    {
+      "source_id": "way/682334927",
+      "part_index": 0,
+      "class": "tertiary",
+      "name": "Balaraw Street",
+      "widthMeters": 9.5,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -352.06,
+          -422.15
+        ],
+        [
+          -343.87,
+          -438.47
+        ]
+      ],
+      "elevationMeters": [
+        -1.15,
+        -0.81
+      ],
+      "id": "r_0049"
+    },
+    {
+      "source_id": "way/682334928",
+      "part_index": 0,
+      "class": "tertiary",
+      "name": "Balaraw Street",
+      "widthMeters": 9.5,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": true,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -343.87,
+          -438.47
+        ],
+        [
+          -339.01,
+          -446.68
+        ],
+        [
+          -328.05,
+          -472.21
+        ],
+        [
+          -303.43,
+          -523.63
+        ]
+      ],
+      "elevationMeters": [
+        -0.81,
+        0.46,
+        1.41,
+        3.25
+      ],
+      "id": "r_0050"
+    },
+    {
+      "source_id": "way/692892839",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -648.3,
+          -714.94
+        ],
+        [
+          -695.82,
+          -633.88
+        ],
+        [
+          -697.66,
+          -632.78
+        ],
+        [
+          -721.04,
+          -644.73
+        ],
+        [
+          -721.95,
+          -647.3
+        ],
+        [
+          -674.41,
+          -729.68
+        ]
+      ],
+      "elevationMeters": [
+        0.4,
+        -1.51,
+        -1.55,
+        -1.56,
+        -1.53,
+        0.19
+      ],
+      "id": "r_0051"
+    },
+    {
+      "source_id": "way/692892840",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -596.42,
+          -608.31
+        ],
+        [
+          -600.21,
+          -598.95
+        ],
+        [
+          -599.63,
+          -561.64
+        ],
+        [
+          -587.77,
+          -550.51
+        ],
+        [
+          -571.45,
+          -538.51
+        ],
+        [
+          -523.6,
+          -518.26
+        ]
+      ],
+      "elevationMeters": [
+        0.79,
+        0.5,
+        0.02,
+        0.55,
+        1.25,
+        2.34
+      ],
+      "id": "r_0052"
+    },
+    {
+      "source_id": "way/709143841",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -561.84,
+          -667.27
+        ],
+        [
+          -544.4,
+          -699.02
+        ]
+      ],
+      "elevationMeters": [
+        1.79,
+        1.71
+      ],
+      "id": "r_0053"
+    },
+    {
+      "source_id": "way/814018749",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -427.13,
+          -607.44
+        ],
+        [
+          -433.72,
+          -595.54
+        ]
+      ],
+      "elevationMeters": [
+        2.11,
+        2.24
+      ],
+      "id": "r_0054"
+    },
+    {
+      "source_id": "way/814018750",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -400.94,
+          -577.75
+        ],
+        [
+          -394.63,
+          -589.72
+        ]
+      ],
+      "elevationMeters": [
+        2.26,
+        2.33
+      ],
+      "id": "r_0055"
+    },
+    {
+      "source_id": "way/814018751",
+      "part_index": 0,
+      "class": "trunk",
+      "name": "Alabang-Zapote Road",
+      "widthMeters": 18.0,
+      "lanes": 4,
+      "hasMedian": true,
+      "hasSidewalk": true,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -400.94,
+          -577.75
+        ],
+        [
+          -250.0,
+          -494.57
+        ]
+      ],
+      "elevationMeters": [
+        2.26,
+        3.17
+      ],
+      "id": "r_0056"
+    },
+    {
+      "source_id": "way/814018752",
+      "part_index": 0,
+      "class": "trunk",
+      "name": "Alabang-Zapote Road",
+      "widthMeters": 18.0,
+      "lanes": 4,
+      "hasMedian": true,
+      "hasSidewalk": true,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -433.72,
+          -595.54
+        ],
+        [
+          -400.94,
+          -577.75
+        ]
+      ],
+      "elevationMeters": [
+        2.24,
+        2.26
+      ],
+      "id": "r_0057"
+    },
+    {
+      "source_id": "way/814018753",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -394.63,
+          -589.72
+        ],
+        [
+          -427.13,
+          -607.44
+        ]
+      ],
+      "elevationMeters": [
+        2.33,
+        2.11
+      ],
+      "id": "r_0058"
+    },
+    {
+      "source_id": "way/842266767",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -300.96,
+          -250.0
+        ],
+        [
+          -295.25,
+          -261.72
+        ],
+        [
+          -291.25,
+          -259.67
+        ]
+      ],
+      "elevationMeters": [
+        0.03,
+        -0.16,
+        -0.13
+      ],
+      "id": "r_0059"
+    },
+    {
+      "source_id": "way/842266772",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -400.04,
+          -656.11
+        ],
+        [
+          -427.58,
+          -673.4
+        ]
+      ],
+      "elevationMeters": [
+        2.59,
+        2.52
+      ],
+      "id": "r_0060"
+    },
+    {
+      "source_id": "way/842266824",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -328.05,
+          -472.21
+        ],
+        [
+          -373.52,
+          -485.73
+        ]
+      ],
+      "elevationMeters": [
+        1.41,
+        1.4
+      ],
+      "id": "r_0061"
+    },
+    {
+      "source_id": "way/842266841",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -258.96,
+          -307.1
+        ],
+        [
+          -250.0,
+          -304.26
+        ]
+      ],
+      "elevationMeters": [
+        -2.0,
+        -0.96
+      ],
+      "id": "r_0062"
+    },
+    {
+      "source_id": "way/842266842",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -250.0,
+          -317.65
+        ],
+        [
+          -252.91,
+          -318.66
+        ]
+      ],
+      "elevationMeters": [
+        0.74,
+        0.4
+      ],
+      "id": "r_0063"
+    },
+    {
+      "source_id": "way/842266851",
+      "part_index": 0,
+      "class": "trunk",
+      "name": "Alabang-Zapote Road",
+      "widthMeters": 18.0,
+      "lanes": 4,
+      "hasMedian": true,
+      "hasSidewalk": true,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -528.57,
+          -648.78
+        ],
+        [
+          -498.88,
+          -632.44
+        ]
+      ],
+      "elevationMeters": [
+        2.26,
+        2.42
+      ],
+      "id": "r_0064"
+    },
+    {
+      "source_id": "way/842266852",
+      "part_index": 0,
+      "class": "trunk",
+      "name": "Alabang-Zapote Road",
+      "widthMeters": 18.0,
+      "lanes": 4,
+      "hasMedian": true,
+      "hasSidewalk": true,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -457.6,
+          -608.69
+        ],
+        [
+          -433.72,
+          -595.54
+        ]
+      ],
+      "elevationMeters": [
+        2.46,
+        2.24
+      ],
+      "id": "r_0065"
+    },
+    {
+      "source_id": "way/842266853",
+      "part_index": 0,
+      "class": "trunk",
+      "name": "Alabang-Zapote Road",
+      "widthMeters": 18.0,
+      "lanes": 4,
+      "hasMedian": true,
+      "hasSidewalk": true,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -498.88,
+          -632.44
+        ],
+        [
+          -457.6,
+          -608.69
+        ]
+      ],
+      "elevationMeters": [
+        2.42,
+        2.46
+      ],
+      "id": "r_0066"
+    },
+    {
+      "source_id": "way/894548674",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -469.52,
+          -474.46
+        ],
+        [
+          -448.69,
+          -521.3
+        ],
+        [
+          -448.12,
+          -524.19
+        ],
+        [
+          -449.27,
+          -528.25
+        ],
+        [
+          -450.72,
+          -529.84
+        ],
+        [
+          -458.09,
+          -534.02
+        ],
+        [
+          -508.55,
+          -557.16
+        ],
+        [
+          -584.16,
+          -598.51
+        ],
+        [
+          -600.8,
+          -611.81
+        ]
+      ],
+      "elevationMeters": [
+        1.36,
+        2.05,
+        2.08,
+        2.16,
+        2.22,
+        2.52,
+        2.87,
+        1.33,
+        0.61
+      ],
+      "id": "r_0067"
+    },
+    {
+      "source_id": "way/894792693",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -365.14,
+          -557.82
+        ],
+        [
+          -344.88,
+          -592.29
+        ],
+        [
+          -329.71,
+          -620.34
+        ],
+        [
+          -322.19,
+          -641.3
+        ],
+        [
+          -305.85,
+          -668.05
+        ],
+        [
+          -302.1,
+          -672.96
+        ],
+        [
+          -271.3,
+          -727.19
+        ]
+      ],
+      "elevationMeters": [
+        2.69,
+        3.57,
+        3.59,
+        3.44,
+        3.49,
+        3.52,
+        3.33
+      ],
+      "id": "r_0068"
+    },
+    {
+      "source_id": "way/899852073",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -696.44,
+          -742.1
+        ],
+        [
+          -701.78,
+          -733.14
+        ]
+      ],
+      "elevationMeters": [
+        0.03,
+        -0.14
+      ],
+      "id": "r_0069"
+    },
+    {
+      "source_id": "way/900737569",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -252.87,
+          -262.74
+        ],
+        [
+          -258.55,
+          -250.0
+        ]
+      ],
+      "elevationMeters": [
+        0.08,
+        0.16
+      ],
+      "id": "r_0070"
+    },
+    {
+      "source_id": "way/900737570",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -257.4,
+          -264.32
+        ],
+        [
+          -250.0,
+          -261.74
+        ]
+      ],
+      "elevationMeters": [
+        0.02,
+        0.11
+      ],
+      "id": "r_0071"
+    },
+    {
+      "source_id": "way/915234373",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -331.04,
+          -539.38
+        ],
+        [
+          -327.73,
+          -545.15
+        ],
+        [
+          -250.0,
+          -656.93
+        ]
+      ],
+      "elevationMeters": [
+        3.11,
+        3.29,
+        3.88
+      ],
+      "id": "r_0072"
+    },
+    {
+      "source_id": "way/921651095",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -258.47,
+          -704.76
+        ],
+        [
+          -263.11,
+          -696.79
+        ],
+        [
+          -260.36,
+          -691.16
+        ],
+        [
+          -250.0,
+          -682.98
+        ]
+      ],
+      "elevationMeters": [
+        3.74,
+        3.75,
+        3.83,
+        3.96
+      ],
+      "id": "r_0073"
+    },
+    {
+      "source_id": "way/928843567",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -258.47,
+          -704.76
+        ],
+        [
+          -250.0,
+          -721.38
+        ]
+      ],
+      "elevationMeters": [
+        3.74,
+        3.65
+      ],
+      "id": "r_0074"
+    },
+    {
+      "source_id": "way/932876585",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -282.57,
+          -320.12
+        ],
+        [
+          -279.39,
+          -305.74
+        ]
+      ],
+      "elevationMeters": [
+        -1.06,
+        -1.54
+      ],
+      "id": "r_0075"
+    },
+    {
+      "source_id": "way/932876586",
+      "part_index": 0,
+      "class": "service",
+      "name": "",
+      "widthMeters": 4.6,
+      "lanes": 2,
+      "hasMedian": false,
+      "hasSidewalk": false,
+      "speedLimitMps": 4.2,
+      "points": [
+        [
+          -285.97,
+          -292.58
+        ],
+        [
+          -292.19,
+          -296.56
+        ],
+        [
+          -292.54,
+          -298.0
+        ],
+        [
+          -282.57,
+          -320.12
+        ],
+        [
+          -279.82,
+          -328.0
+        ],
+        [
+          -279.39,
+          -333.57
+        ],
+        [
+          -280.7,
+          -338.27
+        ],
+        [
+          -306.0,
+          -354.39
+        ]
+      ],
+      "elevationMeters": [
+        -0.36,
+        -0.33,
+        -0.33,
+        -1.06,
+        -1.29,
+        -1.29,
+        -1.28,
+        -0.43
+      ],
+      "id": "r_0076"
+    }
+  ],
+  "trafficLanes": [
+    {
+      "id": "l_r_0007_f1",
+      "roadId": "r_0007",
+      "class": "tertiary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -737.12,
+          -585.21,
+          -2.22
+        ],
+        [
+          -747.88,
+          -594.96,
+          -2.21
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0007_r1",
+      "roadId": "r_0007",
+      "class": "tertiary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -751.06,
+          -591.44,
+          -2.21
+        ],
+        [
+          -740.3,
+          -581.69,
+          -2.22
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0017_f1",
+      "roadId": "r_0017",
+      "class": "tertiary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -487.36,
+          -331.42,
+          -0.65
+        ],
+        [
+          -367.48,
+          -401.86,
+          -0.01
+        ],
+        [
+          -358.1,
+          -410.54,
+          -0.3
+        ],
+        [
+          -350.19,
+          -420.69,
+          -1.15
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0017_r1",
+      "roadId": "r_0017",
+      "class": "tertiary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -353.93,
+          -423.61,
+          -1.15
+        ],
+        [
+          -361.6,
+          -413.76,
+          -0.3
+        ],
+        [
+          -370.32,
+          -405.68,
+          -0.01
+        ],
+        [
+          -489.76,
+          -335.52,
+          -0.65
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0020_f1",
+      "roadId": "r_0020",
+      "class": "tertiary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -591.82,
+          -441.13,
+          -1.24
+        ],
+        [
+          -559.3,
+          -420.55,
+          -0.9
+        ],
+        [
+          -526.96,
+          -388.78,
+          -0.89
+        ],
+        [
+          -514.54,
+          -375.16,
+          -0.88
+        ],
+        [
+          -490.63,
+          -332.31,
+          -0.65
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0020_r1",
+      "roadId": "r_0020",
+      "class": "tertiary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -486.49,
+          -334.63,
+          -0.65
+        ],
+        [
+          -510.68,
+          -377.94,
+          -0.88
+        ],
+        [
+          -523.54,
+          -392.08,
+          -0.89
+        ],
+        [
+          -556.34,
+          -424.27,
+          -0.9
+        ],
+        [
+          -589.28,
+          -445.15,
+          -1.24
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0029_f1",
+      "roadId": "r_0029",
+      "class": "tertiary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -691.39,
+          -543.74,
+          -2.75
+        ],
+        [
+          -737.11,
+          -585.21,
+          -2.22
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0029_r1",
+      "roadId": "r_0029",
+      "class": "tertiary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -740.31,
+          -581.69,
+          -2.22
+        ],
+        [
+          -694.59,
+          -540.22,
+          -2.75
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0030_f1",
+      "roadId": "r_0030",
+      "class": "tertiary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -751.31,
+          -594.7,
+          -2.21
+        ],
+        [
+          -751.84,
+          -594.05,
+          -2.21
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0030_r1",
+      "roadId": "r_0030",
+      "class": "tertiary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -748.16,
+          -591.05,
+          -2.21
+        ],
+        [
+          -747.63,
+          -591.7,
+          -2.21
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0032_f1",
+      "roadId": "r_0032",
+      "class": "tertiary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -566.17,
+          -248.41,
+          1.09
+        ],
+        [
+          -554.64,
+          -261.24,
+          0.76
+        ],
+        [
+          -495.47,
+          -324.13,
+          -0.63
+        ],
+        [
+          -486.98,
+          -331.7,
+          -0.65
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0032_r1",
+      "roadId": "r_0032",
+      "class": "tertiary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -490.14,
+          -335.24,
+          -0.65
+        ],
+        [
+          -498.79,
+          -327.53,
+          -0.63
+        ],
+        [
+          -558.14,
+          -264.46,
+          0.76
+        ],
+        [
+          -569.71,
+          -251.59,
+          1.09
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0033_f1",
+      "roadId": "r_0033",
+      "class": "tertiary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -589.51,
+          -445.27,
+          -1.24
+        ],
+        [
+          -607.74,
+          -454.17,
+          -1.6
+        ],
+        [
+          -651.05,
+          -470.63,
+          -2.47
+        ],
+        [
+          -674.95,
+          -518.48,
+          -2.9
+        ],
+        [
+          -681.53,
+          -533.12,
+          -2.85
+        ],
+        [
+          -691.25,
+          -543.6,
+          -2.75
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0033_r1",
+      "roadId": "r_0033",
+      "class": "tertiary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -694.73,
+          -540.36,
+          -2.75
+        ],
+        [
+          -685.49,
+          -530.5,
+          -2.85
+        ],
+        [
+          -679.25,
+          -516.44,
+          -2.9
+        ],
+        [
+          -654.23,
+          -467.11,
+          -2.47
+        ],
+        [
+          -609.64,
+          -449.81,
+          -1.6
+        ],
+        [
+          -591.59,
+          -441.01,
+          -1.24
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0036_f1",
+      "roadId": "r_0036",
+      "class": "secondary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 11.1,
+      "points": [
+        [
+          -268.84,
+          -291.4,
+          -2.79
+        ],
+        [
+          -278.48,
+          -271.92,
+          -0.2
+        ],
+        [
+          -286.72,
+          -257.33,
+          -0.08
+        ],
+        [
+          -289.89,
+          -250.7,
+          0.03
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0036_f2",
+      "roadId": "r_0036",
+      "class": "secondary",
+      "direction": "forward",
+      "laneIndex": 1,
+      "speedLimitMps": 11.1,
+      "points": [
+        [
+          -271.75,
+          -292.84,
+          -2.79
+        ],
+        [
+          -281.35,
+          -273.44,
+          -0.2
+        ],
+        [
+          -289.6,
+          -258.83,
+          -0.08
+        ],
+        [
+          -292.82,
+          -252.1,
+          0.03
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0036_r1",
+      "roadId": "r_0036",
+      "class": "secondary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 11.1,
+      "points": [
+        [
+          -286.95,
+          -249.3,
+          0.03
+        ],
+        [
+          -283.84,
+          -255.83,
+          -0.08
+        ],
+        [
+          -275.6,
+          -270.4,
+          -0.2
+        ],
+        [
+          -265.92,
+          -289.96,
+          -2.79
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0036_r2",
+      "roadId": "r_0036",
+      "class": "secondary",
+      "direction": "reverse",
+      "laneIndex": 1,
+      "speedLimitMps": 11.1,
+      "points": [
+        [
+          -284.02,
+          -247.9,
+          0.03
+        ],
+        [
+          -280.96,
+          -254.33,
+          -0.08
+        ],
+        [
+          -272.73,
+          -268.88,
+          -0.2
+        ],
+        [
+          -263.01,
+          -288.52,
+          -2.79
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0041_f1",
+      "roadId": "r_0041",
+      "class": "trunk",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -712.25,
+          -748.03,
+          -0.12
+        ],
+        [
+          -529.66,
+          -646.81,
+          2.26
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0041_f2",
+      "roadId": "r_0041",
+      "class": "trunk",
+      "direction": "forward",
+      "laneIndex": 1,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -714.43,
+          -744.1,
+          -0.12
+        ],
+        [
+          -531.84,
+          -642.88,
+          2.26
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0041_r1",
+      "roadId": "r_0041",
+      "class": "trunk",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -527.48,
+          -650.75,
+          2.26
+        ],
+        [
+          -710.07,
+          -751.97,
+          -0.12
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0041_r2",
+      "roadId": "r_0041",
+      "class": "trunk",
+      "direction": "reverse",
+      "laneIndex": 1,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -525.3,
+          -654.68,
+          2.26
+        ],
+        [
+          -707.89,
+          -755.9,
+          -0.12
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0042_f1",
+      "roadId": "r_0042",
+      "class": "tertiary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -427.31,
+          -751.21,
+          2.28
+        ],
+        [
+          -447.43,
+          -717.33,
+          1.97
+        ],
+        [
+          -500.88,
+          -633.72,
+          2.42
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0042_r1",
+      "roadId": "r_0042",
+      "class": "tertiary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -496.88,
+          -631.16,
+          2.42
+        ],
+        [
+          -443.39,
+          -714.83,
+          1.97
+        ],
+        [
+          -423.23,
+          -748.79,
+          2.28
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0047_f1",
+      "roadId": "r_0047",
+      "class": "secondary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 11.1,
+      "points": [
+        [
+          -259.16,
+          -303.09,
+          -2.65
+        ],
+        [
+          -248.57,
+          -322.61,
+          0.87
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0047_f2",
+      "roadId": "r_0047",
+      "class": "secondary",
+      "direction": "forward",
+      "laneIndex": 1,
+      "speedLimitMps": 11.1,
+      "points": [
+        [
+          -256.3,
+          -301.54,
+          -2.65
+        ],
+        [
+          -245.71,
+          -321.06,
+          0.87
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0047_r1",
+      "roadId": "r_0047",
+      "class": "secondary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 11.1,
+      "points": [
+        [
+          -251.43,
+          -324.15,
+          0.87
+        ],
+        [
+          -262.02,
+          -304.63,
+          -2.65
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0047_r2",
+      "roadId": "r_0047",
+      "class": "secondary",
+      "direction": "reverse",
+      "laneIndex": 1,
+      "speedLimitMps": 11.1,
+      "points": [
+        [
+          -254.29,
+          -325.7,
+          0.87
+        ],
+        [
+          -264.88,
+          -306.18,
+          -2.65
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0048_f1",
+      "roadId": "r_0048",
+      "class": "secondary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 11.1,
+      "points": [
+        [
+          -265.94,
+          -289.94,
+          -2.79
+        ],
+        [
+          -259.15,
+          -303.12,
+          -2.65
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0048_f2",
+      "roadId": "r_0048",
+      "class": "secondary",
+      "direction": "forward",
+      "laneIndex": 1,
+      "speedLimitMps": 11.1,
+      "points": [
+        [
+          -263.05,
+          -288.45,
+          -2.79
+        ],
+        [
+          -256.26,
+          -301.63,
+          -2.65
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0048_r1",
+      "roadId": "r_0048",
+      "class": "secondary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 11.1,
+      "points": [
+        [
+          -262.03,
+          -304.6,
+          -2.65
+        ],
+        [
+          -268.82,
+          -291.42,
+          -2.79
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0048_r2",
+      "roadId": "r_0048",
+      "class": "secondary",
+      "direction": "reverse",
+      "laneIndex": 1,
+      "speedLimitMps": 11.1,
+      "points": [
+        [
+          -264.92,
+          -306.09,
+          -2.65
+        ],
+        [
+          -271.71,
+          -292.91,
+          -2.79
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0049_f1",
+      "roadId": "r_0049",
+      "class": "tertiary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -349.94,
+          -421.08,
+          -1.15
+        ],
+        [
+          -341.75,
+          -437.4,
+          -0.81
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0049_r1",
+      "roadId": "r_0049",
+      "class": "tertiary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -345.99,
+          -439.54,
+          -0.81
+        ],
+        [
+          -354.18,
+          -423.22,
+          -1.15
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0050_f1",
+      "roadId": "r_0050",
+      "class": "tertiary",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -341.83,
+          -437.26,
+          -0.81
+        ],
+        [
+          -336.89,
+          -445.6,
+          0.46
+        ],
+        [
+          -325.89,
+          -471.23,
+          1.41
+        ],
+        [
+          -301.29,
+          -522.6,
+          3.25
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0050_r1",
+      "roadId": "r_0050",
+      "class": "tertiary",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 9.7,
+      "points": [
+        [
+          -305.57,
+          -524.66,
+          3.25
+        ],
+        [
+          -330.21,
+          -473.19,
+          1.41
+        ],
+        [
+          -341.13,
+          -447.76,
+          0.46
+        ],
+        [
+          -345.91,
+          -439.68,
+          -0.81
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0056_f1",
+      "roadId": "r_0056",
+      "class": "trunk",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -402.03,
+          -575.78,
+          2.26
+        ],
+        [
+          -251.09,
+          -492.6,
+          3.17
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0056_f2",
+      "roadId": "r_0056",
+      "class": "trunk",
+      "direction": "forward",
+      "laneIndex": 1,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -404.2,
+          -571.84,
+          2.26
+        ],
+        [
+          -253.26,
+          -488.66,
+          3.17
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0056_r1",
+      "roadId": "r_0056",
+      "class": "trunk",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -248.91,
+          -496.54,
+          3.17
+        ],
+        [
+          -399.85,
+          -579.72,
+          2.26
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0056_r2",
+      "roadId": "r_0056",
+      "class": "trunk",
+      "direction": "reverse",
+      "laneIndex": 1,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -246.74,
+          -500.48,
+          3.17
+        ],
+        [
+          -397.68,
+          -583.66,
+          2.26
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0057_f1",
+      "roadId": "r_0057",
+      "class": "trunk",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -434.79,
+          -593.56,
+          2.24
+        ],
+        [
+          -402.01,
+          -575.77,
+          2.26
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0057_f2",
+      "roadId": "r_0057",
+      "class": "trunk",
+      "direction": "forward",
+      "laneIndex": 1,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -436.94,
+          -589.61,
+          2.24
+        ],
+        [
+          -404.16,
+          -571.82,
+          2.26
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0057_r1",
+      "roadId": "r_0057",
+      "class": "trunk",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -399.87,
+          -579.73,
+          2.26
+        ],
+        [
+          -432.65,
+          -597.52,
+          2.24
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0057_r2",
+      "roadId": "r_0057",
+      "class": "trunk",
+      "direction": "reverse",
+      "laneIndex": 1,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -397.72,
+          -583.68,
+          2.26
+        ],
+        [
+          -430.5,
+          -601.47,
+          2.24
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0064_f1",
+      "roadId": "r_0064",
+      "class": "trunk",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -529.65,
+          -646.81,
+          2.26
+        ],
+        [
+          -499.96,
+          -630.47,
+          2.42
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0064_f2",
+      "roadId": "r_0064",
+      "class": "trunk",
+      "direction": "forward",
+      "laneIndex": 1,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -531.82,
+          -642.87,
+          2.26
+        ],
+        [
+          -502.13,
+          -626.53,
+          2.42
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0064_r1",
+      "roadId": "r_0064",
+      "class": "trunk",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -497.8,
+          -634.41,
+          2.42
+        ],
+        [
+          -527.49,
+          -650.75,
+          2.26
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0064_r2",
+      "roadId": "r_0064",
+      "class": "trunk",
+      "direction": "reverse",
+      "laneIndex": 1,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -495.63,
+          -638.35,
+          2.42
+        ],
+        [
+          -525.32,
+          -654.69,
+          2.26
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0065_f1",
+      "roadId": "r_0065",
+      "class": "trunk",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -458.69,
+          -606.72,
+          2.46
+        ],
+        [
+          -434.81,
+          -593.57,
+          2.24
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0065_f2",
+      "roadId": "r_0065",
+      "class": "trunk",
+      "direction": "forward",
+      "laneIndex": 1,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -460.86,
+          -602.78,
+          2.46
+        ],
+        [
+          -436.98,
+          -589.63,
+          2.24
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0065_r1",
+      "roadId": "r_0065",
+      "class": "trunk",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -432.63,
+          -597.51,
+          2.24
+        ],
+        [
+          -456.51,
+          -610.66,
+          2.46
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0065_r2",
+      "roadId": "r_0065",
+      "class": "trunk",
+      "direction": "reverse",
+      "laneIndex": 1,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -430.46,
+          -601.45,
+          2.24
+        ],
+        [
+          -454.34,
+          -614.6,
+          2.46
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0066_f1",
+      "roadId": "r_0066",
+      "class": "trunk",
+      "direction": "forward",
+      "laneIndex": 0,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -500.0,
+          -630.49,
+          2.42
+        ],
+        [
+          -458.72,
+          -606.74,
+          2.46
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0066_f2",
+      "roadId": "r_0066",
+      "class": "trunk",
+      "direction": "forward",
+      "laneIndex": 1,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -502.25,
+          -626.59,
+          2.42
+        ],
+        [
+          -460.97,
+          -602.84,
+          2.46
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0066_r1",
+      "roadId": "r_0066",
+      "class": "trunk",
+      "direction": "reverse",
+      "laneIndex": 0,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -456.48,
+          -610.64,
+          2.46
+        ],
+        [
+          -497.76,
+          -634.39,
+          2.42
+        ]
+      ]
+    },
+    {
+      "id": "l_r_0066_r2",
+      "roadId": "r_0066",
+      "class": "trunk",
+      "direction": "reverse",
+      "laneIndex": 1,
+      "speedLimitMps": 13.9,
+      "points": [
+        [
+          -454.23,
+          -614.54,
+          2.46
+        ],
+        [
+          -495.51,
+          -638.29,
+          2.42
+        ]
+      ]
+    }
+  ],
+  "intersections": [
+    {
+      "id": "i_0001",
+      "x": -528.57,
+      "z": -648.78,
+      "y": 2.26,
+      "hasTrafficSignal": false,
+      "radiusMeters": 9.0,
+      "roadClasses": [
+        "trunk"
+      ]
+    },
+    {
+      "id": "i_0002",
+      "x": -498.88,
+      "z": -632.44,
+      "y": 2.42,
+      "hasTrafficSignal": false,
+      "radiusMeters": 9.0,
+      "roadClasses": [
+        "tertiary",
+        "trunk"
+      ]
+    },
+    {
+      "id": "i_0003",
+      "x": -457.6,
+      "z": -608.69,
+      "y": 2.46,
+      "hasTrafficSignal": false,
+      "radiusMeters": 9.0,
+      "roadClasses": [
+        "trunk"
+      ]
+    },
+    {
+      "id": "i_0004",
+      "x": -433.72,
+      "z": -595.54,
+      "y": 2.24,
+      "hasTrafficSignal": false,
+      "radiusMeters": 9.0,
+      "roadClasses": [
+        "trunk"
+      ]
+    },
+    {
+      "id": "i_0005",
+      "x": -744.09,
+      "z": -588.33,
+      "y": -2.21,
+      "hasTrafficSignal": true,
+      "radiusMeters": 4.75,
+      "roadClasses": [
+        "tertiary"
+      ]
+    },
+    {
+      "id": "i_0006",
+      "x": -400.94,
+      "z": -577.75,
+      "y": 2.26,
+      "hasTrafficSignal": false,
+      "radiusMeters": 9.0,
+      "roadClasses": [
+        "trunk"
+      ]
+    },
+    {
+      "id": "i_0007",
+      "x": -692.99,
+      "z": -541.98,
+      "y": -2.75,
+      "hasTrafficSignal": true,
+      "radiusMeters": 4.75,
+      "roadClasses": [
+        "tertiary"
+      ]
+    },
+    {
+      "id": "i_0008",
+      "x": -590.55,
+      "z": -443.14,
+      "y": -1.24,
+      "hasTrafficSignal": true,
+      "radiusMeters": 4.75,
+      "roadClasses": [
+        "tertiary"
+      ]
+    },
+    {
+      "id": "i_0009",
+      "x": -343.87,
+      "z": -438.47,
+      "y": -0.81,
+      "hasTrafficSignal": true,
+      "radiusMeters": 4.75,
+      "roadClasses": [
+        "tertiary"
+      ]
+    },
+    {
+      "id": "i_0010",
+      "x": -352.06,
+      "z": -422.15,
+      "y": -1.15,
+      "hasTrafficSignal": true,
+      "radiusMeters": 4.75,
+      "roadClasses": [
+        "tertiary"
+      ]
+    },
+    {
+      "id": "i_0011",
+      "x": -488.56,
+      "z": -333.47,
+      "y": -0.65,
+      "hasTrafficSignal": true,
+      "radiusMeters": 4.75,
+      "roadClasses": [
+        "tertiary"
+      ]
+    },
+    {
+      "id": "i_0012",
+      "x": -263.99,
+      "z": -297.27,
+      "y": -2.79,
+      "hasTrafficSignal": true,
+      "radiusMeters": 6.5,
+      "roadClasses": [
+        "secondary"
+      ]
+    }
+  ],
+  "crosswalks": [
+    {
+      "id": "c_0001",
+      "roadId": "r_0007",
+      "roadSourceId": "way/1276161387",
+      "x": -738.13,
+      "z": -582.92,
+      "y": -2.22,
+      "yawRad": -0.8345,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0002",
+      "roadId": "r_0017",
+      "roadSourceId": "way/157206903",
+      "x": -347.12,
+      "z": -428.5,
+      "y": -1.08,
+      "yawRad": 0.6616,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0003",
+      "roadId": "r_0017",
+      "roadSourceId": "way/157206903",
+      "x": -357.01,
+      "z": -415.8,
+      "y": -0.72,
+      "yawRad": 0.6616,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0004",
+      "roadId": "r_0017",
+      "roadSourceId": "way/157206903",
+      "x": -481.62,
+      "z": -337.55,
+      "y": -0.62,
+      "yawRad": 1.0396,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0005",
+      "roadId": "r_0017",
+      "roadSourceId": "way/157206903",
+      "x": -495.5,
+      "z": -329.39,
+      "y": -0.66,
+      "yawRad": 1.0396,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0006",
+      "roadId": "r_0020",
+      "roadSourceId": "way/157206930",
+      "x": -597.36,
+      "z": -447.45,
+      "y": -1.36,
+      "yawRad": 2.1353,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0007",
+      "roadId": "r_0020",
+      "roadSourceId": "way/157206930",
+      "x": -583.75,
+      "z": -438.84,
+      "y": -1.14,
+      "yawRad": 2.1353,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0008",
+      "roadId": "r_0020",
+      "roadSourceId": "way/157206930",
+      "x": -492.48,
+      "z": -340.5,
+      "y": -0.73,
+      "yawRad": 2.6324,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0009",
+      "roadId": "r_0020",
+      "roadSourceId": "way/157206930",
+      "x": -484.63,
+      "z": -326.44,
+      "y": -0.56,
+      "yawRad": 2.6324,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0010",
+      "roadId": "r_0029",
+      "roadSourceId": "way/157207001",
+      "x": -738.13,
+      "z": -582.92,
+      "y": -2.22,
+      "yawRad": -0.8342,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0011",
+      "roadId": "r_0029",
+      "roadSourceId": "way/157207001",
+      "x": -698.96,
+      "z": -547.39,
+      "y": -2.67,
+      "yawRad": -0.8342,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0012",
+      "roadId": "r_0029",
+      "roadSourceId": "way/157207001",
+      "x": -687.03,
+      "z": -536.58,
+      "y": -2.81,
+      "yawRad": -0.8342,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0013",
+      "roadId": "r_0030",
+      "roadSourceId": "way/157207012",
+      "x": -739.02,
+      "z": -594.57,
+      "y": -2.18,
+      "yawRad": 3.8242,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0014",
+      "roadId": "r_0030",
+      "roadSourceId": "way/157207012",
+      "x": -749.17,
+      "z": -582.08,
+      "y": -2.22,
+      "yawRad": 3.8242,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0015",
+      "roadId": "r_0032",
+      "roadSourceId": "way/169568669",
+      "x": -482.55,
+      "z": -338.83,
+      "y": -0.63,
+      "yawRad": 0.843,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0016",
+      "roadId": "r_0032",
+      "roadSourceId": "way/169568669",
+      "x": -494.57,
+      "z": -328.11,
+      "y": -0.64,
+      "yawRad": 0.843,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0017",
+      "roadId": "r_0033",
+      "roadSourceId": "way/169568674",
+      "x": -698.48,
+      "z": -547.87,
+      "y": -2.67,
+      "yawRad": -0.7504,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0018",
+      "roadId": "r_0033",
+      "roadSourceId": "way/169568674",
+      "x": -687.5,
+      "z": -536.1,
+      "y": -2.81,
+      "yawRad": -0.7504,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0019",
+      "roadId": "r_0033",
+      "roadSourceId": "way/169568674",
+      "x": -597.79,
+      "z": -446.67,
+      "y": -1.37,
+      "yawRad": -1.1168,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0020",
+      "roadId": "r_0033",
+      "roadSourceId": "way/169568674",
+      "x": -583.32,
+      "z": -439.61,
+      "y": -1.13,
+      "yawRad": -1.1168,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0021",
+      "roadId": "r_0036",
+      "roadSourceId": "way/242860250",
+      "x": -259.64,
+      "z": -306.05,
+      "y": -2.27,
+      "yawRad": 3.6012,
+      "widthMeters": 3.4,
+      "lengthMeters": 15.0
+    },
+    {
+      "id": "c_0022",
+      "roadId": "r_0036",
+      "roadSourceId": "way/242860250",
+      "x": -268.33,
+      "z": -288.49,
+      "y": -2.32,
+      "yawRad": 3.6012,
+      "widthMeters": 3.4,
+      "lengthMeters": 15.0
+    },
+    {
+      "id": "c_0023",
+      "roadId": "r_0041",
+      "roadSourceId": "way/51804623",
+      "x": -539.32,
+      "z": -654.75,
+      "y": 2.13,
+      "yawRad": 2.0769,
+      "widthMeters": 3.4,
+      "lengthMeters": 20.0
+    },
+    {
+      "id": "c_0024",
+      "roadId": "r_0041",
+      "roadSourceId": "way/51804623",
+      "x": -517.81,
+      "z": -642.82,
+      "y": 2.35,
+      "yawRad": 2.0769,
+      "widthMeters": 3.4,
+      "lengthMeters": 20.0
+    },
+    {
+      "id": "c_0025",
+      "roadId": "r_0042",
+      "roadSourceId": "way/637447788",
+      "x": -494.54,
+      "z": -639.22,
+      "y": 2.28,
+      "yawRad": 3.7104,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0026",
+      "roadId": "r_0042",
+      "roadSourceId": "way/637447788",
+      "x": -503.21,
+      "z": -625.66,
+      "y": 2.57,
+      "yawRad": 3.7104,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0027",
+      "roadId": "r_0047",
+      "roadSourceId": "way/662554880",
+      "x": -259.31,
+      "z": -305.88,
+      "y": -2.27,
+      "yawRad": 0.4972,
+      "widthMeters": 3.4,
+      "lengthMeters": 15.0
+    },
+    {
+      "id": "c_0028",
+      "roadId": "r_0047",
+      "roadSourceId": "way/662554880",
+      "x": -268.66,
+      "z": -288.66,
+      "y": -2.32,
+      "yawRad": 0.4972,
+      "widthMeters": 3.4,
+      "lengthMeters": 15.0
+    },
+    {
+      "id": "c_0029",
+      "roadId": "r_0048",
+      "roadSourceId": "way/662554882",
+      "x": -259.5,
+      "z": -305.98,
+      "y": -2.27,
+      "yawRad": 0.4758,
+      "widthMeters": 3.4,
+      "lengthMeters": 15.0
+    },
+    {
+      "id": "c_0030",
+      "roadId": "r_0048",
+      "roadSourceId": "way/662554882",
+      "x": -268.48,
+      "z": -288.56,
+      "y": -2.32,
+      "yawRad": 0.4758,
+      "widthMeters": 3.4,
+      "lengthMeters": 15.0
+    },
+    {
+      "id": "c_0031",
+      "roadId": "r_0049",
+      "roadSourceId": "way/682334927",
+      "x": -340.26,
+      "z": -445.66,
+      "y": 0.3,
+      "yawRad": 0.4653,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0032",
+      "roadId": "r_0049",
+      "roadSourceId": "way/682334927",
+      "x": -347.48,
+      "z": -431.27,
+      "y": -1.03,
+      "yawRad": 0.4653,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0033",
+      "roadId": "r_0049",
+      "roadSourceId": "way/682334927",
+      "x": -348.45,
+      "z": -429.34,
+      "y": -1.07,
+      "yawRad": 0.4653,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0034",
+      "roadId": "r_0049",
+      "roadSourceId": "way/682334927",
+      "x": -355.68,
+      "z": -414.95,
+      "y": -0.58,
+      "yawRad": 0.4653,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0035",
+      "roadId": "r_0050",
+      "roadSourceId": "way/682334928",
+      "x": -339.77,
+      "z": -445.39,
+      "y": 0.25,
+      "yawRad": 0.5344,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0036",
+      "roadId": "r_0050",
+      "roadSourceId": "way/682334928",
+      "x": -347.97,
+      "z": -431.54,
+      "y": -1.03,
+      "yawRad": 0.5344,
+      "widthMeters": 3.4,
+      "lengthMeters": 11.5
+    },
+    {
+      "id": "c_0037",
+      "roadId": "r_0056",
+      "roadSourceId": "way/814018751",
+      "x": -411.72,
+      "z": -583.69,
+      "y": 2.19,
+      "yawRad": 2.0745,
+      "widthMeters": 3.4,
+      "lengthMeters": 20.0
+    },
+    {
+      "id": "c_0038",
+      "roadId": "r_0056",
+      "roadSourceId": "way/814018751",
+      "x": -390.17,
+      "z": -571.81,
+      "y": 2.36,
+      "yawRad": 2.0745,
+      "widthMeters": 3.4,
+      "lengthMeters": 20.0
+    },
+    {
+      "id": "c_0039",
+      "roadId": "r_0057",
+      "roadSourceId": "way/814018752",
+      "x": -444.53,
+      "z": -601.41,
+      "y": 2.41,
+      "yawRad": 2.0681,
+      "widthMeters": 3.4,
+      "lengthMeters": 20.0
+    },
+    {
+      "id": "c_0040",
+      "roadId": "r_0057",
+      "roadSourceId": "way/814018752",
+      "x": -422.91,
+      "z": -589.67,
+      "y": 2.16,
+      "yawRad": 2.0681,
+      "widthMeters": 3.4,
+      "lengthMeters": 20.0
+    },
+    {
+      "id": "c_0041",
+      "roadId": "r_0057",
+      "roadSourceId": "way/814018752",
+      "x": -411.75,
+      "z": -583.62,
+      "y": 2.19,
+      "yawRad": 2.0681,
+      "widthMeters": 3.4,
+      "lengthMeters": 20.0
+    },
+    {
+      "id": "c_0042",
+      "roadId": "r_0057",
+      "roadSourceId": "way/814018752",
+      "x": -390.13,
+      "z": -571.88,
+      "y": 2.36,
+      "yawRad": 2.0681,
+      "widthMeters": 3.4,
+      "lengthMeters": 20.0
+    },
+    {
+      "id": "c_0043",
+      "roadId": "r_0064",
+      "roadSourceId": "way/842266851",
+      "x": -539.34,
+      "z": -654.72,
+      "y": 2.13,
+      "yawRad": 2.074,
+      "widthMeters": 3.4,
+      "lengthMeters": 20.0
+    },
+    {
+      "id": "c_0044",
+      "roadId": "r_0064",
+      "roadSourceId": "way/842266851",
+      "x": -517.79,
+      "z": -642.85,
+      "y": 2.35,
+      "yawRad": 2.074,
+      "widthMeters": 3.4,
+      "lengthMeters": 20.0
+    },
+    {
+      "id": "c_0045",
+      "roadId": "r_0064",
+      "roadSourceId": "way/842266851",
+      "x": -509.65,
+      "z": -638.37,
+      "y": 2.39,
+      "yawRad": 2.074,
+      "widthMeters": 3.4,
+      "lengthMeters": 20.0
+    },
+    {
+      "id": "c_0046",
+      "roadId": "r_0064",
+      "roadSourceId": "way/842266851",
+      "x": -488.1,
+      "z": -626.51,
+      "y": 2.46,
+      "yawRad": 2.074,
+      "widthMeters": 3.4,
+      "lengthMeters": 20.0
+    },
+    {
+      "id": "c_0047",
+      "roadId": "r_0065",
+      "roadSourceId": "way/842266852",
+      "x": -468.37,
+      "z": -614.62,
+      "y": 2.5,
+      "yawRad": 2.0741,
+      "widthMeters": 3.4,
+      "lengthMeters": 20.0
+    },
+    {
+      "id": "c_0048",
+      "roadId": "r_0065",
+      "roadSourceId": "way/842266852",
+      "x": -446.82,
+      "z": -602.75,
+      "y": 2.42,
+      "yawRad": 2.0741,
+      "widthMeters": 3.4,
+      "lengthMeters": 20.0
+    },
+    {
+      "id": "c_0049",
+      "roadId": "r_0065",
+      "roadSourceId": "way/842266852",
+      "x": -444.49,
+      "z": -601.47,
+      "y": 2.41,
+      "yawRad": 2.0741,
+      "widthMeters": 3.4,
+      "lengthMeters": 20.0
+    },
+    {
+      "id": "c_0050",
+      "roadId": "r_0065",
+      "roadSourceId": "way/842266852",
+      "x": -422.94,
+      "z": -589.61,
+      "y": 2.16,
+      "yawRad": 2.0741,
+      "widthMeters": 3.4,
+      "lengthMeters": 20.0
+    },
+    {
+      "id": "c_0051",
+      "roadId": "r_0066",
+      "roadSourceId": "way/842266853",
+      "x": -509.54,
+      "z": -638.58,
+      "y": 2.39,
+      "yawRad": 2.093,
+      "widthMeters": 3.4,
+      "lengthMeters": 20.0
+    },
+    {
+      "id": "c_0052",
+      "roadId": "r_0066",
+      "roadSourceId": "way/842266853",
+      "x": -488.22,
+      "z": -626.31,
+      "y": 2.47,
+      "yawRad": 2.093,
+      "widthMeters": 3.4,
+      "lengthMeters": 20.0
+    },
+    {
+      "id": "c_0053",
+      "roadId": "r_0066",
+      "roadSourceId": "way/842266853",
+      "x": -468.26,
+      "z": -614.82,
+      "y": 2.49,
+      "yawRad": 2.093,
+      "widthMeters": 3.4,
+      "lengthMeters": 20.0
+    },
+    {
+      "id": "c_0054",
+      "roadId": "r_0066",
+      "roadSourceId": "way/842266853",
+      "x": -446.94,
+      "z": -602.55,
+      "y": 2.43,
+      "yawRad": 2.093,
+      "widthMeters": 3.4,
+      "lengthMeters": 20.0
+    }
+  ],
+  "parkingAreas": [
+    {
+      "id": "pa_0001",
+      "kind": "apron",
+      "sourceId": "apron:b_0052#0",
+      "areaM2": 2426.44,
+      "rings": [
+        [
+          [
+            -321.45,
+            -686.24
+          ],
+          [
+            -309.16,
+            -747.31
+          ],
+          [
+            -313.51,
+            -750.0
+          ],
+          [
+            -328.65,
+            -750.0
+          ],
+          [
+            -318.09,
+            -743.47
+          ],
+          [
+            -329.06,
+            -688.97
+          ],
+          [
+            -356.02,
+            -638.56
+          ],
+          [
+            -431.54,
+            -687.6
+          ],
+          [
+            -392.79,
+            -750.0
+          ],
+          [
+            -402.26,
+            -750.0
+          ],
+          [
+            -442.49,
+            -685.17
+          ],
+          [
+            -353.07,
+            -627.11
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "pa_0002",
+      "kind": "apron",
+      "sourceId": "apron:b_0118#0",
+      "areaM2": 2704.99,
+      "rings": [
+        [
+          [
+            -314.52,
+            -578.75
+          ],
+          [
+            -303.53,
+            -572.09
+          ],
+          [
+            -289.25,
+            -595.66
+          ],
+          [
+            -292.32,
+            -597.52
+          ],
+          [
+            -287.73,
+            -605.1
+          ],
+          [
+            -281.93,
+            -601.58
+          ],
+          [
+            -250.0,
+            -654.31
+          ],
+          [
+            -250.0,
+            -673.13
+          ],
+          [
+            -280.45,
+            -691.58
+          ],
+          [
+            -353.5,
+            -570.96
+          ],
+          [
+            -332.17,
+            -558.02
+          ],
+          [
+            -321.27,
+            -576.03
+          ],
+          [
+            -317.53,
+            -573.77
+          ]
+        ],
+        [
+          [
+            -317.21,
+            -589.73
+          ],
+          [
+            -320.23,
+            -584.75
+          ],
+          [
+            -323.97,
+            -587.01
+          ],
+          [
+            -334.87,
+            -569.01
+          ],
+          [
+            -342.52,
+            -573.65
+          ],
+          [
+            -277.75,
+            -680.59
+          ],
+          [
+            -252.65,
+            -665.38
+          ],
+          [
+            -284.63,
+            -612.57
+          ],
+          [
+            -290.43,
+            -616.09
+          ],
+          [
+            -303.31,
+            -594.82
+          ],
+          [
+            -300.24,
+            -592.96
+          ],
+          [
+            -306.23,
+            -583.08
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "pa_0003",
+      "kind": "apron",
+      "sourceId": "apron:b_0363#0",
+      "areaM2": 1590.84,
+      "rings": [
+        [
+          [
+            -283.61,
+            -419.41
+          ],
+          [
+            -293.38,
+            -406.3
+          ],
+          [
+            -270.25,
+            -388.81
+          ],
+          [
+            -267.71,
+            -392.16
+          ],
+          [
+            -265.01,
+            -390.4
+          ],
+          [
+            -250.0,
+            -412.43
+          ],
+          [
+            -250.0,
+            -426.65
+          ],
+          [
+            -267.21,
+            -401.38
+          ],
+          [
+            -269.59,
+            -402.93
+          ],
+          [
+            -271.8,
+            -400.01
+          ],
+          [
+            -282.22,
+            -407.89
+          ],
+          [
+            -272.74,
+            -420.61
+          ],
+          [
+            -305.92,
+            -449.17
+          ],
+          [
+            -297.4,
+            -472.15
+          ],
+          [
+            -250.0,
+            -457.32
+          ],
+          [
+            -250.0,
+            -465.7
+          ],
+          [
+            -302.26,
+            -482.05
+          ],
+          [
+            -315.35,
+            -446.74
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "pa_0004",
+      "kind": "osm",
+      "sourceId": "way/329989972#0",
+      "areaM2": 469.04,
+      "rings": [
+        [
+          [
+            -526.81,
+            -477.56
+          ],
+          [
+            -504.0,
+            -523.19
+          ],
+          [
+            -512.22,
+            -527.3
+          ],
+          [
+            -535.03,
+            -481.67
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "pa_0005",
+      "kind": "osm",
+      "sourceId": "way/40723165#0",
+      "areaM2": 3295.74,
+      "rings": [
+        [
+          [
+            -384.59,
+            -581.67
+          ],
+          [
+            -358.77,
+            -632.51
+          ],
+          [
+            -409.71,
+            -656.33
+          ],
+          [
+            -438.6,
+            -607.38
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "pa_0006",
+      "kind": "osm",
+      "sourceId": "way/842266826#0",
+      "areaM2": 81.31,
+      "rings": [
+        [
+          [
+            -336.93,
+            -518.96
+          ],
+          [
+            -334.55,
+            -523.55
+          ],
+          [
+            -348.49,
+            -530.82
+          ],
+          [
+            -350.88,
+            -526.23
+          ]
+        ]
+      ]
+    }
+  ]
+}

@@ -47,6 +47,15 @@ from .constants import (
     NEAR_PRIMARY_ROAD_METERS,
     OVERPASS_TIMEOUT_SECONDS,
     OVERTURE_IOU_THRESHOLD,
+    PERIMETER_FENCE_RESIDENTIAL_PROBABILITY,
+    PHILIPPINE_HOUSE_WALL_TONES,
+    ROOF_CONDITION_THRESHOLDS,
+    SOLAR_HEATER_CONDO_PROBABILITY,
+    SOLAR_HEATER_RESIDENTIAL_MIN_AREA_M2,
+    SOLAR_HEATER_RESIDENTIAL_PROBABILITY,
+    WATER_TANK_FLAT_PROBABILITY,
+    WATER_TANK_MIDRISE_PROBABILITY,
+    WATER_TANK_OTHER_PROBABILITY,
     OVERTURE_ROOF_SHAPE_MAP,
     POLYGON_SIMPLIFY_TOLERANCE_M,
     RESIDENTIAL_BUILDING_TAGS,
@@ -615,6 +624,91 @@ def select_pad_polygons(features: list[BuildingFeature], roads: list[Any]) -> li
     return [geom for geom in getattr(merged, "geoms", []) if isinstance(geom, Polygon)]
 
 
+def choose_roof_variant(
+    archetype: str, roof_style: str, feature: BuildingFeature, area_m2: float
+) -> str:
+    """Additive V2 roof silhouette hint; existing roofStyle values stay unchanged."""
+    unit = _hash_unit(feature.source_id, "roof-variant")
+    if archetype == ARCHETYPE_RESIDENTIAL_HOUSE:
+        if roof_style == "hipped" or unit < 0.16:
+            return "hipped"
+        if unit < 0.34:
+            return "flat_deck"
+        if unit < 0.40 and area_m2 >= 140.0:
+            return "multi_wing"
+        return "gabled"
+    if archetype == ARCHETYPE_COMMERCIAL_STRIP:
+        if unit < 0.45:
+            return "flat_deck"
+        if unit < 0.67:
+            return "shed"
+        if unit < 0.84:
+            return "gabled"
+        return "multi_wing"
+    if archetype == ARCHETYPE_COMMERCIAL_LARGE:
+        if is_mall_building(feature.tags, area_m2):
+            return "multi_wing"
+        if unit < 0.70:
+            return "warehouse_bay"
+        if unit < 0.90:
+            return "flat_deck"
+        return "multi_wing"
+    return "flat_deck" if unit < 0.70 else "multi_wing"
+
+
+def choose_roof_condition(archetype: str, feature: BuildingFeature) -> str:
+    """Deterministic weathering state: fresh, weathered or rusted GI sheet roofs."""
+    rust_threshold, weathered_threshold = ROOF_CONDITION_THRESHOLDS.get(
+        archetype, (0.08, 0.32)
+    )
+    unit = _hash_unit(feature.source_id, "roof-condition")
+    if unit < rust_threshold:
+        return "rusted"
+    if unit < weathered_threshold:
+        return "weathered"
+    return "fresh"
+
+
+def _wall_tone_name(feature: BuildingFeature) -> str:
+    index = _hash_int(feature.source_id, "wall-tone") % len(PHILIPPINE_HOUSE_WALL_TONES)
+    return str(PHILIPPINE_HOUSE_WALL_TONES[index][0])
+
+
+def _v2_flags(
+    archetype: str,
+    roof_variant: str,
+    area_m2: float,
+    feature: BuildingFeature,
+) -> dict[str, bool]:
+    id_key = feature.source_id
+    tank_unit = _hash_unit(id_key, "water-tank")
+    if archetype == ARCHETYPE_MIDRISE_CONDO and roof_variant == "flat_deck":
+        has_tank = tank_unit < WATER_TANK_MIDRISE_PROBABILITY
+    elif roof_variant == "flat_deck":
+        has_tank = tank_unit < WATER_TANK_FLAT_PROBABILITY
+    else:
+        has_tank = tank_unit < WATER_TANK_OTHER_PROBABILITY
+    solar_unit = _hash_unit(id_key, "solar-heater")
+    if archetype == ARCHETYPE_RESIDENTIAL_HOUSE:
+        has_solar = (
+            area_m2 >= SOLAR_HEATER_RESIDENTIAL_MIN_AREA_M2
+            and solar_unit < SOLAR_HEATER_RESIDENTIAL_PROBABILITY
+        )
+    elif archetype == ARCHETYPE_MIDRISE_CONDO:
+        has_solar = solar_unit < SOLAR_HEATER_CONDO_PROBABILITY
+    else:
+        has_solar = False
+    has_fence = (
+        archetype == ARCHETYPE_RESIDENTIAL_HOUSE
+        and _hash_unit(id_key, "perimeter-fence") < PERIMETER_FENCE_RESIDENTIAL_PROBABILITY
+    )
+    return {
+        "hasRooftopWaterTank": bool(has_tank),
+        "hasSolarHeater": bool(has_solar),
+        "hasPerimeterFence": bool(has_fence),
+    }
+
+
 def choose_roof_style(
     archetype: str, feature: BuildingFeature, near_primary_road: bool
 ) -> str:
@@ -717,6 +811,8 @@ def build_chunk_buildings(
     origin_lat: float,
     origin_lon: float,
     chunk_size_meters: float,
+    fuel_geometries: list[Any] | None = None,
+    court_geometries: list[Any] | None = None,
 ) -> dict[str, list[dict[str, object]]]:
     """Assigns each building to one chunk by centroid, then enriches geometry and colors."""
     road_union = unary_union(roads) if roads else None
@@ -744,6 +840,22 @@ def build_chunk_buildings(
         )
         height = estimate_height(archetype, area, feature)
         roof_style = choose_roof_style(archetype, feature, near_primary_road)
+        roof_variant = choose_roof_variant(archetype, roof_style, feature, area)
+        roof_condition = choose_roof_condition(archetype, feature)
+        wall_tone = _wall_tone_name(feature)
+        v2_flags = _v2_flags(archetype, roof_variant, area, feature)
+        is_fuel_canopy = _tag_str(feature.tags, "amenity") == "fuel"
+        if not is_fuel_canopy and fuel_geometries:
+            is_fuel_canopy = any(
+                geometry is not None and not geometry.is_empty and polygon.intersects(geometry)
+                for geometry in fuel_geometries
+            )
+        is_covered_court = _tag_str(feature.tags, "leisure") == "pitch"
+        if not is_covered_court and court_geometries:
+            is_covered_court = any(
+                geometry is not None and not geometry.is_empty and polygon.intersects(geometry)
+                for geometry in court_geometries
+            )
         if archetype == ARCHETYPE_MIDRISE_CONDO:
             wall_index = _hash_int(feature.source_id, "wall") % len(CONDO_WALL_PALETTE_RGB)
             wall_rgb = CONDO_WALL_PALETTE_RGB[wall_index]
@@ -778,6 +890,14 @@ def build_chunk_buildings(
             "wallRgbIndex": wall_index,
             "roofPitchDeg": ROOF_PITCH_DEGREES[roof_style],
             "source": feature.source,
+            "roofVariant": roof_variant,
+            "roofCondition": roof_condition,
+            "wallTone": wall_tone,
+            "hasRooftopWaterTank": v2_flags["hasRooftopWaterTank"],
+            "hasSolarHeater": v2_flags["hasSolarHeater"],
+            "hasPerimeterFence": v2_flags["hasPerimeterFence"],
+            "isFuelCanopy": bool(is_fuel_canopy),
+            "isCoveredCourt": bool(is_covered_court),
         }
         sort_key = (round(centroid.y, 2), round(centroid.x, 2), feature.source_id)
         per_chunk[cell.chunk_id].append((sort_key, payload))

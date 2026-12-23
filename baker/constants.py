@@ -393,6 +393,236 @@ LANDMARK_PRESETS = (
 )
 
 # ---------------------------------------------------------------------------
+# Pass 4.2 — Citywide Baker Standard V2: roads, intersections, props & metadata
+# ---------------------------------------------------------------------------
+# OSM highway class -> Las Piñas street cross-section, furniture rhythm and speed.
+ROAD_SPECS = {
+    "trunk": {
+        "widthMeters": 18.0,
+        "lanes": 4,
+        "hasMedian": True,
+        "hasSidewalk": True,
+        "streetlightSpacingM": 32.0,
+        "utilityPoleSpacingM": 38.0,
+        "speedLimitMps": 13.9,
+    },
+    "primary": {
+        "widthMeters": 18.0,
+        "lanes": 4,
+        "hasMedian": True,
+        "hasSidewalk": True,
+        "streetlightSpacingM": 32.0,
+        "utilityPoleSpacingM": 38.0,
+        "speedLimitMps": 13.9,
+    },
+    "secondary": {
+        "widthMeters": 13.0,
+        "lanes": 4,
+        "hasMedian": False,
+        "hasSidewalk": True,
+        "streetlightSpacingM": 34.0,
+        "utilityPoleSpacingM": 42.0,
+        "speedLimitMps": 11.1,
+    },
+    "tertiary": {
+        "widthMeters": 9.5,
+        "lanes": 2,
+        "hasMedian": False,
+        "hasSidewalk": True,
+        "streetlightSpacingM": 36.0,
+        "utilityPoleSpacingM": 46.0,
+        "speedLimitMps": 9.7,
+    },
+    "unclassified": {
+        "widthMeters": 6.4,
+        "lanes": 2,
+        "hasMedian": False,
+        "hasSidewalk": False,
+        "streetlightSpacingM": 45.0,
+        "utilityPoleSpacingM": 58.0,
+        "speedLimitMps": 6.9,
+    },
+    "residential": {
+        "widthMeters": 6.4,
+        "lanes": 2,
+        "hasMedian": False,
+        "hasSidewalk": False,
+        "streetlightSpacingM": 45.0,
+        "utilityPoleSpacingM": 58.0,
+        "speedLimitMps": 6.9,
+    },
+    "service": {
+        "widthMeters": 4.6,
+        "lanes": 2,
+        "hasMedian": False,
+        "hasSidewalk": False,
+        "streetlightSpacingM": 0.0,
+        "utilityPoleSpacingM": 0.0,
+        "speedLimitMps": 4.2,
+    },
+    "living_street": {
+        "widthMeters": 4.6,
+        "lanes": 2,
+        "hasMedian": False,
+        "hasSidewalk": False,
+        "streetlightSpacingM": 0.0,
+        "utilityPoleSpacingM": 0.0,
+        "speedLimitMps": 4.2,
+    },
+}
+ROAD_CLASS_ALIASES = {
+    "trunk_link": "trunk",
+    "primary_link": "primary",
+    "secondary_link": "secondary",
+    "tertiary_link": "tertiary",
+    "unclassified": "residential",
+}
+ROAD_LINK_CLASSES = frozenset({"trunk_link", "primary_link", "secondary_link", "tertiary_link"})
+ROAD_PARSE_CLASSES = frozenset(
+    {
+        "trunk",
+        "primary",
+        "secondary",
+        "tertiary",
+        "unclassified",
+        "residential",
+        "service",
+        "living_street",
+    }
+)
+ROAD_MAJOR_CLASSES = frozenset({"trunk", "primary", "secondary", "tertiary"})
+ROAD_SIGNAL_MIN_CLASSES = frozenset({"primary", "secondary", "tertiary"})
+ROAD_SURFACE_OFFSET_METERS = 0.06
+ROAD_SIMPLIFY_TOLERANCE_M = 0.5
+ROAD_MIN_SEGMENT_METERS = 0.5
+ROAD_INTERSECTION_MERGE_METERS = 18.0
+ROAD_CROSSWALK_OFFSET_METERS = 1.6
+ROAD_CROSSWALK_WIDTH_METERS = 3.4
+ROAD_CROSSWALK_EXTRA_LENGTH_METERS = 2.0
+ROAD_TRAFFIC_LANE_MIN_CLASSES = frozenset({"trunk", "primary", "secondary", "tertiary"})
+ROAD_LANE_COORD_DECIMALS = 2
+ROAD_LANE_RIGHT_VECTOR_SIGN = 1
+PARKING_APRON_SETBACK_METERS = 8.0
+PARKING_APRON_MIN_BUILDING_AREA_M2 = 2500.0
+PARKING_MIN_AREA_M2 = 40.0
+PARKING_STALL_WIDTH_METERS = 2.6
+PARKING_STALL_DEPTH_METERS = 5.0
+PARKING_ROW_SPACING_METERS = 12.0
+
+# Props: deterministic, collision-free street furniture, parked cars and signage.
+PROP_BUILDING_CLEARANCE_METERS = 0.8
+PROP_WATER_CLEARANCE_METERS = 0.3
+STREETLIGHT_SIDEWALK_OFFSET_METERS = 0.9
+UTILITY_POLE_SIDEWALK_OFFSET_METERS = 1.2
+UTILITY_POLE_STREETLIGHT_MIN_GAP_METERS = 2.5
+UTILITY_POLE_SIDE = 1
+TRAFFIC_LIGHT_CORNER_OFFSET_METERS = 1.3
+PARKED_CAR_SPACING_METERS = 6.2
+PARKED_CAR_LENGTH_METERS = 4.5
+PARKED_CAR_WIDTH_METERS = 1.9
+PARKED_CAR_OCCUPANCY_MIN = 0.55
+PARKED_CAR_OCCUPANCY_MAX = 0.80
+PARKED_CAR_VARIANTS = ("sedan", "suv_van", "pickup", "truck_small")
+PARKED_CAR_COLORS = ("white", "silver", "dark_gray", "black", "red", "blue", "maroon")
+PARKED_CAR_VARIANT_WEIGHTS = (0.42, 0.28, 0.18, 0.12)
+PARKED_CAR_COLOR_WEIGHTS = (0.24, 0.22, 0.18, 0.14, 0.09, 0.08, 0.05)
+PARKED_CAR_CURB_MIN_ROAD_WIDTH_M = 6.0
+PARKED_CAR_CURB_SPACING_MULTIPLIER = 2.0
+PARKED_CAR_CURB_SIDE_OFFSET_METERS = 0.4
+PARKED_CAR_CURB_PROBABILITY = 0.35
+FRONT_APRON_OCCUPANCY = 0.62
+MAX_PARKED_CARS_PER_CHUNK = 1500
+MAX_PARKED_CARS_PER_AREA = 300
+BILLBOARD_MAX_PER_CHUNK = 10
+STREETLIGHT_RESIDENTIAL_SIGNAL_PROBABILITY = 0.5
+BILLBOARD_MIN_SPACING_METERS = 140.0
+BILLBOARD_MAX_SPACING_METERS = 220.0
+BILLBOARD_SETBACK_METERS = 3.5
+STOREFRONT_SIGN_SPACING_METERS = 9.0
+STOREFRONT_SIGN_SLOT_COUNT = 16
+STOREFRONT_SIGN_BLADE_PROBABILITY = 0.35
+GAS_MARKER_OFFSET_METERS = 0.9
+PROP_KINDS = (
+    "streetlight",
+    "traffic_light",
+    "utility_pole",
+    "parked_car",
+    "billboard",
+    "storefront_sign",
+    "covered_court",
+    "gas_station_canopy",
+)
+PROP_COLLISION_KINDS = frozenset(
+    {
+        "streetlight",
+        "traffic_light",
+        "utility_pole",
+        "parked_car",
+        "billboard",
+        "storefront_sign",
+        "covered_court",
+        "gas_station_canopy",
+    }
+)
+
+# Authentic Filipino stucco house wall tones drawn from Las Piñas aerials.
+PHILIPPINE_HOUSE_WALL_TONES = (
+    ("warm_cream", (238, 228, 206)),
+    ("off_white", (240, 238, 232)),
+    ("butter_yellow", (238, 218, 150)),
+    ("dusty_peach", (228, 188, 160)),
+    ("pale_sage", (198, 214, 196)),
+    ("soft_sky_gray", (188, 200, 206)),
+    ("terracotta_stucco", (188, 126, 98)),
+)
+ROOF_VARIANTS = ("gabled", "hipped", "shed", "flat_deck", "warehouse_bay", "multi_wing")
+ROOF_CONDITIONS = ("fresh", "weathered", "rusted")
+ROOF_CONDITION_THRESHOLDS = {
+    ARCHETYPE_RESIDENTIAL_HOUSE: (0.06, 0.30),
+    ARCHETYPE_COMMERCIAL_STRIP: (0.15, 0.45),
+    ARCHETYPE_COMMERCIAL_LARGE: (0.30, 0.65),
+    ARCHETYPE_MIDRISE_CONDO: (0.02, 0.14),
+}
+WATER_TANK_FLAT_PROBABILITY = 0.45
+WATER_TANK_MIDRISE_PROBABILITY = 0.55
+WATER_TANK_OTHER_PROBABILITY = 0.05
+SOLAR_HEATER_RESIDENTIAL_MIN_AREA_M2 = 100.0
+SOLAR_HEATER_RESIDENTIAL_PROBABILITY = 0.08
+SOLAR_HEATER_CONDO_PROBABILITY = 0.15
+PERIMETER_FENCE_RESIDENTIAL_PROBABILITY = 0.65
+
+# Pass 4.2 vegetation: avenue rain trees and sparse flame-tree accents.
+AVENUE_TREE_SPACING_METERS = 16.0
+AVENUE_TREE_SETBACK_MIN_METERS = 2.5
+AVENUE_TREE_SETBACK_MAX_METERS = 5.0
+AVENUE_TREE_HEIGHT_MIN_METERS = 9.0
+AVENUE_TREE_HEIGHT_SPAN_METERS = 5.0
+AVENUE_TREE_RADIUS_MIN_METERS = 4.4
+AVENUE_TREE_RADIUS_SPAN_METERS = 2.2
+AVENUE_TREE_ROAD_CLASSES = frozenset({"primary", "secondary", "tertiary"})
+AVENUE_TREE_MAX_PER_CHUNK = 140
+FLAME_TREE_GROVE_PROBABILITY = 0.032
+FLAME_TREE_HEIGHT_MULTIPLIER = 0.86
+FLAME_TREE_RADIUS_MULTIPLIER = 1.05
+RAIN_TREE_RADIUS_MULTIPLIER = 1.18
+TREE_SPECIES = (
+    "rain_tree",
+    "mango_narra",
+    "coconut_palm",
+    "royal_palm",
+    "mangrove",
+    "flame_tree",
+)
+TREE_SPECIES_RAIN_BOULEVARD_PROBABILITY = 0.82
+TREE_SPECIES_RAIN_GROVE_PROBABILITY = 0.55
+TREE_SPECIES_ROYAL_PALM_PROBABILITY = 0.30
+AVENUE_TREE_RGB_BASE = (56, 112, 56)
+AVENUE_TREE_RGB_VARIATION = 16
+
+# Overpass cache file prefix for the separate roads/POIs query.
+OVERPASS_ROADS_POIS_CACHE_PREFIX = "osm_roads_pois_"
+
+# ---------------------------------------------------------------------------
 # Structured output formatting
 # ---------------------------------------------------------------------------
 COORDINATE_DECIMALS = 2

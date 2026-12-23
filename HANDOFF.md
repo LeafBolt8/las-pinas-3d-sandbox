@@ -87,8 +87,11 @@ Only one pass port is active at a time. Start a server only on the port of the c
 | Pass 2.1 | `127.0.0.1:3003` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3003` | `http=000` |
 | Pass 4 | `127.0.0.1:3007` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3007` | `http=000` |
 | Pass 4.1 | `127.0.0.1:3008` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3008` | `http=000` |
-| Pass 5 | `127.0.0.1:3009` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3009` | `http=000` |
-| Pass 6 | `127.0.0.1:3010` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3010` | `http=000` |
+| Pass 4.2 | `127.0.0.1:3009` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3009` | `http=000` |
+| Pass 4.3 | `127.0.0.1:3010` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3010` | `http=000` |
+| Pass 4.4 | `127.0.0.1:3011` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3011` | `http=000` |
+| Pass 5 | `127.0.0.1:3012` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3012` | `http=000` |
+| Pass 6 | `127.0.0.1:3013` | `curl -s -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:3013` | `http=000` |
 
 - Pass 0 has no port.
 - A pass cannot be signed off while its teardown check returns anything other than `http=000`.
@@ -243,3 +246,24 @@ Only one pass port is active at a time. Start a server only on the port of the c
 - Verification: `pytest` `47/47` exit `0`; `tsc --noEmit` exit `0`; `lint` exit `0`; `vitest` `59/59` exit `0`; `build` exit `0`; `test:e2e` `2/2` exit `0`; hex sweep clean; `public/**` lowercase; no temp files; lockfile hygiene OK; ports `3001`..`3008` all `http=000`.
 - Commit message: `feat(pass-4.1): natural dense tropical canopy groves, fuller lean tree meshes, and visible carved creeks`. No amend after commit.
 - Next pass: Pass 5 on `127.0.0.1:3009`, not started.
+
+## Pass 4.2 — COMPLETE (2026-12-23)
+
+- Port `127.0.0.1:3009` (`package.json`, `vite.config.ts`, `playwright.config.ts`, `strictPort: true`). Pass 4.1's COMPLETE row in `STATUS.md` is unchanged; Passes 4.3/4.4 take `3010`/`3011`, Pass 5 moves to `3012` and Pass 6 to `3013`.
+- Red-before-green: created `baker/tests/test_roads_props.py` first; before any new module existed, `./.venv/Scripts/python.exe -m pytest baker/tests/test_roads_props.py -v` failed collection with `ImportError: cannot import name 'AVENUE_TREE_SPACING_METERS' from 'baker.constants'` (1 error, exit 2).
+- **Citywide Baker Standard V2 schema** (100% backwards compatible with the Pass 4.1 viewer):
+  - New sibling files in every `chunks/<chunk_id>/`: `roads.json` (`schemaVersion`, `chunkId`, `roads[]`, `trafficLanes[]`, `intersections[]`, `crosswalks[]`, `parkingAreas[]`) and `props.json` (`schemaVersion`, `chunkId`, `props[]`).
+  - `manifest.json` adds chunk `files.roads` / `files.props`, `metadata.roadsSource` / `metadata.propsSource`, and additive `bakerV2` summary (`roadsTotal`, `roadLengthKm`, `intersectionsTotal`, `trafficSignalsTotal`, `crosswalksTotal`, `parkingAreasTotal`, `propsByKind`, `totalMB`).
+  - `buildings.json` keeps every existing field/enum and adds optional `roofVariant` (`gabled | hipped | shed | flat_deck | warehouse_bay | multi_wing`), `roofCondition` (`fresh | weathered | rusted`), `wallTone` (named key from `PHILIPPINE_HOUSE_WALL_TONES`), `hasRooftopWaterTank`, `hasSolarHeater`, `hasPerimeterFence`, `isFuelCanopy`, `isCoveredCourt`.
+  - `vegetation.json` keeps `kind` in the 3 existing viewer enums and adds optional `species` (`rain_tree | mango_narra | coconut_palm | royal_palm | mangrove | flame_tree`).
+- `baker/constants.py`: `ROAD_SPECS` (Las Piñas cross-sections, lanes, median/sidewalk, light/pole spacing, speeds), `ROAD_CLASS_ALIASES`, `ROAD_SURFACE_OFFSET_METERS = 0.06`, `ROAD_INTERSECTION_MERGE_METERS = 18.0`, `PROP_BUILDING_CLEARANCE_METERS = 0.8`, `PARKED_CAR_SPACING_METERS = 6.2`, `AVENUE_TREE_SPACING_METERS = 16.0`, `FLAME_TREE_GROVE_PROBABILITY = 0.032`, `PHILIPPINE_HOUSE_WALL_TONES`, roof variant/condition thresholds, prop spacing/occupancy/palette constants.
+- `baker/fetchers.py`: added `overpass_roads_pois_query(bounds)` and `fetch_osm_roads_and_pois(fetcher, bounds)` with named cache `.bake-cache/osm_roads_pois_<hash>.json`; existing Overture/tile/building caches untouched.
+- `baker/roads.py` (new): `parse_road_features` (all OSM highway classes, 0.5 m simplify), `parse_traffic_signal_points`, `parse_poi_features` (parking, fuel, covered courts), `derive_parking_apron_polygons`, `build_road_network` (chunk clipping with shared seam endpoints, DEM elevation + 0.06 m, RHT directional `trafficLanes[]`, clustered intersections, signals, perpendicular crosswalks, clipped parking lots), `roads_chunk_payload`.
+- `baker/props.py` (new): `generate_chunk_props` (streetlights, traffic lights, utility poles, parked cars in lots/front aprons/curbs, roadside billboards, storefront fascia/blade signs, covered-court and gas-canopy markers) with deterministic feature hashes, building/water collision rejection, road-corridor avoidance for parked cars, and `props_chunk_payload`.
+- `baker/buildings.py`: additive metadata via `choose_roof_variant`, `choose_roof_condition`, `_wall_tone_name`, `_v2_flags`, plus optional `fuel_geometries` / `court_geometries` arguments for `isFuelCanopy` and `isCoveredCourt`.
+- `baker/vegetation.py`: `extract_trees_for_chunk` assigns deterministic `species` (`flame_tree` at `3.2%` only inside mature broadleaf groves, never palms/mangroves); new `generate_avenue_trees` plants `rain_tree` broadleaf trees at `16 m` spacing (`2.5–5 m` setback) along primary/secondary/tertiary roads.
+- `baker/bake.py`: fetches roads/POIs, writes `roads.json`/`props.json`, feeds fuel/court flags to buildings, merges avenue trees up to `MAX_TREES_PER_CHUNK`, and records `bakerV2` manifest stats plus extended `BAKE_SUMMARY` output.
+- Pilot re-bake (cache-backed, no `--force`): exit `0`; `5340` buildings; `14138` trees (`12067 / 1259 / 812`, +142 canopy trees vs Pass 4.1 `13996`); species `{mango_narra 8433, rain_tree 3453, coconut_palm 887, mangrove 812, royal_palm 372, flame_tree 181}`; roof variants `{gabled 2953, flat_deck 1096, hipped 919, multi_wing 149, shed 122, warehouse_bay 101}`; roof conditions `{fresh 3565, weathered 1354, rusted 421}`; `676` roads / `52.47 km`; `42` intersections / `23` traffic signals / `196` crosswalks / `45` parking areas; `2803` props (`1725` parked cars, `656` storefront signs, `275` streetlights, `67` traffic lights, `62` utility poles, `9` billboards, `2` covered courts, `7` gas canopies); `0` props inside buildings, `0` inside water; `20/20` water visible (min clearance `0.294 m`); `maxSeamDiffM = 0.0`; `13.47 MB` total (64 lowercase files).
+- Verification: `pytest` `52/52` exit `0`; `tsc --noEmit` exit `0`; `lint` exit `0`; `vitest` `59/59` exit `0`; `build` exit `0`; `test:e2e` `2/2` exit `0` on `127.0.0.1:3009` (fixture `drawCalls = 9`, `triangles = 3524`; pilot `drawCalls = 47`, `triangles = 1375466`, all 9 chunks active, Golden Hour `17:15 PHT` / `17.25`, warmth `0.9691 -> 1.3425`, zero console/page errors); hex sweep clean; `public/**` lowercase; no temp files; lockfile hygiene OK; ports `3001`..`3009` all `http=000`.
+- Commit message: `feat(pass-4.2): add citywide baker v2 standard with osm roads, props, weathered buildings, and flame trees`. No amend after commit.
+- Next pass: Pass 4.3 on `127.0.0.1:3010`, not started.

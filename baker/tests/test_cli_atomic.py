@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 import pytest
@@ -238,6 +239,14 @@ def _assert_chunk_schema(root: Path, manifest: dict) -> None:
                 "wallRgbIndex",
                 "roofPitchDeg",
                 "source",
+                "roofVariant",
+                "roofCondition",
+                "wallTone",
+                "hasRooftopWaterTank",
+                "hasSolarHeater",
+                "hasPerimeterFence",
+                "isFuelCanopy",
+                "isCoveredCourt",
             }
             assert building["archetype"] in (
                 "residential_house",
@@ -257,6 +266,7 @@ def _assert_chunk_schema(root: Path, manifest: dict) -> None:
             assert set(tree) == {
                 "id",
                 "kind",
+                "species",
                 "x",
                 "z",
                 "elevationMeters",
@@ -273,6 +283,19 @@ def _assert_chunk_schema(root: Path, manifest: dict) -> None:
             assert set(polygon) == {"id", "kind", "rings", "waterLevelMeters"}
             assert polygon["kind"] in ("river", "creek", "pond", "coastal")
             assert len(polygon["rings"]) >= 1
+        roads = json.loads((chunk_dir / "roads.json").read_text(encoding="utf-8"))
+        assert roads["schemaVersion"] == "1.0.0"
+        assert roads["chunkId"] == chunk["id"]
+        for key in ("roads", "trafficLanes", "intersections", "crosswalks", "parkingAreas"):
+            assert isinstance(roads[key], list)
+        props = json.loads((chunk_dir / "props.json").read_text(encoding="utf-8"))
+        assert props["schemaVersion"] == "1.0.0"
+        assert props["chunkId"] == chunk["id"]
+        assert isinstance(props["props"], list)
+        for prop in props["props"]:
+            assert prop["id"] and prop["kind"]
+            assert math.isfinite(float(prop["x"])) and math.isfinite(float(prop["z"]))
+            assert math.isfinite(float(prop["groundElevation"]))
 
     # Shared elevation edges are identical across neighbouring chunks.
     grids = {}
