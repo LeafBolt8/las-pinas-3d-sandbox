@@ -852,3 +852,189 @@ describe("Pass 3.2 architectural rooftops", () => {
     expect(smallBatches.pitchedRoofsGeometry).toBeNull();
   });
 });
+
+describe("Pass 4.3 V2 roof variants, weathering and rooftop flags", () => {
+  it("splits a rectangular warehouse_bay into multiple parallel ridged roof bays", () => {
+    const warehouse = makeBuilding({
+      footprint: [
+        [10, 10],
+        [70, 10],
+        [70, 40],
+        [10, 40],
+      ],
+      archetype: "commercial_large",
+      roofStyle: "flat_satellite",
+      heightMeters: 9,
+      roofRgb: [188, 188, 184],
+      roofVariant: "warehouse_bay",
+      roofCondition: "fresh",
+    });
+    const batches = buildChunkBuildingBatches([warehouse], CHUNK_BOUNDS, flatElevation(5));
+    expect(batches.buildingCount).toBe(1);
+    expect(batches.flatSatelliteRoofsGeometry).toBeNull();
+    const roofs = batches.pitchedRoofsGeometry;
+    expect(roofs).not.toBeNull();
+    if (roofs === null) {
+      return;
+    }
+    assertFiniteGeometry(roofs);
+    const eaveY = warehouse.baseElevationMeters + warehouse.heightMeters;
+    const points = readPositions(roofs);
+    expect(Math.max(...points.map((point) => point[1]))).toBeGreaterThan(eaveY + 1.5);
+    let ridgeTriangles = 0;
+    const normal = roofs.getAttribute("normal");
+    for (let index = 0; index < normal.count; index += 3) {
+      if (normal.getY(index) > 0.35) {
+        ridgeTriangles += 1;
+      }
+    }
+    // Four sloped roof quads per bay (two slopes) -> at least 8 triangles for 2 bays or more.
+    expect(ridgeTriangles).toBeGreaterThanOrEqual(8);
+    // More than one bay ridge runs across the short side by checking distinct high-y vertices.
+    const highPoints = points.filter((point) => point[1] > eaveY + 1.4);
+    const ridgeZValues = new Set(highPoints.map((point) => Math.round(point[2] * 10) / 10));
+    expect(ridgeZValues.size).toBeGreaterThanOrEqual(2);
+  });
+
+  it("builds a flat_deck house with a dark recessed deck, water tank and solar heater", () => {
+    const house = makeBuilding({
+      footprint: [
+        [10, 10],
+        [26, 10],
+        [26, 22],
+        [10, 22],
+      ],
+      roofStyle: "gabled",
+      heightMeters: 5.5,
+      roofVariant: "flat_deck",
+      roofCondition: "weathered",
+      wallTone: "dusty_peach",
+      hasRooftopWaterTank: true,
+      hasSolarHeater: true,
+      hasPerimeterFence: true,
+    });
+    const batches = buildChunkBuildingBatches([house], CHUNK_BOUNDS, flatElevation(5));
+    expect(batches.pitchedRoofsGeometry).toBeNull();
+    expect(batches.flatSatelliteRoofsGeometry).toBeNull();
+    const walls = batches.wallsGeometry;
+    expect(walls).not.toBeNull();
+    if (walls === null) {
+      return;
+    }
+    assertFiniteGeometry(walls);
+    const eaveY = house.baseElevationMeters + house.heightMeters;
+    const position = walls.getAttribute("position");
+    let maxY = Number.NEGATIVE_INFINITY;
+    let tintedVertices = 0;
+    const color = walls.getAttribute("color");
+    for (let index = 0; index < position.count; index += 1) {
+      maxY = Math.max(maxY, position.getY(index));
+      if (Math.abs(color.getX(index) - color.getY(index)) > 0.002) {
+        tintedVertices += 1;
+      }
+    }
+    expect(maxY).toBeGreaterThanOrEqual(eaveY + 1.5);
+    expect(tintedVertices).toBeGreaterThan(0);
+  });
+
+  it("builds a single-slope shed roof with upward roof normals", () => {
+    const shed = makeBuilding({
+      footprint: [
+        [10, 10],
+        [34, 10],
+        [34, 24],
+        [10, 24],
+      ],
+      archetype: "commercial_strip",
+      roofStyle: "flat_satellite",
+      heightMeters: 6,
+      roofVariant: "shed",
+      roofCondition: "fresh",
+    });
+    const batches = buildChunkBuildingBatches([shed], CHUNK_BOUNDS, flatElevation(5));
+    const roofs = batches.pitchedRoofsGeometry;
+    expect(roofs).not.toBeNull();
+    if (roofs === null) {
+      return;
+    }
+    assertFiniteGeometry(roofs);
+    const eaveY = shed.baseElevationMeters + shed.heightMeters;
+    const points = readPositions(roofs);
+    const rise = Math.max(...points.map((point) => point[1])) - Math.min(...points.map((point) => point[1]));
+    expect(rise).toBeGreaterThan(0.8);
+    expect(Math.max(...points.map((point) => point[1]))).toBeGreaterThan(eaveY + 0.5);
+    const normal = roofs.getAttribute("normal");
+    for (let index = 0; index < normal.count; index += 1) {
+      expect(normal.getY(index)).toBeGreaterThan(0.5);
+    }
+  });
+
+  it("shifts rusted and weathered roofs darker and rustier than fresh roofs", () => {
+    const base = {
+      footprint: [
+        [10, 10],
+        [22, 10],
+        [22, 18],
+        [10, 18],
+      ] as const,
+      roofStyle: "gabled" as const,
+      roofRgb: [154, 154, 154] as const,
+    };
+    const fresh = buildChunkBuildingBatches(
+      [makeBuilding({ ...base, id: "fresh", roofVariant: "gabled", roofCondition: "fresh" })],
+      CHUNK_BOUNDS,
+      flatElevation(5),
+    ).pitchedRoofsGeometry;
+    const weathered = buildChunkBuildingBatches(
+      [makeBuilding({ ...base, id: "weathered", roofVariant: "gabled", roofCondition: "weathered" })],
+      CHUNK_BOUNDS,
+      flatElevation(5),
+    ).pitchedRoofsGeometry;
+    const rusted = buildChunkBuildingBatches(
+      [makeBuilding({ ...base, id: "rusted", roofVariant: "gabled", roofCondition: "rusted" })],
+      CHUNK_BOUNDS,
+      flatElevation(5),
+    ).pitchedRoofsGeometry;
+    const stats = (geometry: THREE.BufferGeometry | null): { r: number; g: number; b: number; lum: number } => {
+      if (geometry === null) {
+        throw new Error("Expected pitched roof geometry");
+      }
+      const color = geometry.getAttribute("color");
+      let r = 0;
+      let g = 0;
+      let b = 0;
+      for (let index = 0; index < color.count; index += 1) {
+        r += color.getX(index);
+        g += color.getY(index);
+        b += color.getZ(index);
+      }
+      const count = Math.max(color.count, 1);
+      return { r: r / count, g: g / count, b: b / count, lum: (r + g + b) / (3 * count) };
+    };
+    const freshStats = stats(fresh);
+    const weatheredStats = stats(weathered);
+    const rustedStats = stats(rusted);
+    expect(freshStats.r / freshStats.b).toBeLessThan(300);
+    expect(rustedStats.r / rustedStats.b).toBeGreaterThan(freshStats.r / freshStats.b * 1.15);
+    expect(weatheredStats.lum).toBeLessThan(freshStats.lum);
+    expect(weatheredStats.lum).toBeGreaterThan(rustedStats.lum * 0.85);
+  });
+
+  it("skips thick boxes for buildings flagged as fuel canopies or covered courts", () => {
+    const canopyBuilding = makeBuilding({
+      footprint: [
+        [10, 10],
+        [24, 10],
+        [24, 20],
+        [10, 20],
+      ],
+      id: "b_canopy",
+      isFuelCanopy: true,
+    });
+    const batches = buildChunkBuildingBatches([canopyBuilding], CHUNK_BOUNDS, flatElevation(5));
+    expect(batches.buildingCount).toBe(1);
+    expect(batches.wallsGeometry).toBeNull();
+    expect(batches.pitchedRoofsGeometry).toBeNull();
+    expect(batches.flatSatelliteRoofsGeometry).toBeNull();
+  });
+});

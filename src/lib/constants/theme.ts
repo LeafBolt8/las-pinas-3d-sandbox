@@ -3,7 +3,7 @@
  * This is the ONLY file in src/ that may contain CSS hex color literals.
  */
 
-import type { LinearRgb, RgbTuple } from "../../types/world";
+import type { LinearRgb, RgbTuple, WallTone } from "../../types/world";
 
 export const HUD_THEME = {
   BG_HUD_SURFACE: "#0A1017",
@@ -141,7 +141,74 @@ export const FACADE_ATLAS_PALETTE = {
   trimSoffitBase: [86, 88, 90],
   trimSoffitDark: [56, 58, 60],
   trimSoffitLouver: [110, 112, 114],
+  condoMullion: [246, 242, 232],
+  condoRecess: [58, 70, 82],
+  condoRecessLight: [104, 132, 154],
+  condoRail: [214, 220, 218],
+  condoSlabHighlight: [252, 248, 238],
+  windowGrille: [188, 194, 196],
+  stuccoRainDrip: [176, 170, 158],
 } as const satisfies Readonly<Record<string, readonly [number, number, number]>>;
+
+/** Pass 4.3 road, sidewalk, paint and parking palette (numeric sRGB tuples). */
+export const ROAD_PALETTE = {
+  arterialAsphalt: [52, 55, 58],
+  collectorAsphalt: [62, 65, 68],
+  localAsphalt: [92, 91, 86],
+  asphaltGrainDark: [36, 38, 40],
+  asphaltGrainLight: [118, 120, 120],
+  tireWear: [42, 44, 46],
+  sidewalkConcrete: [178, 176, 168],
+  curbConcrete: [154, 152, 145],
+  medianConcrete: [188, 184, 174],
+  trafficWhite: [238, 238, 230],
+  trafficYellow: [222, 180, 52],
+  crosswalkPaint: [242, 242, 234],
+  parkingAsphalt: [64, 66, 68],
+  parkingStripe: [236, 236, 228],
+} as const satisfies Readonly<Record<string, RgbTuple>>;
+
+/** Pass 4.3 roof weathering and rust patina palette. */
+export const ROOF_WEATHERING_PALETTE = {
+  rustBrown: [134, 72, 42],
+  rustSienna: [154, 86, 52],
+  oxidizedPatina: [146, 142, 128],
+  darkSeamGrime: [68, 62, 52],
+  weatheredDust: [160, 154, 140],
+} as const satisfies Readonly<Record<string, RgbTuple>>;
+
+/** Pass 4.3 grounded Filipino stucco and pastel wall tones. */
+export const PHILIPPINE_WALL_TONES = {
+  warm_cream: [232, 224, 206],
+  off_white: [238, 238, 232],
+  butter_yellow: [236, 214, 142],
+  dusty_peach: [226, 190, 166],
+  pale_sage: [202, 214, 198],
+  soft_sky_gray: [196, 204, 210],
+  pale_sandstone: [222, 210, 186],
+  terracotta_stucco: [204, 158, 128],
+} as const satisfies Readonly<Record<WallTone, RgbTuple>>;
+
+/** Pass 4.3 landmark, canopy, court and rooftop hardware palette. */
+export const LANDMARK_V2_PALETTE = {
+  gasCanopyGreen: [28, 122, 76],
+  gasCanopyRed: [178, 46, 42],
+  canopyWhite: [242, 242, 236],
+  canopyTrim: [224, 224, 216],
+  canopyColumn: [214, 214, 206],
+  canopyPlinth: [164, 162, 154],
+  courtFloorBlue: [46, 92, 146],
+  courtFloorGreen: [54, 124, 86],
+  courtLineWhite: [236, 236, 228],
+  courtSteel: [176, 182, 186],
+  courtSteelDark: [118, 126, 132],
+  courtRoof: [190, 194, 196],
+  courtRoofRib: [224, 228, 230],
+  rooftopTankBlue: [58, 112, 166],
+  rooftopTankStainless: [176, 182, 188],
+  rooftopTankWhite: [234, 234, 228],
+  solarPanelBlue: [26, 46, 82],
+} as const satisfies Readonly<Record<string, RgbTuple>>;
 
 /** Procedural corrugated galvanized-iron roof texture colors. */
 /** Pass 4 low-poly tropical vegetation colors (numeric sRGB tuples). */
@@ -161,6 +228,15 @@ export const VEGETATION_PALETTE = {
   mangroveCanopy: [34, 72, 44],
   mangroveCanopyLight: [58, 98, 54],
   mangroveCanopyDark: [22, 48, 34],
+  rainTreeTrunk: [80, 66, 48],
+  rainTreeTrunkDark: [58, 48, 36],
+  rainTreeCanopy: [42, 78, 42],
+  rainTreeCanopyLight: [66, 100, 52],
+  rainTreeCanopyDark: [24, 52, 32],
+  flameTreeCanopy: [176, 64, 30],
+  flameTreeCanopyHot: [198, 84, 38],
+  flameTreeCanopyDark: [122, 44, 26],
+  flameTreeTrunk: [82, 62, 46],
 } as const satisfies Readonly<Record<string, RgbTuple>>;
 
 /** Pass 4 tropical river and creek water colors (numeric sRGB tuples). */
@@ -204,13 +280,13 @@ export const ATMOSPHERE_KEYFRAMES: readonly AtmosphereKeyframe[] = [
   {
     id: "morning",
     hours: 8.0,
-    skyZenith: [72, 134, 214],
-    skyHorizon: [186, 214, 238],
+    skyZenith: [60, 132, 220],
+    skyHorizon: [190, 222, 246],
     sunColor: [255, 244, 224],
-    hemiSky: [176, 208, 240],
+    hemiSky: [180, 212, 244],
     hemiGround: [86, 88, 72],
-    fogColor: [196, 216, 232],
-    fogDensity: 0.00055,
+    fogColor: [198, 220, 238],
+    fogDensity: 0.00042,
     sunIntensity: 2.7,
     hemiIntensity: 1.25,
     exposure: 1.05,
@@ -218,13 +294,13 @@ export const ATMOSPHERE_KEYFRAMES: readonly AtmosphereKeyframe[] = [
   {
     id: "midday",
     hours: 12.5,
-    skyZenith: [48, 116, 210],
-    skyHorizon: [168, 208, 238],
+    skyZenith: [38, 112, 218],
+    skyHorizon: [172, 216, 246],
     sunColor: [255, 252, 244],
-    hemiSky: [190, 220, 246],
+    hemiSky: [194, 224, 250],
     hemiGround: [96, 98, 82],
-    fogColor: [190, 214, 234],
-    fogDensity: 0.00048,
+    fogColor: [194, 220, 240],
+    fogDensity: 0.00036,
     sunIntensity: 3.0,
     hemiIntensity: 1.3,
     exposure: 1.05,

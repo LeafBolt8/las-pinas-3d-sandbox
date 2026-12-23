@@ -5,9 +5,9 @@
   "type": "module",
   "description": "Las Piñas 3D Sandbox — offline Three.js city viewer with a local geospatial baker",
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 3009 --strictPort",
+    "dev": "vite --host 127.0.0.1 --port 3010 --strictPort",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --host 127.0.0.1 --port 3009 --strictPort",
+    "preview": "vite preview --host 127.0.0.1 --port 3010 --strictPort",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src tests scripts --max-warnings=0",
     "test": "vitest run",

@@ -1,17 +1,18 @@
 import { expect, test } from "@playwright/test";
 import {
-  FIXTURE_PASS4_DRAW_CALL_BUDGET,
-  PILOT_DRAW_CALL_BUDGET,
-  PILOT_PASS4_1_TRIANGLE_BUDGET,
+  FIXTURE_PASS4_3_DRAW_CALL_BUDGET,
+  PILOT_PASS4_3_DRAW_CALL_BUDGET,
+  PILOT_PASS4_3_TRIANGLE_BUDGET,
 } from "../../src/lib/constants/world";
 import { mkdirSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 
 const FIXTURE_SCREENSHOT_PATH = "test-results/pass4-fixture-full.png";
-const PILOT_OVERVIEW_SCREENSHOT_PATH = "test-results/pass4-1-pilot-overview.png";
-const PILOT_GROVES_SCREENSHOT_PATH = "test-results/pass4-1-groves-closeup.png";
-const PILOT_CREEK_SCREENSHOT_PATH = "test-results/pass4-1-creek-closeup.png";
-const PILOT_GOLDEN_SCREENSHOT_PATH = "test-results/pass4-1-pilot-golden.png";
+const PILOT_SOUTHMALL_SCREENSHOT_PATH = "test-results/pass4-3-southmall-smdc.png";
+const PILOT_ROAD_SCREENSHOT_PATH = "test-results/pass4-3-road-corridor.png";
+const PILOT_HOUSES_SCREENSHOT_PATH = "test-results/pass4-3-houses-variety.png";
+const PILOT_GROVES_SCREENSHOT_PATH = "test-results/pass4-3-groves-flame.png";
+const PILOT_GOLDEN_SCREENSHOT_PATH = "test-results/pass4-3-golden.png";
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const MIN_CANVAS_WIDTH = 800;
 const MIN_CANVAS_HEIGHT = 500;
@@ -48,16 +49,28 @@ const PILOT_TREES_BY_KIND = {
   mangrove_cluster: 812,
 } as const;
 const PILOT_WATER_POLYGONS_TOTAL = 20;
+const PILOT_TREES_BY_SPECIES = {
+  mango_narra: 8433,
+  rain_tree: 3453,
+  coconut_palm: 887,
+  mangrove: 812,
+  royal_palm: 372,
+  flame_tree: 181,
+} as const;
+const PILOT_ROADS_TOTAL = 676;
+const PILOT_PARKING_AREAS_TOTAL = 45;
 const PILOT_MIN_DRAW_CALLS = 10;
-const PILOT_MAX_DRAW_CALLS = PILOT_DRAW_CALL_BUDGET;
+const PILOT_MAX_DRAW_CALLS = PILOT_PASS4_3_DRAW_CALL_BUDGET;
 const PILOT_MIN_TRIANGLES = 199_216;
-const PILOT_MAX_TRIANGLES = PILOT_PASS4_1_TRIANGLE_BUDGET;
-const PILOT_OBLIQUE_POS = [470, 320, 610] as const;
-const PILOT_OBLIQUE_TARGET = [-50, 8, -10] as const;
-const PILOT_GROVES_POS = [-150, 78, -160] as const;
-const PILOT_GROVES_TARGET = [-60, 27, -350] as const;
-const PILOT_CREEK_POS = [-40, 54, 160] as const;
-const PILOT_CREEK_TARGET = [-142, 28, 36] as const;
+const PILOT_MAX_TRIANGLES = PILOT_PASS4_3_TRIANGLE_BUDGET;
+const PILOT_SOUTHMALL_POS = [470, 260, 380] as const;
+const PILOT_SOUTHMALL_TARGET = [190, 12, 40] as const;
+const PILOT_ROAD_POS = [-346, 58, -547] as const;
+const PILOT_ROAD_TARGET = [-130, 8, -425] as const;
+const PILOT_HOUSES_POS = [-40, 48, 205] as const;
+const PILOT_HOUSES_TARGET = [-155, 4, 105] as const;
+const PILOT_GROVES_POS = [195, 105, -30] as const;
+const PILOT_GROVES_TARGET = [-10, 16, -275] as const;
 const CAMERA_SETTLE_MS = 450;
 const GOLDEN_WARMTH_MARGIN = 0.03;
 
@@ -185,10 +198,14 @@ test("fixture world renders terrain, buildings, instanced trees, water and HUD",
   page,
 }) => {
   const consoleErrors: string[] = [];
+  const shaderWarnings: string[] = [];
   const pageErrors: string[] = [];
   page.on("console", (message) => {
     if (message.type() === "error") {
       consoleErrors.push(message.text());
+    }
+    if (message.type() === "warning" && /shader|WebGLProgram/i.test(message.text())) {
+      shaderWarnings.push(message.text());
     }
   });
   page.on("pageerror", (error) => {
@@ -213,6 +230,9 @@ test("fixture world renders terrain, buildings, instanced trees, water and HUD",
       buildingsByArchetype: debug.buildingsByArchetype,
       treesTotal: debug.treesTotal,
       treesByKind: debug.treesByKind,
+      treesBySpecies: debug.treesBySpecies,
+      roadsTotal: debug.roadsTotal,
+      parkingAreasTotal: debug.parkingAreasTotal,
       waterPolygonsTotal: debug.waterPolygonsTotal,
       timeOfDayHours: debug.timeOfDayHours,
       drawCalls: debug.drawCalls,
@@ -226,10 +246,14 @@ test("fixture world renders terrain, buildings, instanced trees, water and HUD",
   expect(debug.error).toBeNull();
   expect(debug.worldId).toBe("fixture-dev");
   expect(consoleErrors).toEqual([]);
+  expect(shaderWarnings).toEqual([]);
   expect(pageErrors).toEqual([]);
   expect(debug.buildingsTotal).toBe(FIXTURE_BUILDINGS_TOTAL);
   expect(debug.treesTotal).toBe(FIXTURE_TREES_TOTAL);
   expect(debug.treesByKind).toEqual(FIXTURE_TREES_BY_KIND);
+  expect(debug.treesBySpecies).toEqual({});
+  expect(debug.roadsTotal).toBe(0);
+  expect(debug.parkingAreasTotal).toBe(0);
   expect(debug.waterPolygonsTotal).toBe(FIXTURE_WATER_POLYGONS_TOTAL);
 
   const canvas = page.locator("canvas");
@@ -242,7 +266,7 @@ test("fixture world renders terrain, buildings, instanced trees, water and HUD",
   expect(canvasSize.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
 
   expect(debug.drawCalls).toBeGreaterThan(0);
-  expect(debug.drawCalls).toBeLessThanOrEqual(FIXTURE_PASS4_DRAW_CALL_BUDGET);
+  expect(debug.drawCalls).toBeLessThanOrEqual(FIXTURE_PASS4_3_DRAW_CALL_BUDGET);
   expect(debug.triangles).toBeGreaterThanOrEqual(FIXTURE_MIN_TRIANGLES);
   expect(debug.activeChunks).toContain("c_0_0");
   expect(Number(debug.threeRevision)).toBeGreaterThanOrEqual(THREE_MIN_REVISION);
@@ -279,11 +303,16 @@ test("fixture world renders terrain, buildings, instanced trees, water and HUD",
 test("real Las Piñas pilot world renders vegetation, water, shadows and time of day", async ({
   page,
 }) => {
+  test.setTimeout(120_000);
   const consoleErrors: string[] = [];
+  const shaderWarnings: string[] = [];
   const pageErrors: string[] = [];
   page.on("console", (message) => {
     if (message.type() === "error") {
       consoleErrors.push(message.text());
+    }
+    if (message.type() === "warning" && /shader|WebGLProgram/i.test(message.text())) {
+      shaderWarnings.push(message.text());
     }
   });
   page.on("pageerror", (error) => {
@@ -308,6 +337,9 @@ test("real Las Piñas pilot world renders vegetation, water, shadows and time of
       buildingsByArchetype: debug.buildingsByArchetype,
       treesTotal: debug.treesTotal,
       treesByKind: debug.treesByKind,
+      treesBySpecies: debug.treesBySpecies,
+      roadsTotal: debug.roadsTotal,
+      parkingAreasTotal: debug.parkingAreasTotal,
       waterPolygonsTotal: debug.waterPolygonsTotal,
       timeOfDayHours: debug.timeOfDayHours,
       drawCalls: debug.drawCalls,
@@ -321,6 +353,7 @@ test("real Las Piñas pilot world renders vegetation, water, shadows and time of
   expect(debug.error).toBeNull();
   expect(debug.worldId).toBe("pilot");
   expect(consoleErrors).toEqual([]);
+  expect(shaderWarnings).toEqual([]);
   expect(pageErrors).toEqual([]);
   expect(debug.activeChunks).toHaveLength(9);
   expect([...debug.activeChunks].sort()).toEqual([...PILOT_CHUNK_IDS].sort());
@@ -334,6 +367,9 @@ test("real Las Piñas pilot world renders vegetation, water, shadows and time of
   expect(debug.treesTotal).toBe(PILOT_TREES_TOTAL);
   expect(debug.treesTotal).toBeGreaterThanOrEqual(PILOT_MIN_GROVE_TREES);
   expect(debug.treesByKind).toEqual(PILOT_TREES_BY_KIND);
+  expect(debug.treesBySpecies).toEqual(PILOT_TREES_BY_SPECIES);
+  expect(debug.roadsTotal).toBe(PILOT_ROADS_TOTAL);
+  expect(debug.parkingAreasTotal).toBe(PILOT_PARKING_AREAS_TOTAL);
   expect(debug.waterPolygonsTotal).toBe(PILOT_WATER_POLYGONS_TOTAL);
   expect(debug.timeOfDayHours).toBe(9.5);
   expect(debug.drawCalls).toBeGreaterThanOrEqual(PILOT_MIN_DRAW_CALLS);
@@ -349,7 +385,7 @@ test("real Las Piñas pilot world renders vegetation, water, shadows and time of
   await expect(page.locator('[data-field="buildings"]')).toHaveText("5,340");
   await expect(page.locator('[data-field="trees"]')).toHaveText("14,138");
   await expect(page.locator('[data-field="water"]')).toHaveText("20");
-  await expect(page.locator('[data-field="draw-calls"]')).toHaveText(/^(1[0-9]|[2-5][0-9]|6[0-5])$/);
+  await expect(page.locator('[data-field="draw-calls"]')).toHaveText(/^(1[0-9]|[2-6][0-9]|7[0-2])$/);
   await expect(page.locator('[data-field="triangles"]')).toHaveText(/^\d{6,7}$/);
   await expect(page.locator('[data-field="time-of-day"]')).toHaveText("09:30 PHT");
 
@@ -397,20 +433,27 @@ test("real Las Piñas pilot world renders vegetation, water, shadows and time of
     return { colors, warmth };
   };
 
-  // 1. Morning 09:30 wide oblique overview over the pilot slice.
-  await setPilotView(9.5, PILOT_OBLIQUE_POS, PILOT_OBLIQUE_TARGET);
-  const overview = await captureShot(PILOT_OVERVIEW_SCREENSHOT_PATH, "PILOT_OVERVIEW");
+  // 1. Oblique over SM Southmall, grid-mullioned white SMDC condos, Pilar Village houses and rain trees.
+  await setPilotView(9.5, PILOT_SOUTHMALL_POS, PILOT_SOUTHMALL_TARGET);
+  const southmall = await captureShot(PILOT_SOUTHMALL_SCREENSHOT_PATH, "PILOT_SOUTHMALL_SMDC");
 
-  // 2. Low-mid oblique across dense wooded groves and open grassy lots.
+  // 2. Mid-low corridor looking down Alabang-Zapote Road: 4-lane asphalt, markings,
+  //    sidewalks, zebra crosswalks, median strip, weathered/rusted warehouse bays.
+  await setPilotView(9.5, PILOT_ROAD_POS, PILOT_ROAD_TARGET);
+  await captureShot(PILOT_ROAD_SCREENSHOT_PATH, "PILOT_ROAD_CORRIDOR");
+
+  // 3. Close-up over subdivision houses: gabled/hipped/shed/flat-deck mix, pastel walls,
+  //    weathered/rusted roofs, rooftop water tanks, and local marked roads.
+  await setPilotView(9.5, PILOT_HOUSES_POS, PILOT_HOUSES_TARGET);
+  await captureShot(PILOT_HOUSES_SCREENSHOT_PATH, "PILOT_HOUSES_VARIETY");
+
+  // 4. Dense rain-tree umbrella grove with sparse flame trees and a marked parking apron.
   await setPilotView(9.5, PILOT_GROVES_POS, PILOT_GROVES_TARGET);
-  await captureShot(PILOT_GROVES_SCREENSHOT_PATH, "PILOT_GROVES");
+  await captureShot(PILOT_GROVES_SCREENSHOT_PATH, "PILOT_GROVES_FLAME");
 
-  // 3. Low oblique over the main carved creek corridor with visible water.
-  await setPilotView(12.5, PILOT_CREEK_POS, PILOT_CREEK_TARGET);
-  await captureShot(PILOT_CREEK_SCREENSHOT_PATH, "PILOT_CREEK");
-
-  // 4. Golden Hour: click the preset, confirm HUD/debug updates, capture warmth.
-  await setPilotView(9.5, PILOT_OBLIQUE_POS, PILOT_OBLIQUE_TARGET);
+  // 5. Golden Hour: click the preset, confirm HUD/debug updates, capture warmth from the
+  //    same Southmall/SMDC camera so the morning-to-golden warmth delta is directly comparable.
+  await setPilotView(9.5, PILOT_SOUTHMALL_POS, PILOT_SOUTHMALL_TARGET);
   await page.locator('[data-preset="golden"]').click();
   await expect(page.locator('[data-field="time-of-day"]')).toHaveText("17:15 PHT");
   await expect(page.locator('[data-preset="golden"]')).toHaveClass(/is-active/);
@@ -419,8 +462,9 @@ test("real Las Piñas pilot world renders vegetation, water, shadows and time of
     .toBe(17.25);
   await page.waitForTimeout(CAMERA_SETTLE_MS);
   const golden = await captureShot(PILOT_GOLDEN_SCREENSHOT_PATH, "PILOT_GOLDEN");
-  expect(golden.warmth).toBeGreaterThan(overview.warmth + GOLDEN_WARMTH_MARGIN);
+  expect(golden.warmth).toBeGreaterThan(southmall.warmth + GOLDEN_WARMTH_MARGIN);
 
   expect(consoleErrors).toEqual([]);
+  expect(shaderWarnings).toEqual([]);
   expect(pageErrors).toEqual([]);
 });

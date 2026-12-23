@@ -1,9 +1,26 @@
 import * as THREE from "three";
-import { VEGETATION_CONSTANTS } from "../constants/world";
+import { CANOPY_SWAY_CONSTANTS, VEGETATION_CONSTANTS } from "../constants/world";
 import { VEGETATION_PALETTE, srgbTupleToLinear } from "../constants/theme";
-import type { BakedTree, RgbTuple, TreeKind } from "../../types/world";
+import type { BakedTree, RgbTuple, TreeKind, TreeSpecies } from "../../types/world";
 
-const TREE_KINDS: readonly TreeKind[] = ["tropical_broadleaf", "palm", "mangrove_cluster"];
+type TreeBucket =
+  | "rain_tree"
+  | "mango_narra"
+  | "flame_tree"
+  | "palm"
+  | "mangrove"
+  | "mangrove_cluster"
+  | "tropical_broadleaf";
+
+const TREE_BUCKETS: readonly TreeBucket[] = [
+  "rain_tree",
+  "mango_narra",
+  "flame_tree",
+  "palm",
+  "mangrove",
+  "mangrove_cluster",
+  "tropical_broadleaf",
+];
 
 interface GeometryAccumulator {
   readonly positions: number[];
@@ -99,7 +116,7 @@ function finalizeGeometry(accumulator: GeometryAccumulator, name: string): THREE
 /**
  * Low-poly tropical broadleaf (acacia / narra / mango) template, unit height 1 and unit radius 1.
  * Three overlapping wide domes span the full radius with a low skirt (y ~0.24) so groves interlock.
- * 12 trunk + 60 canopy = 72 triangles (<= 84 budget).
+ * 12 trunk + 60 canopy = 72 triangles.
  */
 export function buildTropicalBroadleafGeometry(): THREE.BufferGeometry {
   const acc = createAccumulator();
@@ -227,7 +244,7 @@ export function buildPalmTreeGeometry(): THREE.BufferGeometry {
   return finalizeGeometry(acc, "palm-template");
 }
 
-/** Low, wide mangrove cluster template with prop roots and four dense foliage mounds. */
+/** Low, wide mangrove cluster template with prop roots and four dense foliage mounds (74 tris). */
 export function buildMangroveClusterGeometry(): THREE.BufferGeometry {
   const acc = createAccumulator();
   const rootCount = 4;
@@ -296,20 +313,202 @@ export function buildMangroveClusterGeometry(): THREE.BufferGeometry {
   return finalizeGeometry(acc, "mangrove-cluster-template");
 }
 
-function templateForKind(kind: TreeKind): THREE.BufferGeometry {
-  if (kind === "tropical_broadleaf") {
-    return buildTropicalBroadleafGeometry();
+/**
+ * Iconic Las Piñas rain tree (wide flat-topped spreading acacia umbrella).
+ * Dark woody trunk (12 tris) + four broad layered flattened domes (80 tris) = 92 tris.
+ */
+export function buildRainTreeGeometry(): THREE.BufferGeometry {
+  const acc = createAccumulator();
+  appendPart(
+    acc,
+    new THREE.CylinderGeometry(0.07, 0.115, 0.56, 6, 1, true),
+    makeMatrix([0, 0.28, 0], [0, 0, 0], [1, 1, 1]),
+    VEGETATION_PALETTE.rainTreeTrunk,
+    0.66,
+    1.0,
+  );
+  appendPart(
+    acc,
+    new THREE.IcosahedronGeometry(1, 0),
+    makeMatrix([0.02, 0.68, 0.02], [0, 0.3, 0], [0.74, 0.27, 0.7]),
+    VEGETATION_PALETTE.rainTreeCanopy,
+    0.64,
+    1.1,
+  );
+  appendPart(
+    acc,
+    new THREE.IcosahedronGeometry(1, 0),
+    makeMatrix([-0.5, 0.61, 0.13], [0.12, 1.1, 0.04], [0.52, 0.23, 0.52]),
+    VEGETATION_PALETTE.rainTreeCanopyDark,
+    0.6,
+    1.02,
+  );
+  appendPart(
+    acc,
+    new THREE.IcosahedronGeometry(1, 0),
+    makeMatrix([0.51, 0.61, -0.12], [0.1, 2.2, 0.1], [0.52, 0.23, 0.52]),
+    VEGETATION_PALETTE.rainTreeCanopyLight,
+    0.64,
+    1.06,
+  );
+  appendPart(
+    acc,
+    new THREE.IcosahedronGeometry(1, 0),
+    makeMatrix([0.03, 0.86, 0.02], [0, 0.8, 0], [0.45, 0.19, 0.44]),
+    VEGETATION_PALETTE.rainTreeCanopyLight,
+    0.7,
+    1.12,
+  );
+  return finalizeGeometry(acc, "rain-tree-template");
+}
+
+/**
+ * Fuller rounded mango / narra tropical dome with asymmetric overlapping lobes.
+ * Trunk (12 tris) + four lush emerald domes (80 tris) = 92 tris.
+ */
+export function buildMangoNarraGeometry(): THREE.BufferGeometry {
+  const acc = createAccumulator();
+  appendPart(
+    acc,
+    new THREE.CylinderGeometry(0.065, 0.105, 0.52, 6, 1, true),
+    makeMatrix([0, 0.26, 0], [0, 0, 0], [1, 1, 1]),
+    VEGETATION_PALETTE.broadleafTrunkDark,
+    0.68,
+    1.0,
+  );
+  appendPart(
+    acc,
+    new THREE.IcosahedronGeometry(1, 0),
+    makeMatrix([0, 0.66, 0], [0, 0.5, 0], [0.68, 0.34, 0.68]),
+    VEGETATION_PALETTE.broadleafCanopy,
+    0.64,
+    1.12,
+  );
+  appendPart(
+    acc,
+    new THREE.IcosahedronGeometry(1, 0),
+    makeMatrix([-0.4, 0.56, 0.14], [0.14, 1.2, 0.06], [0.56, 0.28, 0.56]),
+    VEGETATION_PALETTE.broadleafCanopyDark,
+    0.6,
+    1.04,
+  );
+  appendPart(
+    acc,
+    new THREE.IcosahedronGeometry(1, 0),
+    makeMatrix([0.41, 0.57, -0.13], [0.1, 2.3, 0.12], [0.58, 0.28, 0.58]),
+    VEGETATION_PALETTE.broadleafCanopyLight,
+    0.66,
+    1.08,
+  );
+  appendPart(
+    acc,
+    new THREE.IcosahedronGeometry(1, 0),
+    makeMatrix([0.03, 0.82, 0.03], [0, 0.9, 0], [0.46, 0.22, 0.46]),
+    VEGETATION_PALETTE.broadleafCanopy,
+    0.7,
+    1.14,
+  );
+  return finalizeGeometry(acc, "mango-narra-template");
+}
+
+/**
+ * Flame tree umbrella silhouette with warm rust-orange / vermilion blossom crowns.
+ * Trunk (12 tris) + four blossom domes (80 tris) = 92 tris.
+ */
+export function buildFlameTreeGeometry(): THREE.BufferGeometry {
+  const acc = createAccumulator();
+  appendPart(
+    acc,
+    new THREE.CylinderGeometry(0.07, 0.11, 0.54, 6, 1, true),
+    makeMatrix([0, 0.27, 0], [0, 0, 0], [1, 1, 1]),
+    VEGETATION_PALETTE.flameTreeTrunk,
+    0.66,
+    1.0,
+  );
+  appendPart(
+    acc,
+    new THREE.IcosahedronGeometry(1, 0),
+    makeMatrix([0, 0.68, 0], [0, 0.35, 0], [0.72, 0.3, 0.72]),
+    VEGETATION_PALETTE.flameTreeCanopy,
+    0.68,
+    1.12,
+  );
+  appendPart(
+    acc,
+    new THREE.IcosahedronGeometry(1, 0),
+    makeMatrix([-0.42, 0.58, 0.12], [0.12, 1.15, 0.04], [0.56, 0.26, 0.56]),
+    VEGETATION_PALETTE.flameTreeCanopyDark,
+    0.62,
+    1.02,
+  );
+  appendPart(
+    acc,
+    new THREE.IcosahedronGeometry(1, 0),
+    makeMatrix([0.44, 0.6, -0.1], [0.1, 2.25, 0.1], [0.58, 0.26, 0.58]),
+    VEGETATION_PALETTE.flameTreeCanopyHot,
+    0.68,
+    1.08,
+  );
+  appendPart(
+    acc,
+    new THREE.IcosahedronGeometry(1, 0),
+    makeMatrix([0, 0.84, 0.02], [0, 0.75, 0], [0.46, 0.2, 0.46]),
+    VEGETATION_PALETTE.flameTreeCanopyHot,
+    0.74,
+    1.15,
+  );
+  return finalizeGeometry(acc, "flame-tree-template");
+}
+
+function templateForBucket(bucket: TreeBucket): THREE.BufferGeometry {
+  switch (bucket) {
+    case "rain_tree":
+      return buildRainTreeGeometry();
+    case "mango_narra":
+      return buildMangoNarraGeometry();
+    case "flame_tree":
+      return buildFlameTreeGeometry();
+    case "palm":
+      return buildPalmTreeGeometry();
+    case "mangrove":
+    case "mangrove_cluster":
+      return buildMangroveClusterGeometry();
+    case "tropical_broadleaf":
+      return buildTropicalBroadleafGeometry();
   }
-  if (kind === "palm") {
-    return buildPalmTreeGeometry();
+}
+
+function bucketForTree(tree: BakedTree): TreeBucket {
+  const species: TreeSpecies | undefined = tree.species;
+  if (species === "rain_tree") {
+    return "rain_tree";
   }
-  return buildMangroveClusterGeometry();
+  if (species === "mango_narra") {
+    return "mango_narra";
+  }
+  if (species === "flame_tree") {
+    return "flame_tree";
+  }
+  if (species === "coconut_palm" || species === "royal_palm") {
+    return "palm";
+  }
+  if (species === "mangrove") {
+    return "mangrove";
+  }
+  if (tree.kind === "palm") {
+    return "palm";
+  }
+  if (tree.kind === "mangrove_cluster") {
+    return "mangrove_cluster";
+  }
+  return "tropical_broadleaf";
 }
 
 export interface VegetationInstancedGroup {
   readonly group: THREE.Group;
   readonly meshes: THREE.InstancedMesh[];
   readonly countsByKind: Record<TreeKind, number>;
+  readonly countsBySpecies: Record<string, number>;
   readonly dispose: () => void;
 }
 
@@ -317,21 +516,52 @@ function emptyTreeCounts(): Record<TreeKind, number> {
   return { tropical_broadleaf: 0, palm: 0, mangrove_cluster: 0 };
 }
 
-/**
- * Packs every baked tree across the world into at most 3 InstancedMesh draw calls
- * (one per non-empty TreeKind) with deterministic transform and near-white color variety.
- */
-export function createVegetationInstancedGroup(trees: readonly BakedTree[]): VegetationInstancedGroup {
-  const group = new THREE.Group();
-  group.name = "vegetation-group";
-  const buckets: Record<TreeKind, BakedTree[]> = {
-    tropical_broadleaf: [],
-    palm: [],
-    mangrove_cluster: [],
+let vegetationTimeSeconds = 0;
+
+interface SwayShaderUniforms {
+  uniforms: {
+    uSwayTime: { value: number };
   };
-  for (const tree of trees) {
-    buckets[tree.kind].push(tree);
+}
+
+interface SwayMaterialUserData {
+  shader?: SwayShaderUniforms;
+}
+
+const swayMaterials = new Set<THREE.MeshStandardMaterial>();
+
+/** Advances the shared GLSL canopy breeze clock for every live vegetation material. */
+export function updateVegetationTime(timeSeconds: number): void {
+  if (!Number.isFinite(timeSeconds)) {
+    return;
   }
+  vegetationTimeSeconds = timeSeconds;
+  for (const material of swayMaterials) {
+    const data = material.userData as SwayMaterialUserData;
+    const shader = data.shader;
+    if (shader !== undefined && shader.uniforms.uSwayTime !== undefined) {
+      shader.uniforms.uSwayTime.value = vegetationTimeSeconds;
+    }
+  }
+}
+
+function buildSwayShaderChunk(): string {
+  const cs = CANOPY_SWAY_CONSTANTS;
+  return `
+// Sway weight is zero at the trunk base and peaks at the crown; instance XZ drives phase.
+float swayWeight = smoothstep(${cs.HEIGHT_WEIGHT_START.toFixed(2)}, ${cs.HEIGHT_WEIGHT_END.toFixed(2)}, transformed.y);
+float swayPhase = 0.0;
+#ifdef USE_INSTANCING
+  swayPhase = instanceMatrix[3].x * ${cs.PHASE_SCALE_X.toFixed(3)} + instanceMatrix[3].z * ${cs.PHASE_SCALE_Z.toFixed(3)};
+#endif
+float swayPrimary = sin(uSwayTime * ${cs.FREQUENCY_PRIMARY.toFixed(2)} + swayPhase);
+float swaySecondary = sin(uSwayTime * ${cs.FREQUENCY_SECONDARY.toFixed(2)} + swayPhase * 1.7);
+transformed.x += swayPrimary * ${cs.LOCAL_AMPLITUDE.toFixed(3)} * swayWeight;
+transformed.z += (swaySecondary * ${cs.AMPLITUDE.toFixed(3)} + swayPrimary * ${(cs.AMPLITUDE * 0.45).toFixed(4)}) * swayWeight;
+`;
+}
+
+function createSwayMaterial(): THREE.MeshStandardMaterial {
   const material = new THREE.MeshStandardMaterial({
     vertexColors: true,
     roughness: 0.92,
@@ -340,24 +570,66 @@ export function createVegetationInstancedGroup(trees: readonly BakedTree[]): Veg
     side: THREE.DoubleSide,
   });
   material.name = "vegetation-material";
-  const meshes: THREE.InstancedMesh[] = [];
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms["uSwayTime"] = { value: vegetationTimeSeconds };
+    shader.vertexShader = `uniform float uSwayTime;\n${shader.vertexShader}`;
+    shader.vertexShader = shader.vertexShader.replace(
+      "#include <begin_vertex>",
+      `#include <begin_vertex>\n${buildSwayShaderChunk()}`,
+    );
+    const data = material.userData as SwayMaterialUserData;
+    data.shader = shader as unknown as SwayShaderUniforms;
+  };
+  // Keep the custom vertex modification keyed so programs are not shared with unmodified materials.
+  material.customProgramCacheKey = (): string => "vegetation-breeze-sway-v1";
+  swayMaterials.add(material);
+  return material;
+}
+
+/**
+ * Packs every baked tree across the world into at most 5 species InstancedMesh draw calls
+ * on the pilot (rain_tree, mango_narra, flame_tree, palm, mangrove), falling back cleanly to
+ * the 3 legacy kind buckets when fixture-dev records omit `species`.
+ */
+export function createVegetationInstancedGroup(trees: readonly BakedTree[]): VegetationInstancedGroup {
+  const group = new THREE.Group();
+  group.name = "vegetation-group";
+  const buckets: Record<TreeBucket, BakedTree[]> = {
+    rain_tree: [],
+    mango_narra: [],
+    flame_tree: [],
+    palm: [],
+    mangrove: [],
+    mangrove_cluster: [],
+    tropical_broadleaf: [],
+  };
   const countsByKind = emptyTreeCounts();
+  const countsBySpecies: Record<string, number> = {};
+  for (const tree of trees) {
+    buckets[bucketForTree(tree)].push(tree);
+    countsByKind[tree.kind] += 1;
+    if (tree.species !== undefined) {
+      countsBySpecies[tree.species] = (countsBySpecies[tree.species] ?? 0) + 1;
+    }
+  }
+  const material = createSwayMaterial();
+  const meshes: THREE.InstancedMesh[] = [];
   const dummy = new THREE.Object3D();
   const color = new THREE.Color();
   const tiltLimit = (4 * Math.PI) / 180;
 
-  for (const kind of TREE_KINDS) {
-    const bucket = buckets[kind];
-    if (bucket.length === 0) {
+  for (const bucket of TREE_BUCKETS) {
+    const bucketTrees = buckets[bucket];
+    if (bucketTrees.length === 0) {
       continue;
     }
-    const geometry = templateForKind(kind);
-    const mesh = new THREE.InstancedMesh(geometry, material, bucket.length);
-    mesh.name = `vegetation-${kind}`;
+    const geometry = templateForBucket(bucket);
+    const mesh = new THREE.InstancedMesh(geometry, material, bucketTrees.length);
+    mesh.name = `vegetation-${bucket}`;
     mesh.castShadow = true;
     mesh.receiveShadow = true;
-    for (let index = 0; index < bucket.length; index += 1) {
-      const tree = bucket[index];
+    for (let index = 0; index < bucketTrees.length; index += 1) {
+      const tree = bucketTrees[index];
       if (tree === undefined) {
         continue;
       }
@@ -402,7 +674,6 @@ export function createVegetationInstancedGroup(trees: readonly BakedTree[]): Veg
     mesh.computeBoundingSphere();
     group.add(mesh);
     meshes.push(mesh);
-    countsByKind[kind] = bucket.length;
   }
 
   const dispose = (): void => {
@@ -410,9 +681,10 @@ export function createVegetationInstancedGroup(trees: readonly BakedTree[]): Veg
       mesh.geometry.dispose();
       mesh.dispose();
     }
+    swayMaterials.delete(material);
     material.dispose();
     group.clear();
   };
 
-  return { group, meshes, countsByKind, dispose };
+  return { group, meshes, countsByKind, countsBySpecies, dispose };
 }

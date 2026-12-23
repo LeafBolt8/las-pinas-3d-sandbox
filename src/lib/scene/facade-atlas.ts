@@ -247,12 +247,20 @@ function drawResidentialBand(contexts: BandContexts, top: number, random: () => 
       panes: 2,
       blinds: true,
     });
-    // Subtle rainwater drip streaks under each sill.
-    for (let drip = 0; drip < 5; drip += 1) {
-      const dripX = offset - 6 + drip * 56 + random() * 12;
-      const dripLength = 26 + random() * 62;
-      fillRect(map, dripX, windowTop + windowHeight + 30, 3 + random() * 2, dripLength, palette.stuccoDrip, 0.18);
+    // Subtle aluminum window grille hints over the glass.
+    for (let grille = 0; grille < 4; grille += 1) {
+      fillRect(map, offset + 22, windowTop + 20 + grille * 24, windowWidth - 44, 3, palette.windowGrille, 0.5);
     }
+    for (let grille = 1; grille < 4; grille += 1) {
+      fillRect(map, offset + (windowWidth * grille) / 4 - 1.5, windowTop + 8, 3, windowHeight - 16, palette.windowGrille, 0.42);
+    }
+    // Subtle rainwater drip streaks under each sill.
+    for (let drip = 0; drip < 6; drip += 1) {
+      const dripX = offset - 6 + drip * 48 + random() * 12;
+      const dripLength = 26 + random() * 72;
+      fillRect(map, dripX, windowTop + windowHeight + 30, 3 + random() * 3, dripLength, palette.stuccoRainDrip, 0.24);
+    }
+    fillRect(map, offset - 10, windowTop + windowHeight + 34, windowWidth + 20, 10, palette.stuccoRainDrip, 0.16);
   }
   // Small louvered bath/stair vent.
   const ventX = 1912;
@@ -470,64 +478,75 @@ function drawMidriseCondoBand(contexts: BandContexts, top: number, random: () =>
   drawSpeckle(map, 0, top + 8, width, towerBottom - top - 8, 1300, palette.stuccoShade, 0.2, random);
   fillGray(bump, 0, top, width, bandHeight, 0.5);
   fillGray(rough, 0, top, width, bandHeight, 0.88);
-  // Tower floors: strong vertical shear-wall piers, paired bed windows and recessed glass balconies.
-  const bayWidth = 512;
-  for (let bay = 0; bay < width; bay += bayWidth) {
-    const pierWidth = 68;
-    fillRect(map, bay, top, pierWidth, towerBottom - top, palette.shearWallPier);
-    fillRect(map, bay + pierWidth - 6, top, 6, towerBottom - top, palette.concreteJoint, 0.75);
-    fillRect(map, bay + 6, top, 5, towerBottom - top, palette.railingLight, 0.6);
-    fillGray(bump, bay, top, pierWidth, towerBottom - top, 0.88);
-    fillGray(rough, bay, top, pierWidth, towerBottom - top, 0.86);
-    const innerX = bay + pierWidth + 18;
-    const innerWidth = bayWidth - pierWidth - 36;
-    const windowTop = top + 30;
-    const windowHeight = 84;
-    const gap = 18;
-    const singleWidth = (innerWidth - gap) / 2;
-    for (let pair = 0; pair < 2; pair += 1) {
-      const windowX = innerX + pair * (singleWidth + gap);
-      drawGlazedWindow(contexts, windowX + 6, windowTop, singleWidth - 12, windowHeight, {
-        frame: palette.aluminumFrame,
-        glass: palette.condoGlass,
-        glassLight: palette.condoGlassLight,
-        glassRough: 0.16,
-        frameRough: 0.38,
-        bumpWindow: 0.18,
-        bumpFrame: 0.78,
-        panes: 2,
-        blinds: false,
-      });
+  // Tower floors: bright SMDC-style warm cream concrete grid with tight dark-glazed
+  // recessed window/balcony bays separated by crisp light vertical mullions and slab ribs.
+  const towerHeight = towerBottom - top;
+  fillRect(map, 0, top, width, towerHeight, palette.condoMullion);
+  drawSpeckle(map, 0, top + 8, width, towerHeight - 16, 900, palette.stuccoShade, 0.12, random);
+  // Horizontal slab ribs divide the facade into four tight residential floor rows.
+  const rowCount = 4;
+  const rowHeight = towerHeight / rowCount;
+  for (let row = 0; row < rowCount; row += 1) {
+    const rowTop = top + row * rowHeight;
+    const rowBottom = rowTop + rowHeight;
+    for (let bay = 0; bay < width; bay += 128) {
+      const recessX = bay + 17;
+      const recessWidth = 94;
+      const recessTop = rowTop + 15;
+      const recessHeight = rowHeight - 30;
+      const recessBottom = recessTop + recessHeight;
+      // Deep recessed glazing and shaded balcony cavity.
+      fillRect(map, recessX - 3, recessTop - 3, recessWidth + 6, recessHeight + 6, palette.condoRecess);
+      fillRect(map, recessX, recessTop, recessWidth, recessHeight, palette.condoRecess);
+      const glow = map.createLinearGradient(recessX, recessTop, recessX + recessWidth, recessTop + recessHeight);
+      glow.addColorStop(0, rgba(palette.condoRecessLight, 0.72));
+      glow.addColorStop(0.45, rgba(palette.condoRecess, 0.24));
+      glow.addColorStop(1, rgba(palette.condoRecess, 0.08));
+      map.fillStyle = glow;
+      map.fillRect(recessX, recessTop, recessWidth, recessHeight);
+      fillGray(bump, recessX - 3, recessTop - 3, recessWidth + 6, recessHeight + 6, 0.78);
+      fillGray(bump, recessX, recessTop, recessWidth, recessHeight, 0.16);
+      fillGray(rough, recessX, recessTop, recessWidth, recessHeight, 0.15);
+      // Crisp light center mullion inside each glazed slot.
+      fillRect(map, recessX + recessWidth / 2 - 2.5, recessTop, 5, recessHeight, palette.condoMullion);
+      fillGray(bump, recessX + recessWidth / 2 - 2.5, recessTop, 5, recessHeight, 0.74);
+      // Lower balcony glass balustrade and bright rail.
+      const railTop = recessTop + Math.round(recessHeight * 0.56);
+      fillRect(map, recessX, railTop, recessWidth, recessHeight - (railTop - recessTop), palette.condoGlassLight, 0.42);
+      fillRect(map, recessX, railTop, recessWidth, 5, palette.condoRail);
+      fillGray(bump, recessX, railTop, recessWidth, 5, 0.62);
+      fillGray(bump, recessX, railTop + 5, recessWidth, recessHeight - (railTop - recessTop) - 5, 0.36);
+      fillGray(rough, recessX, railTop, recessWidth, recessHeight - (railTop - recessTop), 0.2);
+      // Vertical balustrade dividers keep the bay reading as a fine grid.
+      for (let bar = recessX + 18; bar < recessX + recessWidth - 8; bar += 26) {
+        fillRect(map, bar, railTop + 5, 3, recessHeight - (railTop - recessTop) - 5, palette.condoRail, 0.85);
+        fillGray(bump, bar, railTop + 5, 3, recessHeight - (railTop - recessTop) - 5, 0.54);
+      }
+      // Small AC ledge shadow in every alternate bay.
+      if ((bay / 128 + row) % 3 === 0) {
+        fillRect(map, recessX + 8, recessBottom - 12, recessWidth - 16, 8, palette.acLedgeDark, 0.85);
+        fillGray(bump, recessX + 8, recessBottom - 12, recessWidth - 16, 8, 0.34);
+      }
     }
-    // Recessed balcony cavity with glass railing, floor slab edge and AC ledge accent.
-    const balconyTop = top + 142;
-    const balconyHeight = 126;
-    fillRect(map, innerX, balconyTop, innerWidth, balconyHeight, palette.balconyShadow, 0.75);
-    fillGray(bump, innerX, balconyTop, innerWidth, balconyHeight, 0.14);
-    const railTop = balconyTop + 46;
-    const railHeight = balconyHeight - 46 - 22;
-    fillRect(map, innerX, railTop, innerWidth, railHeight, palette.condoGlassLight, 0.42);
-    fillRect(map, innerX, railTop, innerWidth, 5, palette.railingLight);
-    for (let bar = innerX + 12; bar < innerX + innerWidth; bar += 36) {
-      fillRect(map, bar, railTop, 4, railHeight, palette.railingLight, 0.9);
-      fillGray(bump, bar, railTop, 4, railHeight, 0.64);
-    }
-    fillGray(bump, innerX, railTop, innerWidth, railHeight, 0.36);
-    fillGray(rough, innerX, railTop, innerWidth, railHeight, 0.18);
-    const acLedgeY = top + 248;
-    fillRect(map, innerX, acLedgeY, innerWidth, 20, palette.acLedgeDark);
-    for (let slat = innerX + 6; slat < innerX + innerWidth - 6; slat += 18) {
-      fillRect(map, slat, acLedgeY + 4, 10, 12, palette.balconyShadow, 0.8);
-      fillGray(bump, slat, acLedgeY + 4, 10, 12, 0.42);
-    }
-    fillGray(bump, innerX, acLedgeY, innerWidth, 20, 0.72);
-    // Light-cream floor slab edges.
-    fillRect(map, bay, top, bayWidth, 12, palette.balconySlab);
-    fillRect(map, bay, towerBottom - 24, bayWidth, 20, palette.balconySlab);
-    fillRect(map, bay, towerBottom - 28, bayWidth, 4, palette.concreteJoint, 0.6);
-    fillGray(bump, bay, top, bayWidth, 12, 0.72);
-    fillGray(bump, bay, towerBottom - 24, bayWidth, 20, 0.74);
+    // Bright horizontal slab rib with subtle shadow line below.
+    fillRect(map, 0, rowBottom - 9, width, 12, palette.condoSlabHighlight);
+    fillRect(map, 0, rowBottom + 3, width, 3, palette.stuccoShade, 0.55);
+    fillGray(bump, 0, rowBottom - 9, width, 12, 0.86);
+    fillGray(rough, 0, rowBottom - 9, width, 12, 0.84);
   }
+  // Crisp bright vertical mullions every bay across the whole tower.
+  for (let bay = 0; bay <= width; bay += 128) {
+    const pierX = bay - 5;
+    fillRect(map, pierX, top, 17, towerHeight, palette.condoMullion);
+    fillRect(map, pierX + 13, top, 4, towerHeight, palette.stuccoShade, 0.42);
+    fillRect(map, pierX + 3, top, 3, towerHeight, palette.railingLight, 0.75);
+    fillGray(bump, pierX, top, 17, towerHeight, 0.88);
+    fillGray(rough, pierX, top, 17, towerHeight, 0.86);
+  }
+  // Bright roof-line/cornice slab at the top of the tower.
+  fillRect(map, 0, top, width, 14, palette.condoSlabHighlight);
+  fillRect(map, 0, top + 14, width, 3, palette.stuccoShade, 0.45);
+  fillGray(bump, 0, top, width, 14, 0.86);
   // Ground-floor lobby glazing base.
   const lobbyTop = towerBottom;
   const lobbyHeight = top + bandHeight - towerBottom;
@@ -715,12 +734,20 @@ export function createPitchedRoofTextureSet(): PitchedRoofTextureSet {
       fillGray(rough, fx, y + 2, 6, 6, 0.42);
     }
   }
-  for (let streak = 0; streak < 260; streak += 1) {
+  for (let streak = 0; streak < 420; streak += 1) {
     const x = random() * size;
     const y = random() * size;
-    const width = 2 + random() * 4;
-    const height = 18 + random() * 70;
-    fillRect(map, x, y, width, height, random() > 0.82 ? palette.rustStreak : palette.weathering, 0.07 + random() * 0.12);
+    const width = 2 + random() * 5;
+    const height = 22 + random() * 96;
+    fillRect(map, x, y, width, height, random() > 0.78 ? palette.rustStreak : palette.weathering, 0.08 + random() * 0.16);
+  }
+  // Darker seam grime collects along the horizontal lap seams.
+  for (let y = 0; y < size; y += lapPeriod) {
+    for (let patch = 0; patch < 7; patch += 1) {
+      const px = random() * size;
+      const pw = 18 + random() * 90;
+      fillRect(map, px, y, pw, 5, palette.lapSeam, 0.38);
+    }
   }
   return {
     map: finalizeTexture(mapCanvas.canvas, "pitched-roof-corrugated-map", THREE.SRGBColorSpace, THREE.RepeatWrapping, THREE.RepeatWrapping),

@@ -1,10 +1,14 @@
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
 import {
+  buildFlameTreeGeometry,
+  buildMangoNarraGeometry,
   buildMangroveClusterGeometry,
   buildPalmTreeGeometry,
+  buildRainTreeGeometry,
   buildTropicalBroadleafGeometry,
   createVegetationInstancedGroup,
+  updateVegetationTime,
 } from "../../src/lib/scene/vegetation";
 import { VEGETATION_CONSTANTS } from "../../src/lib/constants/world";
 import type { BakedTree, TreeKind } from "../../src/types/world";
@@ -183,5 +187,85 @@ describe("createVegetationInstancedGroup", () => {
     broadleaf.dispose();
     palm.dispose();
     mangrove.dispose();
+  });
+});
+
+describe("Pass 4.3 five-species tropical trees and breeze sway", () => {
+  it("keeps every species template inside its lean triangle budget", () => {
+    const rain = buildRainTreeGeometry();
+    const mango = buildMangoNarraGeometry();
+    const palm = buildPalmTreeGeometry();
+    const mangrove = buildMangroveClusterGeometry();
+    const flame = buildFlameTreeGeometry();
+    expect(triangleCount(rain)).toBeLessThanOrEqual(96);
+    expect(triangleCount(mango)).toBeLessThanOrEqual(96);
+    expect(triangleCount(palm)).toBeLessThanOrEqual(80);
+    expect(triangleCount(mangrove)).toBeLessThanOrEqual(80);
+    expect(triangleCount(flame)).toBeLessThanOrEqual(96);
+    for (const geometry of [rain, mango, palm, mangrove, flame]) {
+      expectFiniteAttribute(geometry, "position");
+      expectFiniteAttribute(geometry, "normal");
+      expectFiniteAttribute(geometry, "color");
+      geometry.dispose();
+    }
+  });
+
+  it("gives flame_tree a warm rust-orange crown with red above green", () => {
+    const flame = buildFlameTreeGeometry();
+    const position = flame.getAttribute("position");
+    const color = flame.getAttribute("color");
+    let red = 0;
+    let green = 0;
+    let blue = 0;
+    let samples = 0;
+    for (let index = 0; index < position.count; index += 1) {
+      if (position.getY(index) > 0.35) {
+        red += color.getX(index);
+        green += color.getY(index);
+        blue += color.getZ(index);
+        samples += 1;
+      }
+    }
+    expect(samples).toBeGreaterThan(0);
+    expect(red / samples).toBeGreaterThan(green / samples);
+    expect(red / samples).toBeGreaterThan(blue / samples);
+    flame.dispose();
+  });
+
+  it("routes five species into at most five InstancedMesh draw calls and tracks species counts", () => {
+    const speciesTrees: BakedTree[] = [
+      { id: "t_rain", kind: "tropical_broadleaf", species: "rain_tree", x: 0, z: 0, elevationMeters: 4, heightMeters: 8, canopyRadiusMeters: 5, rotationDeg: 0, rgb: [64, 112, 56] },
+      { id: "t_mango", kind: "tropical_broadleaf", species: "mango_narra", x: 8, z: 0, elevationMeters: 4, heightMeters: 7, canopyRadiusMeters: 4, rotationDeg: 30, rgb: [64, 112, 56] },
+      { id: "t_coco", kind: "palm", species: "coconut_palm", x: 16, z: 0, elevationMeters: 4, heightMeters: 8, canopyRadiusMeters: 3, rotationDeg: 60, rgb: [88, 128, 62] },
+      { id: "t_royal", kind: "palm", species: "royal_palm", x: 24, z: 0, elevationMeters: 4, heightMeters: 9, canopyRadiusMeters: 3.5, rotationDeg: 90, rgb: [88, 128, 62] },
+      { id: "t_mangrove", kind: "mangrove_cluster", species: "mangrove", x: 32, z: 0, elevationMeters: 3, heightMeters: 5, canopyRadiusMeters: 3, rotationDeg: 120, rgb: [52, 98, 68] },
+      { id: "t_flame", kind: "tropical_broadleaf", species: "flame_tree", x: 40, z: 0, elevationMeters: 4, heightMeters: 7, canopyRadiusMeters: 4.5, rotationDeg: 150, rgb: [64, 112, 56] },
+    ];
+    const vegetation = createVegetationInstancedGroup(speciesTrees);
+    expect(vegetation.meshes.length).toBeLessThanOrEqual(5);
+    expect(vegetation.meshes).toHaveLength(5);
+    expect(vegetation.countsBySpecies).toEqual({
+      rain_tree: 1,
+      mango_narra: 1,
+      coconut_palm: 1,
+      royal_palm: 1,
+      mangrove: 1,
+      flame_tree: 1,
+    });
+    expect(vegetation.countsByKind).toEqual({
+      tropical_broadleaf: 3,
+      palm: 2,
+      mangrove_cluster: 1,
+    });
+    const names = vegetation.meshes.map((mesh) => mesh.name).sort();
+    expect(names).toEqual([
+      "vegetation-flame_tree",
+      "vegetation-mango_narra",
+      "vegetation-mangrove",
+      "vegetation-palm",
+      "vegetation-rain_tree",
+    ]);
+    updateVegetationTime(2.5);
+    vegetation.dispose();
   });
 });

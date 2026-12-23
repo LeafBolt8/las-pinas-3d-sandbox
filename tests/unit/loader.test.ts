@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   loadChunkBuildings,
   loadChunkElevation,
+  loadChunkProps,
+  loadChunkRoads,
   loadChunkVegetation,
   loadChunkWater,
   loadWorldManifest,
@@ -450,5 +452,201 @@ describe("loadChunkWater", () => {
     await expect(loadChunkWater("fixture-dev", "c_0_0", ringFetcher)).rejects.toThrow(
       /at least 3 points/,
     );
+  });
+});
+
+describe("Pass 4.3 V2 loader fields and road/prop chunks", () => {
+  it("accepts optional V2 building and tree metadata while staying backwards compatible", async () => {
+    const buildings = validBuildingsPayload();
+    const buildingList = buildings["buildings"] as Record<string, unknown>[];
+    const firstBuilding = buildingList[0];
+    if (firstBuilding !== undefined) {
+      firstBuilding["roofVariant"] = "flat_deck";
+      firstBuilding["roofCondition"] = "weathered";
+      firstBuilding["wallTone"] = "dusty_peach";
+      firstBuilding["hasRooftopWaterTank"] = true;
+      firstBuilding["hasSolarHeater"] = true;
+      firstBuilding["hasPerimeterFence"] = true;
+      firstBuilding["isFuelCanopy"] = false;
+      firstBuilding["isCoveredCourt"] = false;
+    }
+    const buildingData = await loadChunkBuildings("pilot", "c_0_0", async () =>
+      jsonResponse(buildings),
+    );
+    expect(buildingData.buildings[0]?.roofVariant).toBe("flat_deck");
+    expect(buildingData.buildings[0]?.roofCondition).toBe("weathered");
+    expect(buildingData.buildings[0]?.wallTone).toBe("dusty_peach");
+    expect(buildingData.buildings[0]?.hasRooftopWaterTank).toBe(true);
+    expect(buildingData.buildings[0]?.hasSolarHeater).toBe(true);
+    expect(buildingData.buildings[0]?.hasPerimeterFence).toBe(true);
+
+    const legacyBuildings = await loadChunkBuildings("fixture-dev", "c_0_0", async () =>
+      jsonResponse(validBuildingsPayload()),
+    );
+    expect(legacyBuildings.buildings[0]?.roofVariant).toBeUndefined();
+
+    const vegetation = validVegetationPayload();
+    const treeList = vegetation["trees"] as Record<string, unknown>[];
+    const firstTree = treeList[0];
+    if (firstTree !== undefined) {
+      firstTree["species"] = "flame_tree";
+    }
+    const vegetationData = await loadChunkVegetation("pilot", "c_0_0", async () =>
+      jsonResponse(vegetation),
+    );
+    expect(vegetationData.trees[0]?.species).toBe("flame_tree");
+    expect(vegetationData.trees[1]?.species).toBeUndefined();
+  });
+
+  it("loads and validates roads.json from the expected URL", async () => {
+    const payload = {
+      schemaVersion: "1.0.0",
+      chunkId: "c_0_0",
+      roads: [
+        {
+          id: "r_0001",
+          source_id: "way/1",
+          part_index: 0,
+          class: "trunk",
+          name: "Alabang-Zapote Road",
+          widthMeters: 18,
+          lanes: 4,
+          hasMedian: true,
+          hasSidewalk: true,
+          speedLimitMps: 13.9,
+          points: [[0, 0], [20, 4]],
+          elevationMeters: [5, 5.4],
+        },
+      ],
+      trafficLanes: [
+        {
+          id: "l_r_0001_f0",
+          roadId: "r_0001",
+          class: "trunk",
+          direction: "forward",
+          laneIndex: 0,
+          speedLimitMps: 13.9,
+          points: [[0, 0, 5], [20, 4, 5.4]],
+        },
+      ],
+      intersections: [
+        {
+          id: "i_0001",
+          x: 10,
+          z: 2,
+          y: 5.2,
+          hasTrafficSignal: true,
+          radiusMeters: 9,
+          roadClasses: ["trunk"],
+        },
+      ],
+      crosswalks: [
+        {
+          id: "c_0001",
+          roadId: "r_0001",
+          roadSourceId: "way/1",
+          x: 5,
+          z: 1,
+          y: 5.1,
+          yawRad: 2.07,
+          widthMeters: 3.4,
+          lengthMeters: 18,
+        },
+      ],
+      parkingAreas: [
+        {
+          id: "pa_0001",
+          kind: "osm",
+          sourceId: "way/2",
+          areaM2: 220,
+          rings: [
+            [[0, 0], [20, 0], [20, 11], [0, 11]],
+          ],
+        },
+      ],
+    };
+    const requested: string[] = [];
+    const fetcher: FetchLike = async (url) => {
+      requested.push(url);
+      return jsonResponse(payload);
+    };
+    const data = await loadChunkRoads("pilot", "c_0_0", fetcher);
+    expect(requested).toEqual(["/world/pilot/chunks/c_0_0/roads.json"]);
+    expect(data.chunkId).toBe("c_0_0");
+    expect(data.roads).toHaveLength(1);
+    expect(data.roads[0]?.class).toBe("trunk");
+    expect(data.roads[0]?.widthMeters).toBe(18);
+    expect(data.crosswalks).toHaveLength(1);
+    expect(data.crosswalks[0]?.yawRad).toBeCloseTo(2.07, 5);
+    expect(data.trafficLanes).toHaveLength(1);
+    expect(data.intersections).toHaveLength(1);
+    expect(data.intersections[0]?.hasTrafficSignal).toBe(true);
+    expect(data.parkingAreas).toHaveLength(1);
+    expect(data.parkingAreas[0]?.rings[0]).toHaveLength(4);
+
+    const bad = JSON.parse(JSON.stringify(payload)) as Record<string, unknown>;
+    const badRoads = bad["roads"] as Record<string, unknown>[];
+    const badFirst = badRoads[0];
+    if (badFirst !== undefined) {
+      badFirst["points"] = [[0, 0], ["bad", 2]];
+    }
+    await expect(
+      loadChunkRoads("pilot", "c_0_0", async () => jsonResponse(bad)),
+    ).rejects.toThrow(/finite/);
+  });
+
+  it("loads and validates props.json from the expected URL", async () => {
+    const payload = {
+      schemaVersion: "1.0.0",
+      chunkId: "c_0_0",
+      props: [
+        {
+          id: "p_0001",
+          kind: "gas_station_canopy",
+          x: 4,
+          z: -2,
+          groundElevation: 5.2,
+          yawRad: 0,
+          variant: "canopy",
+          name: "Petron",
+        },
+        {
+          id: "p_0002",
+          kind: "parked_car",
+          x: 10,
+          z: 3,
+          groundElevation: 5,
+          yawRad: 1.2,
+          variant: "sedan",
+          colorKey: "white",
+          lengthMeters: 4.4,
+          widthMeters: 1.8,
+          areaId: "pa_0001",
+        },
+      ],
+    };
+    const requested: string[] = [];
+    const fetcher: FetchLike = async (url) => {
+      requested.push(url);
+      return jsonResponse(payload);
+    };
+    const data = await loadChunkProps("pilot", "c_0_0", fetcher);
+    expect(requested).toEqual(["/world/pilot/chunks/c_0_0/props.json"]);
+    expect(data.chunkId).toBe("c_0_0");
+    expect(data.props).toHaveLength(2);
+    expect(data.props[0]?.kind).toBe("gas_station_canopy");
+    expect(data.props[0]?.name).toBe("Petron");
+    expect(data.props[1]?.kind).toBe("parked_car");
+    expect(data.props[1]?.lengthMeters).toBe(4.4);
+
+    const bad = JSON.parse(JSON.stringify(payload)) as Record<string, unknown>;
+    const badProps = bad["props"] as Record<string, unknown>[];
+    const badFirst = badProps[0];
+    if (badFirst !== undefined) {
+      badFirst["kind"] = "flying_saucer";
+    }
+    await expect(
+      loadChunkProps("pilot", "c_0_0", async () => jsonResponse(bad)),
+    ).rejects.toThrow(/not a known prop kind/);
   });
 });

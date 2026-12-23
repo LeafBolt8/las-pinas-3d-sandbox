@@ -9,20 +9,37 @@ import {
   WORLD_ID_PATTERN,
 } from "../constants/world";
 import type {
+  BakerV2Summary,
   BakedBuilding,
+  BakedCrosswalk,
+  BakedIntersection,
+  BakedParkingArea,
+  BakedProp,
+  BakedRoad,
+  BakedTrafficLane,
   BakedTree,
   BakedWaterPolygon,
   BuildingArchetype,
   ChunkBuildingsData,
   ChunkElevationData,
   ChunkManifestEntry,
+  ChunkPropsData,
+  ChunkRoadsData,
   ChunkVegetationData,
   ChunkWaterData,
   GeoOrigin,
   LandmarkPreset,
+  ParkingAreaKind,
+  PropKind,
   RgbTuple,
+  RoadClass,
+  RoofCondition,
   RoofStyle,
+  RoofVariant,
+  TrafficLaneDirection,
   TreeKind,
+  TreeSpecies,
+  WallTone,
   WaterKind,
   WorldBounds,
   WorldManifest,
@@ -65,6 +82,68 @@ function requirePositiveInteger(record: UnknownRecord, key: string, label: strin
     throw new Error(`${label}.${key} must be a positive integer`);
   }
   return value;
+}
+
+function requireBoolean(record: UnknownRecord, key: string, label: string): boolean {
+  const value = record[key];
+  if (typeof value !== "boolean") {
+    throw new Error(`${label}.${key} must be a boolean`);
+  }
+  return value;
+}
+
+function optionalBoolean(record: UnknownRecord, key: string, label: string): boolean | undefined {
+  const value = record[key];
+  if (value === undefined || value === null) {
+    return undefined;
+  }
+  if (typeof value !== "boolean") {
+    throw new Error(`${label}.${key} must be a boolean`);
+  }
+  return value;
+}
+
+function optionalString(record: UnknownRecord, key: string, label: string): string | undefined {
+  const value = record[key];
+  if (value === undefined || value === null) {
+    return undefined;
+  }
+  if (typeof value !== "string") {
+    throw new Error(`${label}.${key} must be a string`);
+  }
+  return value;
+}
+
+function optionalFiniteNumber(
+  record: UnknownRecord,
+  key: string,
+  label: string,
+): number | undefined {
+  const value = record[key];
+  if (value === undefined || value === null) {
+    return undefined;
+  }
+  if (typeof value !== "number" || !Number.isFinite(value)) {
+    throw new Error(`${label}.${key} must be a finite number`);
+  }
+  return value;
+}
+
+function optionalEnum<T extends string>(
+  record: UnknownRecord,
+  key: string,
+  label: string,
+  allowed: readonly T[],
+  kindLabel: string,
+): T | undefined {
+  const value = record[key];
+  if (value === undefined || value === null) {
+    return undefined;
+  }
+  if (typeof value !== "string" || !allowed.includes(value as T)) {
+    throw new Error(`${label}.${key} "${String(value)}" is not a known ${kindLabel}`);
+  }
+  return value as T;
 }
 
 function requireStringArray(value: unknown, label: string): string[] {
@@ -116,6 +195,14 @@ export function chunkVegetationUrl(worldId: string, chunkId: string): string {
 
 export function chunkWaterUrl(worldId: string, chunkId: string): string {
   return `${WORLD_DATA_ROOT}/${worldId}/${CHUNKS_DIRECTORY_NAME}/${chunkId}/water.json`;
+}
+
+export function chunkRoadsUrl(worldId: string, chunkId: string): string {
+  return `${WORLD_DATA_ROOT}/${worldId}/${CHUNKS_DIRECTORY_NAME}/${chunkId}/roads.json`;
+}
+
+export function chunkPropsUrl(worldId: string, chunkId: string): string {
+  return `${WORLD_DATA_ROOT}/${worldId}/${CHUNKS_DIRECTORY_NAME}/${chunkId}/props.json`;
 }
 
 async function fetchJson(url: string, fetcher: FetchLike): Promise<{ value: unknown; error: string | null }> {
@@ -184,6 +271,8 @@ function parseChunkEntry(value: unknown, index: number): ChunkManifestEntry {
   if (minX >= maxX || minZ >= maxZ) {
     throw new Error(`${label} bounds must have min < max`);
   }
+  const roadsFile = optionalString(filesRecord, "roads", `${label}.files`);
+  const propsFile = optionalString(filesRecord, "props", `${label}.files`);
   return {
     id,
     gx,
@@ -198,7 +287,32 @@ function parseChunkEntry(value: unknown, index: number): ChunkManifestEntry {
       buildings: requireString(filesRecord, "buildings", `${label}.files`),
       vegetation: requireString(filesRecord, "vegetation", `${label}.files`),
       water: requireString(filesRecord, "water", `${label}.files`),
+      ...(roadsFile === undefined ? {} : { roads: roadsFile }),
+      ...(propsFile === undefined ? {} : { props: propsFile }),
     },
+  };
+}
+
+function parseBakerV2(value: unknown): BakerV2Summary {
+  const record = requireRecord(value, "manifest.bakerV2");
+  const rawProps = requireRecord(record["propsByKind"], "manifest.bakerV2.propsByKind");
+  const propsByKind: Record<string, number> = {};
+  for (const [key, entry] of Object.entries(rawProps)) {
+    if (typeof entry !== "number" || !Number.isFinite(entry)) {
+      throw new Error(`manifest.bakerV2.propsByKind.${key} must be a finite number`);
+    }
+    propsByKind[key] = entry;
+  }
+  return {
+    schemaVersion: requireString(record, "schemaVersion", "manifest.bakerV2"),
+    roadsTotal: requireFiniteNumber(record, "roadsTotal", "manifest.bakerV2"),
+    roadLengthKm: requireFiniteNumber(record, "roadLengthKm", "manifest.bakerV2"),
+    intersectionsTotal: requireFiniteNumber(record, "intersectionsTotal", "manifest.bakerV2"),
+    trafficSignalsTotal: requireFiniteNumber(record, "trafficSignalsTotal", "manifest.bakerV2"),
+    crosswalksTotal: requireFiniteNumber(record, "crosswalksTotal", "manifest.bakerV2"),
+    parkingAreasTotal: requireFiniteNumber(record, "parkingAreasTotal", "manifest.bakerV2"),
+    propsByKind,
+    totalMB: requireFiniteNumber(record, "totalMB", "manifest.bakerV2"),
   };
 }
 
@@ -240,6 +354,9 @@ function parseManifest(value: unknown, expectedWorldId: string): WorldManifest {
     throw new Error("manifest.landmarks must be an array");
   }
   const landmarks = rawLandmarks.map((entry, index) => parseLandmark(entry, index));
+  const rawBakerV2 = record["bakerV2"];
+  const bakerV2 =
+    rawBakerV2 === undefined || rawBakerV2 === null ? undefined : parseBakerV2(rawBakerV2);
   return {
     schemaVersion,
     regionId,
@@ -253,6 +370,7 @@ function parseManifest(value: unknown, expectedWorldId: string): WorldManifest {
     chunks,
     landmarks,
     generatedFrom: requireStringArray(record["generatedFrom"], "manifest.generatedFrom"),
+    ...(bakerV2 === undefined ? {} : { bakerV2 }),
   };
 }
 
@@ -313,6 +431,55 @@ const BUILDING_ARCHETYPES: readonly BuildingArchetype[] = [
 ];
 const ROOF_STYLES: readonly RoofStyle[] = ["gabled", "hipped", "flat_parapet", "flat_satellite"];
 const BUILDING_SOURCES: readonly ("overture" | "osm")[] = ["overture", "osm"];
+const ROOF_VARIANTS: readonly RoofVariant[] = [
+  "gabled",
+  "hipped",
+  "flat_deck",
+  "shed",
+  "multi_wing",
+  "warehouse_bay",
+];
+const ROOF_CONDITIONS: readonly RoofCondition[] = ["fresh", "weathered", "rusted"];
+const WALL_TONES: readonly WallTone[] = [
+  "warm_cream",
+  "off_white",
+  "butter_yellow",
+  "dusty_peach",
+  "pale_sage",
+  "soft_sky_gray",
+  "pale_sandstone",
+  "terracotta_stucco",
+];
+const ROAD_CLASSES: readonly RoadClass[] = [
+  "trunk",
+  "primary",
+  "secondary",
+  "tertiary",
+  "residential",
+  "service",
+  "unclassified",
+  "living_street",
+];
+const PROP_KINDS: readonly PropKind[] = [
+  "streetlight",
+  "traffic_light",
+  "utility_pole",
+  "parked_car",
+  "billboard",
+  "storefront_sign",
+  "gas_station_canopy",
+  "covered_court",
+];
+const PARKING_AREA_KINDS: readonly ParkingAreaKind[] = ["osm", "apron"];
+const TRAFFIC_LANE_DIRECTIONS: readonly TrafficLaneDirection[] = ["forward", "reverse"];
+const TREE_SPECIES: readonly TreeSpecies[] = [
+  "rain_tree",
+  "mango_narra",
+  "coconut_palm",
+  "royal_palm",
+  "mangrove",
+  "flame_tree",
+];
 
 function parseBuildingPoint(value: unknown, label: string): readonly [number, number] {
   if (!Array.isArray(value) || value.length !== 2) {
@@ -394,6 +561,14 @@ function parseBakedBuilding(value: unknown, index: number): BakedBuilding {
     wallRgbIndex,
     roofPitchDeg: requireFiniteNumber(record, "roofPitchDeg", label),
     source: source as "overture" | "osm",
+    roofVariant: optionalEnum(record, "roofVariant", label, ROOF_VARIANTS, "roof variant"),
+    roofCondition: optionalEnum(record, "roofCondition", label, ROOF_CONDITIONS, "roof condition"),
+    wallTone: optionalEnum(record, "wallTone", label, WALL_TONES, "wall tone"),
+    hasRooftopWaterTank: optionalBoolean(record, "hasRooftopWaterTank", label),
+    hasSolarHeater: optionalBoolean(record, "hasSolarHeater", label),
+    hasPerimeterFence: optionalBoolean(record, "hasPerimeterFence", label),
+    isFuelCanopy: optionalBoolean(record, "isFuelCanopy", label),
+    isCoveredCourt: optionalBoolean(record, "isCoveredCourt", label),
   };
 }
 
@@ -449,6 +624,7 @@ function parseBakedTree(value: unknown, index: number): BakedTree {
     canopyRadiusMeters,
     rotationDeg: requireFiniteNumber(record, "rotationDeg", label),
     rgb: parseRgbTuple(record["rgb"], `${label}.rgb`),
+    species: optionalEnum(record, "species", label, TREE_SPECIES, "tree species"),
   };
 }
 
@@ -523,6 +699,270 @@ function parseWater(value: unknown, expectedChunkId: string): ChunkWaterData {
   return {
     chunkId,
     polygons: rawPolygons.map((polygon, index) => parseBakedWaterPolygon(polygon, index)),
+  };
+}
+
+function parsePoint3(value: unknown, label: string): readonly [number, number, number] {
+  if (!Array.isArray(value) || value.length !== 3) {
+    throw new Error(`${label} must be an [x, y, z] triple`);
+  }
+  const x = value[0];
+  const y = value[1];
+  const z = value[2];
+  if (
+    typeof x !== "number" || !Number.isFinite(x) ||
+    typeof y !== "number" || !Number.isFinite(y) ||
+    typeof z !== "number" || !Number.isFinite(z)
+  ) {
+    throw new Error(`${label} must contain three finite numbers`);
+  }
+  return [x, y, z];
+}
+
+function requireRoadClass(record: UnknownRecord, key: string, label: string): RoadClass {
+  const value = requireString(record, key, label);
+  if (!ROAD_CLASSES.includes(value as RoadClass)) {
+    throw new Error(`${label}.${key} "${value}" is not a known road class`);
+  }
+  return value as RoadClass;
+}
+
+function parseBakedRoad(value: unknown, index: number): BakedRoad {
+  const label = `roads[${index}]`;
+  const record = requireRecord(value, label);
+  const widthMeters = requireFiniteNumber(record, "widthMeters", label);
+  if (widthMeters <= 0) {
+    throw new Error(`${label}.widthMeters must be positive`);
+  }
+  const partIndex = requireFiniteNumber(record, "part_index", label);
+  if (!Number.isInteger(partIndex) || partIndex < 0) {
+    throw new Error(`${label}.part_index must be a non-negative integer`);
+  }
+  const rawPoints = record["points"];
+  if (!Array.isArray(rawPoints) || rawPoints.length < 2) {
+    throw new Error(`${label}.points must be an array of at least 2 points`);
+  }
+  const points = rawPoints.map((point, pointIndex) =>
+    parseBuildingPoint(point, `${label}.points[${pointIndex}]`),
+  );
+  const elevationMeters = requireFiniteNumberArray(
+    record["elevationMeters"],
+    `${label}.elevationMeters`,
+  );
+  if (elevationMeters.length !== points.length) {
+    throw new Error(`${label}.elevationMeters must match points length`);
+  }
+  const nameRaw = record["name"];
+  if (nameRaw !== undefined && nameRaw !== null && typeof nameRaw !== "string") {
+    throw new Error(`${label}.name must be a string or null`);
+  }
+  return {
+    id: requireString(record, "id", label),
+    source_id: requireString(record, "source_id", label),
+    part_index: partIndex,
+    class: requireRoadClass(record, "class", label),
+    name: typeof nameRaw === "string" ? nameRaw : null,
+    widthMeters,
+    lanes: requirePositiveInteger(record, "lanes", label),
+    hasMedian: requireBoolean(record, "hasMedian", label),
+    hasSidewalk: requireBoolean(record, "hasSidewalk", label),
+    speedLimitMps: requireFiniteNumber(record, "speedLimitMps", label),
+    points,
+    elevationMeters,
+  };
+}
+
+function parseBakedTrafficLane(value: unknown, index: number): BakedTrafficLane {
+  const label = `trafficLanes[${index}]`;
+  const record = requireRecord(value, label);
+  const direction = requireString(record, "direction", label);
+  if (!TRAFFIC_LANE_DIRECTIONS.includes(direction as TrafficLaneDirection)) {
+    throw new Error(`${label}.direction "${direction}" is not a known lane direction`);
+  }
+  const rawPoints = record["points"];
+  if (!Array.isArray(rawPoints) || rawPoints.length < 2) {
+    throw new Error(`${label}.points must be an array of at least 2 triples`);
+  }
+  const speedLimitMps = requireFiniteNumber(record, "speedLimitMps", label);
+  const laneIndex = requireFiniteNumber(record, "laneIndex", label);
+  if (!Number.isInteger(laneIndex) || laneIndex < 0) {
+    throw new Error(`${label}.laneIndex must be a non-negative integer`);
+  }
+  return {
+    id: requireString(record, "id", label),
+    roadId: requireString(record, "roadId", label),
+    class: requireRoadClass(record, "class", label),
+    direction: direction as TrafficLaneDirection,
+    laneIndex,
+    speedLimitMps,
+    points: rawPoints.map((point, pointIndex) =>
+      parsePoint3(point, `${label}.points[${pointIndex}]`),
+    ),
+  };
+}
+
+function parseBakedIntersection(value: unknown, index: number): BakedIntersection {
+  const label = `intersections[${index}]`;
+  const record = requireRecord(value, label);
+  const rawClasses = record["roadClasses"];
+  if (!Array.isArray(rawClasses)) {
+    throw new Error(`${label}.roadClasses must be an array`);
+  }
+  const roadClasses = rawClasses.map((entry, classIndex) => {
+    if (typeof entry !== "string" || !ROAD_CLASSES.includes(entry as RoadClass)) {
+      throw new Error(`${label}.roadClasses[${classIndex}] is not a known road class`);
+    }
+    return entry as RoadClass;
+  });
+  return {
+    id: requireString(record, "id", label),
+    x: requireFiniteNumber(record, "x", label),
+    z: requireFiniteNumber(record, "z", label),
+    y: requireFiniteNumber(record, "y", label),
+    hasTrafficSignal: requireBoolean(record, "hasTrafficSignal", label),
+    radiusMeters: requireFiniteNumber(record, "radiusMeters", label),
+    roadClasses,
+  };
+}
+
+function parseBakedCrosswalk(value: unknown, index: number): BakedCrosswalk {
+  const label = `crosswalks[${index}]`;
+  const record = requireRecord(value, label);
+  const widthMeters = requireFiniteNumber(record, "widthMeters", label);
+  const lengthMeters = requireFiniteNumber(record, "lengthMeters", label);
+  if (widthMeters <= 0 || lengthMeters <= 0) {
+    throw new Error(`${label}.widthMeters and lengthMeters must be positive`);
+  }
+  return {
+    id: requireString(record, "id", label),
+    roadId: requireString(record, "roadId", label),
+    roadSourceId: requireString(record, "roadSourceId", label),
+    x: requireFiniteNumber(record, "x", label),
+    z: requireFiniteNumber(record, "z", label),
+    y: requireFiniteNumber(record, "y", label),
+    yawRad: requireFiniteNumber(record, "yawRad", label),
+    widthMeters,
+    lengthMeters,
+  };
+}
+
+function parseBakedParkingArea(value: unknown, index: number): BakedParkingArea {
+  const label = `parkingAreas[${index}]`;
+  const record = requireRecord(value, label);
+  const kind = requireString(record, "kind", label);
+  if (!PARKING_AREA_KINDS.includes(kind as ParkingAreaKind)) {
+    throw new Error(`${label}.kind "${kind}" is not a known parking area kind`);
+  }
+  const rawRings = record["rings"];
+  if (!Array.isArray(rawRings) || rawRings.length === 0) {
+    throw new Error(`${label}.rings must be a non-empty array with an outer ring`);
+  }
+  const areaM2 = requireFiniteNumber(record, "areaM2", label);
+  if (areaM2 < 0) {
+    throw new Error(`${label}.areaM2 must be non-negative`);
+  }
+  return {
+    id: requireString(record, "id", label),
+    kind: kind as ParkingAreaKind,
+    sourceId: requireString(record, "sourceId", label),
+    areaM2,
+    rings: rawRings.map((ring, ringIndex) =>
+      parseBuildingRing(ring, `${label}.rings[${ringIndex}]`),
+    ),
+  };
+}
+
+function parseRoads(value: unknown, expectedChunkId: string): ChunkRoadsData {
+  const record = requireRecord(value, "roads");
+  const schemaVersion = requireString(record, "schemaVersion", "roads");
+  if (schemaVersion !== MANIFEST_SCHEMA_VERSION) {
+    throw new Error(
+      `Unsupported roads schemaVersion "${schemaVersion}" (expected "${MANIFEST_SCHEMA_VERSION}")`,
+    );
+  }
+  const chunkId = requireString(record, "chunkId", "roads");
+  if (chunkId !== expectedChunkId) {
+    throw new Error(
+      `Roads chunkId "${chunkId}" does not match requested chunk "${expectedChunkId}"`,
+    );
+  }
+  const requireArray = (key: string): unknown[] => {
+    const raw = record[key];
+    if (!Array.isArray(raw)) {
+      throw new Error(`roads.${key} must be an array`);
+    }
+    return raw;
+  };
+  return {
+    chunkId,
+    roads: requireArray("roads").map((entry, index) => parseBakedRoad(entry, index)),
+    trafficLanes: requireArray("trafficLanes").map((entry, index) =>
+      parseBakedTrafficLane(entry, index),
+    ),
+    intersections: requireArray("intersections").map((entry, index) =>
+      parseBakedIntersection(entry, index),
+    ),
+    crosswalks: requireArray("crosswalks").map((entry, index) =>
+      parseBakedCrosswalk(entry, index),
+    ),
+    parkingAreas: requireArray("parkingAreas").map((entry, index) =>
+      parseBakedParkingArea(entry, index),
+    ),
+  };
+}
+
+function parseBakedProp(value: unknown, index: number): BakedProp {
+  const label = `props[${index}]`;
+  const record = requireRecord(value, label);
+  const kind = requireString(record, "kind", label);
+  if (!PROP_KINDS.includes(kind as PropKind)) {
+    throw new Error(`${label}.kind "${kind}" is not a known prop kind`);
+  }
+  const variant = optionalString(record, "variant", label);
+  const name = optionalString(record, "name", label);
+  const colorKey = optionalString(record, "colorKey", label);
+  const areaId = optionalString(record, "areaId", label);
+  const sport = optionalString(record, "sport", label);
+  const lengthMeters = optionalFiniteNumber(record, "lengthMeters", label);
+  const widthMeters = optionalFiniteNumber(record, "widthMeters", label);
+  return {
+    id: requireString(record, "id", label),
+    kind: kind as PropKind,
+    x: requireFiniteNumber(record, "x", label),
+    z: requireFiniteNumber(record, "z", label),
+    groundElevation: requireFiniteNumber(record, "groundElevation", label),
+    yawRad: requireFiniteNumber(record, "yawRad", label),
+    ...(variant === undefined ? {} : { variant }),
+    ...(name === undefined ? {} : { name }),
+    ...(colorKey === undefined ? {} : { colorKey }),
+    ...(areaId === undefined ? {} : { areaId }),
+    ...(sport === undefined ? {} : { sport }),
+    ...(lengthMeters === undefined ? {} : { lengthMeters }),
+    ...(widthMeters === undefined ? {} : { widthMeters }),
+  };
+}
+
+function parseProps(value: unknown, expectedChunkId: string): ChunkPropsData {
+  const record = requireRecord(value, "props");
+  const schemaVersion = requireString(record, "schemaVersion", "props");
+  if (schemaVersion !== MANIFEST_SCHEMA_VERSION) {
+    throw new Error(
+      `Unsupported props schemaVersion "${schemaVersion}" (expected "${MANIFEST_SCHEMA_VERSION}")`,
+    );
+  }
+  const chunkId = requireString(record, "chunkId", "props");
+  if (chunkId !== expectedChunkId) {
+    throw new Error(
+      `Props chunkId "${chunkId}" does not match requested chunk "${expectedChunkId}"`,
+    );
+  }
+  const rawProps = record["props"];
+  if (!Array.isArray(rawProps)) {
+    throw new Error("props.props must be an array");
+  }
+  return {
+    chunkId,
+    props: rawProps.map((entry, index) => parseBakedProp(entry, index)),
   };
 }
 
@@ -619,4 +1059,42 @@ export async function loadChunkWater(
     throw new Error(`Failed to load water for chunk "${chunkId}": ${error}`);
   }
   return parseWater(value, chunkId);
+}
+
+export async function loadChunkRoads(
+  worldId: string,
+  chunkId: string,
+  fetcher: FetchLike = defaultFetcher,
+): Promise<ChunkRoadsData> {
+  if (!WORLD_ID_PATTERN.test(worldId)) {
+    throw new Error(`Invalid world id "${worldId}"`);
+  }
+  if (!CHUNK_ID_PATTERN.test(chunkId)) {
+    throw new Error(`Invalid chunk id "${chunkId}"`);
+  }
+  const url = chunkRoadsUrl(worldId, chunkId);
+  const { value, error } = await fetchJson(url, fetcher);
+  if (error !== null) {
+    throw new Error(`Failed to load roads for chunk "${chunkId}": ${error}`);
+  }
+  return parseRoads(value, chunkId);
+}
+
+export async function loadChunkProps(
+  worldId: string,
+  chunkId: string,
+  fetcher: FetchLike = defaultFetcher,
+): Promise<ChunkPropsData> {
+  if (!WORLD_ID_PATTERN.test(worldId)) {
+    throw new Error(`Invalid world id "${worldId}"`);
+  }
+  if (!CHUNK_ID_PATTERN.test(chunkId)) {
+    throw new Error(`Invalid chunk id "${chunkId}"`);
+  }
+  const url = chunkPropsUrl(worldId, chunkId);
+  const { value, error } = await fetchJson(url, fetcher);
+  if (error !== null) {
+    throw new Error(`Failed to load props for chunk "${chunkId}": ${error}`);
+  }
+  return parseProps(value, chunkId);
 }

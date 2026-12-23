@@ -147,7 +147,7 @@ const SKY_FRAGMENT_SHADER = /* glsl */ `
     float up = clamp(dir.y, 0.0, 1.0);
     vec3 sky = mix(uSkyHorizonColor, uSkyZenithColor, pow(up, 0.55));
     float haze = exp(-max(dir.y, 0.0) * 9.0);
-    sky = mix(sky, uFogColor, haze * 0.72);
+    sky = mix(sky, uFogColor, haze * 0.66);
     sky = mix(uFogColor, sky, smoothstep(-0.12, 0.06, dir.y));
 
     vec3 sunDir = normalize(uSunDirection);

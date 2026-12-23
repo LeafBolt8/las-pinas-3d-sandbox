@@ -22,7 +22,60 @@ export type BuildingArchetype =
 
 export type RoofStyle = "gabled" | "hipped" | "flat_parapet" | "flat_satellite";
 
+export type RoofVariant =
+  | "gabled"
+  | "hipped"
+  | "flat_deck"
+  | "shed"
+  | "multi_wing"
+  | "warehouse_bay";
+
+export type RoofCondition = "fresh" | "weathered" | "rusted";
+
+export type WallTone =
+  | "warm_cream"
+  | "off_white"
+  | "butter_yellow"
+  | "dusty_peach"
+  | "pale_sage"
+  | "soft_sky_gray"
+  | "pale_sandstone"
+  | "terracotta_stucco";
+
 export type TreeKind = "tropical_broadleaf" | "palm" | "mangrove_cluster";
+
+export type TreeSpecies =
+  | "rain_tree"
+  | "mango_narra"
+  | "coconut_palm"
+  | "royal_palm"
+  | "mangrove"
+  | "flame_tree";
+
+export type RoadClass =
+  | "trunk"
+  | "primary"
+  | "secondary"
+  | "tertiary"
+  | "residential"
+  | "service"
+  | "unclassified"
+  | "living_street";
+
+export type RoadSurfaceTier = "arterial_4lane" | "collector_2lane" | "local_2lane";
+
+export type PropKind =
+  | "streetlight"
+  | "traffic_light"
+  | "utility_pole"
+  | "parked_car"
+  | "billboard"
+  | "storefront_sign"
+  | "gas_station_canopy"
+  | "covered_court";
+
+export type ParkingAreaKind = "osm" | "apron";
+export type TrafficLaneDirection = "forward" | "reverse";
 
 export type WaterKind = "river" | "creek" | "pond" | "coastal";
 
@@ -73,6 +126,18 @@ export interface WorldBounds {
   readonly maxLon: number;
 }
 
+export interface BakerV2Summary {
+  readonly schemaVersion: string;
+  readonly roadsTotal: number;
+  readonly roadLengthKm: number;
+  readonly intersectionsTotal: number;
+  readonly trafficSignalsTotal: number;
+  readonly crosswalksTotal: number;
+  readonly parkingAreasTotal: number;
+  readonly propsByKind: Readonly<Record<string, number>>;
+  readonly totalMB: number;
+}
+
 export interface WorldManifest {
   readonly schemaVersion: string;
   readonly regionId: string;
@@ -86,6 +151,7 @@ export interface WorldManifest {
   readonly chunks: readonly ChunkManifestEntry[];
   readonly landmarks: readonly LandmarkPreset[];
   readonly generatedFrom: readonly string[];
+  readonly bakerV2?: BakerV2Summary;
 }
 
 export interface ChunkManifestEntry {
@@ -102,6 +168,8 @@ export interface ChunkManifestEntry {
     readonly buildings: string;
     readonly vegetation: string;
     readonly water: string;
+    readonly roads?: string;
+    readonly props?: string;
   };
 }
 
@@ -141,6 +209,14 @@ export interface BakedBuilding {
   readonly wallRgbIndex: number;
   readonly roofPitchDeg: number;
   readonly source: "overture" | "osm";
+  readonly roofVariant?: RoofVariant;
+  readonly roofCondition?: RoofCondition;
+  readonly wallTone?: WallTone;
+  readonly hasRooftopWaterTank?: boolean;
+  readonly hasSolarHeater?: boolean;
+  readonly hasPerimeterFence?: boolean;
+  readonly isFuelCanopy?: boolean;
+  readonly isCoveredCourt?: boolean;
 }
 
 export interface ChunkBuildingsData {
@@ -158,6 +234,7 @@ export interface BakedTree {
   readonly canopyRadiusMeters: number;
   readonly rotationDeg: number;
   readonly rgb: RgbTuple;
+  readonly species?: TreeSpecies;
 }
 
 export interface ChunkVegetationData {
@@ -177,6 +254,91 @@ export interface ChunkWaterData {
   readonly polygons: readonly BakedWaterPolygon[];
 }
 
+export interface BakedRoad {
+  readonly id: string;
+  readonly source_id: string;
+  readonly part_index: number;
+  readonly class: RoadClass;
+  readonly name: string | null;
+  readonly widthMeters: number;
+  readonly lanes: number;
+  readonly hasMedian: boolean;
+  readonly hasSidewalk: boolean;
+  readonly speedLimitMps: number;
+  readonly points: readonly (readonly [x: number, z: number])[];
+  readonly elevationMeters: readonly number[];
+}
+
+export interface BakedTrafficLane {
+  readonly id: string;
+  readonly roadId: string;
+  readonly class: RoadClass;
+  readonly direction: TrafficLaneDirection;
+  readonly laneIndex: number;
+  readonly speedLimitMps: number;
+  readonly points: readonly (readonly [x: number, y: number, z: number])[];
+}
+
+export interface BakedIntersection {
+  readonly id: string;
+  readonly x: number;
+  readonly z: number;
+  readonly y: number;
+  readonly hasTrafficSignal: boolean;
+  readonly radiusMeters: number;
+  readonly roadClasses: readonly RoadClass[];
+}
+
+export interface BakedCrosswalk {
+  readonly id: string;
+  readonly roadId: string;
+  readonly roadSourceId: string;
+  readonly x: number;
+  readonly z: number;
+  readonly y: number;
+  readonly yawRad: number;
+  readonly widthMeters: number;
+  readonly lengthMeters: number;
+}
+
+export interface BakedParkingArea {
+  readonly id: string;
+  readonly kind: ParkingAreaKind;
+  readonly sourceId: string;
+  readonly areaM2: number;
+  readonly rings: readonly (readonly (readonly [x: number, z: number])[])[];
+}
+
+export interface ChunkRoadsData {
+  readonly chunkId: string;
+  readonly roads: readonly BakedRoad[];
+  readonly trafficLanes: readonly BakedTrafficLane[];
+  readonly intersections: readonly BakedIntersection[];
+  readonly crosswalks: readonly BakedCrosswalk[];
+  readonly parkingAreas: readonly BakedParkingArea[];
+}
+
+export interface BakedProp {
+  readonly id: string;
+  readonly kind: PropKind;
+  readonly x: number;
+  readonly z: number;
+  readonly groundElevation: number;
+  readonly yawRad: number;
+  readonly variant?: string;
+  readonly name?: string;
+  readonly colorKey?: string;
+  readonly lengthMeters?: number;
+  readonly widthMeters?: number;
+  readonly areaId?: string;
+  readonly sport?: string;
+}
+
+export interface ChunkPropsData {
+  readonly chunkId: string;
+  readonly props: readonly BakedProp[];
+}
+
 export interface TelemetrySnapshot {
   readonly fps: number;
   readonly drawCalls: number;
@@ -193,7 +355,10 @@ export interface TelemetrySnapshot {
   readonly buildingsByArchetype: Record<BuildingArchetype, number>;
   readonly treesTotal: number;
   readonly treesByKind: Record<TreeKind, number>;
+  readonly treesBySpecies: Record<string, number>;
   readonly waterPolygonsTotal: number;
+  readonly roadsTotal: number;
+  readonly parkingAreasTotal: number;
   readonly timeOfDayHours: number;
 }
 
@@ -213,7 +378,10 @@ export interface SandboxDebugHandle {
   readonly buildingsByArchetype: Record<BuildingArchetype, number>;
   readonly treesTotal: number;
   readonly treesByKind: Record<TreeKind, number>;
+  readonly treesBySpecies: Record<string, number>;
   readonly waterPolygonsTotal: number;
+  readonly roadsTotal: number;
+  readonly parkingAreasTotal: number;
   readonly timeOfDayHours: number;
   readonly setCameraView: (
     pos: [number, number, number],

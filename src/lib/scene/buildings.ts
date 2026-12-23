@@ -6,6 +6,7 @@ import {
 } from "../constants/world";
 import { trimSwatchUv } from "./facade-atlas";
 import type { TrimSwatch } from "./facade-atlas";
+import { PHILIPPINE_WALL_TONES, ROOF_WEATHERING_PALETTE } from "../constants/theme";
 import type {
   BakedBuilding,
   BuildingArchetype,
@@ -186,6 +187,15 @@ function srgbToLinear(rgb: RgbTuple): LinearRgb {
 
 function scaleColor(color: RingColor, factor: number): RingColor {
   return { r: color.r * factor, g: color.g * factor, b: color.b * factor };
+}
+
+function blendColor(a: RingColor, b: RingColor, t: number): RingColor {
+  const k = clamp(t, 0, 1);
+  return {
+    r: a.r + (b.r - a.r) * k,
+    g: a.g + (b.g - a.g) * k,
+    b: a.b + (b.b - a.b) * k,
+  };
 }
 
 function clamp(value: number, min: number, max: number): number {
@@ -1472,6 +1482,402 @@ function addRooftopDetails(
   addRooftopMechClusters(acc, building, outer, holes, area, footprint, eaveY);
 }
 
+function rectangularObbFor(
+  outer: readonly Point2[],
+  holes: readonly (readonly Point2[])[],
+): Obb2D | null {
+  if (holes.length > 0 || outer.length > BC.MAX_GABLE_VERTICES) {
+    return null;
+  }
+  const obb = computeObb(outer);
+  if (obb === null || obb.area <= 0) {
+    return null;
+  }
+  const outerArea = Math.abs(signedAreaXZ(outer));
+  if (outerArea / obb.area < BC.RECTANGULARITY_THRESHOLD) {
+    return null;
+  }
+  return obb;
+}
+
+function resolvePitchedStyle(building: BakedBuilding): "gabled" | "hipped" | null {
+  const variant = building.roofVariant;
+  if (variant === "gabled") {
+    return "gabled";
+  }
+  if (variant === "hipped") {
+    return "hipped";
+  }
+  if (variant === "multi_wing") {
+    if (building.roofStyle === "gabled") {
+      return "gabled";
+    }
+    if (building.roofStyle === "hipped") {
+      return "hipped";
+    }
+    return null;
+  }
+  if (variant === "flat_deck" || variant === "warehouse_bay" || variant === "shed") {
+    return null;
+  }
+  if (building.roofStyle === "gabled" || building.roofStyle === "hipped") {
+    return building.roofStyle;
+  }
+  return null;
+}
+
+function resolveWallLinear(building: BakedBuilding): RingColor {
+  const baked = srgbToLinear(building.wallRgb);
+  if (building.archetype === "midrise_condo") {
+    if (building.wallTone !== undefined) {
+      const cream = srgbToLinear(PHILIPPINE_WALL_TONES.warm_cream);
+      return blendColor(baked, cream, 0.4);
+    }
+    return applyBuildingTint(baked, building);
+  }
+  if (building.wallTone !== undefined) {
+    const tone = srgbToLinear(PHILIPPINE_WALL_TONES[building.wallTone]);
+    return applyBuildingTint(tone, building);
+  }
+  return applyBuildingTint(baked, building);
+}
+
+function applyRoofCondition(base: RingColor, building: BakedBuilding): RingColor {
+  const condition = building.roofCondition;
+  if (condition === undefined || condition === "fresh") {
+    return base;
+  }
+  if (condition === "weathered") {
+    const patina = srgbToLinear(ROOF_WEATHERING_PALETTE.oxidizedPatina);
+    return blendColor(scaleColor(base, 0.78), patina, 0.22);
+  }
+  const rust = srgbToLinear(ROOF_WEATHERING_PALETTE.rustSienna);
+  const darkRust = srgbToLinear(ROOF_WEATHERING_PALETTE.rustBrown);
+  const baseRust = blendColor(base, rust, 0.62);
+  return blendColor(scaleColor(baseRust, 0.82), darkRust, 0.25);
+}
+
+function addWarehouseBayRoof(
+  pitchedAcc: GeometryAccumulator,
+  wallsAcc: GeometryAccumulator,
+  obb: Obb2D,
+  eaveY: number,
+  groundElevation: number,
+  wallLinear: RingColor,
+  roofLinear: RingColor,
+): void {
+  const hl = obb.longSide / 2;
+  const hs = obb.shortSide / 2;
+  const bayCount = clamp(Math.round(obb.shortSide / 10), 2, 4);
+  const baySpan = obb.shortSide / bayCount;
+  const ridgeHeight = clamp(Math.min(baySpan * 0.26, obb.shortSide * 0.12), 1.2, 2.8);
+  const ridgeY = eaveY + ridgeHeight;
+  const tile = BC.ROOF_TEXTURE_TILE_METERS;
+  const overhang = BC.ROOF_EAVE_OVERHANG_METERS;
+  const outHL = hl + overhang;
+  const eaveColor = scaleColor(roofLinear, BC.ROOF_EAVE_DARKEN);
+  const ridgeColor = scaleColor(roofLinear, BC.ROOF_RIDGE_BRIGHTEN);
+  const slopeV = Math.hypot(baySpan / 2, ridgeHeight) / tile;
+  for (let bay = 0; bay < bayCount; bay += 1) {
+    const z0 = -hs + bay * baySpan;
+    const z1 = z0 + baySpan;
+    const zc = (z0 + z1) / 2;
+    const eA = obbPoint(obb, -outHL, z0);
+    const eB = obbPoint(obb, outHL, z0);
+    const fA = obbPoint(obb, -outHL, z1);
+    const fB = obbPoint(obb, outHL, z1);
+    const rA = obbPoint(obb, -outHL, zc);
+    const rB = obbPoint(obb, outHL, zc);
+    const eAv: RoofVertex = { x: eA.x, y: eaveY, z: eA.z, u: -outHL / tile, v: 0, color: eaveColor };
+    const eBv: RoofVertex = { x: eB.x, y: eaveY, z: eB.z, u: outHL / tile, v: 0, color: eaveColor };
+    const fAv: RoofVertex = { x: fA.x, y: eaveY, z: fA.z, u: -outHL / tile, v: slopeV * 2, color: eaveColor };
+    const fBv: RoofVertex = { x: fB.x, y: eaveY, z: fB.z, u: outHL / tile, v: slopeV * 2, color: eaveColor };
+    const rAv: RoofVertex = { x: rA.x, y: ridgeY, z: rA.z, u: -outHL / tile, v: slopeV, color: ridgeColor };
+    const rBv: RoofVertex = { x: rB.x, y: ridgeY, z: rB.z, u: outHL / tile, v: slopeV, color: ridgeColor };
+    addRoofQuad(pitchedAcc, eAv, eBv, rBv, rAv);
+    addRoofQuad(pitchedAcc, rAv, rBv, fBv, fAv);
+    // Close each bay's gable ends so the ridged roof reads as real metal sheds.
+    const a0 = obbPoint(obb, -hl, z0);
+    const a1 = obbPoint(obb, -hl, z1);
+    const aApex = obbPoint(obb, -hl, zc);
+    addGableEndTriangle(
+      wallsAcc,
+      [a0.x, a0.z],
+      [a1.x, a1.z],
+      [aApex.x, aApex.z],
+      eaveY,
+      ridgeY,
+      -obb.ux,
+      -obb.uz,
+      wallLinear,
+      groundElevation,
+    );
+    const b0 = obbPoint(obb, hl, z0);
+    const b1 = obbPoint(obb, hl, z1);
+    const bApex = obbPoint(obb, hl, zc);
+    addGableEndTriangle(
+      wallsAcc,
+      [b0.x, b0.z],
+      [b1.x, b1.z],
+      [bApex.x, bApex.z],
+      eaveY,
+      ridgeY,
+      obb.ux,
+      obb.uz,
+      wallLinear,
+      groundElevation,
+    );
+  }
+}
+
+function addShedRoof(
+  pitchedAcc: GeometryAccumulator,
+  wallsAcc: GeometryAccumulator,
+  obb: Obb2D,
+  eaveY: number,
+  groundElevation: number,
+  wallLinear: RingColor,
+  roofLinear: RingColor,
+): void {
+  const hl = obb.longSide / 2;
+  const hs = obb.shortSide / 2;
+  const rise = clamp(obb.shortSide * 0.16, 1.2, 2.6);
+  const tile = BC.ROOF_TEXTURE_TILE_METERS;
+  const overhang = BC.ROOF_EAVE_OVERHANG_METERS;
+  const outHL = hl + overhang;
+  const outHS = hs + overhang;
+  const slope = rise / obb.shortSide;
+  const lowY = eaveY - overhang * slope;
+  const highY = eaveY + rise + overhang * slope;
+  const eaveColor = scaleColor(roofLinear, BC.ROOF_EAVE_DARKEN);
+  const ridgeColor = scaleColor(roofLinear, BC.ROOF_RIDGE_BRIGHTEN);
+  const l0 = obbPoint(obb, -outHL, -outHS);
+  const l1 = obbPoint(obb, outHL, -outHS);
+  const h0 = obbPoint(obb, -outHL, outHS);
+  const h1 = obbPoint(obb, outHL, outHS);
+  const slopeV = Math.hypot(obb.shortSide + overhang * 2, highY - lowY) / tile;
+  const l0v: RoofVertex = { x: l0.x, y: lowY, z: l0.z, u: -outHL / tile, v: 0, color: eaveColor };
+  const l1v: RoofVertex = { x: l1.x, y: lowY, z: l1.z, u: outHL / tile, v: 0, color: eaveColor };
+  const h0v: RoofVertex = { x: h0.x, y: highY, z: h0.z, u: -outHL / tile, v: slopeV, color: ridgeColor };
+  const h1v: RoofVertex = { x: h1.x, y: highY, z: h1.z, u: outHL / tile, v: slopeV, color: ridgeColor };
+  addRoofQuad(pitchedAcc, l0v, l1v, h1v, h0v);
+  // Close the two wedge gable ends below the single slope.
+  const a0 = obbPoint(obb, -hl, -hs);
+  const a1 = obbPoint(obb, -hl, hs);
+  const a2 = obbPoint(obb, -hl, hs);
+  addGableEndTriangle(wallsAcc, [a0.x, a0.z], [a1.x, a1.z], [a2.x, a2.z], eaveY, eaveY + rise, -obb.ux, -obb.uz, wallLinear, groundElevation);
+  const b0 = obbPoint(obb, hl, -hs);
+  const b1 = obbPoint(obb, hl, hs);
+  const b2 = obbPoint(obb, hl, hs);
+  addGableEndTriangle(wallsAcc, [b0.x, b0.z], [b1.x, b1.z], [b2.x, b2.z], eaveY, eaveY + rise, obb.ux, obb.uz, wallLinear, groundElevation);
+  addFasciaStrip(wallsAcc, [h0.x, highY, h0.z], [h1.x, highY, h1.z], obb.vx, obb.vz, "concrete");
+  addFasciaStrip(wallsAcc, [l0.x, lowY, l0.z], [l1.x, lowY, l1.z], -obb.vx, -obb.vz, "concrete");
+}
+
+interface HardwareSpot {
+  readonly x: number;
+  readonly z: number;
+}
+
+function findHardwareSpot(
+  building: BakedBuilding,
+  outer: readonly Point2[],
+  holes: readonly (readonly Point2[])[],
+  footprint: RooftopFootprint,
+  key: string,
+  margin: number,
+  placed: readonly { readonly x: number; readonly z: number; readonly r: number }[],
+): HardwareSpot | null {
+  for (let attempt = 0; attempt < 18; attempt += 1) {
+    const cx = footprint.minX + footprint.spanX * (0.18 + 0.64 * hashUnit(`${building.id}:${key}:x:${attempt}`));
+    const cz = footprint.minZ + footprint.spanZ * (0.18 + 0.64 * hashUnit(`${building.id}:${key}:z:${attempt}`));
+    if (!isInsideSafeInterior(cx, cz, outer, holes, margin)) {
+      continue;
+    }
+    if (placed.some((item) => Math.hypot(cx - item.x, cz - item.z) < margin + item.r)) {
+      continue;
+    }
+    return { x: cx, z: cz };
+  }
+  const cx = footprint.minX + footprint.spanX * 0.5;
+  const cz = footprint.minZ + footprint.spanZ * 0.5;
+  if (
+    isInsideSafeInterior(cx, cz, outer, holes, margin) &&
+    !placed.some((item) => Math.hypot(cx - item.x, cz - item.z) < margin + item.r)
+  ) {
+    return { x: cx, z: cz };
+  }
+  return null;
+}
+
+function addRooftopHardware(
+  wallsAcc: GeometryAccumulator,
+  building: BakedBuilding,
+  outer: readonly Point2[],
+  holes: readonly (readonly Point2[])[],
+  footprint: RooftopFootprint,
+  deckY: number,
+): void {
+  const placed: { x: number; z: number; r: number }[] = [];
+  if (building.hasRooftopWaterTank) {
+    const radius = 1.0;
+    const margin = radius + 0.75;
+    const spot = findHardwareSpot(building, outer, holes, footprint, "tank", margin, placed);
+    if (spot !== null) {
+      const legBase = deckY + 0.04;
+      const legTop = legBase + 0.38;
+      const tankTop = legTop + 1.72;
+      for (const sx of [-1, 1] as const) {
+        addSwatchBox(
+          wallsAcc,
+          spot.x + sx * 0.52,
+          spot.z,
+          0.09,
+          0.11,
+          legBase,
+          legTop,
+          "concrete",
+          "concrete",
+          0.82,
+        );
+      }
+      addSwatchCylinder(
+        wallsAcc,
+        spot.x,
+        spot.z,
+        radius,
+        legTop,
+        tankTop,
+        8,
+        "hvac_metal",
+        "soffit_dark",
+        0.96,
+      );
+      placed.push({ x: spot.x, z: spot.z, r: margin });
+    }
+  }
+  if (building.hasSolarHeater) {
+    const margin = 1.5;
+    const spot = findHardwareSpot(building, outer, holes, footprint, "solar", margin, placed);
+    if (spot !== null) {
+      const halfX = 1.15;
+      const halfZ = 0.78;
+      const lowY = deckY + 0.14;
+      const highY = deckY + 0.58;
+      const panelTint = tintScale(trimFacetTint(0, 1, 0), 0.86);
+      // Tilted dark collector panel on the roof deck.
+      addSwatchQuad(
+        wallsAcc,
+        [spot.x - halfX, lowY, spot.z - halfZ],
+        [spot.x + halfX, highY, spot.z - halfZ],
+        [spot.x + halfX, highY, spot.z + halfZ],
+        [spot.x - halfX, lowY, spot.z + halfZ],
+        [0, 1, 0],
+        "soffit_dark",
+        panelTint,
+      );
+      for (const sz of [-1, 1] as const) {
+        addSwatchBox(
+          wallsAcc,
+          spot.x + halfX - 0.18,
+          spot.z + sz * (halfZ - 0.16),
+          0.06,
+          0.08,
+          deckY + 0.02,
+          highY - 0.04,
+          "hvac_metal",
+          "hvac_metal",
+          0.84,
+        );
+      }
+      placed.push({ x: spot.x, z: spot.z, r: margin });
+    }
+  }
+}
+
+function addFlatDeckRoof(
+  wallsAcc: GeometryAccumulator,
+  building: BakedBuilding,
+  outer: readonly Point2[],
+  holes: readonly (readonly Point2[])[],
+  eaveY: number,
+): void {
+  const deckTint = tintScale(trimFacetTint(0, 1, 0), 0.74);
+  for (const triangle of triangulatePolygon(outer, holes)) {
+    const [a, b, c] = triangle;
+    addSwatchTriangle(
+      wallsAcc,
+      [a[0], eaveY, a[1]],
+      [b[0], eaveY, b[1]],
+      [c[0], eaveY, c[1]],
+      [0, 1, 0],
+      "concrete",
+      deckTint,
+    );
+  }
+  addParapetRim(wallsAcc, outer, eaveY);
+  const footprint = computeRooftopFootprint(outer);
+  if (footprint === null) {
+    return;
+  }
+  addRooftopHardware(wallsAcc, building, outer, holes, footprint, eaveY + 0.06);
+}
+
+function addPerimeterFenceHint(
+  wallsAcc: GeometryAccumulator,
+  building: BakedBuilding,
+  outer: readonly Point2[],
+  groundElevation: number,
+  area: number,
+): void {
+  if (building.archetype !== "residential_house" || !building.hasPerimeterFence || area < 220) {
+    return;
+  }
+  let bestIndex = -1;
+  let bestLength = 0;
+  for (let index = 0; index < outer.length; index += 1) {
+    const p0 = outer[index];
+    const p1 = outer[(index + 1) % outer.length];
+    if (p0 === undefined || p1 === undefined) {
+      continue;
+    }
+    const length = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+    if (length > bestLength) {
+      bestLength = length;
+      bestIndex = index;
+    }
+  }
+  if (bestIndex < 0 || bestLength < 8) {
+    return;
+  }
+  const p0 = outer[bestIndex];
+  const p1 = outer[(bestIndex + 1) % outer.length];
+  if (p0 === undefined || p1 === undefined) {
+    return;
+  }
+  const dx = (p1[0] - p0[0]) / bestLength;
+  const dz = (p1[1] - p0[1]) / bestLength;
+  const nx = -dz;
+  const nz = dx;
+  const offset = 0.5;
+  const wallLength = Math.min(bestLength * 0.62, 14);
+  const midAlong = bestLength * 0.5;
+  const t0 = midAlong - wallLength / 2;
+  const t1 = midAlong + wallLength / 2;
+  const ax = p0[0] + dx * t0 + nx * offset;
+  const az = p0[1] + dz * t0 + nz * offset;
+  const bx = p0[0] + dx * t1 + nx * offset;
+  const bz = p0[1] + dz * t1 + nz * offset;
+  const thickness = 0.22;
+  const ix = -nx * thickness;
+  const iz = -nz * thickness;
+  const baseY = groundElevation - 0.3;
+  const topY = groundElevation + 0.95;
+  addSwatchQuad(wallsAcc, [ax, baseY, az], [bx, baseY, bz], [bx, topY, bz], [ax, topY, az], [nx, 0, nz], "concrete", trimFacetTint(nx, 0, nz));
+  addSwatchQuad(wallsAcc, [ax + ix, baseY, az + iz], [bx + ix, baseY, bz + iz], [bx + ix, topY, bz + iz], [ax + ix, topY, az + iz], [-nx, 0, -nz], "concrete", trimFacetTint(-nx, 0, -nz));
+  addSwatchQuad(wallsAcc, [ax, topY, az], [bx, topY, bz], [bx + ix, topY, bz + iz], [ax + ix, topY, az + iz], [0, 1, 0], "concrete", trimFacetTint(0, 1, 0));
+}
+
 function applyBuildingTint(color: RingColor, building: BakedBuilding): RingColor {
   if (building.archetype !== "residential_house") {
     return color;
@@ -1516,10 +1922,17 @@ export function buildChunkBuildingBatches(
     }
     processed += 1;
     buildingsByArchetype[building.archetype] += 1;
+    if (building.isFuelCanopy || building.isCoveredCourt) {
+      // Landmark geometry comes from props.json via landmarks-v2.ts, never a thick V1 box.
+      continue;
+    }
 
-    const isPitched = building.roofStyle === "gabled" || building.roofStyle === "hipped";
+    const pitchedStyle = resolvePitchedStyle(building);
+    const isPitched = pitchedStyle !== null;
+    const isFlatDeck = building.roofVariant === "flat_deck";
     const isLargeFlatArchetype =
       !isPitched &&
+      !isFlatDeck &&
       (building.archetype === "commercial_large" || building.archetype === "midrise_condo");
     const groundElevation = building.baseElevationMeters;
     let minGroundElevation = groundElevation;
@@ -1533,8 +1946,12 @@ export function buildChunkBuildingBatches(
     }
     const baseY = Math.min(groundElevation, minGroundElevation) - BC.FOUNDATION_SKIRT_METERS;
     const eaveY = groundElevation + building.heightMeters;
-    const wallLinear = applyBuildingTint(srgbToLinear(building.wallRgb), building);
-    const roofLinear = applyBuildingTint(srgbToLinear(building.roofRgb), building);
+    const wallLinear = resolveWallLinear(building);
+    const roofLinear = applyRoofCondition(
+      applyBuildingTint(srgbToLinear(building.roofRgb), building),
+      building,
+    );
+    const area = Math.abs(signedAreaXZ(outer));
 
     const slices = buildWallSlices(building, building.archetype, baseY, groundElevation, eaveY);
     addWallRing(walls, outer, slices, wallLinear, groundElevation, eaveY);
@@ -1542,53 +1959,64 @@ export function buildChunkBuildingBatches(
       addWallRing(walls, hole, slices, wallLinear, groundElevation, eaveY);
     }
 
-    if (isPitched) {
-      const outerArea = Math.abs(signedAreaXZ(outer));
-      const obb = computeObb(outer);
-      const isRectangular =
-        obb !== null &&
-        obb.area > 0 &&
-        holes.length === 0 &&
-        outer.length <= BC.MAX_GABLE_VERTICES &&
-        outerArea / obb.area >= BC.RECTANGULARITY_THRESHOLD;
-      if (isRectangular && obb !== null) {
-        if (building.roofStyle === "gabled") {
-          addPitchedGableRoof(
-            pitched,
-            walls,
-            obb,
-            eaveY,
-            groundElevation,
-            wallLinear,
-            roofLinear,
-          );
-        } else {
-          addPitchedHipRoof(pitched, walls, obb, eaveY, roofLinear);
-        }
-      } else {
-        addConcaveRoof(pitched, outer, holes, eaveY, roofLinear);
-        addConcaveSoffit(walls, outer, eaveY);
+    let roofHandled = false;
+    if (isFlatDeck) {
+      addFlatDeckRoof(walls, building, outer, holes, eaveY);
+      roofHandled = true;
+    } else if (building.roofVariant === "warehouse_bay") {
+      const warehouseObb = rectangularObbFor(outer, holes);
+      if (warehouseObb !== null) {
+        addWarehouseBayRoof(pitched, walls, warehouseObb, eaveY, groundElevation, wallLinear, roofLinear);
+        roofHandled = true;
       }
-    } else {
-      addFlatSatelliteRoof(
-        flat,
-        walls,
-        outer,
-        holes,
-        worldBounds ?? chunkBounds,
-        eaveY,
-      );
-      if (isLargeFlatArchetype) {
-        addRooftopDetails(
-          pitched,
-          building,
-          outer,
-          holes,
-          Math.abs(signedAreaXZ(outer)),
-          eaveY,
-        );
+    } else if (building.roofVariant === "shed") {
+      const shedObb = rectangularObbFor(outer, holes);
+      if (shedObb !== null) {
+        addShedRoof(pitched, walls, shedObb, eaveY, groundElevation, wallLinear, roofLinear);
+        roofHandled = true;
       }
     }
+    if (!roofHandled) {
+      if (isPitched) {
+        const obb = rectangularObbFor(outer, holes);
+        if (obb !== null) {
+          if (pitchedStyle === "gabled") {
+            addPitchedGableRoof(
+              pitched,
+              walls,
+              obb,
+              eaveY,
+              groundElevation,
+              wallLinear,
+              roofLinear,
+            );
+          } else {
+            addPitchedHipRoof(pitched, walls, obb, eaveY, roofLinear);
+          }
+        } else {
+          addConcaveRoof(pitched, outer, holes, eaveY, roofLinear);
+          addConcaveSoffit(walls, outer, eaveY);
+        }
+      } else {
+        addFlatSatelliteRoof(
+          flat,
+          walls,
+          outer,
+          holes,
+          worldBounds ?? chunkBounds,
+          eaveY,
+        );
+        if (isLargeFlatArchetype) {
+          addRooftopDetails(pitched, building, outer, holes, area, eaveY);
+        } else if (building.hasRooftopWaterTank || building.hasSolarHeater) {
+          const footprint = computeRooftopFootprint(outer);
+          if (footprint !== null) {
+            addRooftopHardware(walls, building, outer, holes, footprint, eaveY + 0.05);
+          }
+        }
+      }
+    }
+    addPerimeterFenceHint(walls, building, outer, groundElevation, area);
     addCommercialAwnings(walls, outer, groundElevation, eaveY, building);
   }
 

@@ -15,6 +15,8 @@ import {
   chunkFileUrl,
   loadChunkBuildings,
   loadChunkElevation,
+  loadChunkProps,
+  loadChunkRoads,
   loadChunkVegetation,
   loadChunkWater,
   loadWorldManifest,
@@ -23,7 +25,9 @@ import {
 import { createLasPinasFacadeTextureSet, createPitchedRoofTextureSet } from "./facade-atlas";
 import { buildChunkBuildingBatches, createChunkBuildingMeshes } from "./buildings";
 import { createAtmosphereRig, type AtmosphereRig } from "./atmosphere";
-import { createVegetationInstancedGroup, type VegetationInstancedGroup } from "./vegetation";
+import { createVegetationInstancedGroup, updateVegetationTime, type VegetationInstancedGroup } from "./vegetation";
+import { createRoadGroup, type RoadGroupResult } from "./roads";
+import { createLandmarksV2Group, type LandmarksV2Group } from "./landmarks-v2";
 import { buildChunkWaterGeometry, createWaterMaterial, updateWaterAtmosphere } from "./water";
 import { createTerrainMesh } from "./terrain";
 import type {
@@ -31,6 +35,8 @@ import type {
   ChunkBuildingsData,
   ChunkElevationData,
   ChunkManifestEntry,
+  ChunkPropsData,
+  ChunkRoadsData,
   ChunkVegetationData,
   ChunkWaterData,
   SandboxDebugHandle,
@@ -51,7 +57,10 @@ export interface SandboxTelemetry {
   readonly buildingsByArchetype: Record<BuildingArchetype, number>;
   readonly treesTotal: number;
   readonly treesByKind: Record<TreeKind, number>;
+  readonly treesBySpecies: Record<string, number>;
   readonly waterPolygonsTotal: number;
+  readonly roadsTotal: number;
+  readonly parkingAreasTotal: number;
   readonly timeOfDayHours: number;
 }
 
@@ -79,7 +88,70 @@ interface LoadedChunk {
   readonly buildings: ChunkBuildingsData;
   readonly vegetation: ChunkVegetationData;
   readonly water: ChunkWaterData;
+  readonly roads: ChunkRoadsData | null;
+  readonly props: ChunkPropsData | null;
   readonly satelliteTexture: THREE.Texture;
+}
+
+function elevationSampleFromGrid(
+  elevation: ChunkElevationData,
+  bounds: WorldRect,
+  x: number,
+  z: number,
+): number | null {
+  if (elevation.gridSize < 2) {
+    return null;
+  }
+  const spanX = bounds.maxX - bounds.minX;
+  const spanZ = bounds.maxZ - bounds.minZ;
+  if (spanX <= 0 || spanZ <= 0) {
+    return null;
+  }
+  const last = elevation.gridSize - 1;
+  const fx = Math.min(1, Math.max(0, (x - bounds.minX) / spanX)) * last;
+  const fz = Math.min(1, Math.max(0, (z - bounds.minZ) / spanZ)) * last;
+  const x0 = Math.min(Math.floor(fx), last - 1);
+  const z0 = Math.min(Math.floor(fz), last - 1);
+  const tx = fx - x0;
+  const tz = fz - z0;
+  const width = elevation.gridWidth;
+  const h00 = elevation.heightsMeters[z0 * width + x0];
+  const h10 = elevation.heightsMeters[z0 * width + x0 + 1];
+  const h01 = elevation.heightsMeters[(z0 + 1) * width + x0];
+  const h11 = elevation.heightsMeters[(z0 + 1) * width + x0 + 1];
+  if (h00 === undefined || h10 === undefined || h01 === undefined || h11 === undefined) {
+    return null;
+  }
+  const top = h00 + (h10 - h00) * tx;
+  const bottom = h01 + (h11 - h01) * tx;
+  return top + (bottom - top) * tz;
+}
+
+function createWorldElevationSampler(
+  chunks: readonly LoadedChunk[],
+  manifest: WorldManifest,
+): (x: number, z: number) => number {
+  return (x: number, z: number): number => {
+    let nearestDistance = Number.POSITIVE_INFINITY;
+    let nearestHeight = 0;
+    for (const chunk of chunks) {
+      const bounds = chunkGridToLocalBounds(chunk.entry.gx, chunk.entry.gz, manifest);
+      if (x >= bounds.minX && x <= bounds.maxX && z >= bounds.minZ && z <= bounds.maxZ) {
+        const sample = elevationSampleFromGrid(chunk.elevation, bounds, x, z);
+        if (sample !== null) {
+          return sample;
+        }
+      }
+      const cx = (bounds.minX + bounds.maxX) / 2;
+      const cz = (bounds.minZ + bounds.maxZ) / 2;
+      const distance = Math.hypot(x - cx, z - cz);
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearestHeight = chunk.elevation.baseElevationMeters;
+      }
+    }
+    return nearestHeight;
+  };
 }
 
 const BUILDING_ARCHETYPES: readonly BuildingArchetype[] = [
@@ -213,7 +285,10 @@ export async function mountSandboxApp(
     buildingsByArchetype: emptyArchetypeCounts(),
     treesTotal: 0,
     treesByKind: emptyTreeCounts(),
+    treesBySpecies: {},
     waterPolygonsTotal: 0,
+    roadsTotal: 0,
+    parkingAreasTotal: 0,
     timeOfDayHours: TIME_OF_DAY_DEFAULT_HOURS,
     setCameraView: () => {
       return;
@@ -269,6 +344,8 @@ export async function mountSandboxApp(
 
   let atmosphereRig: AtmosphereRig | null = null;
   let vegetationInstances: VegetationInstancedGroup | null = null;
+  let roadsResult: RoadGroupResult | null = null;
+  let landmarksV2Result: LandmarksV2Group | null = null;
   let timeOfDayHours = TIME_OF_DAY_DEFAULT_HOURS;
   let timeOfDayListener: ((event: Event) => void) | null = null;
 
@@ -314,6 +391,8 @@ export async function mountSandboxApp(
       timeOfDayListener = null;
     }
     controls.dispose();
+    roadsResult?.dispose();
+    landmarksV2Result?.dispose();
     vegetationInstances?.dispose();
     atmosphereRig?.dispose();
     for (const geometry of geometries) {
@@ -380,20 +459,27 @@ export async function mountSandboxApp(
     scene.add(waterGroup);
 
     const textureLoader = new THREE.TextureLoader();
+    const hasV2WorldData = manifest.bakerV2 !== undefined;
     const loadedChunks: LoadedChunk[] = await Promise.all(
       manifest.chunks.map(async (entry) => {
-        const [elevation, buildings, vegetation, water, satelliteTexture] = await Promise.all([
+        const [elevation, buildings, vegetation, water, roads, props, satelliteTexture] = await Promise.all([
           loadChunkElevation(worldId, entry.id, defaultFetcher),
           loadChunkBuildings(worldId, entry.id, defaultFetcher),
           loadChunkVegetation(worldId, entry.id, defaultFetcher),
           loadChunkWater(worldId, entry.id, defaultFetcher),
+          hasV2WorldData && entry.files.roads !== undefined
+            ? loadChunkRoads(worldId, entry.id, defaultFetcher)
+            : Promise.resolve(null),
+          hasV2WorldData && entry.files.props !== undefined
+            ? loadChunkProps(worldId, entry.id, defaultFetcher)
+            : Promise.resolve(null),
           textureLoader.loadAsync(chunkFileUrl(worldId, entry.files.satellite)),
         ]);
         satelliteTexture.colorSpace = THREE.SRGBColorSpace;
         satelliteTexture.wrapS = THREE.ClampToEdgeWrapping;
         satelliteTexture.wrapT = THREE.ClampToEdgeWrapping;
         satelliteTexture.needsUpdate = true;
-        return { entry, elevation, buildings, vegetation, water, satelliteTexture };
+        return { entry, elevation, buildings, vegetation, water, roads, props, satelliteTexture };
       }),
     );
 
@@ -414,8 +500,34 @@ export async function mountSandboxApp(
     vegetationInstances = vegetation;
     scene.add(vegetation.group);
     const treesByKind: Record<TreeKind, number> = { ...vegetation.countsByKind };
+    const treesBySpecies: Record<string, number> = { ...vegetation.countsBySpecies };
     const treesTotal =
       treesByKind.tropical_broadleaf + treesByKind.palm + treesByKind.mangrove_cluster;
+
+    const allRoads = loadedChunks.flatMap((chunk) => chunk.roads?.roads ?? []);
+    const allCrosswalks = loadedChunks.flatMap((chunk) => chunk.roads?.crosswalks ?? []);
+    const allParkingAreas = loadedChunks.flatMap((chunk) => chunk.roads?.parkingAreas ?? []);
+    const roadsTotal = allRoads.length;
+    const parkingAreasTotal = allParkingAreas.length;
+    if (roadsTotal > 0 || allCrosswalks.length > 0 || parkingAreasTotal > 0) {
+      const roads = createRoadGroup({
+        roads: allRoads,
+        crosswalks: allCrosswalks,
+        parkingAreas: allParkingAreas,
+        sampleElevation: createWorldElevationSampler(loadedChunks, manifest),
+      });
+      if (roads !== null) {
+        roadsResult = roads;
+        scene.add(roads.group);
+      }
+    }
+
+    const allProps = loadedChunks.flatMap((chunk) => chunk.props?.props ?? []);
+    const landmarks = createLandmarksV2Group(allProps);
+    if (landmarks !== null) {
+      landmarksV2Result = landmarks;
+      scene.add(landmarks.group);
+    }
 
     const activeChunks: string[] = [];
     let buildingsTotal = 0;
@@ -519,7 +631,10 @@ export async function mountSandboxApp(
         buildingsByArchetype: { ...buildingsByArchetype },
         treesTotal,
         treesByKind: { ...treesByKind },
+        treesBySpecies: { ...treesBySpecies },
         waterPolygonsTotal,
+        roadsTotal,
+        parkingAreasTotal,
         timeOfDayHours,
         setCameraView,
         setTimeOfDay,
@@ -537,7 +652,10 @@ export async function mountSandboxApp(
         buildingsByArchetype: { ...buildingsByArchetype },
         treesTotal,
         treesByKind: { ...treesByKind },
+        treesBySpecies: { ...treesBySpecies },
         waterPolygonsTotal,
+        roadsTotal,
+        parkingAreasTotal,
         timeOfDayHours,
       });
     }
@@ -569,9 +687,11 @@ export async function mountSandboxApp(
       }
       animationFrameId = requestAnimationFrame(animate);
       controls.update();
+      const elapsedSeconds = (now - animationStartTime) / 1000;
       if (waterTimeUniform !== undefined) {
-        waterTimeUniform.value = (now - animationStartTime) / 1000;
+        waterTimeUniform.value = elapsedSeconds;
       }
+      updateVegetationTime(elapsedSeconds);
       rig.update(camera.position, controls.target);
       renderer.render(scene, camera);
 
