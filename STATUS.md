@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Current pass | Pass 4.3 COMPLETE |
-| Next pass | Pass 4.4 NOT STARTED (`127.0.0.1:3011`) |
+| Current pass | Pass 4.4 COMPLETE |
+| Next pass | Pass 5 NOT STARTED (`127.0.0.1:3012`) |
 | Package manager | `npm` (viewer) + `.venv` pip (baker) |
 | Repository root | `C:\Projects\las-pinas-3d-sandbox` |
-| Last updated | 2026-12-23 |
+| Last updated | 2026-12-24 |
 
 ## Section 1 — Roadmap and Port Allocation
 
@@ -43,7 +43,7 @@
 | Pass 4.1 | COMPLETE | 2026-12-22 | `3008` | Decimal patch: textured canopy vs. flat-grass mask, density-clumped grove placement, carved continuous-DEM creeks; pilot re-bake `13996` trees (`11925 / 1259 / 812`), `5340` buildings, `20` water polygons (`20/20` visible above carved terrain beds), `maxSeamDiffM = 0.0`, `10.39 MB`; tree templates `72 / 58 / 74` tris (`<= 84`); pytest `47/47`; vitest `59/59`; pilot `drawCalls = 47`, `triangles = 1365242` (`<= 1450000`); 4 screenshots reviewed; port torn down |
 | Pass 4.2 | COMPLETE | 2026-12-23 | `3009` | Citywide Baker Standard V2: `baker/roads.py` (676 clipped roads, `52.47 km`, 42 intersections, 23 signals, 196 crosswalks, 45 parking areas, RHT lane splines) and `baker/props.py` (2,803 collision-free props: 1,725 parked cars, 656 storefront signs, 275 streetlights, 67 traffic lights, 62 utility poles, 9 billboards, 2 courts, 7 gas canopies); additive building metadata (`roofVariant`, `roofCondition`, `wallTone`, flags) and tree `species` (181 flame trees, 3,453 rain trees, 14,138 total trees); pilot re-bake `5340` buildings, `20/20` water visible, `maxSeamDiffM = 0.0`, `13.47 MB`; pytest `52/52`, vitest `59/59`, E2E `2/2` on `3009`; port torn down |
 | Pass 4.3 | COMPLETE | 2026-12-23 | `3010` | Visual Overhaul A: 6-batch draped road network (`676` roads, `52.47 km`, `196` crosswalks, `45` parking aprons, sidewalks/medians), 2-batch landmark v2 (`7` gas canopies, `2` vaulted covered courts), V2 building roofs (multi-bay warehouses, flat decks + tanks/solar, shed, rusted/weathered) and 5-species GLSL swaying trees; pytest `52/52`, vitest `80/80`, E2E `2/2` on `3010`; pilot `drawCalls = 57` (`<= 72`), `triangles = 1649625` (`<= 2200000`), `treesBySpecies` exact, zero shader/console errors; port torn down |
-| Pass 4.4 | NOT STARTED | — | `3011` | Pending Pass 4.3 sign-off |
+| Pass 4.4 | COMPLETE | 2026-12-24 | `3011` | Visual Overhaul B: `street-props.ts` (`14` draws: streetlights, traffic lights with signal shader, utility poles + cables, parked cars, merged storefront signs, billboards), `traffic.ts` (`6` draws: `5` body `InstancedMesh` + `1` light `InstancedMesh`, `240` live vehicles on `[x, z, elevationMeters]` lane triples), `clouds.ts` (`1` draw cloud dome), facade `emissiveMap` (`0` extra draws) with dusk window glow; pytest `52/52`, vitest `91/91` (12 files), E2E `2/2` on `3011`; pilot `drawCalls = 76` (`<= 90`), `triangles = 1973815` (`<= 2250000`), `propsTotal = 2803`, `trafficVehiclesTotal = 240`, live traffic delta `3.537 m`; fixture `drawCalls = 10` (`<= 14`), zero shader/404/console errors; port torn down |
 | Pass 5 | NOT STARTED | — | `3012` | Pending Pass 4.4 sign-off |
 | Pass 6 | NOT STARTED | — | `3013` | Pending Pass 5 sign-off |
 
@@ -365,3 +365,38 @@ Recorded from verifier runs on 2026-12-23 in `/c/Projects/las-pinas-3d-sandbox`.
 - Known visual notes for Pass 4.4: SM Southmall remains a flat satellite-textured roof (no curved mall mesh); `pass4-3-groves-flame.png` crops a large flat roof in the lower-right corner; fixture-dev stays a legacy 3-tree/no-road fixture. Pass 4.4 items (streetlights, signals, utility poles, parked cars, billboards, storefront signs, moving traffic, glowing windows, clouds) are intentionally not built.
 
 Pass 4.3 is complete and ready for Xavi sign-off. Pass 4.4 moves to `127.0.0.1:3011` and is locked until sign-off.
+
+## Section 14 — Pass 4.4 Verification Evidence
+
+Recorded from verifier runs on 2026-12-24 in `/c/Projects/las-pinas-3d-sandbox`. The Pass 4.3 COMPLETE row above is unchanged and remains complete.
+
+| Gate | Check | Result |
+|---|---|---|
+| Gate 1 | `npx tsc --noEmit` | exit `0` |
+| Gate 1 | `npm run lint` (`eslint --max-warnings=0`) | exit `0` |
+| Gate 1 | `npm test` (`vitest run`) | 12 files, `91/91` tests passed, exit `0` (`80` existing intact + `11` new Pass 4.4 tests: `street-props` 4, `traffic` 5, `clouds` 2; `buildings.test.ts` extended to 19 for the emissive facade atlas) |
+| Gate 1 | `./.venv/Scripts/python.exe -m pytest baker/tests -q` | `52 passed`, exit `0` |
+| Gate 1 | `npm run build` (`tsc --noEmit && vite build`) | exit `0`; existing `>500 kB` chunk advisory only |
+| Gate 2 | `npm run test:e2e` (Playwright Chromium, `127.0.0.1:3011`) | `2/2` passed, exit `0`; zero console errors, zero shader warnings, zero 404/network errors, zero page errors |
+| Gate 2 | Fixture telemetry (`/?world=fixture-dev`) | `buildingsTotal = 2`, `treesTotal = 4`, `waterPolygonsTotal = 1`, `propsTotal = 0`, `trafficVehiclesTotal = 0`, `drawCalls = 10` (`<= 14`), `triangles = 5252` |
+| Gate 2 | Pilot telemetry (`/`) | `buildingsTotal = 5340`, `treesTotal = 14138`, `roadsTotal = 676`, `propsTotal = 2803` (`propsByKind = {billboard 9, gas_station_canopy 7, parked_car 1725, storefront_sign 656, streetlight 275, traffic_light 67, utility_pole 62, covered_court 2}`), `trafficVehiclesTotal = 240`, `drawCalls = 76` (`<= 90`), `triangles = 1973815` (`<= 2250000`), all 9 chunks active |
+| Gate 2 | Live traffic motion (sample A -> ~900 ms + frame wait -> sample B) | `PILOT_LIVE_TRAFFIC_DELTA_METERS = 3.537` (`> 1.0 m`), zero NaN positions |
+| Gate 2 | Time-of-day | Golden Hour click `17:15 PHT`, `timeOfDayHours = 17.25`, warmth R/B `0.9298` -> `1.3004` (golden clouds); Twilight `18.6` / `18:36 PHT` clean, clipping `{black 0.0007, white 0}` |
+| Gate 2 | Visual QA screenshots (all 5 reviewed) | `pass4-4-alabang-zapote-life.png` (`2751` colors): Alabang-Zapote corridor with sedans/vans/jeepneys, streetlights, utility poles/cables, dense roofs and trees under soft clouds; `pass4-4-intersection-closeup.png` (`2471`): mast-arm traffic signal with glowing green lens, two zebra crosswalks, crossing car, yellow center line, utility pole and cables, surrounding roofs/trees (storefront signs hidden by roofs in this frame); `pass4-4-parking-apron.png` (`2870`): marked parking apron with colorful parked cars, dense trees, mall behind; `pass4-4-golden-clouds.png` (`2857`): warm apricot/rose clouds over mall and condo blocks, subtle streetlamp/billboard glow; `pass4-4-twilight-glow.png` (`3159`): lit window grids across mall/condos, rose dusk sky, clouds, clean exposure (zero clipped whites) |
+| Gate 3 | Raw hex sweep in `src/` outside `theme.ts` | `HEX_SWEEP_CLEAN` |
+| Gate 3 | Lowercase `public/**` | `BAD_PUBLIC_CASE: []`, exit `0` |
+| Gate 3 | Temp artifacts `.tmp-*` / `*.tmp.*` | none found |
+| Gate 3 | Lockfile hygiene | `LOCKFILE_HYGIENE_OK` (`package-lock.json` only) |
+| Gate 4 | Ports `127.0.0.1:3001`..`3011` teardown | all `http=000` |
+| Commit | Commit on `main`, message `feat(pass-4.4): visual overhaul b with street props, parked cars, live traffic, signage, glow, and clouds` | Created; see `git log -n 6 --oneline` |
+
+### Pass 4.4 notes
+
+- `traffic.ts` reads baked `trafficLanes[].points` triples as `[x, z, elevationMeters]`, even though `BakedTrafficLane.points` types them as `[x, y, z]`; this matches the on-disk pilot data and keeps vehicles on the road surface. Unit fixtures use `[x, z, 5]`. Future schema work should align the `.d.ts` typing with the disk order.
+- Signal state cycles green `10 s` -> amber `2.5 s` -> red `11.5 s` (`24 s`, hash-offset per intersection); signal keys are unique by position (`${id}@${Math.round(x*10)}:${Math.round(z*10)}`).
+- Traffic quota: lanes `>= 35 m`, baseline `1` per lane plus proportional extras, cap `240`; deterministic fleet mix sedan `34%`, suv_van `24%`, jeepney `14%`, box_truck `10%`, motorcycle `18%`.
+- Facade emissive uses a 4th `2048x2048` SRGB canvas after map/bump/roughness with a separate seeded RNG; `56%` window occupancy, `28%` cool white; Band 4 trim stays black and adds zero draw calls.
+- Cloud dome: `CLOUD_DOME_FLATTEN = 0.05`, radial edge fade `0.88..1.0`, horizon mix `0.82..0.99` x `0.62`, cover `smoothstep(0.48, 0.66, body)`.
+- Static props (`parked_car`, `streetlight` poles, `utility_pole`, `traffic_light` housings, billboard frames) cast and receive shadows; dynamic vehicles, lamps, glows, ground pools, signal lenses and clouds do not.
+
+Pass 4.4 is complete and ready for Xavi sign-off. Pass 5 moves to `127.0.0.1:3012` and is locked until sign-off.

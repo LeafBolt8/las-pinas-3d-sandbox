@@ -1,5 +1,10 @@
 import * as THREE from "three";
-import { FACADE_ATLAS_PALETTE, PITCHED_ROOF_PALETTE } from "../constants/theme";
+import {
+  FACADE_ATLAS_PALETTE,
+  PITCHED_ROOF_PALETTE,
+  WINDOW_EMISSIVE_COOL,
+  WINDOW_EMISSIVE_TINT,
+} from "../constants/theme";
 import { BUILDING_CONSTANTS } from "../constants/world";
 
 type RgbTuple = readonly [number, number, number];
@@ -10,6 +15,7 @@ export interface FacadeTextureSet {
   readonly map: THREE.CanvasTexture;
   readonly bumpMap: THREE.CanvasTexture;
   readonly roughnessMap: THREE.CanvasTexture;
+  readonly emissiveMap: THREE.CanvasTexture;
 }
 
 export interface PitchedRoofTextureSet {
@@ -27,6 +33,7 @@ interface BandContexts {
   readonly map: CanvasRenderingContext2D;
   readonly bump: CanvasRenderingContext2D;
   readonly rough: CanvasRenderingContext2D;
+  readonly emissive: CanvasRenderingContext2D;
 }
 
 const BC = BUILDING_CONSTANTS;
@@ -35,6 +42,10 @@ const PRNG_INCREMENT = 1_013_904_223;
 const PRNG_MODULUS = 4_294_967_296;
 const FACADE_TEXTURE_SEED = 0x4c50_3301;
 const ROOF_TEXTURE_SEED = 0x4c50_3302;
+const FACADE_EMISSIVE_SEED = 0x4c50_3304;
+const WINDOW_LIT_OCCUPANCY = 0.56;
+const WINDOW_COOL_WHITE_CHANCE = 0.28;
+const EMISSIVE_BLACK: RgbTuple = [0, 0, 0];
 const TRIM_SWATCH_INDEX: Readonly<Record<TrimSwatch, number>> = {
   stucco: 0,
   concrete: 1,
@@ -114,6 +125,30 @@ function fillGray(
   ctx.globalAlpha = 1;
 }
 
+function drawEmissiveWindow(
+  emissive: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  panes: number,
+  random: () => number,
+): void {
+  if (random() > WINDOW_LIT_OCCUPANCY) {
+    return;
+  }
+  const tuple = random() < WINDOW_COOL_WHITE_CHANCE ? WINDOW_EMISSIVE_COOL : WINDOW_EMISSIVE_TINT;
+  const paneCount = Math.max(1, panes);
+  const paneWidth = width / paneCount;
+  const halfHeight = height / 2;
+  for (let pane = 0; pane < paneCount; pane += 1) {
+    const alpha = 0.68 + random() * 0.32;
+    const px = x + pane * paneWidth + 4;
+    fillRect(emissive, px, y + 4, Math.max(2, paneWidth - 8), Math.max(2, halfHeight - 8), tuple, alpha);
+    fillRect(emissive, px, y + halfHeight + 4, Math.max(2, paneWidth - 8), Math.max(2, halfHeight - 8), tuple, alpha * 0.9);
+  }
+}
+
 function drawSpeckle(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -170,7 +205,7 @@ function drawGlazedWindow(
     readonly blinds: boolean;
   },
 ): void {
-  const { map, bump, rough } = contexts;
+  const { map, bump, rough, emissive } = contexts;
   const frameThickness = 10;
   fillRect(map, x - frameThickness, y - frameThickness, width + frameThickness * 2, height + frameThickness * 2, options.frame);
   fillRect(map, x, y, width, height, options.glass);
@@ -205,10 +240,16 @@ function drawGlazedWindow(
     fillGray(rough, x + pane * mullionStep - 3, y, 6, height, options.frameRough);
   }
   fillGray(rough, x, y + height / 2 - 2.5, width, 5, options.frameRough);
+  void emissive;
 }
 
-function drawResidentialBand(contexts: BandContexts, top: number, random: () => number): void {
-  const { map, bump, rough } = contexts;
+function drawResidentialBand(
+  contexts: BandContexts,
+  top: number,
+  random: () => number,
+  emissiveRandom: () => number,
+): void {
+  const { map, bump, rough, emissive } = contexts;
   const palette = FACADE_ATLAS_PALETTE;
   const width = BC.FACADE_ATLAS_SIZE_PX;
   const bandHeight = BC.FACADE_BAND_HEIGHT_PX;
@@ -247,6 +288,7 @@ function drawResidentialBand(contexts: BandContexts, top: number, random: () => 
       panes: 2,
       blinds: true,
     });
+    drawEmissiveWindow(emissive, offset, windowTop, windowWidth, windowHeight, 2, emissiveRandom);
     // Subtle aluminum window grille hints over the glass.
     for (let grille = 0; grille < 4; grille += 1) {
       fillRect(map, offset + 22, windowTop + 20 + grille * 24, windowWidth - 44, 3, palette.windowGrille, 0.5);
@@ -278,8 +320,13 @@ function drawResidentialBand(contexts: BandContexts, top: number, random: () => 
   }
 }
 
-function drawCommercialStripBand(contexts: BandContexts, top: number, random: () => number): void {
-  const { map, bump, rough } = contexts;
+function drawCommercialStripBand(
+  contexts: BandContexts,
+  top: number,
+  random: () => number,
+  emissiveRandom: () => number,
+): void {
+  const { map, bump, rough, emissive } = contexts;
   const palette = FACADE_ATLAS_PALETTE;
   const width = BC.FACADE_ATLAS_SIZE_PX;
   const bandHeight = BC.FACADE_BAND_HEIGHT_PX;
@@ -311,6 +358,7 @@ function drawCommercialStripBand(contexts: BandContexts, top: number, random: ()
       panes: 3,
       blinds: false,
     });
+    drawEmissiveWindow(emissive, windowX, top + 46, 276, 68, 3, emissiveRandom);
     const acX = columnX + 444;
     const acY = top + 66;
     fillRect(map, acX - 4, acY - 4, 98, 56, palette.aluminumFrame);
@@ -371,6 +419,7 @@ function drawCommercialStripBand(contexts: BandContexts, top: number, random: ()
       fillGray(bump, mullionX - 4, storeTop + 10, 8, storeHeight - 20, 0.8);
       fillGray(rough, mullionX - 4, storeTop + 10, 8, storeHeight - 20, 0.42);
     }
+    drawEmissiveWindow(emissive, bayX, storeTop + 10, bayWidth, storeHeight - 20, mullions, emissiveRandom);
   }
   // Storefront concrete pilasters across the ground zone.
   for (const pierX of [0, 586, 1290, 1536, 2004]) {
@@ -380,8 +429,13 @@ function drawCommercialStripBand(contexts: BandContexts, top: number, random: ()
   }
 }
 
-function drawCommercialLargeBand(contexts: BandContexts, top: number, random: () => number): void {
-  const { map, bump, rough } = contexts;
+function drawCommercialLargeBand(
+  contexts: BandContexts,
+  top: number,
+  random: () => number,
+  emissiveRandom: () => number,
+): void {
+  const { map, bump, rough, emissive } = contexts;
   const palette = FACADE_ATLAS_PALETTE;
   const width = BC.FACADE_ATLAS_SIZE_PX;
   const bandHeight = BC.FACADE_BAND_HEIGHT_PX;
@@ -428,6 +482,7 @@ function drawCommercialLargeBand(contexts: BandContexts, top: number, random: ()
     fillGray(bump, glassX - 6, clerestoryTop + clerestoryHeight, glassWidth + 12, 6, 0.8);
     fillGray(rough, glassX, clerestoryTop, glassWidth, clerestoryHeight, 0.15);
     fillGray(rough, glassX - 6, clerestoryTop - 6, glassWidth + 12, clerestoryHeight + 12, 0.36);
+    drawEmissiveWindow(emissive, glassX, clerestoryTop, glassWidth, clerestoryHeight, 2, emissiveRandom);
   }
   // Warm horizontal accent band and blank precast panel row.
   fillRect(map, 0, top + 130, width, 20, palette.precastWarm);
@@ -458,6 +513,7 @@ function drawCommercialLargeBand(contexts: BandContexts, top: number, random: ()
     fillRect(map, bayX + bayWidth / 2 - 2.5, arcadeTop + 4, 5, arcadeHeight - 8, palette.aluminumFrame);
     fillGray(bump, bayX, arcadeTop + 4, bayWidth, arcadeHeight - 8, 0.16);
     fillGray(rough, bayX, arcadeTop + 4, bayWidth, arcadeHeight - 8, 0.15);
+    drawEmissiveWindow(emissive, bayX, arcadeTop + 4, bayWidth, arcadeHeight - 8, 2, emissiveRandom);
   }
   fillRect(map, 0, top + bandHeight - 18, width, 18, palette.precastWarm);
   fillGray(bump, 0, top + bandHeight - 18, width, 18, 0.72);
@@ -468,8 +524,13 @@ function drawCommercialLargeBand(contexts: BandContexts, top: number, random: ()
   }
 }
 
-function drawMidriseCondoBand(contexts: BandContexts, top: number, random: () => number): void {
-  const { map, bump, rough } = contexts;
+function drawMidriseCondoBand(
+  contexts: BandContexts,
+  top: number,
+  random: () => number,
+  emissiveRandom: () => number,
+): void {
+  const { map, bump, rough, emissive } = contexts;
   const palette = FACADE_ATLAS_PALETTE;
   const width = BC.FACADE_ATLAS_SIZE_PX;
   const bandHeight = BC.FACADE_BAND_HEIGHT_PX;
@@ -527,6 +588,7 @@ function drawMidriseCondoBand(contexts: BandContexts, top: number, random: () =>
         fillRect(map, recessX + 8, recessBottom - 12, recessWidth - 16, 8, palette.acLedgeDark, 0.85);
         fillGray(bump, recessX + 8, recessBottom - 12, recessWidth - 16, 8, 0.34);
       }
+      drawEmissiveWindow(emissive, recessX, recessTop, recessWidth, recessHeight, 2, emissiveRandom);
     }
     // Bright horizontal slab rib with subtle shadow line below.
     fillRect(map, 0, rowBottom - 9, width, 12, palette.condoSlabHighlight);
@@ -564,6 +626,9 @@ function drawMidriseCondoBand(contexts: BandContexts, top: number, random: () =>
     fillRect(map, mullion - 4, lobbyTop + 14, 8, lobbyHeight - 14, palette.aluminumFrame);
     fillGray(bump, mullion - 4, lobbyTop + 14, 8, lobbyHeight - 14, 0.8);
     fillGray(rough, mullion - 4, lobbyTop + 14, 8, lobbyHeight - 14, 0.38);
+    if (mullion < width) {
+      drawEmissiveWindow(emissive, mullion + 4, lobbyTop + 14, 120, lobbyHeight - 26, 1, emissiveRandom);
+    }
   }
   fillRect(map, 0, lobbyTop + lobbyHeight - 12, width, 12, palette.concreteJoint);
   fillGray(bump, 0, lobbyTop + lobbyHeight - 12, width, 12, 0.7);
@@ -669,21 +734,26 @@ export function createLasPinasFacadeTextureSet(): FacadeTextureSet {
   const mapCanvas = createCanvas(size, size, "Las Piñas facade map");
   const bumpCanvas = createCanvas(size, size, "Las Piñas facade bump");
   const roughCanvas = createCanvas(size, size, "Las Piñas facade roughness");
+  const emissiveCanvas = createCanvas(size, size, "Las Piñas facade emissive");
   const contexts: BandContexts = {
     map: mapCanvas.context,
     bump: bumpCanvas.context,
     rough: roughCanvas.context,
+    emissive: emissiveCanvas.context,
   };
+  fillRect(contexts.emissive, 0, 0, size, size, EMISSIVE_BLACK);
   const random = createSeededRandom(FACADE_TEXTURE_SEED);
-  drawResidentialBand(contexts, 0, random);
-  drawCommercialStripBand(contexts, bandHeight, random);
-  drawCommercialLargeBand(contexts, bandHeight * 2, random);
-  drawMidriseCondoBand(contexts, bandHeight * 3, random);
+  const emissiveRandom = createSeededRandom(FACADE_EMISSIVE_SEED);
+  drawResidentialBand(contexts, 0, random, emissiveRandom);
+  drawCommercialStripBand(contexts, bandHeight, random, emissiveRandom);
+  drawCommercialLargeBand(contexts, bandHeight * 2, random, emissiveRandom);
+  drawMidriseCondoBand(contexts, bandHeight * 3, random, emissiveRandom);
   drawTrimBand(contexts, random);
   return {
     map: finalizeTexture(mapCanvas.canvas, "las-pinas-facade-map", THREE.SRGBColorSpace, THREE.RepeatWrapping, THREE.ClampToEdgeWrapping),
     bumpMap: finalizeTexture(bumpCanvas.canvas, "las-pinas-facade-bump", THREE.NoColorSpace, THREE.RepeatWrapping, THREE.ClampToEdgeWrapping),
     roughnessMap: finalizeTexture(roughCanvas.canvas, "las-pinas-facade-roughness", THREE.NoColorSpace, THREE.RepeatWrapping, THREE.ClampToEdgeWrapping),
+    emissiveMap: finalizeTexture(emissiveCanvas.canvas, "las-pinas-facade-emissive", THREE.SRGBColorSpace, THREE.RepeatWrapping, THREE.ClampToEdgeWrapping),
   };
 }
 

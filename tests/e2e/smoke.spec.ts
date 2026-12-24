@@ -1,18 +1,18 @@
 import { expect, test } from "@playwright/test";
 import {
-  FIXTURE_PASS4_3_DRAW_CALL_BUDGET,
-  PILOT_PASS4_3_DRAW_CALL_BUDGET,
-  PILOT_PASS4_3_TRIANGLE_BUDGET,
+  FIXTURE_PASS4_4_DRAW_CALL_BUDGET,
+  PILOT_PASS4_4_DRAW_CALL_BUDGET,
+  PILOT_PASS4_4_TRIANGLE_BUDGET,
 } from "../../src/lib/constants/world";
 import { mkdirSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 
 const FIXTURE_SCREENSHOT_PATH = "test-results/pass4-fixture-full.png";
-const PILOT_SOUTHMALL_SCREENSHOT_PATH = "test-results/pass4-3-southmall-smdc.png";
-const PILOT_ROAD_SCREENSHOT_PATH = "test-results/pass4-3-road-corridor.png";
-const PILOT_HOUSES_SCREENSHOT_PATH = "test-results/pass4-3-houses-variety.png";
-const PILOT_GROVES_SCREENSHOT_PATH = "test-results/pass4-3-groves-flame.png";
-const PILOT_GOLDEN_SCREENSHOT_PATH = "test-results/pass4-3-golden.png";
+const PILOT_ROAD_SCREENSHOT_PATH = "test-results/pass4-4-alabang-zapote-life.png";
+const PILOT_INTERSECTION_SCREENSHOT_PATH = "test-results/pass4-4-intersection-closeup.png";
+const PILOT_PARKING_SCREENSHOT_PATH = "test-results/pass4-4-parking-apron.png";
+const PILOT_GOLDEN_SCREENSHOT_PATH = "test-results/pass4-4-golden-clouds.png";
+const PILOT_TWILIGHT_SCREENSHOT_PATH = "test-results/pass4-4-twilight-glow.png";
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const MIN_CANVAS_WIDTH = 800;
 const MIN_CANVAS_HEIGHT = 500;
@@ -60,17 +60,23 @@ const PILOT_TREES_BY_SPECIES = {
 const PILOT_ROADS_TOTAL = 676;
 const PILOT_PARKING_AREAS_TOTAL = 45;
 const PILOT_MIN_DRAW_CALLS = 10;
-const PILOT_MAX_DRAW_CALLS = PILOT_PASS4_3_DRAW_CALL_BUDGET;
+const PILOT_MAX_DRAW_CALLS = PILOT_PASS4_4_DRAW_CALL_BUDGET;
 const PILOT_MIN_TRIANGLES = 199_216;
-const PILOT_MAX_TRIANGLES = PILOT_PASS4_3_TRIANGLE_BUDGET;
-const PILOT_SOUTHMALL_POS = [470, 260, 380] as const;
-const PILOT_SOUTHMALL_TARGET = [190, 12, 40] as const;
-const PILOT_ROAD_POS = [-346, 58, -547] as const;
-const PILOT_ROAD_TARGET = [-130, 8, -425] as const;
-const PILOT_HOUSES_POS = [-40, 48, 205] as const;
-const PILOT_HOUSES_TARGET = [-155, 4, 105] as const;
-const PILOT_GROVES_POS = [195, 105, -30] as const;
-const PILOT_GROVES_TARGET = [-10, 16, -275] as const;
+const PILOT_MAX_TRIANGLES = PILOT_PASS4_4_TRIANGLE_BUDGET;
+const PILOT_MIN_PROPS_TOTAL = 2700;
+const PILOT_MIN_TRAFFIC_VEHICLES = 120;
+const PILOT_TRAFFIC_MOTION_WAIT_MS = 900;
+const PILOT_MIN_TRAFFIC_MOTION_METERS = 1.0;
+const PILOT_ROAD_POS = [-346, 48, -547] as const;
+const PILOT_ROAD_TARGET = [-130, 18, -425] as const;
+const PILOT_INTERSECTION_POS = [-630, 19, 46] as const;
+const PILOT_INTERSECTION_TARGET = [-621.5, 9, 29.7] as const;
+const PILOT_PARKING_POS = [264, 36, 184] as const;
+const PILOT_PARKING_TARGET = [254, 10, 132] as const;
+const PILOT_GOLDEN_POS = [510, 175, 450] as const;
+const PILOT_GOLDEN_TARGET = [120, 105, 10] as const;
+const PILOT_TWILIGHT_POS = [470, 130, 360] as const;
+const PILOT_TWILIGHT_TARGET = [180, 28, 60] as const;
 const CAMERA_SETTLE_MS = 450;
 const GOLDEN_WARMTH_MARGIN = 0.03;
 
@@ -194,6 +200,45 @@ function meanRedToBlueRatio(png: DecodedPng): number {
   return redTotal / Math.max(blueTotal, 1);
 }
 
+function meanLuminance(png: DecodedPng): number {
+  let total = 0;
+  let samples = 0;
+  for (let y = 0; y < png.height; y += COLOR_SAMPLE_STEP) {
+    for (let x = 0; x < png.width; x += COLOR_SAMPLE_STEP) {
+      const index = (y * png.width + x) * png.bytesPerPixel;
+      const red = png.pixels[index] ?? 0;
+      const green = png.pixels[index + 1] ?? 0;
+      const blue = png.pixels[index + 2] ?? 0;
+      total += 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+      samples += 1;
+    }
+  }
+  return total / Math.max(samples, 1);
+}
+
+function clippedPixelFractions(png: DecodedPng): { readonly black: number; readonly white: number } {
+  let black = 0;
+  let white = 0;
+  let samples = 0;
+  for (let y = 0; y < png.height; y += COLOR_SAMPLE_STEP) {
+    for (let x = 0; x < png.width; x += COLOR_SAMPLE_STEP) {
+      const index = (y * png.width + x) * png.bytesPerPixel;
+      const red = png.pixels[index] ?? 0;
+      const green = png.pixels[index + 1] ?? 0;
+      const blue = png.pixels[index + 2] ?? 0;
+      const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+      if (luminance < 4) {
+        black += 1;
+      }
+      if (luminance > 250) {
+        white += 1;
+      }
+      samples += 1;
+    }
+  }
+  return { black: black / Math.max(samples, 1), white: white / Math.max(samples, 1) };
+}
+
 test("fixture world renders terrain, buildings, instanced trees, water and HUD", async ({
   page,
 }) => {
@@ -234,6 +279,10 @@ test("fixture world renders terrain, buildings, instanced trees, water and HUD",
       roadsTotal: debug.roadsTotal,
       parkingAreasTotal: debug.parkingAreasTotal,
       waterPolygonsTotal: debug.waterPolygonsTotal,
+      propsTotal: debug.propsTotal,
+      propsByKind: debug.propsByKind,
+      trafficVehiclesTotal: debug.trafficVehiclesTotal,
+      trafficTimeSeconds: debug.trafficTimeSeconds,
       timeOfDayHours: debug.timeOfDayHours,
       drawCalls: debug.drawCalls,
       triangles: debug.triangles,
@@ -255,6 +304,13 @@ test("fixture world renders terrain, buildings, instanced trees, water and HUD",
   expect(debug.roadsTotal).toBe(0);
   expect(debug.parkingAreasTotal).toBe(0);
   expect(debug.waterPolygonsTotal).toBe(FIXTURE_WATER_POLYGONS_TOTAL);
+  expect(debug.propsTotal).toBe(0);
+  expect(debug.propsByKind).toEqual({});
+  expect(debug.trafficVehiclesTotal).toBe(0);
+  const fixtureTrafficSamples = await page.evaluate(
+    () => window.__SANDBOX_DEBUG__?.getSampleTrafficPositions() ?? [],
+  );
+  expect(fixtureTrafficSamples).toEqual([]);
 
   const canvas = page.locator("canvas");
   await expect(canvas).toHaveCount(1);
@@ -266,7 +322,7 @@ test("fixture world renders terrain, buildings, instanced trees, water and HUD",
   expect(canvasSize.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
 
   expect(debug.drawCalls).toBeGreaterThan(0);
-  expect(debug.drawCalls).toBeLessThanOrEqual(FIXTURE_PASS4_3_DRAW_CALL_BUDGET);
+  expect(debug.drawCalls).toBeLessThanOrEqual(FIXTURE_PASS4_4_DRAW_CALL_BUDGET);
   expect(debug.triangles).toBeGreaterThanOrEqual(FIXTURE_MIN_TRIANGLES);
   expect(debug.activeChunks).toContain("c_0_0");
   expect(Number(debug.threeRevision)).toBeGreaterThanOrEqual(THREE_MIN_REVISION);
@@ -341,6 +397,10 @@ test("real Las Piñas pilot world renders vegetation, water, shadows and time of
       roadsTotal: debug.roadsTotal,
       parkingAreasTotal: debug.parkingAreasTotal,
       waterPolygonsTotal: debug.waterPolygonsTotal,
+      propsTotal: debug.propsTotal,
+      propsByKind: debug.propsByKind,
+      trafficVehiclesTotal: debug.trafficVehiclesTotal,
+      trafficTimeSeconds: debug.trafficTimeSeconds,
       timeOfDayHours: debug.timeOfDayHours,
       drawCalls: debug.drawCalls,
       triangles: debug.triangles,
@@ -371,6 +431,16 @@ test("real Las Piñas pilot world renders vegetation, water, shadows and time of
   expect(debug.roadsTotal).toBe(PILOT_ROADS_TOTAL);
   expect(debug.parkingAreasTotal).toBe(PILOT_PARKING_AREAS_TOTAL);
   expect(debug.waterPolygonsTotal).toBe(PILOT_WATER_POLYGONS_TOTAL);
+  expect(debug.propsTotal).toBeGreaterThan(PILOT_MIN_PROPS_TOTAL);
+  expect(debug.propsByKind.parked_car).toBeGreaterThan(0);
+  expect(debug.propsByKind.streetlight).toBeGreaterThan(0);
+  expect(debug.propsByKind.traffic_light).toBeGreaterThan(0);
+  expect(debug.propsByKind.utility_pole).toBeGreaterThan(0);
+  expect(debug.propsByKind.storefront_sign).toBeGreaterThan(0);
+  expect(debug.propsByKind.billboard).toBeGreaterThan(0);
+  expect(debug.trafficVehiclesTotal).toBeGreaterThanOrEqual(PILOT_MIN_TRAFFIC_VEHICLES);
+  expect(debug.trafficTimeSeconds).toBeGreaterThanOrEqual(0);
+  expect(Number.isFinite(debug.trafficTimeSeconds)).toBe(true);
   expect(debug.timeOfDayHours).toBe(9.5);
   expect(debug.drawCalls).toBeGreaterThanOrEqual(PILOT_MIN_DRAW_CALLS);
   expect(debug.drawCalls).toBeLessThanOrEqual(PILOT_MAX_DRAW_CALLS);
@@ -385,7 +455,7 @@ test("real Las Piñas pilot world renders vegetation, water, shadows and time of
   await expect(page.locator('[data-field="buildings"]')).toHaveText("5,340");
   await expect(page.locator('[data-field="trees"]')).toHaveText("14,138");
   await expect(page.locator('[data-field="water"]')).toHaveText("20");
-  await expect(page.locator('[data-field="draw-calls"]')).toHaveText(/^(1[0-9]|[2-6][0-9]|7[0-2])$/);
+  await expect(page.locator('[data-field="draw-calls"]')).toHaveText(/^(1[0-9]|[2-8][0-9]|90)$/);
   await expect(page.locator('[data-field="triangles"]')).toHaveText(/^\d{6,7}$/);
   await expect(page.locator('[data-field="time-of-day"]')).toHaveText("09:30 PHT");
 
@@ -420,40 +490,83 @@ test("real Las Piñas pilot world renders vegetation, water, shadows and time of
   const captureShot = async (
     path: string,
     label: string,
-  ): Promise<{ colors: number; warmth: number }> => {
+  ): Promise<{ colors: number; warmth: number; luminance: number; png: DecodedPng }> => {
     const shot = await page.screenshot({ path, fullPage: false });
     const png = decodePng(shot);
     const colors = countUniqueColors(png);
     const warmth = meanRedToBlueRatio(png);
+    const luminance = meanLuminance(png);
     console.log(label, "UNIQUE_COLORS", String(colors));
     console.log(label, "WARMTH", warmth.toFixed(4));
+    console.log(label, "LUMINANCE", luminance.toFixed(2));
     expect(png.width).toBeGreaterThanOrEqual(MIN_CANVAS_WIDTH);
     expect(png.height).toBeGreaterThanOrEqual(MIN_CANVAS_HEIGHT);
     expect(colors).toBeGreaterThan(MIN_PILOT_UNIQUE_COLORS);
-    return { colors, warmth };
+    return { colors, warmth, luminance, png };
   };
 
-  // 1. Oblique over SM Southmall, grid-mullioned white SMDC condos, Pilar Village houses and rain trees.
-  await setPilotView(9.5, PILOT_SOUTHMALL_POS, PILOT_SOUTHMALL_TARGET);
-  const southmall = await captureShot(PILOT_SOUTHMALL_SCREENSHOT_PATH, "PILOT_SOUTHMALL_SMDC");
+  // Live traffic motion: sample actual vehicle transforms, wait ~900 ms of animation
+  // frames, then confirm at least one sampled vehicle moved forward with zero NaNs.
+  const trafficTimeBefore = await page.evaluate(
+    () => window.__SANDBOX_DEBUG__?.trafficTimeSeconds ?? 0,
+  );
+  const trafficBefore = await page.evaluate(
+    () => window.__SANDBOX_DEBUG__?.getSampleTrafficPositions() ?? [],
+  );
+  expect(trafficBefore.length).toBeGreaterThan(0);
+  await page.waitForTimeout(PILOT_TRAFFIC_MOTION_WAIT_MS);
+  await page.waitForFunction(
+    (start: number) => (window.__SANDBOX_DEBUG__?.trafficTimeSeconds ?? 0) > start + 0.3,
+    trafficTimeBefore,
+    { timeout: 20_000 },
+  );
+  const trafficAfter = await page.evaluate(
+    () => window.__SANDBOX_DEBUG__?.getSampleTrafficPositions() ?? [],
+  );
+  expect(trafficAfter.length).toBe(trafficBefore.length);
+  let maxTrafficDelta = 0;
+  for (let index = 0; index < trafficBefore.length; index += 1) {
+    const before = trafficBefore[index];
+    const after = trafficAfter[index];
+    if (before === undefined || after === undefined) {
+      continue;
+    }
+    for (const sample of [before, after]) {
+      expect(Number.isFinite(sample.x)).toBe(true);
+      expect(Number.isFinite(sample.y)).toBe(true);
+      expect(Number.isFinite(sample.z)).toBe(true);
+      expect(Number.isFinite(sample.yawRad)).toBe(true);
+    }
+    const delta = Math.hypot(after.x - before.x, after.z - before.z);
+    expect(Number.isFinite(delta)).toBe(true);
+    maxTrafficDelta = Math.max(maxTrafficDelta, delta);
+  }
+  console.log("PILOT_LIVE_TRAFFIC_DELTA_METERS", maxTrafficDelta.toFixed(3));
+  expect(maxTrafficDelta).toBeGreaterThan(PILOT_MIN_TRAFFIC_MOTION_METERS);
 
-  // 2. Mid-low corridor looking down Alabang-Zapote Road: 4-lane asphalt, markings,
-  //    sidewalks, zebra crosswalks, median strip, weathered/rusted warehouse bays.
+  // Morning baseline from the Golden camera for a direct same-camera warmth delta.
+  await setPilotView(9.5, PILOT_GOLDEN_POS, PILOT_GOLDEN_TARGET);
+  const morningPng = decodePng(await page.screenshot({ fullPage: false }));
+  const morningWarmth = meanRedToBlueRatio(morningPng);
+  console.log("PILOT_MORNING_GOLDEN_CAM_WARMTH", morningWarmth.toFixed(4));
+
+  // 1. Daytime life down Alabang-Zapote Road: live traffic, parked cars, utility poles and
+  //    sagging cables, streetlights, storefront signs, billboards and drifting clouds.
   await setPilotView(9.5, PILOT_ROAD_POS, PILOT_ROAD_TARGET);
-  await captureShot(PILOT_ROAD_SCREENSHOT_PATH, "PILOT_ROAD_CORRIDOR");
+  await captureShot(PILOT_ROAD_SCREENSHOT_PATH, "PILOT_ALABANG_ZAPOTE_LIFE");
 
-  // 3. Close-up over subdivision houses: gabled/hipped/shed/flat-deck mix, pastel walls,
-  //    weathered/rusted roofs, rooftop water tanks, and local marked roads.
-  await setPilotView(9.5, PILOT_HOUSES_POS, PILOT_HOUSES_TARGET);
-  await captureShot(PILOT_HOUSES_SCREENSHOT_PATH, "PILOT_HOUSES_VARIETY");
+  // 2. Tight signalized intersection close-up: mast-arm traffic lights with cycling lens,
+  //    zebra crosswalks, storefront signs, stopped/moving vehicles and sidewalk lamps.
+  await setPilotView(9.5, PILOT_INTERSECTION_POS, PILOT_INTERSECTION_TARGET);
+  await captureShot(PILOT_INTERSECTION_SCREENSHOT_PATH, "PILOT_INTERSECTION_CLOSEUP");
 
-  // 4. Dense rain-tree umbrella grove with sparse flame trees and a marked parking apron.
-  await setPilotView(9.5, PILOT_GROVES_POS, PILOT_GROVES_TARGET);
-  await captureShot(PILOT_GROVES_SCREENSHOT_PATH, "PILOT_GROVES_FLAME");
+  // 3. Busy marked parking apron: vibrant parked sedans, vans, pickups and trucks among rain trees.
+  await setPilotView(9.5, PILOT_PARKING_POS, PILOT_PARKING_TARGET);
+  await captureShot(PILOT_PARKING_SCREENSHOT_PATH, "PILOT_PARKING_APRON");
 
-  // 5. Golden Hour: click the preset, confirm HUD/debug updates, capture warmth from the
-  //    same Southmall/SMDC camera so the morning-to-golden warmth delta is directly comparable.
-  await setPilotView(9.5, PILOT_SOUTHMALL_POS, PILOT_SOUTHMALL_TARGET);
+  // 4. Golden Hour: click the preset, confirm HUD/debug updates, capture warm apricot clouds,
+  //    warm shadows, glowing billboards and awakening lamps, and verify the warmth shift.
+  await setPilotView(9.5, PILOT_GOLDEN_POS, PILOT_GOLDEN_TARGET);
   await page.locator('[data-preset="golden"]').click();
   await expect(page.locator('[data-field="time-of-day"]')).toHaveText("17:15 PHT");
   await expect(page.locator('[data-preset="golden"]')).toHaveClass(/is-active/);
@@ -461,8 +574,25 @@ test("real Las Piñas pilot world renders vegetation, water, shadows and time of
     .poll(async () => page.evaluate(() => window.__SANDBOX_DEBUG__?.timeOfDayHours ?? -1))
     .toBe(17.25);
   await page.waitForTimeout(CAMERA_SETTLE_MS);
-  const golden = await captureShot(PILOT_GOLDEN_SCREENSHOT_PATH, "PILOT_GOLDEN");
-  expect(golden.warmth).toBeGreaterThan(southmall.warmth + GOLDEN_WARMTH_MARGIN);
+  const golden = await captureShot(PILOT_GOLDEN_SCREENSHOT_PATH, "PILOT_GOLDEN_CLOUDS");
+  expect(golden.warmth).toBeGreaterThan(morningWarmth + GOLDEN_WARMTH_MARGIN);
+
+  // 5. Twilight: click the Twilight preset, confirm 18.6 (18:36 PHT) renders without black
+  //    crush or clipped whites, and capture glowing windows, lamps, headlights and dusk clouds.
+  await page.locator('[data-preset="twilight"]').click();
+  await expect(page.locator('[data-field="time-of-day"]')).toHaveText("18:36 PHT");
+  await expect(page.locator('[data-preset="twilight"]')).toHaveClass(/is-active/);
+  await expect
+    .poll(async () => page.evaluate(() => window.__SANDBOX_DEBUG__?.timeOfDayHours ?? -1))
+    .toBe(18.6);
+  await setPilotView(18.6, PILOT_TWILIGHT_POS, PILOT_TWILIGHT_TARGET);
+  const twilight = await captureShot(PILOT_TWILIGHT_SCREENSHOT_PATH, "PILOT_TWILIGHT_GLOW");
+  const twilightClipping = clippedPixelFractions(twilight.png);
+  console.log("PILOT_TWILIGHT_CLIPPING", JSON.stringify(twilightClipping));
+  expect(twilight.luminance).toBeGreaterThan(25);
+  expect(twilight.luminance).toBeLessThan(170);
+  expect(twilightClipping.black).toBeLessThan(0.45);
+  expect(twilightClipping.white).toBeLessThan(0.15);
 
   expect(consoleErrors).toEqual([]);
   expect(shaderWarnings).toEqual([]);

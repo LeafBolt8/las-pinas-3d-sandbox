@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { describe, expect, it, vi } from "vitest";
 import { BUILDING_CONSTANTS } from "../../src/lib/constants/world";
+import { WINDOW_EMISSIVE_COOL, WINDOW_EMISSIVE_TINT } from "../../src/lib/constants/theme";
 import {
   buildChunkBuildingBatches,
   createChunkBuildingMeshes,
@@ -573,8 +574,30 @@ describe("buildChunkBuildingBatches — world-composite satellite roof UVs", () 
   });
 });
 
-function withStubCanvasDocument(run: (info: { canvases: { width: number; height: number }[]; fillCalls: () => number }) => void): void {
-  const canvases: { width: number; height: number }[] = [];
+interface StubFillEvent {
+  readonly canvasIndex: number;
+  readonly style: string;
+  readonly alpha: number;
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+interface StubCanvasInfo {
+  readonly width: number;
+  readonly height: number;
+}
+
+function withStubCanvasDocument(
+  run: (info: {
+    canvases: StubCanvasInfo[];
+    fillCalls: () => number;
+    fills: readonly StubFillEvent[];
+  }) => void,
+): void {
+  const canvases: StubCanvasInfo[] = [];
+  const fills: StubFillEvent[] = [];
   let fillCalls = 0;
   const gradient = { addColorStop: () => undefined };
   vi.stubGlobal("document", {
@@ -582,11 +605,21 @@ function withStubCanvasDocument(run: (info: { canvases: { width: number; height:
       if (tag !== "canvas") {
         return {};
       }
+      const canvasIndex = canvases.length;
       const context = {
         fillStyle: "",
         globalAlpha: 1,
-        fillRect: () => {
+        fillRect: (x: number, y: number, width: number, height: number) => {
           fillCalls += 1;
+          fills.push({
+            canvasIndex,
+            style: String(context.fillStyle),
+            alpha: Number(context.globalAlpha),
+            x,
+            y,
+            width,
+            height,
+          });
         },
         createLinearGradient: () => gradient,
       };
@@ -600,7 +633,7 @@ function withStubCanvasDocument(run: (info: { canvases: { width: number; height:
     },
   });
   try {
-    run({ canvases, fillCalls: () => fillCalls });
+    run({ canvases, fillCalls: () => fillCalls, fills });
   } finally {
     vi.unstubAllGlobals();
   }
@@ -632,12 +665,12 @@ describe("Pass 3.2 trim swatches and PBR texture sets", () => {
     }
   });
 
-  it("builds 2048 facade and 1024 roof PBR texture sets with bump and roughness maps", () => {
+  it("builds 2048 facade (map/bump/roughness/emissive) and 1024 roof PBR texture sets", () => {
     withStubCanvasDocument((info) => {
       const facade = createLasPinasFacadeTextureSet();
       const roof = createPitchedRoofTextureSet();
-      expect(info.canvases.slice(0, 3).map((canvas) => canvas.width)).toEqual([2048, 2048, 2048]);
-      expect(info.canvases.slice(3, 6).map((canvas) => canvas.width)).toEqual([1024, 1024, 1024]);
+      expect(info.canvases.slice(0, 4).map((canvas) => canvas.width)).toEqual([2048, 2048, 2048, 2048]);
+      expect(info.canvases.slice(4, 7).map((canvas) => canvas.width)).toEqual([1024, 1024, 1024]);
       expect(info.fillCalls()).toBeGreaterThan(1000);
       for (const set of [facade, roof]) {
         expect(set.map).toBeInstanceOf(THREE.CanvasTexture);
@@ -660,6 +693,45 @@ describe("Pass 3.2 trim swatches and PBR texture sets", () => {
       expect(roof.map.wrapS).toBe(THREE.RepeatWrapping);
       expect(roof.map.wrapT).toBe(THREE.RepeatWrapping);
       expect((roof.map.image as HTMLCanvasElement).width).toBe(1024);
+
+      // Pass 4.4 facade emissive map: 2048x2048 SRGB, black base, lit panes only in Bands 0-3.
+      expect(facade.emissiveMap).toBeInstanceOf(THREE.CanvasTexture);
+      expect(facade.emissiveMap.image).not.toBe(facade.map.image);
+      expect(facade.emissiveMap.colorSpace).toBe(THREE.SRGBColorSpace);
+      expect(facade.emissiveMap.wrapS).toBe(THREE.RepeatWrapping);
+      expect(facade.emissiveMap.wrapT).toBe(THREE.ClampToEdgeWrapping);
+      expect((facade.emissiveMap.image as HTMLCanvasElement).width).toBe(2048);
+      expect((facade.emissiveMap.image as HTMLCanvasElement).height).toBe(2048);
+
+      const emissiveFills = info.fills.filter((fill) => fill.canvasIndex === 3);
+      expect(emissiveFills.length).toBeGreaterThan(40);
+      const baseFill = emissiveFills.find(
+        (fill) => fill.x === 0 && fill.y === 0 && fill.width === 2048 && fill.height === 2048,
+      );
+      expect(baseFill).toBeDefined();
+      expect(baseFill?.style).toBe("rgba(0, 0, 0, 1)");
+      const warmStyle = `rgba(${WINDOW_EMISSIVE_TINT[0]}, ${WINDOW_EMISSIVE_TINT[1]}, ${WINDOW_EMISSIVE_TINT[2]}, `;
+      const coolStyle = `rgba(${WINDOW_EMISSIVE_COOL[0]}, ${WINDOW_EMISSIVE_COOL[1]}, ${WINDOW_EMISSIVE_COOL[2]}, `;
+      const trimTop = BUILDING_CONSTANTS.TRIM_BAND_TOP_Y_PX;
+      let warmCount = 0;
+      let coolCount = 0;
+      for (const fill of emissiveFills) {
+        if (fill.style === "rgba(0, 0, 0, 1)") {
+          continue;
+        }
+        expect(fill.style.startsWith(warmStyle) || fill.style.startsWith(coolStyle)).toBe(true);
+        if (fill.style.startsWith(warmStyle)) {
+          warmCount += 1;
+        } else {
+          coolCount += 1;
+        }
+        // Strictly zero emissive inside Band 4 trim, concrete piers, walls and roofs.
+        expect(fill.y).toBeGreaterThanOrEqual(0);
+        expect(fill.y + fill.height).toBeLessThanOrEqual(trimTop);
+        expect(fill.alpha).toBeGreaterThan(0);
+      }
+      expect(warmCount).toBeGreaterThan(10);
+      expect(coolCount).toBeGreaterThan(2);
     });
   });
 });

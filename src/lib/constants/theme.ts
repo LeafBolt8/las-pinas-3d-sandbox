@@ -239,6 +239,110 @@ export const VEGETATION_PALETTE = {
   flameTreeTrunk: [82, 62, 46],
 } as const satisfies Readonly<Record<string, RgbTuple>>;
 
+/** Pass 4.4 Manila vehicle fleet paint, trim, glass, tire and lamp palette. */
+export const VEHICLE_PAINT_PALETTE = {
+  white: [238, 238, 234],
+  pearl_silver: [196, 202, 206],
+  silver: [186, 192, 196],
+  dark_charcoal: [66, 70, 74],
+  dark_gray: [60, 64, 68],
+  black: [28, 30, 32],
+  crimson_red: [178, 38, 34],
+  red: [170, 42, 36],
+  navy_blue: [42, 72, 136],
+  blue: [38, 78, 148],
+  maroon: [104, 36, 40],
+  jeepney_yellow_orange: [232, 166, 40],
+  taxi_yellow: [240, 196, 54],
+  teal_green: [44, 120, 108],
+  fleet_orange: [216, 108, 42],
+  fleet_cream: [228, 218, 190],
+} as const satisfies Readonly<Record<string, RgbTuple>>;
+
+export const VEHICLE_TEMPLATE_SHADES = {
+  paint: [255, 255, 255],
+  glass: [34, 44, 54],
+  glassLight: [92, 118, 140],
+  tire: [26, 26, 28],
+  tireHub: [118, 122, 124],
+  bumper: [92, 96, 100],
+  chrome: [190, 196, 198],
+  bedLiner: [46, 48, 50],
+  headlight: [252, 244, 214],
+  taillight: [206, 40, 34],
+  roofRack: [150, 156, 160],
+} as const satisfies Readonly<Record<string, RgbTuple>>;
+
+/** Pass 4.4 street prop, lamp, signal, concrete pole and cable palette. */
+export const STREET_PROP_PALETTE = {
+  galvanizedSteel: [164, 172, 176],
+  steelShade: [112, 120, 126],
+  steelDark: [66, 72, 76],
+  agedConcretePole: [166, 162, 150],
+  concretePoleShade: [122, 118, 108],
+  crossArm: [74, 76, 78],
+  insulator: [214, 220, 222],
+  cable: [42, 44, 46],
+  lampGlow: [255, 214, 132],
+  lampGlassDay: [198, 206, 210],
+  lampPool: [255, 198, 104],
+  signalHousing: [36, 40, 42],
+  signalHousingTrim: [82, 88, 90],
+  signalRed: [240, 58, 44],
+  signalRedDim: [82, 26, 24],
+  signalAmber: [248, 170, 40],
+  signalAmberDim: [84, 58, 18],
+  signalGreen: [46, 214, 118],
+  signalGreenDim: [20, 74, 44],
+  billboardFrame: [74, 80, 84],
+  billboardTruss: [116, 124, 128],
+  lampPoolGradient: [255, 255, 255],
+} as const satisfies Readonly<Record<string, RgbTuple>>;
+
+/** Pass 4.4 neutral fictional Filipino sign palette: 16 slots (background, accent, text). */
+export interface SignSlotPalette {
+  readonly background: RgbTuple;
+  readonly accent: RgbTuple;
+  readonly text: RgbTuple;
+}
+
+export const SIGNAGE_PALETTE: readonly SignSlotPalette[] = [
+  { background: [176, 38, 34], accent: [248, 218, 128], text: [255, 246, 224] },
+  { background: [26, 104, 92], accent: [244, 224, 146], text: [250, 246, 232] },
+  { background: [238, 196, 46], accent: [128, 40, 32], text: [58, 34, 24] },
+  { background: [34, 74, 128], accent: [238, 190, 74], text: [250, 246, 234] },
+  { background: [228, 224, 208], accent: [34, 104, 84], text: [38, 58, 52] },
+  { background: [42, 122, 164], accent: [244, 220, 128], text: [250, 248, 240] },
+  { background: [222, 100, 38], accent: [248, 226, 140], text: [255, 246, 228] },
+  { background: [124, 62, 110], accent: [240, 188, 194], text: [252, 240, 246] },
+  { background: [166, 54, 46], accent: [242, 202, 116], text: [255, 244, 226] },
+  { background: [48, 132, 110], accent: [230, 244, 224], text: [248, 252, 244] },
+  { background: [30, 86, 132], accent: [220, 236, 244], text: [246, 250, 252] },
+  { background: [224, 170, 48], accent: [126, 72, 34], text: [64, 42, 22] },
+  { background: [70, 78, 86], accent: [240, 192, 72], text: [248, 244, 232] },
+  { background: [196, 74, 116], accent: [250, 226, 188], text: [255, 246, 236] },
+  { background: [38, 54, 86], accent: [86, 208, 210], text: [242, 248, 252] },
+  { background: [112, 78, 48], accent: [238, 212, 152], text: [252, 242, 222] },
+];
+
+/** Pass 4.4 drifting Manila cumulus cloud palette. */
+export const CLOUDS_PALETTE = {
+  dayLit: [250, 252, 253],
+  dayShade: [174, 190, 212],
+  goldenLit: [255, 214, 170],
+  goldenShade: [148, 126, 156],
+  twilightLit: [216, 166, 160],
+  twilightShade: [72, 72, 110],
+  horizonHaze: [208, 220, 232],
+} as const satisfies Readonly<Record<string, RgbTuple>>;
+
+export const SIGNAGE_EMISSIVE_WHITE: RgbTuple = [255, 255, 255];
+
+/** Pass 4.4 dusk window emissive tints. */
+export const WINDOW_EMISSIVE_TINT: RgbTuple = [255, 214, 150];
+export const WINDOW_EMISSIVE_COOL: RgbTuple = [222, 234, 250];
+export const WINDOW_EMISSIVE_BLACK: RgbTuple = [0, 0, 0];
+
 /** Pass 4 tropical river and creek water colors (numeric sRGB tuples). */
 export const WATER_PALETTE = {
   deep: [24, 78, 96],

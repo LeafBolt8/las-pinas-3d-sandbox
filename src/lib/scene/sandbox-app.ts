@@ -4,12 +4,20 @@ import {
   BUILDING_CONSTANTS,
   CAMERA_DEFAULTS,
   CAMERA_FRAMING,
+  DUSK_FACTOR_START_HOURS,
+  DUSK_GOLDEN_FACTOR,
+  DUSK_GOLDEN_HOURS,
+  DUSK_TWILIGHT_FACTOR,
+  DUSK_TWILIGHT_HOURS,
   FPS_SAMPLE_WINDOW_MS,
   MAX_RENDERER_PIXEL_RATIO,
   TELEMETRY_INTERVAL_MS,
   TIME_OF_DAY_DEFAULT_HOURS,
   TIME_OF_DAY_EVENT,
+  WINDOW_GLOW_GOLDEN_INTENSITY,
+  WINDOW_GLOW_TWILIGHT_INTENSITY,
 } from "../constants/world";
+import { WINDOW_EMISSIVE_TINT, srgbTupleToLinear } from "../constants/theme";
 import { chunkGridToLocalBounds, localToLatLon } from "../geo/projection";
 import {
   chunkFileUrl,
@@ -30,7 +38,14 @@ import { createRoadGroup, type RoadGroupResult } from "./roads";
 import { createLandmarksV2Group, type LandmarksV2Group } from "./landmarks-v2";
 import { buildChunkWaterGeometry, createWaterMaterial, updateWaterAtmosphere } from "./water";
 import { createTerrainMesh } from "./terrain";
+import {
+  createStreetPropsGroup,
+  type StreetPropsResult,
+} from "./street-props";
+import { createTrafficSystem, type TrafficSystem } from "./traffic";
+import { createCloudsSystem, type CloudsSystem } from "./clouds";
 import type {
+  AtmosphereState,
   BuildingArchetype,
   ChunkBuildingsData,
   ChunkElevationData,
@@ -40,6 +55,7 @@ import type {
   ChunkVegetationData,
   ChunkWaterData,
   SandboxDebugHandle,
+  TrafficSamplePosition,
   TreeKind,
   WorldManifest,
 } from "../../types/world";
@@ -61,6 +77,10 @@ export interface SandboxTelemetry {
   readonly waterPolygonsTotal: number;
   readonly roadsTotal: number;
   readonly parkingAreasTotal: number;
+  readonly propsTotal: number;
+  readonly propsByKind: Record<string, number>;
+  readonly trafficVehiclesTotal: number;
+  readonly trafficTimeSeconds: number;
   readonly timeOfDayHours: number;
 }
 
@@ -242,6 +262,53 @@ function emptyTreeCounts(): Record<TreeKind, number> {
   };
 }
 
+function smoothStep01(value: number): number {
+  const clamped = Math.min(1, Math.max(0, value));
+  return clamped * clamped * (3 - 2 * clamped);
+}
+
+/** 0 through bright daytime, ~0.48 at Golden Hour and 1.0 at Twilight 18:36. */
+export function computeDuskFactor(hours: number): number {
+  if (!Number.isFinite(hours) || hours <= DUSK_FACTOR_START_HOURS) {
+    return 0;
+  }
+  if (hours <= DUSK_GOLDEN_HOURS) {
+    const t = smoothStep01(
+      (hours - DUSK_FACTOR_START_HOURS) / (DUSK_GOLDEN_HOURS - DUSK_FACTOR_START_HOURS),
+    );
+    return t * DUSK_GOLDEN_FACTOR;
+  }
+  if (hours < DUSK_TWILIGHT_HOURS) {
+    const t = smoothStep01(
+      (hours - DUSK_GOLDEN_HOURS) / (DUSK_TWILIGHT_HOURS - DUSK_GOLDEN_HOURS),
+    );
+    return DUSK_GOLDEN_FACTOR + t * (DUSK_TWILIGHT_FACTOR - DUSK_GOLDEN_FACTOR);
+  }
+  return DUSK_TWILIGHT_FACTOR;
+}
+
+function computeWindowGlowIntensity(hours: number): number {
+  if (!Number.isFinite(hours) || hours <= DUSK_FACTOR_START_HOURS) {
+    return 0;
+  }
+  if (hours <= DUSK_GOLDEN_HOURS) {
+    const t = smoothStep01(
+      (hours - DUSK_FACTOR_START_HOURS) / (DUSK_GOLDEN_HOURS - DUSK_FACTOR_START_HOURS),
+    );
+    return t * WINDOW_GLOW_GOLDEN_INTENSITY;
+  }
+  if (hours < DUSK_TWILIGHT_HOURS) {
+    const t = smoothStep01(
+      (hours - DUSK_GOLDEN_HOURS) / (DUSK_TWILIGHT_HOURS - DUSK_GOLDEN_HOURS),
+    );
+    return (
+      WINDOW_GLOW_GOLDEN_INTENSITY +
+      t * (WINDOW_GLOW_TWILIGHT_INTENSITY - WINDOW_GLOW_GOLDEN_INTENSITY)
+    );
+  }
+  return WINDOW_GLOW_TWILIGHT_INTENSITY;
+}
+
 function frameCameraForWorld(
   camera: THREE.PerspectiveCamera,
   controls: MapControls,
@@ -289,7 +356,12 @@ export async function mountSandboxApp(
     waterPolygonsTotal: 0,
     roadsTotal: 0,
     parkingAreasTotal: 0,
+    propsTotal: 0,
+    propsByKind: {},
+    trafficVehiclesTotal: 0,
+    trafficTimeSeconds: 0,
     timeOfDayHours: TIME_OF_DAY_DEFAULT_HOURS,
+    getSampleTrafficPositions: () => [],
     setCameraView: () => {
       return;
     },
@@ -346,6 +418,9 @@ export async function mountSandboxApp(
   let vegetationInstances: VegetationInstancedGroup | null = null;
   let roadsResult: RoadGroupResult | null = null;
   let landmarksV2Result: LandmarksV2Group | null = null;
+  let streetPropsResult: StreetPropsResult | null = null;
+  let trafficSystem: TrafficSystem | null = null;
+  let cloudsSystem: CloudsSystem | null = null;
   let timeOfDayHours = TIME_OF_DAY_DEFAULT_HOURS;
   let timeOfDayListener: ((event: Event) => void) | null = null;
 
@@ -357,6 +432,9 @@ export async function mountSandboxApp(
     controls.target.set(target[0], target[1], target[2]);
     controls.update();
     atmosphereRig?.update(camera.position, controls.target);
+    if (cloudsSystem !== null && atmosphereRig !== null) {
+      cloudsSystem.update(0, camera.position, atmosphereRig.getState());
+    }
     renderer.render(scene, camera);
   };
 
@@ -393,6 +471,9 @@ export async function mountSandboxApp(
     controls.dispose();
     roadsResult?.dispose();
     landmarksV2Result?.dispose();
+    streetPropsResult?.dispose();
+    trafficSystem?.dispose();
+    cloudsSystem?.dispose();
     vegetationInstances?.dispose();
     atmosphereRig?.dispose();
     for (const geometry of geometries) {
@@ -422,10 +503,12 @@ export async function mountSandboxApp(
       facadeTextureSet.map,
       facadeTextureSet.bumpMap,
       facadeTextureSet.roughnessMap,
+      facadeTextureSet.emissiveMap,
       pitchedRoofTextureSet.map,
       pitchedRoofTextureSet.bumpMap,
       pitchedRoofTextureSet.roughnessMap,
     );
+    const windowEmissiveLinear = srgbTupleToLinear(WINDOW_EMISSIVE_TINT);
     const wallsMaterial = new THREE.MeshStandardMaterial({
       map: facadeTextureSet.map,
       bumpMap: facadeTextureSet.bumpMap,
@@ -435,6 +518,13 @@ export async function mountSandboxApp(
       metalness: BUILDING_CONSTANTS.WALLS_METALNESS,
       vertexColors: true,
       side: THREE.FrontSide,
+      emissive: new THREE.Color(
+        windowEmissiveLinear.r,
+        windowEmissiveLinear.g,
+        windowEmissiveLinear.b,
+      ),
+      emissiveMap: facadeTextureSet.emissiveMap,
+      emissiveIntensity: 0,
     });
     wallsMaterial.name = "building-walls-material";
     const pitchedRoofsMaterial = new THREE.MeshStandardMaterial({
@@ -523,11 +613,36 @@ export async function mountSandboxApp(
     }
 
     const allProps = loadedChunks.flatMap((chunk) => chunk.props?.props ?? []);
+    const allIntersections = loadedChunks.flatMap((chunk) => chunk.roads?.intersections ?? []);
+    const allTrafficLanes = loadedChunks.flatMap((chunk) => chunk.roads?.trafficLanes ?? []);
+    const propsByKind: Record<string, number> = {};
+    for (const prop of allProps) {
+      propsByKind[prop.kind] = (propsByKind[prop.kind] ?? 0) + 1;
+    }
+    const propsTotal = allProps.length;
     const landmarks = createLandmarksV2Group(allProps);
     if (landmarks !== null) {
       landmarksV2Result = landmarks;
       scene.add(landmarks.group);
     }
+
+    const streetProps = createStreetPropsGroup({
+      props: allProps,
+      intersections: allIntersections,
+    });
+    streetPropsResult = streetProps;
+    scene.add(streetProps.group);
+
+    const traffic = createTrafficSystem({
+      lanes: allTrafficLanes,
+      intersections: allIntersections,
+    });
+    trafficSystem = traffic;
+    scene.add(traffic.group);
+
+    const clouds = createCloudsSystem();
+    cloudsSystem = clouds;
+    scene.add(clouds.mesh);
 
     const activeChunks: string[] = [];
     let buildingsTotal = 0;
@@ -610,6 +725,21 @@ export async function mountSandboxApp(
     let fps = 0;
     let lastTelemetryTime = 0;
     let ready = false;
+    let trafficTimeSeconds = 0;
+    let lastTrafficFrameNow: number | null = null;
+
+    const applyAtmosphereDependent = (
+      dtSeconds: number,
+      timeSeconds: number,
+      state: AtmosphereState,
+    ): void => {
+      const duskFactor = computeDuskFactor(state.hours);
+      wallsMaterial.emissiveIntensity = computeWindowGlowIntensity(state.hours);
+      streetProps.update(timeSeconds, duskFactor);
+      traffic.update(dtSeconds, timeSeconds, duskFactor);
+      clouds.update(timeSeconds, camera.position, state);
+    };
+    applyAtmosphereDependent(0, 0, rig.getState());
 
     function publishState(): void {
       const local = { x: camera.position.x, z: camera.position.z };
@@ -635,7 +765,12 @@ export async function mountSandboxApp(
         waterPolygonsTotal,
         roadsTotal,
         parkingAreasTotal,
+        propsTotal,
+        propsByKind: { ...propsByKind },
+        trafficVehiclesTotal: traffic.vehiclesTotal,
+        trafficTimeSeconds,
         timeOfDayHours,
+        getSampleTrafficPositions: (): TrafficSamplePosition[] => traffic.getSamplePositions(8),
         setCameraView,
         setTimeOfDay,
       });
@@ -656,6 +791,10 @@ export async function mountSandboxApp(
         waterPolygonsTotal,
         roadsTotal,
         parkingAreasTotal,
+        propsTotal,
+        propsByKind: { ...propsByKind },
+        trafficVehiclesTotal: traffic.vehiclesTotal,
+        trafficTimeSeconds,
         timeOfDayHours,
       });
     }
@@ -667,6 +806,7 @@ export async function mountSandboxApp(
       const next = rig.setTimeOfDay(hours);
       timeOfDayHours = next.hours;
       updateWaterAtmosphere(waterShaderMaterial, next);
+      applyAtmosphereDependent(0, trafficTimeSeconds, next);
       rig.update(camera.position, controls.target);
       renderer.render(scene, camera);
       renderer.render(scene, camera);
@@ -688,10 +828,17 @@ export async function mountSandboxApp(
       animationFrameId = requestAnimationFrame(animate);
       controls.update();
       const elapsedSeconds = (now - animationStartTime) / 1000;
+      if (lastTrafficFrameNow === null) {
+        lastTrafficFrameNow = now;
+      }
+      const dtSeconds = Math.min(0.1, Math.max(0, (now - lastTrafficFrameNow) / 1000));
+      lastTrafficFrameNow = now;
+      trafficTimeSeconds += dtSeconds;
       if (waterTimeUniform !== undefined) {
         waterTimeUniform.value = elapsedSeconds;
       }
       updateVegetationTime(elapsedSeconds);
+      applyAtmosphereDependent(dtSeconds, trafficTimeSeconds, rig.getState());
       rig.update(camera.position, controls.target);
       renderer.render(scene, camera);
 

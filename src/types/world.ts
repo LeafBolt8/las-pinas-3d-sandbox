@@ -76,6 +76,14 @@ export type PropKind =
 
 export type ParkingAreaKind = "osm" | "apron";
 export type TrafficLaneDirection = "forward" | "reverse";
+export type TrafficSignalState = "green" | "amber" | "red";
+
+export interface TrafficSamplePosition {
+  readonly x: number;
+  readonly y: number;
+  readonly z: number;
+  readonly yawRad: number;
+}
 
 export type WaterKind = "river" | "creek" | "pond" | "coastal";
 
@@ -359,6 +367,10 @@ export interface TelemetrySnapshot {
   readonly waterPolygonsTotal: number;
   readonly roadsTotal: number;
   readonly parkingAreasTotal: number;
+  readonly propsTotal: number;
+  readonly propsByKind: Record<string, number>;
+  readonly trafficVehiclesTotal: number;
+  readonly trafficTimeSeconds: number;
   readonly timeOfDayHours: number;
 }
 
@@ -382,7 +394,12 @@ export interface SandboxDebugHandle {
   readonly waterPolygonsTotal: number;
   readonly roadsTotal: number;
   readonly parkingAreasTotal: number;
+  readonly propsTotal: number;
+  readonly propsByKind: Record<string, number>;
+  readonly trafficVehiclesTotal: number;
+  readonly trafficTimeSeconds: number;
   readonly timeOfDayHours: number;
+  readonly getSampleTrafficPositions: () => TrafficSamplePosition[];
   readonly setCameraView: (
     pos: [number, number, number],
     target: [number, number, number],
