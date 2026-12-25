@@ -28,7 +28,7 @@ import type {
   ChunkVegetationData,
   ChunkWaterData,
   GeoOrigin,
-  LandmarkPreset,
+  ManifestLandmark,
   ParkingAreaKind,
   PropKind,
   RgbTuple,
@@ -316,7 +316,7 @@ function parseBakerV2(value: unknown): BakerV2Summary {
   };
 }
 
-function parseLandmark(value: unknown, index: number): LandmarkPreset {
+function parseLandmark(value: unknown, index: number): ManifestLandmark {
   const label = `manifest.landmarks[${index}]`;
   const record = requireRecord(value, label);
   return {

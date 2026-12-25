@@ -16,6 +16,10 @@ body {
   height: 100%;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .viewport-canvas {
   position: fixed;
   inset: 0;
@@ -34,44 +38,63 @@ body {
 
 .hud-panel {
   position: absolute;
-  padding: 14px 16px;
+  pointer-events: auto;
+  padding: 12px 14px;
   border: 1px solid var(--hud-border-subtle);
   border-radius: 12px;
-  background: color-mix(in srgb, var(--hud-bg-surface) 94%, transparent);
+  background: color-mix(in srgb, var(--hud-bg-surface) 92%, transparent);
   box-shadow: 0 10px 28px color-mix(in srgb, var(--hud-bg-surface) 82%, transparent);
   backdrop-filter: blur(8px);
 }
 
-.hud-card {
+/* --- Top-left Explorer bar ------------------------------------------------ */
+
+.hud-explorer {
   top: 16px;
   left: 16px;
-  max-width: 340px;
+  width: 468px;
+  max-width: calc(100vw - 340px);
   border-left: 3px solid var(--hud-accent-primary);
+}
+
+.hud-explorer__brandrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud-brand {
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .hud-card__title {
   margin: 0;
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
   letter-spacing: 0.01em;
   color: var(--hud-text-primary);
+  line-height: 1.15;
 }
 
 .hud-world {
-  margin-top: 4px;
-  font-size: 12px;
+  margin-top: 2px;
+  font-size: 11px;
   color: var(--hud-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .hud-status {
   display: inline-flex;
   align-items: center;
-  margin-top: 10px;
-  padding: 3px 10px;
+  flex: 0 0 auto;
+  padding: 3px 9px;
   border: 1px solid var(--hud-border-subtle);
   border-radius: 999px;
   background: var(--hud-bg-control);
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--hud-text-secondary);
@@ -92,10 +115,101 @@ body {
   color: var(--hud-status-error);
 }
 
+.hud-modes {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--hud-border-subtle);
+  border-radius: 9px;
+  background: var(--hud-bg-surface);
+}
+
+.hud-mode {
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--hud-text-secondary);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.hud-mode:hover {
+  color: var(--hud-text-primary);
+  border-color: var(--hud-border-active);
+}
+
+.hud-mode:focus-visible {
+  outline: 2px solid var(--hud-border-active);
+  outline-offset: 2px;
+}
+
+.hud-mode.is-active {
+  border-color: var(--hud-border-active);
+  background: color-mix(in srgb, var(--hud-accent-primary) 26%, var(--hud-bg-control));
+  color: var(--hud-text-primary);
+}
+
+.hud-landmarks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 9px;
+}
+
+.hud-landmark {
+  padding: 5px 9px;
+  border: 1px solid var(--hud-border-subtle);
+  border-radius: 999px;
+  background: var(--hud-bg-control);
+  color: var(--hud-text-secondary);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.hud-landmark:hover {
+  border-color: var(--hud-border-active);
+  color: var(--hud-text-primary);
+}
+
+.hud-landmark:focus-visible {
+  outline: 2px solid var(--hud-border-active);
+  outline-offset: 2px;
+}
+
+.hud-landmark.is-active {
+  border-color: var(--hud-accent-warm);
+  background: color-mix(in srgb, var(--hud-accent-warm) 24%, var(--hud-bg-control));
+  color: var(--hud-text-primary);
+}
+
+.hud-freefly-hint {
+  margin-top: 9px;
+  padding: 5px 9px;
+  border: 1px solid color-mix(in srgb, var(--hud-accent-primary) 60%, var(--hud-border-subtle));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--hud-accent-primary) 14%, var(--hud-bg-surface));
+  color: var(--hud-text-primary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* --- Top-right Environment card (Time of Day + Layers) -------------------- */
+
 .hud-timeofday {
   top: 16px;
   right: 16px;
-  width: 244px;
+  width: 268px;
   pointer-events: auto;
   border-right: 3px solid var(--hud-accent-warm);
   background: color-mix(in srgb, var(--hud-bg-elevated) 95%, transparent);
@@ -110,6 +224,10 @@ body {
   color: var(--hud-accent-warm);
 }
 
+.hud-layers__title {
+  color: var(--hud-accent-primary);
+}
+
 .hud-timeofday__clock {
   font-size: 24px;
   font-weight: 700;
@@ -120,7 +238,7 @@ body {
 
 .hud-timeofday__slider {
   width: 100%;
-  margin: 10px 0 10px;
+  margin: 8px 0;
   accent-color: var(--hud-accent-warm);
   cursor: pointer;
 }
@@ -165,18 +283,152 @@ body {
   color: var(--hud-text-primary);
 }
 
+.hud-divider {
+  height: 1px;
+  margin: 11px 0 9px;
+  background: var(--hud-border-subtle);
+}
+
+.hud-layers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.hud-layer {
+  padding: 5px 8px;
+  border: 1px solid var(--hud-border-subtle);
+  border-radius: 8px;
+  background: var(--hud-bg-control);
+  color: var(--hud-text-secondary);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+
+.hud-layer:hover {
+  border-color: var(--hud-border-active);
+  color: var(--hud-text-primary);
+}
+
+.hud-layer:focus-visible {
+  outline: 2px solid var(--hud-border-active);
+  outline-offset: 2px;
+}
+
+.hud-layer.is-active {
+  border-color: var(--hud-accent-primary);
+  background: color-mix(in srgb, var(--hud-accent-primary) 24%, var(--hud-bg-control));
+  color: var(--hud-text-primary);
+}
+
+/* --- Bottom-left Collapsible Telemetry card ------------------------------- */
+
 .hud-telemetry {
   left: 16px;
   bottom: 16px;
-  min-width: 256px;
+  min-width: 268px;
+  max-width: 360px;
+  padding: 8px 12px;
   background: color-mix(in srgb, var(--hud-bg-elevated) 95%, transparent);
   border-color: var(--hud-border-subtle);
 }
 
-.hud-telemetry__title {
-  margin: 0 0 8px;
-  font-size: 11px;
+.hud-telemetry__summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+  font-size: 12px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--hud-text-primary);
+  white-space: nowrap;
+}
+
+.hud-summary__item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.hud-summary__label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hud-text-muted);
+}
+
+.hud-summary__value {
+  color: var(--hud-text-primary);
+}
+
+.hud-summary__coords {
+  color: var(--hud-text-secondary);
+  font-weight: 600;
+}
+
+.hud-summary__mode {
+  padding: 2px 8px;
+  border: 1px solid var(--hud-border-subtle);
+  border-radius: 999px;
+  background: var(--hud-bg-control);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--hud-accent-primary);
+}
+
+.hud-telemetry__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border: 1px solid var(--hud-border-active);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--hud-accent-primary) 18%, var(--hud-bg-control));
+  color: var(--hud-text-primary);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.hud-telemetry__toggle:hover {
+  background: color-mix(in srgb, var(--hud-accent-primary) 30%, var(--hud-bg-control));
+}
+
+.hud-telemetry__toggle:focus-visible {
+  outline: 2px solid var(--hud-border-active);
+  outline-offset: 2px;
+}
+
+.hud-telemetry__chevron {
+  display: inline-block;
+  font-size: 11px;
+  line-height: 1;
+  transition: transform 120ms ease-out;
+}
+
+.hud-telemetry__toggle[aria-expanded="true"] .hud-telemetry__chevron {
+  transform: rotate(180deg);
+}
+
+.hud-telemetry__body {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid var(--hud-border-subtle);
+}
+
+.hud-telemetry__title {
+  margin: 0 0 7px;
+  font-size: 10px;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--hud-text-secondary);
@@ -185,9 +437,9 @@ body {
 .hud-telemetry__grid {
   display: grid;
   grid-template-columns: auto auto;
-  gap: 5px 18px;
+  gap: 4px 18px;
   margin: 0;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .hud-telemetry__label {

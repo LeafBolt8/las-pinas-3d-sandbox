@@ -1,16 +1,19 @@
 import * as THREE from "three";
-import { MapControls } from "three/examples/jsm/controls/MapControls.js";
 import {
   BUILDING_CONSTANTS,
   CAMERA_DEFAULTS,
   CAMERA_FRAMING,
+  DEFAULT_LAYER_VISIBILITY,
   DUSK_FACTOR_START_HOURS,
   DUSK_GOLDEN_FACTOR,
   DUSK_GOLDEN_HOURS,
   DUSK_TWILIGHT_FACTOR,
   DUSK_TWILIGHT_HOURS,
   FPS_SAMPLE_WINDOW_MS,
+  FIXTURE_LANDMARK_PRESETS,
   MAX_RENDERER_PIXEL_RATIO,
+  PILOT_LANDMARK_PRESETS,
+  TELEMETRY_EXPANDED_EVENT,
   TELEMETRY_INTERVAL_MS,
   TIME_OF_DAY_DEFAULT_HOURS,
   TIME_OF_DAY_EVENT,
@@ -44,9 +47,11 @@ import {
 } from "./street-props";
 import { createTrafficSystem, type TrafficSystem } from "./traffic";
 import { createCloudsSystem, type CloudsSystem } from "./clouds";
+import { DualCameraController } from "./camera-controller";
 import type {
   AtmosphereState,
   BuildingArchetype,
+  CameraMode,
   ChunkBuildingsData,
   ChunkElevationData,
   ChunkManifestEntry,
@@ -54,6 +59,9 @@ import type {
   ChunkRoadsData,
   ChunkVegetationData,
   ChunkWaterData,
+  LandmarkPreset,
+  LayerKey,
+  LayerVisibility,
   SandboxDebugHandle,
   TrafficSamplePosition,
   TreeKind,
@@ -82,6 +90,11 @@ export interface SandboxTelemetry {
   readonly trafficVehiclesTotal: number;
   readonly trafficTimeSeconds: number;
   readonly timeOfDayHours: number;
+  readonly cameraMode: CameraMode;
+  readonly activePresetId: string | null;
+  readonly layers: LayerVisibility;
+  readonly telemetryExpanded: boolean;
+  readonly landmarks: readonly LandmarkPreset[];
 }
 
 export interface SandboxAppOptions {
@@ -310,28 +323,40 @@ function computeWindowGlowIntensity(hours: number): number {
 }
 
 function frameCameraForWorld(
-  camera: THREE.PerspectiveCamera,
-  controls: MapControls,
+  cameraController: DualCameraController,
   manifest: WorldManifest,
 ): void {
   const worldSpanMeters =
     Math.max(manifest.gridCols, manifest.gridRows) * manifest.chunkSizeMeters;
   const scale = worldSpanMeters / CAMERA_FRAMING.referenceSpanMeters;
-  camera.position.set(
+  const position: readonly [number, number, number] = [
     CAMERA_DEFAULTS.position.x * scale,
     CAMERA_DEFAULTS.position.y * scale,
     CAMERA_DEFAULTS.position.z * scale,
-  );
+  ];
   const referenceDistance = Math.hypot(
     CAMERA_DEFAULTS.position.x,
     CAMERA_DEFAULTS.position.y,
     CAMERA_DEFAULTS.position.z,
   );
-  controls.maxDistance = Math.max(
+  const maxDistance = Math.max(
     CAMERA_DEFAULTS.maxDistance,
     referenceDistance * scale * CAMERA_FRAMING.maxDistanceHeadroom,
   );
-  controls.update();
+  cameraController.setOrbitView(
+    position,
+    [CAMERA_DEFAULTS.target.x, CAMERA_DEFAULTS.target.y, CAMERA_DEFAULTS.target.z],
+    maxDistance,
+  );
+}
+
+function isEditableKeyboardTarget(target: EventTarget | null): boolean {
+  if (target === null || typeof target !== "object") {
+    return false;
+  }
+  const element = target as { tagName?: unknown; isContentEditable?: unknown };
+  const tag = typeof element.tagName === "string" ? element.tagName.toUpperCase() : "";
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || element.isContentEditable === true;
 }
 
 export async function mountSandboxApp(
@@ -361,11 +386,26 @@ export async function mountSandboxApp(
     trafficVehiclesTotal: 0,
     trafficTimeSeconds: 0,
     timeOfDayHours: TIME_OF_DAY_DEFAULT_HOURS,
+    cameraMode: "orbit",
+    activePresetId: null,
+    layers: { ...DEFAULT_LAYER_VISIBILITY },
+    telemetryExpanded: false,
+    landmarks: [],
     getSampleTrafficPositions: () => [],
     setCameraView: () => {
       return;
     },
     setTimeOfDay: () => {
+      return;
+    },
+    setCameraMode: () => {
+      return;
+    },
+    flyToPreset: () => false,
+    setLayerVisibility: () => {
+      return;
+    },
+    setTelemetryExpanded: () => {
       return;
     },
   };
@@ -400,19 +440,27 @@ export async function mountSandboxApp(
     CAMERA_DEFAULTS.position.z,
   );
 
-  const controls = new MapControls(camera, renderer.domElement);
-  controls.target.set(
+  camera.lookAt(
     CAMERA_DEFAULTS.target.x,
     CAMERA_DEFAULTS.target.y,
     CAMERA_DEFAULTS.target.z,
   );
-  controls.enableDamping = true;
-  controls.dampingFactor = CAMERA_DEFAULTS.dampingFactor;
-  controls.minPolarAngle = CAMERA_DEFAULTS.minPolarAngle;
-  controls.maxPolarAngle = CAMERA_DEFAULTS.maxPolarAngle;
-  controls.minDistance = CAMERA_DEFAULTS.minDistance;
-  controls.maxDistance = CAMERA_DEFAULTS.maxDistance;
-  controls.update();
+
+  let activePresetId: string | null = null;
+  let layers: LayerVisibility = { ...DEFAULT_LAYER_VISIBILITY };
+  let telemetryExpanded = false;
+  let landmarkPresets: readonly LandmarkPreset[] = [];
+  let groundSampler: (x: number, z: number) => number = () => 0;
+
+  const cameraController = new DualCameraController({
+    camera,
+    domElement: renderer.domElement,
+    keyboardTarget: window,
+    sampleGroundElevation: (x, z) => groundSampler(x, z),
+    onCancelFlyTo: () => {
+      activePresetId = null;
+    },
+  });
 
   let atmosphereRig: AtmosphereRig | null = null;
   let vegetationInstances: VegetationInstancedGroup | null = null;
@@ -423,15 +471,16 @@ export async function mountSandboxApp(
   let cloudsSystem: CloudsSystem | null = null;
   let timeOfDayHours = TIME_OF_DAY_DEFAULT_HOURS;
   let timeOfDayListener: ((event: Event) => void) | null = null;
+  let globalKeyDownListener: ((event: KeyboardEvent) => void) | null = null;
+  const shadowFocusScratch = new THREE.Vector3();
 
   const setCameraView = (
     pos: [number, number, number],
     target: [number, number, number],
   ): void => {
-    camera.position.set(pos[0], pos[1], pos[2]);
-    controls.target.set(target[0], target[1], target[2]);
-    controls.update();
-    atmosphereRig?.update(camera.position, controls.target);
+    cameraController.setView(pos, target);
+    activePresetId = null;
+    atmosphereRig?.update(camera.position, cameraController.getShadowFocusTarget(shadowFocusScratch));
     if (cloudsSystem !== null && atmosphereRig !== null) {
       cloudsSystem.update(0, camera.position, atmosphereRig.getState());
     }
@@ -468,7 +517,11 @@ export async function mountSandboxApp(
       window.removeEventListener(TIME_OF_DAY_EVENT, timeOfDayListener);
       timeOfDayListener = null;
     }
-    controls.dispose();
+    if (globalKeyDownListener !== null) {
+      window.removeEventListener("keydown", globalKeyDownListener);
+      globalKeyDownListener = null;
+    }
+    cameraController.dispose();
     roadsResult?.dispose();
     landmarksV2Result?.dispose();
     streetPropsResult?.dispose();
@@ -492,7 +545,9 @@ export async function mountSandboxApp(
   try {
     const manifest: WorldManifest = await loadWorldManifest(worldId);
     options.onWorldName?.(manifest.name);
-    frameCameraForWorld(camera, controls, manifest);
+    landmarkPresets =
+      manifest.regionId === "pilot" ? PILOT_LANDMARK_PRESETS : FIXTURE_LANDMARK_PRESETS;
+    frameCameraForWorld(cameraController, manifest);
 
     const rig = createAtmosphereRig(scene, renderer, TIME_OF_DAY_DEFAULT_HOURS);
     atmosphereRig = rig;
@@ -574,6 +629,9 @@ export async function mountSandboxApp(
     );
 
     const worldRect = computeWorldRect(loadedChunks);
+    groundSampler = createWorldElevationSampler(loadedChunks, manifest);
+    cameraController.setBounds(worldRect);
+    cameraController.setGroundSampler(groundSampler);
     const worldSatelliteAtlas = createWorldSatelliteAtlas(loadedChunks, worldRect);
     textures.push(worldSatelliteAtlas);
     const flatSatelliteRoofsMaterial = new THREE.MeshStandardMaterial({
@@ -736,10 +794,35 @@ export async function mountSandboxApp(
       const duskFactor = computeDuskFactor(state.hours);
       wallsMaterial.emissiveIntensity = computeWindowGlowIntensity(state.hours);
       streetProps.update(timeSeconds, duskFactor);
-      traffic.update(dtSeconds, timeSeconds, duskFactor);
+      if (layers.traffic) {
+        traffic.update(dtSeconds, timeSeconds, duskFactor);
+      }
       clouds.update(timeSeconds, camera.position, state);
     };
     applyAtmosphereDependent(0, 0, rig.getState());
+
+    const applyLayerVisibility = (): void => {
+      buildingsGroup.visible = layers.buildings;
+      if (landmarksV2Result !== null) {
+        landmarksV2Result.group.visible = layers.buildings;
+      }
+      if (roadsResult !== null) {
+        roadsResult.group.visible = layers.roads;
+      }
+      if (vegetationInstances !== null) {
+        vegetationInstances.group.visible = layers.trees;
+      }
+      waterGroup.visible = layers.water;
+      if (streetPropsResult !== null) {
+        streetPropsResult.group.visible = layers.props;
+      }
+      traffic.group.visible = layers.traffic;
+      clouds.mesh.visible = layers.clouds;
+      renderer.shadowMap.enabled = layers.shadows;
+      rig.sunLight.castShadow = layers.shadows;
+      renderer.shadowMap.needsUpdate = true;
+    };
+    applyLayerVisibility();
 
     function publishState(): void {
       const local = { x: camera.position.x, z: camera.position.z };
@@ -770,9 +853,18 @@ export async function mountSandboxApp(
         trafficVehiclesTotal: traffic.vehiclesTotal,
         trafficTimeSeconds,
         timeOfDayHours,
+        cameraMode: cameraController.mode,
+        activePresetId,
+        layers: { ...layers },
+        telemetryExpanded,
+        landmarks: landmarkPresets,
         getSampleTrafficPositions: (): TrafficSamplePosition[] => traffic.getSamplePositions(8),
         setCameraView,
         setTimeOfDay,
+        setCameraMode,
+        flyToPreset,
+        setLayerVisibility,
+        setTelemetryExpanded,
       });
       options.onTelemetry?.({
         fps,
@@ -796,8 +888,103 @@ export async function mountSandboxApp(
         trafficVehiclesTotal: traffic.vehiclesTotal,
         trafficTimeSeconds,
         timeOfDayHours,
+        cameraMode: cameraController.mode,
+        activePresetId,
+        layers: { ...layers },
+        telemetryExpanded,
+        landmarks: landmarkPresets,
       });
     }
+
+    function setCameraMode(mode: CameraMode): void {
+      if (disposed) {
+        return;
+      }
+      if (mode !== "orbit" && mode !== "free-fly") {
+        return;
+      }
+      if (cameraController.mode !== mode) {
+        cameraController.setMode(mode);
+        activePresetId = null;
+      }
+      renderer.render(scene, camera);
+      publishState();
+    }
+
+    function flyToPreset(presetId: string, options: { instant?: boolean } = {}): boolean {
+      if (disposed) {
+        return false;
+      }
+      const preset = landmarkPresets.find((candidate) => candidate.id === presetId);
+      if (preset === undefined) {
+        return false;
+      }
+      const started = cameraController.flyTo(
+        preset.position,
+        preset.target,
+        options.instant === true ? { instant: true } : {},
+      );
+      if (!started) {
+        return false;
+      }
+      activePresetId = preset.id;
+      publishState();
+      return true;
+    }
+
+    function setLayerVisibility(layer: LayerKey, visible: boolean): void {
+      if (disposed) {
+        return;
+      }
+      if (!(layer in layers)) {
+        return;
+      }
+      layers = { ...layers, [layer]: visible };
+      applyLayerVisibility();
+      renderer.render(scene, camera);
+      publishState();
+    }
+
+    function setTelemetryExpanded(expanded: boolean): void {
+      if (disposed) {
+        return;
+      }
+      telemetryExpanded = expanded;
+      publishState();
+      window.dispatchEvent(
+        new CustomEvent<{ expanded: boolean }>(TELEMETRY_EXPANDED_EVENT, {
+          detail: { expanded },
+        }),
+      );
+    }
+
+    globalKeyDownListener = (event: KeyboardEvent): void => {
+      if (isEditableKeyboardTarget(event.target)) {
+        return;
+      }
+      if (event.ctrlKey || event.metaKey || event.altKey) {
+        return;
+      }
+      if (event.code === "KeyF") {
+        event.preventDefault();
+        setCameraMode(cameraController.mode === "orbit" ? "free-fly" : "orbit");
+        return;
+      }
+      if (event.code === "KeyT") {
+        event.preventDefault();
+        setTelemetryExpanded(!telemetryExpanded);
+        return;
+      }
+      if (event.code.startsWith("Digit")) {
+        const hotkey = event.code.slice("Digit".length);
+        const preset = landmarkPresets.find((candidate) => candidate.hotkey === hotkey);
+        if (preset !== undefined) {
+          event.preventDefault();
+          flyToPreset(preset.id);
+        }
+      }
+    };
+    window.addEventListener("keydown", globalKeyDownListener);
 
     function setTimeOfDay(hours: number): void {
       if (disposed) {
@@ -807,7 +994,7 @@ export async function mountSandboxApp(
       timeOfDayHours = next.hours;
       updateWaterAtmosphere(waterShaderMaterial, next);
       applyAtmosphereDependent(0, trafficTimeSeconds, next);
-      rig.update(camera.position, controls.target);
+      rig.update(camera.position, cameraController.getShadowFocusTarget(shadowFocusScratch));
       renderer.render(scene, camera);
       renderer.render(scene, camera);
       publishState();
@@ -826,20 +1013,20 @@ export async function mountSandboxApp(
         return;
       }
       animationFrameId = requestAnimationFrame(animate);
-      controls.update();
       const elapsedSeconds = (now - animationStartTime) / 1000;
       if (lastTrafficFrameNow === null) {
         lastTrafficFrameNow = now;
       }
       const dtSeconds = Math.min(0.1, Math.max(0, (now - lastTrafficFrameNow) / 1000));
       lastTrafficFrameNow = now;
+      cameraController.step(dtSeconds);
       trafficTimeSeconds += dtSeconds;
       if (waterTimeUniform !== undefined) {
         waterTimeUniform.value = elapsedSeconds;
       }
       updateVegetationTime(elapsedSeconds);
       applyAtmosphereDependent(dtSeconds, trafficTimeSeconds, rig.getState());
-      rig.update(camera.position, controls.target);
+      rig.update(camera.position, cameraController.getShadowFocusTarget(shadowFocusScratch));
       renderer.render(scene, camera);
 
       frameCount += 1;

@@ -1,4 +1,10 @@
-import type { BuildingArchetype, GeoOrigin, TimeOfDayPreset } from "../../types/world";
+import type {
+  BuildingArchetype,
+  GeoOrigin,
+  LandmarkPreset,
+  LayerVisibility,
+  TimeOfDayPreset,
+} from "../../types/world";
 
 /** Geospatial contract. */
 export const METERS_PER_DEG_LAT = 111_320;
@@ -354,6 +360,112 @@ export const BILLBOARD_ATLAS_SIZE = { width: 1024, height: 512, columns: 2, rows
 export const SIGN_EMISSIVE_DAY_INTENSITY = 0.0;
 export const SIGN_EMISSIVE_DUSK_INTENSITY = 0.9;
 export const BILLBOARD_EMISSIVE_DUSK_INTENSITY = 0.85;
+
+/** Pass 5 dual camera controller, layer toggles and telemetry drawer. */
+export const TELEMETRY_EXPANDED_EVENT = "sandbox:telemetry-expanded";
+export const CAMERA_CONTROLLER_CONSTANTS = {
+  FREE_FLY_BASE_SPEED_MPS: 55,
+  FREE_FLY_BOOST_MULTIPLIER: 2.6,
+  FREE_FLY_VERTICAL_SPEED_MPS: 32,
+  FREE_FLY_LOOK_SENSITIVITY: 0.0032,
+  FREE_FLY_MIN_PITCH_RAD: -1.42,
+  FREE_FLY_MAX_PITCH_RAD: 1.42,
+  GROUND_CLEARANCE_METERS: 3.0,
+  MAX_ALTITUDE_METERS: 1600,
+  FLY_TO_DURATION_MS: 950,
+  ORBIT_HANDOFF_LOOK_DISTANCE: 180,
+  WORLD_BOUNDS_MARGIN_METERS: 450,
+  ORBIT_MIN_HANDOFF_DISTANCE_METERS: 40,
+  ORBIT_MAX_HANDOFF_DISTANCE_METERS: 450,
+  MAX_STEP_SECONDS: 0.1,
+  MIN_HORIZONTAL_LOOK_LENGTH: 0.001,
+  GROUND_PROJECTION_PROBES: 8,
+} as const;
+
+export const PILOT_PASS5_DRAW_CALL_BUDGET = 90;
+export const PILOT_PASS5_TRIANGLE_BUDGET = 2_250_000;
+export const FIXTURE_PASS5_DRAW_CALL_BUDGET = 14;
+
+export const DEFAULT_LAYER_VISIBILITY: LayerVisibility = {
+  buildings: true,
+  roads: true,
+  trees: true,
+  water: true,
+  props: true,
+  traffic: true,
+  clouds: true,
+  shadows: true,
+};
+
+export const PILOT_LANDMARK_PRESETS: readonly LandmarkPreset[] = [
+  {
+    id: "overview",
+    label: "Overview",
+    hotkey: "1",
+    position: [620, 360, 640],
+    target: [-40, 20, 0],
+    description: "Wide scenic oblique over SM Southmall, SMDC South Residences, Pilar Village and rain-tree groves.",
+  },
+  {
+    id: "sm_southmall",
+    label: "SM Southmall",
+    hotkey: "2",
+    position: [430, 130, 210],
+    target: [250, 14, -10],
+    description: "Crisp oblique of SM Southmall's solar roof, HVAC boxes, entrance arcade and marked parking apron.",
+  },
+  {
+    id: "south_residences",
+    label: "South Residences",
+    hotkey: "3",
+    position: [400, 90, 420],
+    target: [130, 30, 175],
+    description: "Mid-level view of the bright grid-mullioned SMDC condo towers, balconies, penthouses and dusk window glow.",
+  },
+  {
+    id: "alabang_zapote",
+    label: "Alabang-Zapote",
+    hotkey: "4",
+    position: [-346, 48, -547],
+    target: [-130, 18, -425],
+    description: "Street-corridor view down the 4-lane arterial with moving traffic, signals, crosswalks, poles and warehouses.",
+  },
+  {
+    id: "bf_resort",
+    label: "BF Resort",
+    hotkey: "5",
+    position: [-180, 110, 640],
+    target: [-540, 10, 420],
+    description: "Neighborhood rooftop angle over pastel Filipino houses, mixed roofs, subdivision streets and rain-tree groves.",
+  },
+  {
+    id: "creek_groves",
+    label: "Creek & Groves",
+    hotkey: "6",
+    position: [120, 60, 160],
+    target: [-160, 6, 40],
+    description: "Scenic low oblique centered on a carved Las Piñas creek corridor with reflective water and dense banks.",
+  },
+];
+
+export const FIXTURE_LANDMARK_PRESETS: readonly LandmarkPreset[] = [
+  {
+    id: "fixture_overview",
+    label: "Overview",
+    hotkey: "1",
+    position: [380, 420, 520],
+    target: [0, 0, 0],
+    description: "Wide view of the deterministic one-chunk dev fixture.",
+  },
+  {
+    id: "fixture_creek",
+    label: "Fixture Creek",
+    hotkey: "2",
+    position: [90, 55, 120],
+    target: [0, 4, 0],
+    description: "Close oblique of the fixture creek channel, trees and sample buildings.",
+  },
+];
 
 export type BuildingArchetypeBandIndex = 0 | 1 | 2 | 3;
 

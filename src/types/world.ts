@@ -87,7 +87,19 @@ export interface TrafficSamplePosition {
 
 export type WaterKind = "river" | "creek" | "pond" | "coastal";
 
-export type CameraMode = "orbit" | "freefly";
+export type CameraMode = "orbit" | "free-fly";
+
+export type LayerKey =
+  | "buildings"
+  | "roads"
+  | "trees"
+  | "water"
+  | "props"
+  | "traffic"
+  | "clouds"
+  | "shadows";
+
+export type LayerVisibility = Record<LayerKey, boolean>;
 
 export type RgbTuple = readonly [r: number, g: number, b: number];
 
@@ -157,7 +169,7 @@ export interface WorldManifest {
   readonly gridCols: number;
   readonly gridRows: number;
   readonly chunks: readonly ChunkManifestEntry[];
-  readonly landmarks: readonly LandmarkPreset[];
+  readonly landmarks: readonly ManifestLandmark[];
   readonly generatedFrom: readonly string[];
   readonly bakerV2?: BakerV2Summary;
 }
@@ -181,7 +193,8 @@ export interface ChunkManifestEntry {
   };
 }
 
-export interface LandmarkPreset {
+/** Manifest landmark from the baked world metadata (Pass 2 schema). */
+export interface ManifestLandmark {
   readonly id: string;
   readonly name: string;
   readonly lat: number;
@@ -189,6 +202,16 @@ export interface LandmarkPreset {
   readonly altitudeMeters: number;
   readonly headingDeg: number;
   readonly pitchDeg: number;
+}
+
+/** Pass 5 camera landmark preset (hotkey selectable view). */
+export interface LandmarkPreset {
+  readonly id: string;
+  readonly label: string;
+  readonly hotkey: string;
+  readonly position: readonly [number, number, number];
+  readonly target: readonly [number, number, number];
+  readonly description: string;
 }
 
 export interface ChunkElevationData {
@@ -372,6 +395,10 @@ export interface TelemetrySnapshot {
   readonly trafficVehiclesTotal: number;
   readonly trafficTimeSeconds: number;
   readonly timeOfDayHours: number;
+  readonly activePresetId: string | null;
+  readonly layers: LayerVisibility;
+  readonly telemetryExpanded: boolean;
+  readonly landmarks: readonly LandmarkPreset[];
 }
 
 /** Read-only handle exposed on window.__SANDBOX_DEBUG__ for automated checks. */
@@ -399,12 +426,21 @@ export interface SandboxDebugHandle {
   readonly trafficVehiclesTotal: number;
   readonly trafficTimeSeconds: number;
   readonly timeOfDayHours: number;
+  readonly cameraMode: CameraMode;
+  readonly activePresetId: string | null;
+  readonly layers: LayerVisibility;
+  readonly telemetryExpanded: boolean;
+  readonly landmarks: readonly LandmarkPreset[];
   readonly getSampleTrafficPositions: () => TrafficSamplePosition[];
   readonly setCameraView: (
     pos: [number, number, number],
     target: [number, number, number],
   ) => void;
   readonly setTimeOfDay: (hours: number) => void;
+  readonly setCameraMode: (mode: CameraMode) => void;
+  readonly flyToPreset: (presetId: string, options?: { instant?: boolean }) => boolean;
+  readonly setLayerVisibility: (layer: LayerKey, visible: boolean) => void;
+  readonly setTelemetryExpanded: (expanded: boolean) => void;
 }
 
 declare global {
